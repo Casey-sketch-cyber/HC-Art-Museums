@@ -49,6 +49,18 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-11-30 · antigravity · `antigravity/S3.1-baselines`（完成 Task S3.1 基线控制器 F0–F3 与阿姆斯特丹 Kramer 2017 对标）
+- **新增基线控制器套件与评估框架**（[src/museum_v2/controllers/](src/museum_v2/controllers/__init__.py)）：
+  - [common.py](src/museum_v2/controllers/common.py)：统一第 5.5 节评估器（终端电耗/EUI/一次能/碳排/峰值功率、开放时段 Kramer ATL 90% 热舒适达标率、ASHRAE AA/A1/A2/B 与 Bizot 2023 合规审计、周期两年预热下的 `panel_painting`/`wooden_sculpture`/`wooden_furniture`/`paper`/`bronze` 四类损伤指标）；统一使用 S1.3 辨识参数与近硬切换参数（`beta_t=200, beta_w=200000`，符合 `PLAN_ISCIENCE.md` 第 5.7 节约定）。
+  - [fixed.py](src/museum_v2/controllers/fixed.py)（`F0`）：全年恒定 `21 °C / 50% RH`。
+  - [best_static.py](src/museum_v2/controllers/best_static.py)（`F1`）：记录完整网格范围与步长的批处理全局 + 分区坐标下降寻优（支持年度与四季 `DJF/MAM/JJA/SON` 静态设定点，在 `Bizot_2023` 与 `ASHRAE_A1` 合法静态盒内搜至最优）。
+  - [deadband.py](src/museum_v2/controllers/deadband.py)（`F2`）：按 [configs/envelopes.yaml](configs/envelopes.yaml) 实现全部 5 项标准（`ASHRAE_AA`、`ASHRAE_A1`、`ASHRAE_A2`、`ASHRAE_B`、`Bizot_2023`）双设定点死区浮动（`ASHRAE_B` 下限显式设为 `10 °C` 并登记说明）。
+  - [kramer.py](src/museum_v2/controllers/kramer.py)（`F3`）：对照 Kramer, van Schijndel & Schellen (2017)（*Building and Environment* 118:14–31, Eqs. 4–7 & Fig. 5, pp. 20–21）原文 PDF 精确复现七步动态设定点算法（覆盖 `ASHRAE AA / A1(As) / A2(Ad) / B`）。
+- **实验产出与阿姆斯特丹 Kramer (2017) Table 4 对标**（[scripts/v2/run_baselines.py](scripts/v2/run_baselines.py)、[results_summary/S3.1/summary.md](results_summary/S3.1/summary.md)）：
+  - 在 4 气候（`amsterdam` 官方 IWEC、`tampa`、`chicago`、`golden`）× 3 档围护（`historic`、`retrofitted`、`modern`）× 14 组 F0–F3 方案（共 168 组全年仿真）上完成全指标成表与三幅矢量图（`amsterdam_kramer2017_benchmark.svg`、`energy_savings_matrix.svg`、`damage_vs_energy_pareto.svg`），并在 `amsterdam/modern` 上并列报告了平滑与近硬切换 `beta` 审计（相对节能率差 `0.00–0.45 pp`）。
+  - 阿姆斯特丹 `F3` 相对 `F0` 节能率与 Kramer (2017) Table 4（p. 26）量级高度一致：`historic`（vs QoE 1）为 `AA 44.6%/42%、A1 49.8%/47%、A2 53.3%/55%、B 69.9%/75%`；`retrofitted`（vs QoE 3）为 `59.0%/55%、62.3%/63%、68.4%/67%、81.1%/76%`；`modern`（vs QoE 4）为 `53.1%/53%、57.4%/61%、61.6%/64%、81.8%/74%`，同时完整写明风机模型（变风量 4% vs 定风量 AHU）、建筑体量与 ASHRAE 2023 `25 °C` 外限差异原因。
+  - **关键保护机理观察**：宽放 `F2_ASHRAE_B` 使表层快响应木雕在四气候均超屈服应变（`MaxSR = 1.01–1.16`），且在湿热 `tampa` 下纸质化学寿命 `LM` 跌至 `0.31–0.37`；而 `F3` 在全矩阵保持开放时段 `100%` ATL 热舒适。
+
 ### 2026-11-19 · antigravity · `antigravity/S1.3-ab-validation`（完成 Task S1.3 A/B 一致性辨识与跨气候验证）
 - **A 层物理与性能同步完善**（详见 [docs/MODEL.md](MODEL.md) 第 7 节）：
   1. 在 [src/museum_v2/rom.py](src/museum_v2/rom.py) 将邻区耦合下的独立对角控制求解升级为五区联立互补求解（`_coupled_deadband_solve_numpy` / `_torch_coupled_deadband_solve`），并在 `HVACConfig` 新增 `t_sup_cool_min_c = 13.0 °C` 显冷盘管顺带冷凝除湿机制；新增时间并行离散伴随 `_MuseumRolloutFn`，实测单核 PyTorch 全年 8760 h × 5 区前向 `3.517 s`（`< 5 s` 门禁）、反向 `1.310 s`，有限差分梯度检验相对误差 `< 1e-3`。

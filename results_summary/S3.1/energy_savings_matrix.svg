@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="740" viewBox="0 0 1140 740">
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#222;} .title{font-size:15px;font-weight:bold;} .lbl{font-size:10px;} .tick{font-size:8.5px;fill:#555;}</style>
+<rect width="1140" height="740" fill="#ffffff"/>
+<text x="65" y="26" class="title">Task S3.1 Baseline Electricity Savings vs F0 (21 C / 50% RH) Across 4 Climates x 3 Building Tiers</text>
+<rect x="65" y="38" width="10" height="10" fill="#8c564b"/>
+<text x="79" y="47" class="lbl">F1-Ann-Biz</text>
+<rect x="173" y="38" width="10" height="10" fill="#e377c2"/>
+<text x="187" y="47" class="lbl">F1-Seas-Biz</text>
+<rect x="281" y="38" width="10" height="10" fill="#1f77b4"/>
+<text x="295" y="47" class="lbl">F2-AA</text>
+<rect x="389" y="38" width="10" height="10" fill="#aec7e8"/>
+<text x="403" y="47" class="lbl">F2-A1</text>
+<rect x="497" y="38" width="10" height="10" fill="#17becf"/>
+<text x="511" y="47" class="lbl">F2-A2</text>
+<rect x="605" y="38" width="10" height="10" fill="#2ca02c"/>
+<text x="619" y="47" class="lbl">F2-Bizot</text>
+<rect x="713" y="38" width="10" height="10" fill="#98df8a"/>
+<text x="727" y="47" class="lbl">F2-B</text>
+<rect x="821" y="38" width="10" height="10" fill="#ff7f0e"/>
+<text x="835" y="47" class="lbl">F3-A1</text>
+<rect x="929" y="38" width="10" height="10" fill="#d62728"/>
+<text x="943" y="47" class="lbl">F3-B</text>
+<rect x="65.0" y="78.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="71.0" y="91.0" class="lbl" font-weight="bold">AMSTERDAM / historic (F0=337 kWh/m2)</text>
+<rect x="70.3" y="162.5" width="27.0" height="48.5" fill="#8c564b" opacity="0.9"/>
+<text x="83.8" y="160.5" text-anchor="middle" class="tick">44</text>
+<rect x="107.8" y="160.5" width="27.0" height="50.5" fill="#e377c2" opacity="0.9"/>
+<text x="121.3" y="158.5" text-anchor="middle" class="tick">46</text>
+<rect x="145.4" y="144.6" width="27.0" height="66.4" fill="#1f77b4" opacity="0.9"/>
+<text x="158.9" y="142.6" text-anchor="middle" class="tick">60</text>
+<rect x="182.9" y="124.6" width="27.0" height="86.4" fill="#aec7e8" opacity="0.9"/>
+<text x="196.4" y="122.6" text-anchor="middle" class="tick">78</text>
+<rect x="220.5" y="130.2" width="27.0" height="80.8" fill="#17becf" opacity="0.9"/>
+<text x="234.0" y="128.2" text-anchor="middle" class="tick">73</text>
+<rect x="258.0" y="133.8" width="27.0" height="77.2" fill="#2ca02c" opacity="0.9"/>
+<text x="271.6" y="131.8" text-anchor="middle" class="tick">70</text>
+<rect x="295.6" y="109.6" width="27.0" height="101.4" fill="#98df8a" opacity="0.9"/>
+<text x="309.1" y="107.6" text-anchor="middle" class="tick">91</text>
+<rect x="333.1" y="155.7" width="27.0" height="55.3" fill="#ff7f0e" opacity="0.9"/>
+<text x="346.7" y="153.7" text-anchor="middle" class="tick">50</text>
+<rect x="370.7" y="133.5" width="27.0" height="77.5" fill="#d62728" opacity="0.9"/>
+<text x="384.2" y="131.5" text-anchor="middle" class="tick">70</text>
+<rect x="421.0" y="78.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="427.0" y="91.0" class="lbl" font-weight="bold">AMSTERDAM / retrofitted (F0=173 kWh/m2)</text>
+<rect x="426.3" y="162.1" width="27.0" height="48.9" fill="#8c564b" opacity="0.9"/>
+<text x="439.8" y="160.1" text-anchor="middle" class="tick">44</text>
+<rect x="463.8" y="158.7" width="27.0" height="52.3" fill="#e377c2" opacity="0.9"/>
+<text x="477.3" y="156.7" text-anchor="middle" class="tick">47</text>
+<rect x="501.4" y="137.1" width="27.0" height="73.9" fill="#1f77b4" opacity="0.9"/>
+<text x="514.9" y="135.1" text-anchor="middle" class="tick">67</text>
+<rect x="538.9" y="139.0" width="27.0" height="72.0" fill="#aec7e8" opacity="0.9"/>
+<text x="552.4" y="137.0" text-anchor="middle" class="tick">65</text>
+<rect x="576.5" y="140.8" width="27.0" height="70.2" fill="#17becf" opacity="0.9"/>
+<text x="590.0" y="138.8" text-anchor="middle" class="tick">63</text>
+<rect x="614.0" y="116.5" width="27.0" height="94.5" fill="#2ca02c" opacity="0.9"/>
+<text x="627.6" y="114.5" text-anchor="middle" class="tick">85</text>
+<rect x="651.6" y="121.1" width="27.0" height="89.9" fill="#98df8a" opacity="0.9"/>
+<text x="665.1" y="119.1" text-anchor="middle" class="tick">81</text>
+<rect x="689.1" y="141.9" width="27.0" height="69.1" fill="#ff7f0e" opacity="0.9"/>
+<text x="702.7" y="139.9" text-anchor="middle" class="tick">62</text>
+<rect x="726.7" y="121.0" width="27.0" height="90.0" fill="#d62728" opacity="0.9"/>
+<text x="740.2" y="119.0" text-anchor="middle" class="tick">81</text>
+<rect x="777.0" y="78.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="783.0" y="91.0" class="lbl" font-weight="bold">AMSTERDAM / modern (F0=133 kWh/m2)</text>
+<rect x="782.3" y="166.1" width="27.0" height="44.9" fill="#8c564b" opacity="0.9"/>
+<text x="795.8" y="164.1" text-anchor="middle" class="tick">40</text>
+<rect x="819.8" y="161.1" width="27.0" height="49.9" fill="#e377c2" opacity="0.9"/>
+<text x="833.3" y="159.1" text-anchor="middle" class="tick">45</text>
+<rect x="857.4" y="143.2" width="27.0" height="67.8" fill="#1f77b4" opacity="0.9"/>
+<text x="870.9" y="141.2" text-anchor="middle" class="tick">61</text>
+<rect x="894.9" y="154.1" width="27.0" height="56.9" fill="#aec7e8" opacity="0.9"/>
+<text x="908.4" y="152.1" text-anchor="middle" class="tick">51</text>
+<rect x="932.5" y="155.1" width="27.0" height="55.9" fill="#17becf" opacity="0.9"/>
+<text x="946.0" y="153.1" text-anchor="middle" class="tick">50</text>
+<rect x="970.0" y="119.7" width="27.0" height="91.3" fill="#2ca02c" opacity="0.9"/>
+<text x="983.6" y="117.7" text-anchor="middle" class="tick">82</text>
+<rect x="1007.6" y="134.3" width="27.0" height="76.7" fill="#98df8a" opacity="0.9"/>
+<text x="1021.1" y="132.3" text-anchor="middle" class="tick">69</text>
+<rect x="1045.1" y="147.3" width="27.0" height="63.7" fill="#ff7f0e" opacity="0.9"/>
+<text x="1058.7" y="145.3" text-anchor="middle" class="tick">57</text>
+<rect x="1082.7" y="120.2" width="27.0" height="90.8" fill="#d62728" opacity="0.9"/>
+<text x="1096.2" y="118.2" text-anchor="middle" class="tick">82</text>
+<rect x="65.0" y="236.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="71.0" y="249.0" class="lbl" font-weight="bold">TAMPA / historic (F0=318 kWh/m2)</text>
+<rect x="70.3" y="342.6" width="27.0" height="26.4" fill="#8c564b" opacity="0.9"/>
+<text x="83.8" y="340.6" text-anchor="middle" class="tick">24</text>
+<rect x="107.8" y="336.5" width="27.0" height="32.5" fill="#e377c2" opacity="0.9"/>
+<text x="121.3" y="334.5" text-anchor="middle" class="tick">29</text>
+<rect x="145.4" y="332.4" width="27.0" height="36.6" fill="#1f77b4" opacity="0.9"/>
+<text x="158.9" y="330.4" text-anchor="middle" class="tick">33</text>
+<rect x="182.9" y="308.7" width="27.0" height="60.3" fill="#aec7e8" opacity="0.9"/>
+<text x="196.4" y="306.7" text-anchor="middle" class="tick">54</text>
+<rect x="220.5" y="315.3" width="27.0" height="53.7" fill="#17becf" opacity="0.9"/>
+<text x="234.0" y="313.3" text-anchor="middle" class="tick">48</text>
+<rect x="258.0" y="312.5" width="27.0" height="56.5" fill="#2ca02c" opacity="0.9"/>
+<text x="271.6" y="310.5" text-anchor="middle" class="tick">51</text>
+<rect x="295.6" y="276.0" width="27.0" height="93.0" fill="#98df8a" opacity="0.9"/>
+<text x="309.1" y="274.0" text-anchor="middle" class="tick">84</text>
+<rect x="333.1" y="314.9" width="27.0" height="54.1" fill="#ff7f0e" opacity="0.9"/>
+<text x="346.7" y="312.9" text-anchor="middle" class="tick">49</text>
+<rect x="370.7" y="294.5" width="27.0" height="74.5" fill="#d62728" opacity="0.9"/>
+<text x="384.2" y="292.5" text-anchor="middle" class="tick">67</text>
+<rect x="421.0" y="236.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="427.0" y="249.0" class="lbl" font-weight="bold">TAMPA / retrofitted (F0=193 kWh/m2)</text>
+<rect x="426.3" y="340.8" width="27.0" height="28.2" fill="#8c564b" opacity="0.9"/>
+<text x="439.8" y="338.8" text-anchor="middle" class="tick">25</text>
+<rect x="463.8" y="336.6" width="27.0" height="32.4" fill="#e377c2" opacity="0.9"/>
+<text x="477.3" y="334.6" text-anchor="middle" class="tick">29</text>
+<rect x="501.4" y="336.7" width="27.0" height="32.3" fill="#1f77b4" opacity="0.9"/>
+<text x="514.9" y="334.7" text-anchor="middle" class="tick">29</text>
+<rect x="538.9" y="314.3" width="27.0" height="54.7" fill="#aec7e8" opacity="0.9"/>
+<text x="552.4" y="312.3" text-anchor="middle" class="tick">49</text>
+<rect x="576.5" y="319.3" width="27.0" height="49.7" fill="#17becf" opacity="0.9"/>
+<text x="590.0" y="317.3" text-anchor="middle" class="tick">45</text>
+<rect x="614.0" y="315.6" width="27.0" height="53.4" fill="#2ca02c" opacity="0.9"/>
+<text x="627.6" y="313.6" text-anchor="middle" class="tick">48</text>
+<rect x="651.6" y="278.7" width="27.0" height="90.3" fill="#98df8a" opacity="0.9"/>
+<text x="665.1" y="276.7" text-anchor="middle" class="tick">81</text>
+<rect x="689.1" y="317.4" width="27.0" height="51.6" fill="#ff7f0e" opacity="0.9"/>
+<text x="702.7" y="315.4" text-anchor="middle" class="tick">46</text>
+<rect x="726.7" y="297.1" width="27.0" height="71.9" fill="#d62728" opacity="0.9"/>
+<text x="740.2" y="295.1" text-anchor="middle" class="tick">65</text>
+<rect x="777.0" y="236.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="783.0" y="249.0" class="lbl" font-weight="bold">TAMPA / modern (F0=152 kWh/m2)</text>
+<rect x="782.3" y="342.4" width="27.0" height="26.6" fill="#8c564b" opacity="0.9"/>
+<text x="795.8" y="340.4" text-anchor="middle" class="tick">24</text>
+<rect x="819.8" y="339.2" width="27.0" height="29.8" fill="#e377c2" opacity="0.9"/>
+<text x="833.3" y="337.2" text-anchor="middle" class="tick">27</text>
+<rect x="857.4" y="345.8" width="27.0" height="23.2" fill="#1f77b4" opacity="0.9"/>
+<text x="870.9" y="343.8" text-anchor="middle" class="tick">21</text>
+<rect x="894.9" y="334.0" width="27.0" height="35.0" fill="#aec7e8" opacity="0.9"/>
+<text x="908.4" y="332.0" text-anchor="middle" class="tick">32</text>
+<rect x="932.5" y="330.2" width="27.0" height="38.8" fill="#17becf" opacity="0.9"/>
+<text x="946.0" y="328.2" text-anchor="middle" class="tick">35</text>
+<rect x="970.0" y="326.8" width="27.0" height="42.2" fill="#2ca02c" opacity="0.9"/>
+<text x="983.6" y="324.8" text-anchor="middle" class="tick">38</text>
+<rect x="1007.6" y="301.1" width="27.0" height="67.9" fill="#98df8a" opacity="0.9"/>
+<text x="1021.1" y="299.1" text-anchor="middle" class="tick">61</text>
+<rect x="1045.1" y="336.8" width="27.0" height="32.2" fill="#ff7f0e" opacity="0.9"/>
+<text x="1058.7" y="334.8" text-anchor="middle" class="tick">29</text>
+<rect x="1082.7" y="308.2" width="27.0" height="60.8" fill="#d62728" opacity="0.9"/>
+<text x="1096.2" y="306.2" text-anchor="middle" class="tick">55</text>
+<rect x="65.0" y="394.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="71.0" y="407.0" class="lbl" font-weight="bold">CHICAGO / historic (F0=433 kWh/m2)</text>
+<rect x="70.3" y="494.3" width="27.0" height="32.7" fill="#8c564b" opacity="0.9"/>
+<text x="83.8" y="492.3" text-anchor="middle" class="tick">29</text>
+<rect x="107.8" y="486.8" width="27.0" height="40.2" fill="#e377c2" opacity="0.9"/>
+<text x="121.3" y="484.8" text-anchor="middle" class="tick">36</text>
+<rect x="145.4" y="468.1" width="27.0" height="58.9" fill="#1f77b4" opacity="0.9"/>
+<text x="158.9" y="466.1" text-anchor="middle" class="tick">53</text>
+<rect x="182.9" y="447.3" width="27.0" height="79.7" fill="#aec7e8" opacity="0.9"/>
+<text x="196.4" y="445.3" text-anchor="middle" class="tick">72</text>
+<rect x="220.5" y="445.8" width="27.0" height="81.2" fill="#17becf" opacity="0.9"/>
+<text x="234.0" y="443.8" text-anchor="middle" class="tick">73</text>
+<rect x="258.0" y="465.8" width="27.0" height="61.2" fill="#2ca02c" opacity="0.9"/>
+<text x="271.6" y="463.8" text-anchor="middle" class="tick">55</text>
+<rect x="295.6" y="431.5" width="27.0" height="95.5" fill="#98df8a" opacity="0.9"/>
+<text x="309.1" y="429.5" text-anchor="middle" class="tick">86</text>
+<rect x="333.1" y="477.8" width="27.0" height="49.2" fill="#ff7f0e" opacity="0.9"/>
+<text x="346.7" y="475.8" text-anchor="middle" class="tick">44</text>
+<rect x="370.7" y="458.7" width="27.0" height="68.3" fill="#d62728" opacity="0.9"/>
+<text x="384.2" y="456.7" text-anchor="middle" class="tick">61</text>
+<rect x="421.0" y="394.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="427.0" y="407.0" class="lbl" font-weight="bold">CHICAGO / retrofitted (F0=232 kWh/m2)</text>
+<rect x="426.3" y="492.2" width="27.0" height="34.8" fill="#8c564b" opacity="0.9"/>
+<text x="439.8" y="490.2" text-anchor="middle" class="tick">31</text>
+<rect x="463.8" y="482.9" width="27.0" height="44.1" fill="#e377c2" opacity="0.9"/>
+<text x="477.3" y="480.9" text-anchor="middle" class="tick">40</text>
+<rect x="501.4" y="461.2" width="27.0" height="65.8" fill="#1f77b4" opacity="0.9"/>
+<text x="514.9" y="459.2" text-anchor="middle" class="tick">59</text>
+<rect x="538.9" y="450.5" width="27.0" height="76.5" fill="#aec7e8" opacity="0.9"/>
+<text x="552.4" y="448.5" text-anchor="middle" class="tick">69</text>
+<rect x="576.5" y="447.4" width="27.0" height="79.6" fill="#17becf" opacity="0.9"/>
+<text x="590.0" y="445.4" text-anchor="middle" class="tick">72</text>
+<rect x="614.0" y="455.5" width="27.0" height="71.5" fill="#2ca02c" opacity="0.9"/>
+<text x="627.6" y="453.5" text-anchor="middle" class="tick">64</text>
+<rect x="651.6" y="436.5" width="27.0" height="90.5" fill="#98df8a" opacity="0.9"/>
+<text x="665.1" y="434.5" text-anchor="middle" class="tick">81</text>
+<rect x="689.1" y="467.2" width="27.0" height="59.8" fill="#ff7f0e" opacity="0.9"/>
+<text x="702.7" y="465.2" text-anchor="middle" class="tick">54</text>
+<rect x="726.7" y="448.2" width="27.0" height="78.8" fill="#d62728" opacity="0.9"/>
+<text x="740.2" y="446.2" text-anchor="middle" class="tick">71</text>
+<rect x="777.0" y="394.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="783.0" y="407.0" class="lbl" font-weight="bold">CHICAGO / modern (F0=174 kWh/m2)</text>
+<rect x="782.3" y="492.7" width="27.0" height="34.3" fill="#8c564b" opacity="0.9"/>
+<text x="795.8" y="490.7" text-anchor="middle" class="tick">31</text>
+<rect x="819.8" y="483.2" width="27.0" height="43.8" fill="#e377c2" opacity="0.9"/>
+<text x="833.3" y="481.2" text-anchor="middle" class="tick">39</text>
+<rect x="857.4" y="465.3" width="27.0" height="61.7" fill="#1f77b4" opacity="0.9"/>
+<text x="870.9" y="463.3" text-anchor="middle" class="tick">56</text>
+<rect x="894.9" y="461.6" width="27.0" height="65.4" fill="#aec7e8" opacity="0.9"/>
+<text x="908.4" y="459.6" text-anchor="middle" class="tick">59</text>
+<rect x="932.5" y="458.2" width="27.0" height="68.8" fill="#17becf" opacity="0.9"/>
+<text x="946.0" y="456.2" text-anchor="middle" class="tick">62</text>
+<rect x="970.0" y="456.8" width="27.0" height="70.2" fill="#2ca02c" opacity="0.9"/>
+<text x="983.6" y="454.8" text-anchor="middle" class="tick">63</text>
+<rect x="1007.6" y="447.9" width="27.0" height="79.1" fill="#98df8a" opacity="0.9"/>
+<text x="1021.1" y="445.9" text-anchor="middle" class="tick">71</text>
+<rect x="1045.1" y="471.1" width="27.0" height="55.9" fill="#ff7f0e" opacity="0.9"/>
+<text x="1058.7" y="469.1" text-anchor="middle" class="tick">50</text>
+<rect x="1082.7" y="446.4" width="27.0" height="80.6" fill="#d62728" opacity="0.9"/>
+<text x="1096.2" y="444.4" text-anchor="middle" class="tick">73</text>
+<rect x="65.0" y="552.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="71.0" y="565.0" class="lbl" font-weight="bold">GOLDEN / historic (F0=379 kWh/m2)</text>
+<rect x="70.3" y="647.8" width="27.0" height="37.2" fill="#8c564b" opacity="0.9"/>
+<text x="83.8" y="645.8" text-anchor="middle" class="tick">34</text>
+<rect x="107.8" y="642.1" width="27.0" height="42.9" fill="#e377c2" opacity="0.9"/>
+<text x="121.3" y="640.1" text-anchor="middle" class="tick">39</text>
+<rect x="145.4" y="617.7" width="27.0" height="67.3" fill="#1f77b4" opacity="0.9"/>
+<text x="158.9" y="615.7" text-anchor="middle" class="tick">61</text>
+<rect x="182.9" y="605.4" width="27.0" height="79.6" fill="#aec7e8" opacity="0.9"/>
+<text x="196.4" y="603.4" text-anchor="middle" class="tick">72</text>
+<rect x="220.5" y="599.2" width="27.0" height="85.8" fill="#17becf" opacity="0.9"/>
+<text x="234.0" y="597.2" text-anchor="middle" class="tick">77</text>
+<rect x="258.0" y="619.8" width="27.0" height="65.2" fill="#2ca02c" opacity="0.9"/>
+<text x="271.6" y="617.8" text-anchor="middle" class="tick">59</text>
+<rect x="295.6" y="593.0" width="27.0" height="92.0" fill="#98df8a" opacity="0.9"/>
+<text x="309.1" y="591.0" text-anchor="middle" class="tick">83</text>
+<rect x="333.1" y="632.5" width="27.0" height="52.5" fill="#ff7f0e" opacity="0.9"/>
+<text x="346.7" y="630.5" text-anchor="middle" class="tick">47</text>
+<rect x="370.7" y="611.5" width="27.0" height="73.5" fill="#d62728" opacity="0.9"/>
+<text x="384.2" y="609.5" text-anchor="middle" class="tick">66</text>
+<rect x="421.0" y="552.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="427.0" y="565.0" class="lbl" font-weight="bold">GOLDEN / retrofitted (F0=206 kWh/m2)</text>
+<rect x="426.3" y="645.9" width="27.0" height="39.1" fill="#8c564b" opacity="0.9"/>
+<text x="439.8" y="643.9" text-anchor="middle" class="tick">35</text>
+<rect x="463.8" y="639.6" width="27.0" height="45.4" fill="#e377c2" opacity="0.9"/>
+<text x="477.3" y="637.6" text-anchor="middle" class="tick">41</text>
+<rect x="501.4" y="613.7" width="27.0" height="71.3" fill="#1f77b4" opacity="0.9"/>
+<text x="514.9" y="611.7" text-anchor="middle" class="tick">64</text>
+<rect x="538.9" y="613.3" width="27.0" height="71.7" fill="#aec7e8" opacity="0.9"/>
+<text x="552.4" y="611.3" text-anchor="middle" class="tick">65</text>
+<rect x="576.5" y="606.4" width="27.0" height="78.6" fill="#17becf" opacity="0.9"/>
+<text x="590.0" y="604.4" text-anchor="middle" class="tick">71</text>
+<rect x="614.0" y="610.7" width="27.0" height="74.3" fill="#2ca02c" opacity="0.9"/>
+<text x="627.6" y="608.7" text-anchor="middle" class="tick">67</text>
+<rect x="651.6" y="602.1" width="27.0" height="82.9" fill="#98df8a" opacity="0.9"/>
+<text x="665.1" y="600.1" text-anchor="middle" class="tick">75</text>
+<rect x="689.1" y="620.7" width="27.0" height="64.3" fill="#ff7f0e" opacity="0.9"/>
+<text x="702.7" y="618.7" text-anchor="middle" class="tick">58</text>
+<rect x="726.7" y="600.1" width="27.0" height="84.9" fill="#d62728" opacity="0.9"/>
+<text x="740.2" y="598.1" text-anchor="middle" class="tick">76</text>
+<rect x="777.0" y="552.0" width="338.0" height="133.0" fill="#fafafa" stroke="#ddd"/>
+<text x="783.0" y="565.0" class="lbl" font-weight="bold">GOLDEN / modern (F0=161 kWh/m2)</text>
+<rect x="782.3" y="646.8" width="27.0" height="38.2" fill="#8c564b" opacity="0.9"/>
+<text x="795.8" y="644.8" text-anchor="middle" class="tick">34</text>
+<rect x="819.8" y="640.4" width="27.0" height="44.6" fill="#e377c2" opacity="0.9"/>
+<text x="833.3" y="638.4" text-anchor="middle" class="tick">40</text>
+<rect x="857.4" y="620.4" width="27.0" height="64.6" fill="#1f77b4" opacity="0.9"/>
+<text x="870.9" y="618.4" text-anchor="middle" class="tick">58</text>
+<rect x="894.9" y="624.1" width="27.0" height="60.9" fill="#aec7e8" opacity="0.9"/>
+<text x="908.4" y="622.1" text-anchor="middle" class="tick">55</text>
+<rect x="932.5" y="617.5" width="27.0" height="67.5" fill="#17becf" opacity="0.9"/>
+<text x="946.0" y="615.5" text-anchor="middle" class="tick">61</text>
+<rect x="970.0" y="613.8" width="27.0" height="71.2" fill="#2ca02c" opacity="0.9"/>
+<text x="983.6" y="611.8" text-anchor="middle" class="tick">64</text>
+<rect x="1007.6" y="611.7" width="27.0" height="73.3" fill="#98df8a" opacity="0.9"/>
+<text x="1021.1" y="609.7" text-anchor="middle" class="tick">66</text>
+<rect x="1045.1" y="629.3" width="27.0" height="55.7" fill="#ff7f0e" opacity="0.9"/>
+<text x="1058.7" y="627.3" text-anchor="middle" class="tick">50</text>
+<rect x="1082.7" y="604.1" width="27.0" height="80.9" fill="#d62728" opacity="0.9"/>
+<text x="1096.2" y="602.1" text-anchor="middle" class="tick">73</text>
+</svg>

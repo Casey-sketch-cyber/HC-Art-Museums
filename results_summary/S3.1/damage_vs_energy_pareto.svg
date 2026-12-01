@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="440" viewBox="0 0 1080 440">
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#222;} .title{font-size:14px;font-weight:bold;} .lbl{font-size:10px;} .tick{font-size:9px;fill:#555;}</style>
+<rect width="1080" height="440" fill="#ffffff"/>
+<text x="65" y="26" class="title">Modern Tier: HVAC Site EUI [kWh/m2/y] vs Panel Painting Max Mechanical Strain Ratio (eps/eps_yield)</text>
+<text x="65" y="44" class="lbl">Black: F0 | Brown: F1 (Static Grid) | Blue: F2 (Deadband) | Orange: F3 (Kramer 2017); dashed red = yield threshold (1.0)</text>
+<rect x="65.0" y="65" width="236.2" height="320" fill="#fafafa" stroke="#ddd"/>
+<text x="183.1" y="57" text-anchor="middle" class="lbl" font-weight="bold">AMSTERDAM</text>
+<line x1="65.0" y1="129.0" x2="301.2" y2="129.0" stroke="#d62728" stroke-dasharray="4,3"/>
+<circle cx="283.8" cy="385.0" r="4.2" fill="#222222" opacity="0.88"/>
+<circle cx="195.2" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="185.3" cy="318.8" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="194.5" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="179.1" cy="311.2" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="150.2" cy="337.3" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="171.6" cy="309.0" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="173.6" cy="288.9" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="132.5" cy="186.5" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="103.8" cy="301.0" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="167.6" cy="333.7" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="158.2" cy="330.5" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="148.9" cy="283.7" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="104.8" cy="300.9" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<text x="301.2" y="400" text-anchor="end" class="tick">143 kWh/m2</text>
+<text x="65.0" y="400" class="tick">0</text>
+<text x="60.0" y="132.0" text-anchor="end" class="tick" fill="#d62728">1.0</text>
+<text x="60.0" y="385" text-anchor="end" class="tick">0.0</text>
+<rect x="316.2" y="65" width="236.2" height="320" fill="#fafafa" stroke="#ddd"/>
+<text x="434.4" y="57" text-anchor="middle" class="lbl" font-weight="bold">TAMPA</text>
+<line x1="316.2" y1="129.0" x2="552.5" y2="129.0" stroke="#d62728" stroke-dasharray="4,3"/>
+<circle cx="535.0" cy="385.0" r="4.2" fill="#222222" opacity="0.88"/>
+<circle cx="482.5" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="476.3" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="485.8" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="476.9" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="489.3" cy="339.4" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="465.9" cy="315.9" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="458.5" cy="298.1" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="401.1" cy="245.2" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="451.8" cy="306.4" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="495.6" cy="337.8" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="471.6" cy="324.5" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="464.2" cy="300.8" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="415.3" cy="262.1" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<text x="552.5" y="400" text-anchor="end" class="tick">164 kWh/m2</text>
+<text x="316.2" y="400" class="tick">0</text>
+<rect x="567.5" y="65" width="236.2" height="320" fill="#fafafa" stroke="#ddd"/>
+<text x="685.6" y="57" text-anchor="middle" class="lbl" font-weight="bold">CHICAGO</text>
+<line x1="567.5" y1="129.0" x2="803.8" y2="129.0" stroke="#d62728" stroke-dasharray="4,3"/>
+<circle cx="786.2" cy="385.0" r="4.2" fill="#222222" opacity="0.88"/>
+<circle cx="718.7" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="699.9" cy="278.1" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="713.0" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="681.8" cy="309.2" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="664.6" cy="337.3" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="657.3" cy="302.3" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="650.6" cy="288.2" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="630.3" cy="196.4" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="647.8" cy="298.4" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="689.2" cy="336.5" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="676.1" cy="315.1" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="672.9" cy="284.7" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="627.4" cy="252.6" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<text x="803.8" y="400" text-anchor="end" class="tick">188 kWh/m2</text>
+<text x="567.5" y="400" class="tick">0</text>
+<rect x="818.8" y="65" width="236.2" height="320" fill="#fafafa" stroke="#ddd"/>
+<text x="936.9" y="57" text-anchor="middle" class="lbl" font-weight="bold">GOLDEN</text>
+<line x1="818.8" y1="129.0" x2="1055.0" y2="129.0" stroke="#d62728" stroke-dasharray="4,3"/>
+<circle cx="1037.5" cy="385.0" r="4.2" fill="#222222" opacity="0.88"/>
+<circle cx="962.1" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="949.5" cy="305.3" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="955.5" cy="385.0" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="935.3" cy="305.3" r="4.2" fill="#8c564b" opacity="0.88"/>
+<circle cx="910.2" cy="339.1" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="917.4" cy="332.6" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="904.5" cy="288.5" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="893.1" cy="295.6" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="897.2" cy="308.2" r="4.2" fill="#1f77b4" opacity="0.88"/>
+<circle cx="946.4" cy="343.1" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="927.7" cy="335.7" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="932.2" cy="306.8" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<circle cx="878.1" cy="295.3" r="4.2" fill="#ff7f0e" opacity="0.88"/>
+<text x="1055.0" y="400" text-anchor="end" class="tick">174 kWh/m2</text>
+<text x="818.8" y="400" class="tick">0</text>
+</svg>
