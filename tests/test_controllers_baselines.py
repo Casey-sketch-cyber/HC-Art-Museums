@@ -80,7 +80,7 @@ def test_kramer_atl_equations_and_circular_moving_average():
 
 
 def test_f0_f2_all_five_envelopes_and_compliance():
-    """F2 implements all 5 standards (AA, A1, A2, B, Bizot_2023), saves energy vs F0, and meets compliance."""
+    """F2 implements all 5 standards (AA, A1, A2, B, Bizot_2023) using indoor reference and meets compliance."""
     forcing = _synthetic_forcing(n_hours=720)
     cfg = build_calibrated_rom_config("modern", near_hard_beta=True)
     rom = MuseumROM(cfg)
@@ -94,65 +94,119 @@ def test_f0_f2_all_five_envelopes_and_compliance():
     assert ev_f0["damage"]["bronze"]["hours_above_42_worst"] > 0.0
 
     for env_cls in SUPPORTED_ENVELOPES:
-        traj = build_f2_deadband_trajectory(forcing, env_cls, seasonal_window_hours=180)
-        ev = evaluate_rollout(rom, forcing, traj)
+        traj = build_f2_deadband_trajectory(rom, forcing, env_cls, seasonal_window_hours=180)
+        if env_cls != "Bizot_2023":
+            assert traj.metadata["seasonal_reference"] == "indoor_free_float"
+        out = rom.forward(
+            t_out_c=forcing["t_out_c"],
+            rh_out_percent=forcing["rh_out_percent"],
+            solar_rad_w_m2=forcing["solar_rad_w_m2"],
+            occupancy_frac=forcing["occupancy_frac"],
+            lighting_frac=forcing["lighting_frac"],
+            equipment_frac=forcing["equipment_frac"],
+            t_ground_c=forcing["t_ground_c"],
+            t_heat_sp_c=traj.t_heat_sp_c,
+            t_cool_sp_c=traj.t_cool_sp_c,
+            rh_hum_sp_percent=traj.rh_hum_sp_percent,
+            rh_dehum_sp_percent=traj.rh_dehum_sp_percent,
+            pressure_pa=forcing["pressure_pa"],
+        )
+        ev = evaluate_rollout(rom, forcing, traj, rom_output=out)
         assert ev["energy"]["total_elec_kwh"] < e_f0, f"F2 {env_cls} should save energy vs F0"
-        # Compliance with its own standard should be high (seasonal window aligned)
         comp = check_envelope_compliance(
-            rom.forward(
-                t_out_c=forcing["t_out_c"],
-                rh_out_percent=forcing["rh_out_percent"],
-                solar_rad_w_m2=forcing["solar_rad_w_m2"],
-                occupancy_frac=forcing["occupancy_frac"],
-                lighting_frac=forcing["lighting_frac"],
-                equipment_frac=forcing["equipment_frac"],
-                t_ground_c=forcing["t_ground_c"],
-                t_heat_sp_c=traj.t_heat_sp_c,
-                t_cool_sp_c=traj.t_cool_sp_c,
-                rh_hum_sp_percent=traj.rh_hum_sp_percent,
-                rh_dehum_sp_percent=traj.rh_dehum_sp_percent,
-                pressure_pa=forcing["pressure_pa"],
-            )["t_air_c"],
-            rom.forward(
-                t_out_c=forcing["t_out_c"],
-                rh_out_percent=forcing["rh_out_percent"],
-                solar_rad_w_m2=forcing["solar_rad_w_m2"],
-                occupancy_frac=forcing["occupancy_frac"],
-                lighting_frac=forcing["lighting_frac"],
-                equipment_frac=forcing["equipment_frac"],
-                t_ground_c=forcing["t_ground_c"],
-                t_heat_sp_c=traj.t_heat_sp_c,
-                t_cool_sp_c=traj.t_cool_sp_c,
-                rh_hum_sp_percent=traj.rh_hum_sp_percent,
-                rh_dehum_sp_percent=traj.rh_dehum_sp_percent,
-                pressure_pa=forcing["pressure_pa"],
-            )["rh_air_percent"],
+            out["t_air_c"],
+            out["rh_air_percent"],
             env_cls,
             seasonal_window_hours=180,
         )
-        assert comp["combined_compliance_frac"] >= 0.90, f"Low compliance on F2 {env_cls}: {comp}"
+        assert comp["combined_compliance_frac"] >= 0.95, f"Low compliance on F2 {env_cls}: {comp}"
 
 
-def test_f1_best_static_grid_search_improves_over_f0():
-    """F1 per-zone static grid search strictly beats F0 and logs grid dimensions."""
+@pytest.mark.parametrize("include_comfort", [False, True])
+def test_f2_looser_classes_do_not_consume_more_energy_than_aa(include_comfort: bool):
+    """PR #17 regression test: on identical climate & tier, E(F2_A1) <= 1.01*E(F2_AA) and E(F2_A2) <= 1.01*E(F2_AA)."""
+    forcing = _synthetic_forcing(n_hours=720)
+    cfg = build_calibrated_rom_config("modern", near_hard_beta=True)
+    rom = MuseumROM(cfg)
+
+    energies: dict[str, float] = {}
+    for env_cls in ("ASHRAE_AA", "ASHRAE_A1", "ASHRAE_A2", "ASHRAE_B"):
+        traj = build_f2_deadband_trajectory(
+            rom,
+            forcing,
+            env_cls,
+            seasonal_window_hours=180,
+            include_visitor_comfort=include_comfort,
+        )
+        ev = evaluate_rollout(rom, forcing, traj)
+        energies[env_cls] = ev["energy"]["total_elec_kwh"]
+        if include_comfort:
+            assert ev["comfort"]["atl_90_open_compliance_frac"] >= 0.90, (
+                f"F2 {env_cls}_ATL open-hour ATL comfort too low: {ev['comfort']}"
+            )
+
+    assert energies["ASHRAE_A1"] <= 1.01 * energies["ASHRAE_AA"], (
+        f"E(F2_A1)={energies['ASHRAE_A1']:.1f} exceeded 1.01*E(F2_AA)={1.01*energies['ASHRAE_AA']:.1f}"
+    )
+    assert energies["ASHRAE_A2"] <= 1.01 * energies["ASHRAE_AA"], (
+        f"E(F2_A2)={energies['ASHRAE_A2']:.1f} exceeded 1.01*E(F2_AA)={1.01*energies['ASHRAE_AA']:.1f}"
+    )
+    assert energies["ASHRAE_B"] <= 1.01 * energies["ASHRAE_AA"], (
+        f"E(F2_B)={energies['ASHRAE_B']:.1f} exceeded 1.01*E(F2_AA)={1.01*energies['ASHRAE_AA']:.1f}"
+    )
+
+
+def test_f1_best_static_grid_refinement_and_atl_comfort():
+    """F1 coarse + local-fine grid refinement beats F0, respects <=0.5 C / <=2.5% fine step, and supports ATL comfort."""
     forcing = _synthetic_forcing(n_hours=480)
     cfg = build_calibrated_rom_config("modern", near_hard_beta=True)
     rom = MuseumROM(cfg)
 
     e_f0 = evaluate_rollout(rom, forcing, build_f0_trajectory(n_hours=480))["energy"]["total_elec_kwh"]
+
+    # 1. No-comfort annual Bizot_2023 with coarse + fine refinement
     traj_f1, rep = optimize_f1_best_static(
+        rom,
+        forcing,
+        envelope_class="Bizot_2023",
+        seasonal=False,
+        t_step_c=2.0,
+        rh_step_percent=5.0,
+        t_fine_step_c=0.5,
+        rh_fine_step_percent=2.5,
+        max_sweeps=1,
+        fine_sweeps=1,
+        include_visitor_comfort=False,
+    )
+    ev_f1 = evaluate_rollout(rom, forcing, traj_f1)
+    assert rep.t_fine_step_c <= 0.5
+    assert rep.rh_fine_step_percent <= 2.5
+    assert rep.n_coarse_evaluations >= len(rep.t_grid_c) * len(rep.rh_grid_percent)
+    assert rep.n_fine_evaluations > 0
+    assert rep.refined_best_elec_kwh <= rep.coarse_best_elec_kwh + 1e-6
+    assert ev_f1["energy"]["total_elec_kwh"] < e_f0
+    assert ev_f1["compliance"]["Bizot_2023"]["combined_compliance_frac"] >= 0.99
+
+    # 2. ATL comfort-constrained Bizot_2023 achieves high opening-hour comfort and Bizot compliance
+    traj_f1_atl, rep_atl = optimize_f1_best_static(
         rom,
         forcing,
         envelope_class="Bizot_2023",
         seasonal=False,
         t_step_c=3.0,
         rh_step_percent=10.0,
+        t_fine_step_c=0.5,
+        rh_fine_step_percent=2.5,
         max_sweeps=1,
+        fine_sweeps=1,
+        include_visitor_comfort=True,
     )
-    ev_f1 = evaluate_rollout(rom, forcing, traj_f1)
-    assert rep.n_rom_evaluations >= len(rep.t_grid_c) * len(rep.rh_grid_percent)
-    assert ev_f1["energy"]["total_elec_kwh"] < e_f0
-    assert ev_f1["compliance"]["Bizot_2023"]["combined_compliance_frac"] >= 0.99
+    ev_f1_atl = evaluate_rollout(rom, forcing, traj_f1_atl)
+    assert rep_atl.include_visitor_comfort is True
+    assert traj_f1_atl.name.endswith("_ATL")
+    assert ev_f1_atl["energy"]["total_elec_kwh"] < e_f0
+    assert ev_f1_atl["comfort"]["atl_90_open_compliance_frac"] >= 0.90
+    assert ev_f1_atl["compliance"]["Bizot_2023"]["combined_compliance_frac"] >= 0.99
 
 
 def test_f3_kramer_2017_seven_steps_all_classes():

@@ -1,4 +1,4 @@
-"""F2 Baseline: envelope deadband floating controllers for ASHRAE AA/A1/A2/B and Bizot 2023."""
+"""F2 Baseline: indoor-reference envelope deadband floating controllers for ASHRAE AA/A1/A2/B and Bizot 2023."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ from typing import Any
 
 import numpy as np
 
+from ..rom import MuseumROM
 from .common import (
     SUPPORTED_ENVELOPES,
     SetpointTrajectory,
@@ -16,7 +17,32 @@ from .common import (
 )
 
 
+def _rollout_rom(
+    rom: MuseumROM,
+    forcing: dict[str, Any],
+    t_h: np.ndarray,
+    t_c: np.ndarray,
+    rh_h: np.ndarray,
+    rh_d: np.ndarray,
+) -> dict[str, np.ndarray]:
+    return rom.forward(
+        t_out_c=forcing["t_out_c"],
+        rh_out_percent=forcing["rh_out_percent"],
+        solar_rad_w_m2=forcing["solar_rad_w_m2"],
+        occupancy_frac=forcing["occupancy_frac"],
+        lighting_frac=forcing["lighting_frac"],
+        equipment_frac=forcing["equipment_frac"],
+        t_ground_c=forcing["t_ground_c"],
+        t_heat_sp_c=t_h,
+        t_cool_sp_c=t_c,
+        rh_hum_sp_percent=rh_h,
+        rh_dehum_sp_percent=rh_d,
+        pressure_pa=forcing["pressure_pa"],
+    )
+
+
 def build_f2_deadband_trajectory(
+    rom: MuseumROM,
     forcing: dict[str, Any],
     envelope_class: str,
     *,
@@ -42,10 +68,23 @@ def build_f2_deadband_trajectory(
         seasonal RH shift ``+-10%`` inside ``[30, 70]%`` with ``+-10%`` deadband.
       * ``Bizot_2023``: fixed hygroscopic band ``16-25 C`` and ``40-60% RH`` (no seasonal center shift).
 
-    For classes permitting seasonal adjustments, the seasonal setpoint center follows the
-    centered 3-month (``2190 h``) running mean of outdoor air temperature and RH, strictly
-    clamped to the class seasonal shift limits and ``outer_min/outer_max`` (per
-    ``configs/envelopes.yaml`` ``outer_limit_applies_to: seasonal_setpoint_not_short_term_peaks``).
+    Indoor-reference seasonal center (ASHRAE historic indoor average basis):
+      For classes permitting seasonal adjustments (``ASHRAE_AA/A1/A2/B``), the seasonal center
+      follows the per-zone centered 3-month (``2190 h``) running mean of **indoor** free-floating
+      temperature and RH (analogous to Kramer et al. 2017 Steps 3-7, without forcing 24 h comfort
+      during Step 2):
+        1. Simulate indoor air temperature floating inside the class outer temperature limits
+           ``[t_outer_min, t_outer_max]`` with RH free-floating (``1-99%``).
+        2. Compute the centered ``seasonal_window_hours`` running mean of indoor ``T_air`` and clamp
+           to the class seasonal temperature range ``[t_seas_min, t_seas_max]``. When
+           ``include_visitor_comfort=True``, additionally keep the smooth seasonal center within
+           overlap range of opening-hour ATL 90% comfort so collection short-term ``+-dt_short`` and
+           opening-hour ATL remain mutually feasible.
+        3. Superpose ``+-dt_short`` (and intersect with ATL during opening hours + preconditioning
+           when ``include_visitor_comfort=True``).
+        4. For classes permitting seasonal RH shift (``A1``, ``B``), simulate indoor ``RH_air``
+           free-floating under Step 3's temperature setpoints, take its centered 3-month running
+           mean clamped to ``[rh_seas_min, rh_seas_max]``, and superpose ``+-drh_short``.
     """
     if envelope_class not in SUPPORTED_ENVELOPES:
         raise ValueError(f"Unknown envelope_class '{envelope_class}'. Expected one of {SUPPORTED_ENVELOPES}.")
@@ -56,17 +95,34 @@ def build_f2_deadband_trajectory(
     rh_spec = spec["relative_humidity"]
 
     t_out = np.asarray(forcing["t_out_c"], dtype=np.float64)
-    rh_out = np.asarray(forcing["rh_out_percent"], dtype=np.float64)
-    n_hours = t_out.shape[0]
+    n_hours = int(t_out.shape[0])
+    n_zones = rom.n_zones
 
     if envelope_class == "Bizot_2023":
-        t_lo_1d = np.full(n_hours, float(t_spec["outer_min_C"]), dtype=np.float64)
-        t_hi_1d = np.full(n_hours, float(t_spec["outer_max_C"]), dtype=np.float64)
-        rh_lo_1d = np.full(n_hours, float(rh_spec["outer_min_percent"]), dtype=np.float64)
-        rh_hi_1d = np.full(n_hours, float(rh_spec["outer_max_percent"]), dtype=np.float64)
+        t_lo = np.full((n_hours, n_zones), float(t_spec["outer_min_C"]), dtype=np.float64)
+        t_hi = np.full((n_hours, n_zones), float(t_spec["outer_max_C"]), dtype=np.float64)
+        rh_lo = np.full((n_hours, n_zones), float(rh_spec["outer_min_percent"]), dtype=np.float64)
+        rh_hi = np.full((n_hours, n_zones), float(rh_spec["outer_max_percent"]), dtype=np.float64)
+
+        if include_visitor_comfort:
+            t_lo_atl, t_hi_atl, _ = kramer_adaptive_temperature_limits(t_out)
+            mask_open = opening_hours_mask(
+                n_hours,
+                start_day_of_week=forcing.get("start_day_of_week", "Tuesday"),
+                preconditioning_hours=preconditioning_hours,
+            )[:, None]
+            lo_int = np.maximum(t_lo, t_lo_atl[:, None])
+            hi_int = np.minimum(t_hi, t_hi_atl[:, None])
+            inv = lo_int > hi_int
+            if np.any(inv):
+                mid = np.clip(0.5 * (t_lo_atl + t_hi_atl)[:, None], t_lo, t_hi)
+                lo_int = np.where(inv, mid, lo_int)
+                hi_int = np.where(inv, mid, hi_int)
+            t_lo = np.where(mask_open, lo_int, t_lo)
+            t_hi = np.where(mask_open, hi_int, t_hi)
     else:
-        t_out_seas = centered_moving_average_circular(t_out, seasonal_window_hours)
-        rh_out_seas = centered_moving_average_circular(rh_out, seasonal_window_hours)
+        rh_free_lo = np.full((n_hours, n_zones), 1.0, dtype=np.float64)
+        rh_free_hi = np.full((n_hours, n_zones), 99.0, dtype=np.float64)
 
         t_outer_min = (
             float(t_spec["outer_min_C"])
@@ -76,57 +132,87 @@ def build_f2_deadband_trajectory(
         t_outer_max = float(t_spec["outer_max_C"])
         t_seas_min = max(t_outer_min, ref_temp_c - float(t_spec["seasonal_decrease_C"]))
         t_seas_max = min(t_outer_max, ref_temp_c + float(t_spec["seasonal_increase_C"]))
-        t_center = np.clip(t_out_seas, t_seas_min, t_seas_max)
         dt_short = float(t_spec["short_term_plus_minus_C"])
-        t_lo_1d = np.clip(t_center - dt_short, 5.0, 35.0)
-        t_hi_1d = np.clip(t_center + dt_short, t_lo_1d, 35.0)
 
+        # Step A: indoor free-floating temperature inside class outer limits (shared across AA/A1/A2)
+        t_float_lo = np.full((n_hours, n_zones), t_outer_min, dtype=np.float64)
+        t_float_hi = np.full((n_hours, n_zones), t_outer_max, dtype=np.float64)
+        out_t_ref = _rollout_rom(rom, forcing, t_float_lo, t_float_hi, rh_free_lo, rh_free_hi)
+        t_in_seas = centered_moving_average_circular(out_t_ref["t_air_c"], seasonal_window_hours)
+
+        if include_visitor_comfort:
+            t_lo_atl, t_hi_atl, _ = kramer_adaptive_temperature_limits(t_out)
+            t_lo_atl_seas = centered_moving_average_circular(t_lo_atl, seasonal_window_hours)
+            t_hi_atl_seas = centered_moving_average_circular(t_hi_atl, seasonal_window_hours)
+            # Keep smooth seasonal center within overlap margin of opening-hour ATL
+            overlap_slack = max(0.0, dt_short - min(1.0, 0.5 * dt_short))
+            c_lo = np.maximum(t_seas_min, t_lo_atl_seas - overlap_slack)[:, None]
+            c_hi = np.minimum(t_seas_max, t_hi_atl_seas + overlap_slack)[:, None]
+            inv_c = c_lo > c_hi
+            if np.any(inv_c):
+                c_mid = np.clip(0.5 * (t_lo_atl_seas + t_hi_atl_seas)[:, None], t_seas_min, t_seas_max)
+                c_lo = np.where(inv_c, c_mid, c_lo)
+                c_hi = np.where(inv_c, c_mid, c_hi)
+            t_center = np.clip(t_in_seas, c_lo, c_hi)
+        else:
+            t_center = np.clip(t_in_seas, t_seas_min, t_seas_max)
+
+        t_lo = np.clip(t_center - dt_short, 5.0, 35.0)
+        t_hi = np.clip(t_center + dt_short, t_lo, 35.0)
+
+        if include_visitor_comfort:
+            mask_open = opening_hours_mask(
+                n_hours,
+                start_day_of_week=forcing.get("start_day_of_week", "Tuesday"),
+                preconditioning_hours=preconditioning_hours,
+            )[:, None]
+            lo_int = np.maximum(t_lo, t_lo_atl[:, None])
+            hi_int = np.minimum(t_hi, t_hi_atl[:, None])
+            inv = lo_int > hi_int
+            if np.any(inv):
+                mid = np.clip(0.5 * (t_lo_atl + t_hi_atl)[:, None], t_lo, t_hi)
+                lo_int = np.where(inv, mid, lo_int)
+                hi_int = np.where(inv, mid, hi_int)
+            t_lo = np.where(mask_open, lo_int, t_lo)
+            t_hi = np.where(mask_open, hi_int, t_hi)
+
+        # Step B: indoor free-floating RH under Step A temperature setpoints
         rh_outer_min = float(rh_spec["outer_min_percent"])
         rh_outer_max = float(rh_spec["outer_max_percent"])
         rh_seas_min = max(rh_outer_min, ref_rh_percent - float(rh_spec["seasonal_decrease_percent"]))
         rh_seas_max = min(rh_outer_max, ref_rh_percent + float(rh_spec["seasonal_increase_percent"]))
-        rh_center = np.clip(rh_out_seas, rh_seas_min, rh_seas_max)
         drh_short = float(rh_spec["short_term_plus_minus_percent"])
-        rh_lo_1d = np.clip(rh_center - drh_short, 10.0, 90.0)
-        rh_hi_1d = np.clip(rh_center + drh_short, rh_lo_1d, 90.0)
 
-    if include_visitor_comfort:
-        t_lo_atl, t_hi_atl, _ = kramer_adaptive_temperature_limits(t_out)
-        mask_open = opening_hours_mask(
-            n_hours,
-            start_day_of_week=forcing.get("start_day_of_week", "Tuesday"),
-            preconditioning_hours=preconditioning_hours,
-        )
-        lo_int = np.maximum(t_lo_1d, t_lo_atl)
-        hi_int = np.minimum(t_hi_1d, t_hi_atl)
-        # Guard against inversion if comfort and collection bands are disjoint: preserve collection midpoint
-        inv = lo_int > hi_int
-        if np.any(inv):
-            mid = np.clip(0.5 * (t_lo_atl + t_hi_atl), t_lo_1d, t_hi_1d)
-            lo_int = np.where(inv, mid, lo_int)
-            hi_int = np.where(inv, mid, hi_int)
-        t_lo_1d = np.where(mask_open, lo_int, t_lo_1d)
-        t_hi_1d = np.where(mask_open, hi_int, t_hi_1d)
+        if rh_seas_max - rh_seas_min <= 1e-9:
+            rh_center = np.full((n_hours, n_zones), rh_seas_min, dtype=np.float64)
+        else:
+            # Float RH inside class outer RH limits (symmetric with Step A) so extreme unconditioned
+            # spikes do not distort the 3-month indoor average relative to the controlled trajectory.
+            rh_float_lo = np.full((n_hours, n_zones), rh_outer_min, dtype=np.float64)
+            rh_float_hi = np.full((n_hours, n_zones), rh_outer_max, dtype=np.float64)
+            out_rh_ref = _rollout_rom(rom, forcing, t_lo, t_hi, rh_float_lo, rh_float_hi)
+            rh_in_seas = centered_moving_average_circular(out_rh_ref["rh_air_percent"], seasonal_window_hours)
+            rh_center = np.clip(rh_in_seas, rh_seas_min, rh_seas_max)
 
-    t_h = np.broadcast_to(t_lo_1d[:, None], (n_hours, 5)).copy()
-    t_c = np.broadcast_to(t_hi_1d[:, None], (n_hours, 5)).copy()
-    rh_h = np.broadcast_to(rh_lo_1d[:, None], (n_hours, 5)).copy()
-    rh_d = np.broadcast_to(rh_hi_1d[:, None], (n_hours, 5)).copy()
+        rh_lo = np.clip(rh_center - drh_short, 5.0, 95.0)
+        rh_hi = np.clip(rh_center + drh_short, rh_lo, 95.0)
 
     suffix = "_ATL" if include_visitor_comfort else ""
     traj = SetpointTrajectory(
         name=f"F2_{envelope_class}{suffix}",
         strategy="F2",
         envelope_class=envelope_class,
-        t_heat_sp_c=t_h,
-        t_cool_sp_c=t_c,
-        rh_hum_sp_percent=rh_h,
-        rh_dehum_sp_percent=rh_d,
+        t_heat_sp_c=t_lo,
+        t_cool_sp_c=t_hi,
+        rh_hum_sp_percent=rh_lo,
+        rh_dehum_sp_percent=rh_hi,
         metadata={
+            "seasonal_reference": "fixed_band" if envelope_class == "Bizot_2023" else "indoor_free_float",
             "ref_temp_c": float(ref_temp_c),
             "ref_rh_percent": float(ref_rh_percent),
             "seasonal_window_hours": int(seasonal_window_hours),
             "include_visitor_comfort": bool(include_visitor_comfort),
+            "preconditioning_hours": int(preconditioning_hours),
             "ashrae_b_min_temp_c": float(ashrae_b_min_temp_c),
         },
     )

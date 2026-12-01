@@ -2,7 +2,7 @@
 <style>text{font-family:Segoe UI,Arial,sans-serif;fill:#222;} .title{font-size:15px;font-weight:bold;} .lbl{font-size:11px;} .tick{font-size:10px;fill:#555;}</style>
 <rect width="1040" height="420" fill="#ffffff"/>
 <text x="65" y="26" class="title">Amsterdam (Cfb): F3 Kramer 7-Step Replication vs Kramer et al. (2017) Table 4</text>
-<text x="65" y="44" class="lbl">Blue: Layer A MuseumROM (5-zone, S1.3 calibrated, beta=200) | Orange: Kramer et al. (2017) Table 4 (Hermitage CAV)</text>
+<text x="65" y="44" class="lbl">Blue: Layer A MuseumROM (5-zone, S1.3 calibrated, beta=200) | Orange: Kramer et al. (2017) Table 4 p. 26 (Primary PDF)</text>
 <rect x="65.0" y="68" width="298.3" height="287" fill="#fafafa" stroke="#ddd"/>
 <text x="214.2" y="60" text-anchor="middle" class="lbl" font-weight="bold">Historic vs QoE 1</text>
 <line x1="65.0" y1="355.0" x2="363.3" y2="355.0" stroke="#eee"/>

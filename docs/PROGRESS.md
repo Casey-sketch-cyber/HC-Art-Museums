@@ -49,6 +49,15 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-01 · antigravity · `antigravity/S3.1-baselines`（按 PR #17 审查意见完成全部修改并重跑）
+- **合并 `main`**：已将 `main`（含已合并的 PR #16 `S1.3` 与 `PR16/PR17` 审查记录及 `S3.4` 追加要求）合入本分支并解决 `PROGRESS.md` / `TASKS.md` 冲突。
+- **逐项落实 [docs/code_reviews/PR17_S3.1.md](code_reviews/PR17_S3.1.md) 全部 4 项必改与 2 项建议**：
+  1. **`F2` 改用室内自由浮动参照并补齐单调性测试**：[src/museum_v2/controllers/deadband.py](../src/museum_v2/controllers/deadband.py) 的 `build_f2_deadband_trajectory(rom, forcing, ...)` 改为两步室内参照（第 A 步在等级外限 `[t_outer_min, t_outer_max]` 内浮动取 2190 h 室内温度滑动平均、`AA/A1/A2` 共用 `[10, 25] °C` 外限；第 B 步在第 A 步温度轨迹与 `[rh_outer_min, rh_outer_max]` 内浮动取 2190 h 室内 RH 滑动平均）。在 [tests/test_controllers_baselines.py](../tests/test_controllers_baselines.py) 新增双舒适口径单调性回归测试 `E(F2_A1) <= 1.01*E(F2_AA)`、`E(F2_A2) <= 1.01*E(F2_AA)`；在 4 气候 × 3 档 × 2 舒适口径共 **24 / 24 组全部 PASS**（`F2_A1/F2_AA = 0.468–0.912`，`F2_A2/F2_AA = 0.482–0.898`；其中 `amsterdam / modern` 已由原先 `29,950 > 23,928 kWh` 修正为 `18,009 < 20,260 kWh`，节电 `+70.7%` 严格优于 `F2_AA` 的 `+67.0%`）。
+  2. **双舒适口径并列输出与决策登记**：为 `F1` 与 `F2` 完整运行**含开放时段观众热舒适（`_ATL`，Kramer 90% ATL + 1 h 预调）**与**不含舒适**双版本（12 格 × 23 策略 = **276 组全年仿真**），所有 `_ATL` 与 `F3` 方案开放时段 ATL 达标率均达 **`97.4%–100.0%`**，并在 [results_summary/S3.1/summary.md](../results_summary/S3.1/summary.md) 并列呈现；已在 [docs/DECISIONS.md](DECISIONS.md) 登记决策：G1（`S3.4`）与 `S4` 默认以含开放时段 ATL 舒适作为统一比较口径（`F4` 与 `F6` 采用同等约束），不含舒适结果保留作补充。
+  3. **`F1` 局部细化网格与 3 天换季线性过渡**：[src/museum_v2/controllers/best_static.py](../src/museum_v2/controllers/best_static.py) 在粗网格（`1.5–2.0 °C / 5.0%`）后新增第 3 阶段局部细化（步长 `0.5 °C / 2.5% RH`），在 [results_summary/S3.1/summary.md](../results_summary/S3.1/summary.md) 第 3 节记录细化前后能耗差（额外节电最高 **`1,412 kWh / 2.66%–2.97%`**）；四季方案加入 3 天（`72 h`）周期循环线性过渡斜坡，使 `amsterdam / historic` 的 `F1_seasonal_ASHRAE_A1` 峰值功率由原先 `56.0 kW` 降至 `26.9 kW`（无舒适）/ `42.0 kW`（含 ATL），均显著低于 `F0`（`52.7 kW`）。
+  4. **Kramer 2017 Table 4 原文 PDF 核实登记与青铜指标口径说明**：已在 [paper/refcheck/verification_log.md](../paper/refcheck/verification_log.md) 第 52 条登记 TU/e 机构库开放获取 Elsevier 正式出版 PDF（`1_s2.0_S0360132317301269_main.pdf`，p. 18 Table 1、pp. 20–21 Eqs. 4–7 & Fig. 5、p. 26 Table 4 第 7 行 `Amsterdam` `REF` 与相对总能耗节能率）逐页核对记录，并在 `summary.md` 注明 `Bronze >42% [h]` 在 `F0`（`50% RH`）下恒为 `8,760 h`，仅作相对比较指标。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`78 passed, 3 skipped in 201.01s`**；单核 PyTorch（`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`）下 **`81 passed in 238.97s`（0 failed, 0 skipped）**。
+
 ### 2026-12-01 · claude · main（审查 PR #16、#17）
 - **PR #16（S1.3）通过并合并**：27 组跨气候盲测全部达标，PR #14 追加的三条都做到了。审查者另算了 A、B 两层"相对 F0 的节能幅度"：控制放宽时 A 层一律多算，宽死区平均多 3.0 个百分点（最多 5.2），随机扰动平均多 2.2 个百分点。已在 S3.4 卡加硬性要求：G1 的节能百分比必须用 B 层复算。
 - **PR #17（S3.1）退回**：F2 的季节中心错用室外气候作参照，夏季被迫制冷到 18.6 °C，导致更宽的 A1 反而比 AA 多耗能 25%（Amsterdam modern）。另外三项：F1/F2 没有观众舒适约束而 F3 有，比较口径不一致；F1 网格偏粗；Kramer Table 4 数值未登记核实方式。
