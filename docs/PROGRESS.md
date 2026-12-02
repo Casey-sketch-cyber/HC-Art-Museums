@@ -49,9 +49,30 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-01 · antigravity · `antigravity/S3.1-baselines`（按 PR #17 审查意见完成全部修改并重跑）
+- **合并 `main`**：已将 `main`（含已合并的 PR #16 `S1.3` 与 `PR16/PR17` 审查记录及 `S3.4` 追加要求）合入本分支并解决 `PROGRESS.md` / `TASKS.md` 冲突。
+- **逐项落实 [docs/code_reviews/PR17_S3.1.md](code_reviews/PR17_S3.1.md) 全部 4 项必改与 2 项建议**：
+  1. **`F2` 改用室内自由浮动参照并补齐单调性测试**：[src/museum_v2/controllers/deadband.py](../src/museum_v2/controllers/deadband.py) 的 `build_f2_deadband_trajectory(rom, forcing, ...)` 改为两步室内参照（第 A 步在等级外限 `[t_outer_min, t_outer_max]` 内浮动取 2190 h 室内温度滑动平均、`AA/A1/A2` 共用 `[10, 25] °C` 外限；第 B 步在第 A 步温度轨迹与 `[rh_outer_min, rh_outer_max]` 内浮动取 2190 h 室内 RH 滑动平均）。在 [tests/test_controllers_baselines.py](../tests/test_controllers_baselines.py) 新增双舒适口径单调性回归测试 `E(F2_A1) <= 1.01*E(F2_AA)`、`E(F2_A2) <= 1.01*E(F2_AA)`；在 4 气候 × 3 档 × 2 舒适口径共 **24 / 24 组全部 PASS**（`F2_A1/F2_AA = 0.468–0.912`，`F2_A2/F2_AA = 0.482–0.898`；其中 `amsterdam / modern` 已由原先 `29,950 > 23,928 kWh` 修正为 `18,009 < 20,260 kWh`，节电 `+70.7%` 严格优于 `F2_AA` 的 `+67.0%`）。
+  2. **双舒适口径并列输出与决策登记**：为 `F1` 与 `F2` 完整运行**含开放时段观众热舒适（`_ATL`，Kramer 90% ATL + 1 h 预调）**与**不含舒适**双版本（12 格 × 23 策略 = **276 组全年仿真**），所有 `_ATL` 与 `F3` 方案开放时段 ATL 达标率均达 **`97.4%–100.0%`**，并在 [results_summary/S3.1/summary.md](../results_summary/S3.1/summary.md) 并列呈现；已在 [docs/DECISIONS.md](DECISIONS.md) 登记决策：G1（`S3.4`）与 `S4` 默认以含开放时段 ATL 舒适作为统一比较口径（`F4` 与 `F6` 采用同等约束），不含舒适结果保留作补充。
+  3. **`F1` 局部细化网格与 3 天换季线性过渡**：[src/museum_v2/controllers/best_static.py](../src/museum_v2/controllers/best_static.py) 在粗网格（`1.5–2.0 °C / 5.0%`）后新增第 3 阶段局部细化（步长 `0.5 °C / 2.5% RH`），在 [results_summary/S3.1/summary.md](../results_summary/S3.1/summary.md) 第 3 节记录细化前后能耗差（额外节电最高 **`1,412 kWh / 2.66%–2.97%`**）；四季方案加入 3 天（`72 h`）周期循环线性过渡斜坡，使 `amsterdam / historic` 的 `F1_seasonal_ASHRAE_A1` 峰值功率由原先 `56.0 kW` 降至 `26.9 kW`（无舒适）/ `42.0 kW`（含 ATL），均显著低于 `F0`（`52.7 kW`）。
+  4. **Kramer 2017 Table 4 原文 PDF 核实登记与青铜指标口径说明**：已在 [paper/refcheck/verification_log.md](../paper/refcheck/verification_log.md) 第 52 条登记 TU/e 机构库开放获取 Elsevier 正式出版 PDF（`1_s2.0_S0360132317301269_main.pdf`，p. 18 Table 1、pp. 20–21 Eqs. 4–7 & Fig. 5、p. 26 Table 4 第 7 行 `Amsterdam` `REF` 与相对总能耗节能率）逐页核对记录，并在 `summary.md` 注明 `Bronze >42% [h]` 在 `F0`（`50% RH`）下恒为 `8,760 h`，仅作相对比较指标。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`78 passed, 3 skipped in 201.01s`**；单核 PyTorch（`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`）下 **`81 passed in 238.97s`（0 failed, 0 skipped）**。
+
 ### 2026-12-01 · claude · main（审查 PR #16、#17）
 - **PR #16（S1.3）通过并合并**：27 组跨气候盲测全部达标，PR #14 追加的三条都做到了。审查者另算了 A、B 两层"相对 F0 的节能幅度"：控制放宽时 A 层一律多算，宽死区平均多 3.0 个百分点（最多 5.2），随机扰动平均多 2.2 个百分点。已在 S3.4 卡加硬性要求：G1 的节能百分比必须用 B 层复算。
 - **PR #17（S3.1）退回**：F2 的季节中心错用室外气候作参照，夏季被迫制冷到 18.6 °C，导致更宽的 A1 反而比 AA 多耗能 25%（Amsterdam modern）。另外三项：F1/F2 没有观众舒适约束而 F3 有，比较口径不一致；F1 网格偏粗；Kramer Table 4 数值未登记核实方式。
+
+### 2026-11-30 · antigravity · `antigravity/S3.1-baselines`（完成 Task S3.1 基线控制器 F0–F3 与阿姆斯特丹 Kramer 2017 对标）
+- **新增基线控制器套件与评估框架**（[src/museum_v2/controllers/](src/museum_v2/controllers/__init__.py)）：
+  - [common.py](src/museum_v2/controllers/common.py)：统一第 5.5 节评估器（终端电耗/EUI/一次能/碳排/峰值功率、开放时段 Kramer ATL 90% 热舒适达标率、ASHRAE AA/A1/A2/B 与 Bizot 2023 合规审计、周期两年预热下的 `panel_painting`/`wooden_sculpture`/`wooden_furniture`/`paper`/`bronze` 四类损伤指标）；统一使用 S1.3 辨识参数与近硬切换参数（`beta_t=200, beta_w=200000`，符合 `PLAN_ISCIENCE.md` 第 5.7 节约定）。
+  - [fixed.py](src/museum_v2/controllers/fixed.py)（`F0`）：全年恒定 `21 °C / 50% RH`。
+  - [best_static.py](src/museum_v2/controllers/best_static.py)（`F1`）：记录完整网格范围与步长的批处理全局 + 分区坐标下降寻优（支持年度与四季 `DJF/MAM/JJA/SON` 静态设定点，在 `Bizot_2023` 与 `ASHRAE_A1` 合法静态盒内搜至最优）。
+  - [deadband.py](src/museum_v2/controllers/deadband.py)（`F2`）：按 [configs/envelopes.yaml](configs/envelopes.yaml) 实现全部 5 项标准（`ASHRAE_AA`、`ASHRAE_A1`、`ASHRAE_A2`、`ASHRAE_B`、`Bizot_2023`）双设定点死区浮动（`ASHRAE_B` 下限显式设为 `10 °C` 并登记说明）。
+  - [kramer.py](src/museum_v2/controllers/kramer.py)（`F3`）：对照 Kramer, van Schijndel & Schellen (2017)（*Building and Environment* 118:14–31, Eqs. 4–7 & Fig. 5, pp. 20–21）原文 PDF 精确复现七步动态设定点算法（覆盖 `ASHRAE AA / A1(As) / A2(Ad) / B`）。
+- **实验产出与阿姆斯特丹 Kramer (2017) Table 4 对标**（[scripts/v2/run_baselines.py](scripts/v2/run_baselines.py)、[results_summary/S3.1/summary.md](results_summary/S3.1/summary.md)）：
+  - 在 4 气候（`amsterdam` 官方 IWEC、`tampa`、`chicago`、`golden`）× 3 档围护（`historic`、`retrofitted`、`modern`）× 14 组 F0–F3 方案（共 168 组全年仿真）上完成全指标成表与三幅矢量图（`amsterdam_kramer2017_benchmark.svg`、`energy_savings_matrix.svg`、`damage_vs_energy_pareto.svg`），并在 `amsterdam/modern` 上并列报告了平滑与近硬切换 `beta` 审计（相对节能率差 `0.00–0.45 pp`）。
+  - 阿姆斯特丹 `F3` 相对 `F0` 节能率与 Kramer (2017) Table 4（p. 26）量级高度一致：`historic`（vs QoE 1）为 `AA 44.6%/42%、A1 49.8%/47%、A2 53.3%/55%、B 69.9%/75%`；`retrofitted`（vs QoE 3）为 `59.0%/55%、62.3%/63%、68.4%/67%、81.1%/76%`；`modern`（vs QoE 4）为 `53.1%/53%、57.4%/61%、61.6%/64%、81.8%/74%`，同时完整写明风机模型（变风量 4% vs 定风量 AHU）、建筑体量与 ASHRAE 2023 `25 °C` 外限差异原因。
+  - **关键保护机理观察**：宽放 `F2_ASHRAE_B` 使表层快响应木雕在四气候均超屈服应变（`MaxSR = 1.01–1.16`），且在湿热 `tampa` 下纸质化学寿命 `LM` 跌至 `0.31–0.37`；而 `F3` 在全矩阵保持开放时段 `100%` ATL 热舒适。
 
 ### 2026-11-19 · antigravity · `antigravity/S1.3-ab-validation`（完成 Task S1.3 A/B 一致性辨识与跨气候验证）
 - **A 层物理与性能同步完善**（详见 [docs/MODEL.md](MODEL.md) 第 7 节）：
