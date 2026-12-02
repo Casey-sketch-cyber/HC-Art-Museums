@@ -49,6 +49,17 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-02 · antigravity · `antigravity/S3.2-f6-object-band`（完成 Task S3.2 F6 损伤模型导出的静态包络与 ±20% 阈值敏感性）
+- **新增 F6 控制器与文献阈值模块**（[src/museum_v2/controllers/object_band.py](../src/museum_v2/controllers/object_band.py)、[tests/test_f6_object_band.py](../tests/test_f6_object_band.py)）：
+  - 严格依据 `docs/DAMAGE_MODELS.md` 设定四类文献阈值及 `±20%` 敏感性档位（`stricter_20pct / nominal / looser_20pct`）：化学 `LM_eq >= 0.75`（`0.90 / 0.75 / 0.60`，Martens 2012 p. 106 Fig. 5.15）、生物霉菌 `G_max <= 0.10`（`0.08 / 0.10 / 0.12`，Sedlbauer 2001 & Krus 2007 Fig. 1，低于萌发线 `G=1.0` 十倍裕度）、机械切向应变比 `MaxSR <= 0.80`（`0.64 / 0.80 / 0.96`，Mecklenburg 1998 & Martens 2012 `eps_yield=0.004`，即使 `+20%` 亦保持在 `< 1.0` 弹性区）、含氯青铜 `<= 5%` 超限小时之临界湿度 `RH_crit = 42.0%`（`33.6% / 42.0% / 50.4%`，CCI / Rimmer 2013；`-20%` 落于 Scott 1990 `35%` 与 ASHRAE 干库 `30%` 之间）。
+  - 实现覆盖 7 类藏品配置（`panel_painting`、`wooden_sculpture`、`wooden_furniture`、`paper`、`bronze`、`mixed_organic`、`mixed_all`）的年度与四季（3 天线性换季斜坡）最宽安全死区搜索（全局粗筛 + $O(N)$ 坐标/窗口平移 + 耦合 `(T_hi, RH_hi)` 等 `LM` 脊线搜索 + `0.5 °C / 1.0% RH` 局部细化），默认施加开放时段 Kramer 90% ATL 观众舒适约束（`docs/DECISIONS.md` 2026-12-01）并同步输出无舒适对照。
+- **实验产出与关键发现**（[scripts/v2/run_f6_object_bands.py](../scripts/v2/run_f6_object_bands.py)、[results_summary/S3.2/summary.md](../results_summary/S3.2/summary.md) 与三幅矢量图）：
+  - 在 4 气候（`amsterdam`、`tampa`、`chicago`、`golden`）× 3 档围护 × 7 类藏品（年度 + 四季）、`modern` 档 `±20%` 阈值敏感性及无舒适对照共 **308 组全年 F6 优化**中，**308 / 308 严格可行（`violation == 0.0`）**，所有 `_ATL` 组开放时段 ATL 达标率均 **`100.0%`**，四季≤年度 **`140 / 140` PASS**，`F6_seasonal_ATL` ±20% 敏感性单调 **`28 / 28` PASS**。
+  - 温带/寒冷/干旱气候下，有机藏品 `F6_seasonal_ATL` 相对 `F0` 节电 **`74.4%–87.1%`**、相对 `F2_A1_ATL` 额外节电 **`+36.7% 至 +65.5%`**（其中快响应 `wooden_sculpture` `tau_surf=3.33 h` 决定 `mixed_organic` 死区 `RH~[28,62]%`，而慢响应 `panel_painting` 与 `wooden_furniture` 放宽至 `[15,75]%` / `[18,73]%`）。
+  - 湿热 `tampa` 下化学老化取代机械应变成为主导约束：`F6` 通过压低闭馆温度上限（`T_hi ~ 18.5–20.5 °C`）与适度除湿保持 `Paper LM >= 0.75`（对比 `F2_A1_ATL` 仅 `0.49`），在 `modern` 档仍较 `F0` 节电 `34.3%–42.7%`、较 `F2_A1_ATL` 额外节电 `+4.4% 至 +16.6%`。
+  - 揭示了湿热气候下裸露含氯青铜（`RH <= 42%`）的冷盘管冷凝除湿+再热权衡与全室能耗代价（`mixed_all` vs `mixed_organic`），定量印证局部微环境展柜的价值；而在干燥 `golden` 下 `F6_bronze` 省去冬季加湿，将腐蚀超限从 `8,760 h` 降至 `<= 223 h` 并较 `F0` 节电 **`78.1%`**（较 `F2_A1_ATL` 额外节电 `+48.7%`）。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`87 passed, 3 skipped in 267.05s`**；单核 PyTorch（`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1`）下 **`90 passed in 358.48s`（0 failed, 0 skipped）**。
+
 ### 2026-12-02 · claude · main（第 2 轮审查 PR #17，合并）
 - **PR #17（S3.1）通过并合并**：F2 季节中心改为室内参照后，12 个组合 × 两种口径全部满足"更宽等级不更耗能"。F1、F2 补了含观众舒适的版本，并定为默认比较口径；F1 加了细化搜索。审查者打开 Kramer 2017 开放全文，核对 p. 26 Table 4 的 Amsterdam 一行，与 summary 一致。
 - **下一步**：antigravity 做 S3.2。

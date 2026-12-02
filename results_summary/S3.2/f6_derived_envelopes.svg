@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="480" viewBox="0 0 1120 480">
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#222;} .title{font-size:14.5px;font-weight:bold;} .lbl{font-size:10.5px;} .tick{font-size:9px;fill:#555;}</style>
+<rect width="1120" height="480" fill="#ffffff"/>
+<text x="20" y="25" class="title">Task S3.2 F6 Damage-Derived Annual Safe Envelopes (Modern Tier, Opening-Hour ATL, Nominal Thresholds)</text>
+<text x="20" y="43" class="lbl">Blue bar: Derived RH band [%] (dashed green = Bizot 40-60% RH) | Orange bar: Derived T band [C] mapped on 10-30 C scale</text>
+<rect x="135.0" y="68" width="228.8" height="360.0" fill="#fafafa" stroke="#ddd"/>
+<text x="249.4" y="60" text-anchor="middle" class="lbl" font-weight="bold">AMSTERDAM</text>
+<line x1="135.0" y1="68" x2="135.0" y2="428" stroke="#eee"/>
+<text x="135.0" y="442" text-anchor="middle" class="tick">15%</text>
+<line x1="192.2" y1="68" x2="192.2" y2="428" stroke="#eee"/>
+<text x="192.2" y="442" text-anchor="middle" class="tick">30%</text>
+<line x1="249.4" y1="68" x2="249.4" y2="428" stroke="#eee"/>
+<text x="249.4" y="442" text-anchor="middle" class="tick">45%</text>
+<line x1="306.6" y1="68" x2="306.6" y2="428" stroke="#eee"/>
+<text x="306.6" y="442" text-anchor="middle" class="tick">60%</text>
+<line x1="363.8" y1="68" x2="363.8" y2="428" stroke="#eee"/>
+<text x="363.8" y="442" text-anchor="middle" class="tick">75%</text>
+<line x1="230.3" y1="68" x2="230.3" y2="428" stroke="#2ca02c" stroke-dasharray="4,3" stroke-width="1.2"/>
+<line x1="306.6" y1="68" x2="306.6" y2="428" stroke="#2ca02c" stroke-dasharray="4,3" stroke-width="1.2"/>
+<text x="127" y="96.7" text-anchor="end" class="lbl">Panel painting</text>
+<rect x="135.0" y="80.7" width="228.8" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="361.8" y="88.7" class="tick">15-75%</text>
+<rect x="135.0" y="95.7" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="361.8" y="103.7" class="tick">10-30C</text>
+<text x="127" y="148.1" text-anchor="end" class="lbl">Wooden sculpture</text>
+<rect x="184.6" y="132.1" width="129.6" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="317.2" y="140.1" class="tick">28-62%</text>
+<rect x="135.0" y="147.1" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="361.8" y="155.1" class="tick">10-30C</text>
+<text x="127" y="199.6" text-anchor="end" class="lbl">Wooden furniture</text>
+<rect x="135.0" y="183.6" width="228.8" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="361.8" y="191.6" class="tick">15-75%</text>
+<rect x="135.0" y="198.6" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="361.8" y="206.6" class="tick">10-30C</text>
+<text x="127" y="251.0" text-anchor="end" class="lbl">Paper / archive</text>
+<rect x="135.0" y="235.0" width="228.8" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="361.8" y="243.0" class="tick">15-75%</text>
+<rect x="135.0" y="250.0" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="361.8" y="258.0" class="tick">10-30C</text>
+<text x="127" y="302.4" text-anchor="end" class="lbl">Bronze (CuCl)</text>
+<rect x="135.0" y="286.4" width="101.0" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="239.0" y="294.4" class="tick">15-42%</text>
+<rect x="135.0" y="301.4" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="361.8" y="309.4" class="tick">10-30C</text>
+<text x="127" y="353.9" text-anchor="end" class="lbl">Mixed organic (4)</text>
+<rect x="184.6" y="337.9" width="129.6" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="317.2" y="345.9" class="tick">28-62%</text>
+<rect x="135.0" y="352.9" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="361.8" y="360.9" class="tick">10-30C</text>
+<text x="127" y="405.3" text-anchor="end" class="lbl">Mixed all (5)</text>
+<rect x="169.3" y="389.3" width="64.8" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="237.1" y="397.3" class="tick">24-41%</text>
+<rect x="135.0" y="404.3" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="361.8" y="412.3" class="tick">10-30C</text>
+<rect x="378.8" y="68" width="228.8" height="360.0" fill="#fafafa" stroke="#ddd"/>
+<text x="493.1" y="60" text-anchor="middle" class="lbl" font-weight="bold">TAMPA</text>
+<line x1="378.8" y1="68" x2="378.8" y2="428" stroke="#eee"/>
+<text x="378.8" y="442" text-anchor="middle" class="tick">15%</text>
+<line x1="435.9" y1="68" x2="435.9" y2="428" stroke="#eee"/>
+<text x="435.9" y="442" text-anchor="middle" class="tick">30%</text>
+<line x1="493.1" y1="68" x2="493.1" y2="428" stroke="#eee"/>
+<text x="493.1" y="442" text-anchor="middle" class="tick">45%</text>
+<line x1="550.3" y1="68" x2="550.3" y2="428" stroke="#eee"/>
+<text x="550.3" y="442" text-anchor="middle" class="tick">60%</text>
+<line x1="607.5" y1="68" x2="607.5" y2="428" stroke="#eee"/>
+<text x="607.5" y="442" text-anchor="middle" class="tick">75%</text>
+<line x1="474.1" y1="68" x2="474.1" y2="428" stroke="#2ca02c" stroke-dasharray="4,3" stroke-width="1.2"/>
+<line x1="550.3" y1="68" x2="550.3" y2="428" stroke="#2ca02c" stroke-dasharray="4,3" stroke-width="1.2"/>
+<rect x="378.8" y="80.7" width="181.1" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="562.8" y="88.7" class="tick">15-62%</text>
+<rect x="378.8" y="95.7" width="114.4" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="496.1" y="103.7" class="tick">10-20C</text>
+<rect x="462.6" y="132.1" width="93.4" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="559.0" y="140.1" class="tick">37-62%</text>
+<rect x="378.8" y="147.1" width="114.4" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="496.1" y="155.1" class="tick">10-20C</text>
+<rect x="378.8" y="183.6" width="181.1" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="562.8" y="191.6" class="tick">15-62%</text>
+<rect x="378.8" y="198.6" width="114.4" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="496.1" y="206.6" class="tick">10-20C</text>
+<rect x="439.8" y="235.0" width="148.7" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="591.4" y="243.0" class="tick">31-70%</text>
+<rect x="378.8" y="250.0" width="97.2" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="479.0" y="258.0" class="tick">10-18C</text>
+<rect x="378.8" y="286.4" width="101.0" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="482.8" y="294.4" class="tick">15-42%</text>
+<rect x="378.8" y="301.4" width="57.2" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="438.9" y="309.4" class="tick">10-15C</text>
+<rect x="439.8" y="337.9" width="99.1" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="541.9" y="345.9" class="tick">31-57%</text>
+<rect x="378.8" y="352.9" width="120.1" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="501.8" y="360.9" class="tick">10-20C</text>
+<rect x="416.9" y="389.3" width="61.0" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="480.9" y="397.3" class="tick">25-41%</text>
+<rect x="378.8" y="404.3" width="57.2" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="438.9" y="412.3" class="tick">10-15C</text>
+<rect x="622.5" y="68" width="228.8" height="360.0" fill="#fafafa" stroke="#ddd"/>
+<text x="736.9" y="60" text-anchor="middle" class="lbl" font-weight="bold">CHICAGO</text>
+<line x1="622.5" y1="68" x2="622.5" y2="428" stroke="#eee"/>
+<text x="622.5" y="442" text-anchor="middle" class="tick">15%</text>
+<line x1="679.7" y1="68" x2="679.7" y2="428" stroke="#eee"/>
+<text x="679.7" y="442" text-anchor="middle" class="tick">30%</text>
+<line x1="736.9" y1="68" x2="736.9" y2="428" stroke="#eee"/>
+<text x="736.9" y="442" text-anchor="middle" class="tick">45%</text>
+<line x1="794.1" y1="68" x2="794.1" y2="428" stroke="#eee"/>
+<text x="794.1" y="442" text-anchor="middle" class="tick">60%</text>
+<line x1="851.2" y1="68" x2="851.2" y2="428" stroke="#eee"/>
+<text x="851.2" y="442" text-anchor="middle" class="tick">75%</text>
+<line x1="717.8" y1="68" x2="717.8" y2="428" stroke="#2ca02c" stroke-dasharray="4,3" stroke-width="1.2"/>
+<line x1="794.1" y1="68" x2="794.1" y2="428" stroke="#2ca02c" stroke-dasharray="4,3" stroke-width="1.2"/>
+<rect x="633.9" y="80.7" width="209.7" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="846.6" y="88.7" class="tick">18-73%</text>
+<rect x="622.5" y="95.7" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="849.2" y="103.7" class="tick">10-30C</text>
+<rect x="679.7" y="132.1" width="118.2" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="800.9" y="140.1" class="tick">30-61%</text>
+<rect x="622.5" y="147.1" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="849.2" y="155.1" class="tick">10-30C</text>
+<rect x="679.7" y="183.6" width="144.9" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="827.6" y="191.6" class="tick">30-68%</text>
+<rect x="622.5" y="198.6" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="849.2" y="206.6" class="tick">10-30C</text>
+<rect x="622.5" y="235.0" width="228.8" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="849.2" y="243.0" class="tick">15-75%</text>
+<rect x="622.5" y="250.0" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="849.2" y="258.0" class="tick">10-30C</text>
+<rect x="622.5" y="286.4" width="101.0" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="726.5" y="294.4" class="tick">15-42%</text>
+<rect x="622.5" y="301.4" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="849.2" y="309.4" class="tick">10-30C</text>
+<rect x="679.7" y="337.9" width="118.2" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="800.9" y="345.9" class="tick">30-61%</text>
+<rect x="622.5" y="352.9" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="849.2" y="360.9" class="tick">10-30C</text>
+<rect x="660.6" y="389.3" width="61.0" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="724.6" y="397.3" class="tick">25-41%</text>
+<rect x="622.5" y="404.3" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="849.2" y="412.3" class="tick">10-30C</text>
+<rect x="866.2" y="68" width="228.8" height="360.0" fill="#fafafa" stroke="#ddd"/>
+<text x="980.6" y="60" text-anchor="middle" class="lbl" font-weight="bold">GOLDEN</text>
+<line x1="866.2" y1="68" x2="866.2" y2="428" stroke="#eee"/>
+<text x="866.2" y="442" text-anchor="middle" class="tick">15%</text>
+<line x1="923.4" y1="68" x2="923.4" y2="428" stroke="#eee"/>
+<text x="923.4" y="442" text-anchor="middle" class="tick">30%</text>
+<line x1="980.6" y1="68" x2="980.6" y2="428" stroke="#eee"/>
+<text x="980.6" y="442" text-anchor="middle" class="tick">45%</text>
+<line x1="1037.8" y1="68" x2="1037.8" y2="428" stroke="#eee"/>
+<text x="1037.8" y="442" text-anchor="middle" class="tick">60%</text>
+<line x1="1095.0" y1="68" x2="1095.0" y2="428" stroke="#eee"/>
+<text x="1095.0" y="442" text-anchor="middle" class="tick">75%</text>
+<line x1="961.6" y1="68" x2="961.6" y2="428" stroke="#2ca02c" stroke-dasharray="4,3" stroke-width="1.2"/>
+<line x1="1037.8" y1="68" x2="1037.8" y2="428" stroke="#2ca02c" stroke-dasharray="4,3" stroke-width="1.2"/>
+<rect x="877.7" y="80.7" width="217.3" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="1093.0" y="88.7" class="tick">18-75%</text>
+<rect x="866.2" y="95.7" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="1093.0" y="103.7" class="tick">10-30C</text>
+<rect x="915.8" y="132.1" width="122.0" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="1040.8" y="140.1" class="tick">28-60%</text>
+<rect x="866.2" y="147.1" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="1093.0" y="155.1" class="tick">10-30C</text>
+<rect x="889.1" y="183.6" width="205.9" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="1093.0" y="191.6" class="tick">21-75%</text>
+<rect x="866.2" y="198.6" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="1093.0" y="206.6" class="tick">10-30C</text>
+<rect x="866.2" y="235.0" width="228.8" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="1093.0" y="243.0" class="tick">15-75%</text>
+<rect x="866.2" y="250.0" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="1093.0" y="258.0" class="tick">10-30C</text>
+<rect x="866.2" y="286.4" width="101.0" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="970.3" y="294.4" class="tick">15-42%</text>
+<rect x="866.2" y="301.4" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="1093.0" y="309.4" class="tick">10-30C</text>
+<rect x="915.8" y="337.9" width="122.0" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="1040.8" y="345.9" class="tick">28-60%</text>
+<rect x="866.2" y="352.9" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="1093.0" y="360.9" class="tick">10-30C</text>
+<rect x="904.4" y="389.3" width="61.0" height="10" rx="2" fill="#1f77b4" opacity="0.88"/>
+<text x="968.4" y="397.3" class="tick">25-41%</text>
+<rect x="866.2" y="404.3" width="228.8" height="9" rx="2" fill="#ff7f0e" opacity="0.85"/>
+<text x="1093.0" y="412.3" class="tick">10-30C</text>
+</svg>
