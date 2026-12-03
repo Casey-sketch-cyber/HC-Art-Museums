@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="440" viewBox="0 0 1120 440">
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#222;} .title{font-size:14.5px;font-weight:bold;} .lbl{font-size:10px;} .tick{font-size:8.5px;fill:#555;}</style>
+<rect width="1120" height="440" fill="#ffffff"/>
+<text x="62" y="25" class="title">Task S3.3 F4 Multi-Start Final EUI [kWh/m2/y] Across 5 Initializations (Modern Tier, Opening-Hour ATL)</text>
+<text x="62" y="44" class="lbl">Orange: init_f2 | Blue: init_f6 | Green/Purple/Red: 3 random perturbations (seeds 101, 102, 103); black tick = F6 init</text>
+<rect x="62.0" y="72" width="247.0" height="306.0" fill="#fafafa" stroke="#ddd"/>
+<text x="185.5" y="64" text-anchor="middle" class="lbl" font-weight="bold">AMSTERDAM</text>
+<line x1="62.0" y1="378.0" x2="309.0" y2="378.0" stroke="#eee"/>
+<text x="58.0" y="381.0" text-anchor="end" class="tick">0</text>
+<line x1="62.0" y1="301.5" x2="309.0" y2="301.5" stroke="#eee"/>
+<text x="58.0" y="304.5" text-anchor="end" class="tick">6</text>
+<line x1="62.0" y1="225.0" x2="309.0" y2="225.0" stroke="#eee"/>
+<text x="58.0" y="228.0" text-anchor="end" class="tick">12</text>
+<line x1="62.0" y1="148.5" x2="309.0" y2="148.5" stroke="#eee"/>
+<text x="58.0" y="151.5" text-anchor="end" class="tick">19</text>
+<line x1="62.0" y1="72.0" x2="309.0" y2="72.0" stroke="#eee"/>
+<text x="58.0" y="75.0" text-anchor="end" class="tick">25</text>
+<line x1="66.9" y1="168.1" x2="118.8" y2="168.1" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="66.7" y="168.0" width="9.3" height="210.0" fill="#ff7f0e" opacity="0.88"/>
+<rect x="77.2" y="168.1" width="9.3" height="209.9" fill="#1f77b4" opacity="0.88"/>
+<rect x="87.6" y="167.9" width="9.3" height="210.1" fill="#2ca02c" opacity="0.88"/>
+<rect x="98.1" y="168.0" width="9.3" height="210.0" fill="#9467bd" opacity="0.88"/>
+<rect x="108.6" y="167.8" width="9.3" height="210.2" fill="#d62728" opacity="0.88"/>
+<text x="92.9" y="393" text-anchor="middle" class="tick">Panel</text>
+<line x1="128.7" y1="143.8" x2="180.6" y2="143.8" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="128.5" y="152.8" width="9.3" height="225.2" fill="#ff7f0e" opacity="0.88"/>
+<rect x="138.9" y="152.8" width="9.3" height="225.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="149.4" y="153.7" width="9.3" height="224.3" fill="#2ca02c" opacity="0.88"/>
+<rect x="159.9" y="154.0" width="9.3" height="224.0" fill="#9467bd" opacity="0.88"/>
+<rect x="170.3" y="153.8" width="9.3" height="224.2" fill="#d62728" opacity="0.88"/>
+<text x="154.6" y="393" text-anchor="middle" class="tick">Sculp</text>
+<line x1="190.4" y1="168.1" x2="242.3" y2="168.1" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="190.2" y="168.0" width="9.3" height="210.0" fill="#ff7f0e" opacity="0.88"/>
+<rect x="200.7" y="168.1" width="9.3" height="209.9" fill="#1f77b4" opacity="0.88"/>
+<rect x="211.1" y="167.9" width="9.3" height="210.1" fill="#2ca02c" opacity="0.88"/>
+<rect x="221.6" y="168.0" width="9.3" height="210.0" fill="#9467bd" opacity="0.88"/>
+<rect x="232.1" y="167.8" width="9.3" height="210.2" fill="#d62728" opacity="0.88"/>
+<text x="216.4" y="393" text-anchor="middle" class="tick">Paper</text>
+<line x1="252.2" y1="143.8" x2="304.1" y2="143.8" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="252.0" y="152.8" width="9.3" height="225.2" fill="#ff7f0e" opacity="0.88"/>
+<rect x="262.4" y="152.8" width="9.3" height="225.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="272.9" y="153.7" width="9.3" height="224.3" fill="#2ca02c" opacity="0.88"/>
+<rect x="283.4" y="154.0" width="9.3" height="224.0" fill="#9467bd" opacity="0.88"/>
+<rect x="293.8" y="153.8" width="9.3" height="224.2" fill="#d62728" opacity="0.88"/>
+<text x="278.1" y="393" text-anchor="middle" class="tick">MixOrg</text>
+<rect x="324.0" y="72" width="247.0" height="306.0" fill="#fafafa" stroke="#ddd"/>
+<text x="447.5" y="64" text-anchor="middle" class="lbl" font-weight="bold">TAMPA</text>
+<line x1="324.0" y1="378.0" x2="571.0" y2="378.0" stroke="#eee"/>
+<text x="320.0" y="381.0" text-anchor="end" class="tick">0</text>
+<line x1="324.0" y1="301.5" x2="571.0" y2="301.5" stroke="#eee"/>
+<text x="320.0" y="304.5" text-anchor="end" class="tick">41</text>
+<line x1="324.0" y1="225.0" x2="571.0" y2="225.0" stroke="#eee"/>
+<text x="320.0" y="228.0" text-anchor="end" class="tick">83</text>
+<line x1="324.0" y1="148.5" x2="571.0" y2="148.5" stroke="#eee"/>
+<text x="320.0" y="151.5" text-anchor="end" class="tick">124</text>
+<line x1="324.0" y1="72.0" x2="571.0" y2="72.0" stroke="#eee"/>
+<text x="320.0" y="75.0" text-anchor="end" class="tick">165</text>
+<line x1="328.9" y1="216.5" x2="380.8" y2="216.5" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="328.7" y="192.9" width="9.3" height="185.1" fill="#ff7f0e" opacity="0.88"/>
+<rect x="339.2" y="251.3" width="9.3" height="126.7" fill="#1f77b4" opacity="0.88"/>
+<rect x="349.6" y="247.9" width="9.3" height="130.1" fill="#2ca02c" opacity="0.88"/>
+<rect x="360.1" y="246.0" width="9.3" height="132.0" fill="#9467bd" opacity="0.88"/>
+<rect x="370.6" y="247.0" width="9.3" height="131.0" fill="#d62728" opacity="0.88"/>
+<text x="354.9" y="393" text-anchor="middle" class="tick">Panel</text>
+<line x1="390.7" y1="212.7" x2="442.6" y2="212.7" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="390.5" y="186.7" width="9.3" height="191.3" fill="#ff7f0e" opacity="0.88"/>
+<rect x="400.9" y="232.9" width="9.3" height="145.1" fill="#1f77b4" opacity="0.88"/>
+<rect x="411.4" y="211.5" width="9.3" height="166.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="421.9" y="210.9" width="9.3" height="167.1" fill="#9467bd" opacity="0.88"/>
+<rect x="432.3" y="205.5" width="9.3" height="172.5" fill="#d62728" opacity="0.88"/>
+<text x="416.6" y="393" text-anchor="middle" class="tick">Sculp</text>
+<line x1="452.4" y1="201.9" x2="504.3" y2="201.9" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="452.2" y="111.9" width="9.3" height="266.1" fill="#ff7f0e" opacity="0.88"/>
+<rect x="462.7" y="233.2" width="9.3" height="144.8" fill="#1f77b4" opacity="0.88"/>
+<rect x="473.1" y="230.4" width="9.3" height="147.6" fill="#2ca02c" opacity="0.88"/>
+<rect x="483.6" y="227.7" width="9.3" height="150.3" fill="#9467bd" opacity="0.88"/>
+<rect x="494.1" y="228.8" width="9.3" height="149.2" fill="#d62728" opacity="0.88"/>
+<text x="478.4" y="393" text-anchor="middle" class="tick">Paper</text>
+<line x1="514.2" y1="193.0" x2="566.1" y2="193.0" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="514.0" y="118.4" width="9.3" height="259.6" fill="#ff7f0e" opacity="0.88"/>
+<rect x="524.4" y="234.7" width="9.3" height="143.3" fill="#1f77b4" opacity="0.88"/>
+<rect x="534.9" y="206.4" width="9.3" height="171.6" fill="#2ca02c" opacity="0.88"/>
+<rect x="545.4" y="202.5" width="9.3" height="175.5" fill="#9467bd" opacity="0.88"/>
+<rect x="555.8" y="198.9" width="9.3" height="179.1" fill="#d62728" opacity="0.88"/>
+<text x="540.1" y="393" text-anchor="middle" class="tick">MixOrg</text>
+<rect x="586.0" y="72" width="247.0" height="306.0" fill="#fafafa" stroke="#ddd"/>
+<text x="709.5" y="64" text-anchor="middle" class="lbl" font-weight="bold">CHICAGO</text>
+<line x1="586.0" y1="378.0" x2="833.0" y2="378.0" stroke="#eee"/>
+<text x="582.0" y="381.0" text-anchor="end" class="tick">0</text>
+<line x1="586.0" y1="301.5" x2="833.0" y2="301.5" stroke="#eee"/>
+<text x="582.0" y="304.5" text-anchor="end" class="tick">13</text>
+<line x1="586.0" y1="225.0" x2="833.0" y2="225.0" stroke="#eee"/>
+<text x="582.0" y="228.0" text-anchor="end" class="tick">26</text>
+<line x1="586.0" y1="148.5" x2="833.0" y2="148.5" stroke="#eee"/>
+<text x="582.0" y="151.5" text-anchor="end" class="tick">39</text>
+<line x1="586.0" y1="72.0" x2="833.0" y2="72.0" stroke="#eee"/>
+<text x="582.0" y="75.0" text-anchor="end" class="tick">52</text>
+<line x1="590.9" y1="205.5" x2="642.8" y2="205.5" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="590.7" y="194.7" width="9.3" height="183.3" fill="#ff7f0e" opacity="0.88"/>
+<rect x="601.2" y="205.5" width="9.3" height="172.5" fill="#1f77b4" opacity="0.88"/>
+<rect x="611.6" y="194.9" width="9.3" height="183.1" fill="#2ca02c" opacity="0.88"/>
+<rect x="622.1" y="194.2" width="9.3" height="183.8" fill="#9467bd" opacity="0.88"/>
+<rect x="632.6" y="194.0" width="9.3" height="184.0" fill="#d62728" opacity="0.88"/>
+<text x="616.9" y="393" text-anchor="middle" class="tick">Panel</text>
+<line x1="652.7" y1="154.6" x2="704.6" y2="154.6" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="652.5" y="129.9" width="9.3" height="248.1" fill="#ff7f0e" opacity="0.88"/>
+<rect x="662.9" y="157.5" width="9.3" height="220.5" fill="#1f77b4" opacity="0.88"/>
+<rect x="673.4" y="131.8" width="9.3" height="246.2" fill="#2ca02c" opacity="0.88"/>
+<rect x="683.9" y="111.9" width="9.3" height="266.1" fill="#9467bd" opacity="0.88"/>
+<rect x="694.3" y="118.3" width="9.3" height="259.7" fill="#d62728" opacity="0.88"/>
+<text x="678.6" y="393" text-anchor="middle" class="tick">Sculp</text>
+<line x1="714.4" y1="208.6" x2="766.3" y2="208.6" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="714.2" y="195.9" width="9.3" height="182.1" fill="#ff7f0e" opacity="0.88"/>
+<rect x="724.7" y="208.6" width="9.3" height="169.4" fill="#1f77b4" opacity="0.88"/>
+<rect x="735.1" y="194.1" width="9.3" height="183.9" fill="#2ca02c" opacity="0.88"/>
+<rect x="745.6" y="194.4" width="9.3" height="183.6" fill="#9467bd" opacity="0.88"/>
+<rect x="756.1" y="194.9" width="9.3" height="183.1" fill="#d62728" opacity="0.88"/>
+<text x="740.4" y="393" text-anchor="middle" class="tick">Paper</text>
+<line x1="776.2" y1="154.6" x2="828.1" y2="154.6" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="776.0" y="144.2" width="9.3" height="233.8" fill="#ff7f0e" opacity="0.88"/>
+<rect x="786.4" y="156.8" width="9.3" height="221.2" fill="#1f77b4" opacity="0.88"/>
+<rect x="796.9" y="134.5" width="9.3" height="243.5" fill="#2ca02c" opacity="0.88"/>
+<rect x="807.4" y="136.0" width="9.3" height="242.0" fill="#9467bd" opacity="0.88"/>
+<rect x="817.8" y="132.6" width="9.3" height="245.4" fill="#d62728" opacity="0.88"/>
+<text x="802.1" y="393" text-anchor="middle" class="tick">MixOrg</text>
+<rect x="848.0" y="72" width="247.0" height="306.0" fill="#fafafa" stroke="#ddd"/>
+<text x="971.5" y="64" text-anchor="middle" class="lbl" font-weight="bold">GOLDEN</text>
+<line x1="848.0" y1="378.0" x2="1095.0" y2="378.0" stroke="#eee"/>
+<text x="844.0" y="381.0" text-anchor="end" class="tick">0</text>
+<line x1="848.0" y1="301.5" x2="1095.0" y2="301.5" stroke="#eee"/>
+<text x="844.0" y="304.5" text-anchor="end" class="tick">9</text>
+<line x1="848.0" y1="225.0" x2="1095.0" y2="225.0" stroke="#eee"/>
+<text x="844.0" y="228.0" text-anchor="end" class="tick">18</text>
+<line x1="848.0" y1="148.5" x2="1095.0" y2="148.5" stroke="#eee"/>
+<text x="844.0" y="151.5" text-anchor="end" class="tick">27</text>
+<line x1="848.0" y1="72.0" x2="1095.0" y2="72.0" stroke="#eee"/>
+<text x="844.0" y="75.0" text-anchor="end" class="tick">35</text>
+<line x1="852.9" y1="171.1" x2="904.8" y2="171.1" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="852.7" y="159.1" width="9.3" height="218.9" fill="#ff7f0e" opacity="0.88"/>
+<rect x="863.2" y="171.1" width="9.3" height="206.9" fill="#1f77b4" opacity="0.88"/>
+<rect x="873.6" y="157.6" width="9.3" height="220.4" fill="#2ca02c" opacity="0.88"/>
+<rect x="884.1" y="156.5" width="9.3" height="221.5" fill="#9467bd" opacity="0.88"/>
+<rect x="894.6" y="157.2" width="9.3" height="220.8" fill="#d62728" opacity="0.88"/>
+<text x="878.9" y="393" text-anchor="middle" class="tick">Panel</text>
+<line x1="914.7" y1="119.0" x2="966.6" y2="119.0" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="914.5" y="112.8" width="9.3" height="265.2" fill="#ff7f0e" opacity="0.88"/>
+<rect x="924.9" y="124.1" width="9.3" height="253.9" fill="#1f77b4" opacity="0.88"/>
+<rect x="935.4" y="133.7" width="9.3" height="244.3" fill="#2ca02c" opacity="0.88"/>
+<rect x="945.9" y="123.0" width="9.3" height="255.0" fill="#9467bd" opacity="0.88"/>
+<rect x="956.3" y="121.0" width="9.3" height="257.0" fill="#d62728" opacity="0.88"/>
+<text x="940.6" y="393" text-anchor="middle" class="tick">Sculp</text>
+<line x1="976.4" y1="173.5" x2="1028.3" y2="173.5" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="976.2" y="159.1" width="9.3" height="218.9" fill="#ff7f0e" opacity="0.88"/>
+<rect x="986.7" y="173.5" width="9.3" height="204.5" fill="#1f77b4" opacity="0.88"/>
+<rect x="997.1" y="157.9" width="9.3" height="220.1" fill="#2ca02c" opacity="0.88"/>
+<rect x="1007.6" y="156.0" width="9.3" height="222.0" fill="#9467bd" opacity="0.88"/>
+<rect x="1018.1" y="156.5" width="9.3" height="221.5" fill="#d62728" opacity="0.88"/>
+<text x="1002.4" y="393" text-anchor="middle" class="tick">Paper</text>
+<line x1="1038.2" y1="119.0" x2="1090.1" y2="119.0" stroke="#111" stroke-dasharray="3,2" stroke-width="1.2"/>
+<rect x="1038.0" y="111.9" width="9.3" height="266.1" fill="#ff7f0e" opacity="0.88"/>
+<rect x="1048.4" y="138.5" width="9.3" height="239.5" fill="#1f77b4" opacity="0.88"/>
+<rect x="1058.9" y="133.9" width="9.3" height="244.1" fill="#2ca02c" opacity="0.88"/>
+<rect x="1069.4" y="121.2" width="9.3" height="256.8" fill="#9467bd" opacity="0.88"/>
+<rect x="1079.8" y="119.2" width="9.3" height="258.8" fill="#d62728" opacity="0.88"/>
+<text x="1064.1" y="393" text-anchor="middle" class="tick">MixOrg</text>
+</svg>
