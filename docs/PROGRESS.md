@@ -49,6 +49,17 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-02 · antigravity · `antigravity/S3.4-gate-g1`（完成 Task S3.4 关口 G1 报告与 EnergyPlus B 层复算 —— **按规则停下等待用户确认路线 A 或 B**）
+- **EnergyPlus 23.2 B 层闭环复算**（[scripts/v2/run_g1_eplus_verify.py](../scripts/v2/run_g1_eplus_verify.py)、[tests/test_g1_eplus_verify.py](../tests/test_g1_eplus_verify.py)）：
+  - 严格落实 PR #16 与 PR #17 审查追加要求：将 `F0`、`F2_A1_ATL`、`F2_Bizot_2023_ATL`、`F3_A1`、`F6_seasonal_ATL` 与 `F4_best_ATL` 的全部 `(8760, 5)` 逐时设定点轨迹（覆盖 `modern` 档 4 气候 × 4 主藏品默认含开馆 ATL 舒适主矩阵 + 4 组无舒适对照，共 **58 组全年 EnergyPlus 23.2 仿真**）通过 `hourly_zone_setpoints`（`Schedule:File`）投入 EnergyPlus B 层复算，零未预期严重/致命错误，并直接基于 EnergyPlus 实测区温与 RH 重算全部 S2.2/S2.3 损伤指标及开馆 ATL 舒适达标率（全部 `_ATL` 组 **`100.0%`**）。
+  - 产出 [results_summary/G1.md](../results_summary/G1.md)、[results_summary/S3.4/g1_eplus_results.json](../results_summary/S3.4/g1_eplus_results.json) 与 [results_summary/S3.4/g1_layer_ab_comparison.svg](../results_summary/S3.4/g1_layer_ab_comparison.svg)，以 B 层 IdealLoads 厂站电耗（锁定 `building_modern.yaml` 能效）为准，并列报告 B 层 Supply Air 总热负荷（与 S1.3 一致）及 A 层近硬切换电耗（含显式盘管再热）。
+- **关口 G1 核心 B 层实测结果（等待用户决定路线）**：
+  - **湿热 `tampa` 干净通过 G1 `>= 5%` 门槛（且 B 层损伤零/近零违约）**：`F2_Bizot_2023_ATL` 在 Tampa 违反化学寿命阈值（`Paper LM = 0.53`、`Panel LM = 0.62 < 0.75`）；在满足保护约束的方案中，`F4` 相对 `F6_seasonal_ATL` 在 B 层额外节电 **`+20.39%`**（`panel_painting`，热负荷 `+20.32%`，`B_viol = 0.000`）与 **`+15.98%`**（`paper`，热负荷 `+15.36%`，`B_viol = 0.002`；无舒适 `paper` 为 **`+14.30%`** 且 `B_viol = 0.000`），相对唯一满足保护的空气基线 `F0` 节电 `24.4%–33.7%`，A/B 差距仅 `1.1–1.8 pp`。
+  - **温带/寒冷/半干旱气候（`amsterdam`、`chicago`、`golden`）**：`F4` 与 `F6` 相对最佳空气基线 `F2_Bizot_2023_ATL` 在 B 层均节电 **`+43.0% 至 +63.0%`**，但 `F4` 相对静态四季包络 `F6_seasonal_ATL` 的 B 层额外动态收益极小或反转（`panel_painting`/`paper` 为 `+0.00%`；`chicago` 木雕 `+0.40%`；`amsterdam` 木雕在 A 层 `+4.38%` 但在 B 层反转为 **`-4.17%`**，A-B 偏差 `+8.55 pp`）。
+  - **B 层揭示的两项关键工程约束（无论选路线 A 或 B 均须在 S4 处理）**：① 快响应 `wooden_sculpture`（$\tau_{\text{surf}} = 3.33\text{ h}$）因 F6 与 F4 在 A 层均紧贴 `MaxSR = 0.80` 边界，投入 15 分钟步长 EnergyPlus 后因 2–3.5% RH 跨层日波动差异，**F6（`0.81–1.24`）与 F4（`0.88–1.28`，含 `golden/mixed_organic` `+12.96%` 对应 `ScSR=1.18`）均超出 0.80**，后续 S4 须在 A 层收紧机械应变裕度（如 `MaxSR <= 0.65`）；② `tampa/wooden_sculpture/ATL` 中 F4 将冬季闭馆制冷设定点压至 `11.96 °C < 13.0 °C` 触发 `InitPurchasedAir` 送风下限告警，后续动态控制器须加设 `T_cool_sp >= 13.5 °C`。
+  - **建议**：严格按 `PLAN_ISCIENCE.md` 第 6 节标准，B 层在 `tampa`（`panel_painting`/`paper`）已通过 **路线 A** 门槛（`+15.98%` 至 `+20.39%`、`B_viol <= 0.002`），但动态收益高度集中于湿热气候而温带/寒冷气候由静态 F6 主导。**现按任务卡要求停下，等待用户拍板走路线 A 还是路线 B。**
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`90 passed, 4 skipped in 304.83s`**；单核 PyTorch 下 **`94 passed in 414.35s`（0 failed, 0 skipped）**。
+
 ### 2026-12-02 · antigravity · `antigravity/S3.3-f4-foresight`（完成 Task S3.3 F4 完美预见增广拉格朗日基准）
 - **新增 F4 逐时完美预见优化器与单元测试**（[src/museum_v2/controllers/foresight.py](../src/museum_v2/controllers/foresight.py)、[tests/test_f4_foresight.py](../tests/test_f4_foresight.py)）：
   - 基于 PyTorch 精确离散伴随（`_MuseumRolloutFn`）串联 S2.2 文物吸湿响应与 S2.3 可微损伤函数，采用 Rockafellar-Wets 增广拉格朗日 + 投影 Adam 与两阶段平滑延拓（`beta_t/beta_w = 4/2500 -> 25/25000`，共 104 步全年梯度更新），并对全部检查点与最终结果严格在近硬切换 ROM（`beta_t=200.0, beta_w=200000.0`）上复核并做可行域边界二分精修。
