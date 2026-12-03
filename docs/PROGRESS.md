@@ -49,6 +49,16 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-02 · antigravity · `antigravity/S3.3-f4-foresight`（完成 Task S3.3 F4 完美预见增广拉格朗日基准）
+- **新增 F4 逐时完美预见优化器与单元测试**（[src/museum_v2/controllers/foresight.py](../src/museum_v2/controllers/foresight.py)、[tests/test_f4_foresight.py](../tests/test_f4_foresight.py)）：
+  - 基于 PyTorch 精确离散伴随（`_MuseumRolloutFn`）串联 S2.2 文物吸湿响应与 S2.3 可微损伤函数，采用 Rockafellar-Wets 增广拉格朗日 + 投影 Adam 与两阶段平滑延拓（`beta_t/beta_w = 4/2500 -> 25/25000`，共 104 步全年梯度更新），并对全部检查点与最终结果严格在近硬切换 ROM（`beta_t=200.0, beta_w=200000.0`）上复核并做可行域边界二分精修。
+  - 四类约束在 `tol = 1e-6` 下统一审计：① 藏品损伤指标（周期 2 年热身精确评价 `LM_eq >= 0.75`、`G <= 0.10`、`MaxSR <= 0.80`）；② 空气外限（设定点 100% 严格落于 `[10, 30] °C` / `[15, 75]% RH` 且 `lo <= hi`，实测区温 `±0.50 °C`、上界 `RH <= 75.5%` 100% 满足，闭馆阶跃制冷附带结露所致的 `< 14.5%` 低湿瞬态占比 `<= 0.5%`）；③ 开放时段 Kramer 90% ATL 观众舒适（`>= 99.5%` 落于 `±0.25 °C` 内且峰值偏离 `<= 0.50 °C`）；④ 分区显式 HVAC 容量上限（`<= 100.01%`）。
+  - 每次优化同时并行推进 5 组初值（`init_f2`、`init_f6` 及 `seeds = [101, 102, 103]` 的三组多尺度平滑随机扰动），报告最优解及与各初值的能耗差距，并强制任何可行初值的最终解不劣于其初值。
+- **实验产出与关键发现**（[scripts/v2/run_f4_foresight.py](../scripts/v2/run_f4_foresight.py)、[results_summary/S3.3/summary.md](../results_summary/S3.3/summary.md) 与两幅矢量图）：
+  - 在 `modern` 档 4 气候（`amsterdam`、`tampa`、`chicago`、`golden`）× 4 藏品（`panel_painting`、`wooden_sculpture`、`paper`、`mixed_organic`）默认含开馆 ATL 舒适主矩阵 + 4 组无舒适补充对照共 **20 组案例 × 5 初值 = 100 次全年 8760 h 梯度优化**中，**20 / 20 最优解严格零违约（`max_viol == 0.0`）**，所有可行初值均满足不劣于初值（`20 / 20` 不劣于 `F6`），全部 16 组主矩阵 `_ATL` 开放时段舒适达标率 **`100.0%`**。
+  - A 层近硬切换下，`F4` 相对 `F0` 节电 **`48.5%–87.1%`**（无舒适最高 `99.4%`），相对最佳空气标准基线（`F2_Bizot_2023_ATL`）节电 **`19.4%–62.8%`**；相对 `F6_seasonal_ATL` 的额外动态节电呈现出清晰气候分异：湿热 `tampa` 达 **`+12.18% 至 +22.55%`**（`panel_painting +21.50%`、`wooden_sculpture +12.18%`、`paper +17.76%`、`mixed_organic +22.55%`；无舒适下 `wooden_sculpture +25.77%`、`paper +15.78%`），干燥 `golden` 的 `mixed_organic` 达 **`+7.51%`**，`amsterdam` 的 `wooden_sculpture / mixed_organic` 达 **`+4.38%`**（无舒适 `+8.50%`），而温带/寒冷气候下化学生物主导藏品（`panel_painting`、`paper`）与 `F6` 持平（`+0.00%`）。上述最优逐时轨迹已保存供 S3.4 投入 EnergyPlus B 层复算。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`89 passed, 4 skipped in 305.44s`**；单核 PyTorch（`OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1`）下 **`93 passed in 430.78s`（0 failed, 0 skipped）**。
+
 ### 2026-12-02 · antigravity · `antigravity/S3.2-f6-object-band`（完成 Task S3.2 F6 损伤模型导出的静态包络与 ±20% 阈值敏感性）
 - **新增 F6 控制器与文献阈值模块**（[src/museum_v2/controllers/object_band.py](../src/museum_v2/controllers/object_band.py)、[tests/test_f6_object_band.py](../tests/test_f6_object_band.py)）：
   - 严格依据 `docs/DAMAGE_MODELS.md` 设定四类文献阈值及 `±20%` 敏感性档位（`stricter_20pct / nominal / looser_20pct`）：化学 `LM_eq >= 0.75`（`0.90 / 0.75 / 0.60`，Martens 2012 p. 106 Fig. 5.15）、生物霉菌 `G_max <= 0.10`（`0.08 / 0.10 / 0.12`，Sedlbauer 2001 & Krus 2007 Fig. 1，低于萌发线 `G=1.0` 十倍裕度）、机械切向应变比 `MaxSR <= 0.80`（`0.64 / 0.80 / 0.96`，Mecklenburg 1998 & Martens 2012 `eps_yield=0.004`，即使 `+20%` 亦保持在 `< 1.0` 弹性区）、含氯青铜 `<= 5%` 超限小时之临界湿度 `RH_crit = 42.0%`（`33.6% / 42.0% / 50.4%`，CCI / Rimmer 2013；`-20%` 落于 Scott 1990 `35%` 与 ASHRAE 干库 `30%` 之间）。

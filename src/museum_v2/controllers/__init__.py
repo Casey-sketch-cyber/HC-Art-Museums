@@ -18,6 +18,15 @@ from .common import (
 )
 from .deadband import build_f2_deadband_trajectory
 from .fixed import build_f0_trajectory
+from .foresight import (
+    F4_VIOLATION_TOL,
+    F4MultiStartReport,
+    F4StartResult,
+    audit_f4_constraints_exact,
+    make_random_perturbation_trajectory,
+    optimize_f4_multistart,
+    project_setpoints_np,
+)
 from .kramer import KRAMER_ASHRAE_CLASSES, KramerResult, run_kramer_2017_f3
 from .object_band import (
     F6_OUTER_RH_MAX_PERCENT,
@@ -36,6 +45,9 @@ from .object_band import (
 __all__ = [
     "DamageThresholds",
     "F1GridSearchReport",
+    "F4MultiStartReport",
+    "F4StartResult",
+    "F4_VIOLATION_TOL",
     "F6SearchReport",
     "F6_OUTER_RH_MAX_PERCENT",
     "F6_OUTER_RH_MIN_PERCENT",
@@ -49,6 +61,7 @@ __all__ = [
     "SENSITIVITY_MODES",
     "SUPPORTED_ENVELOPES",
     "SetpointTrajectory",
+    "audit_f4_constraints_exact",
     "build_calibrated_rom_config",
     "build_f0_trajectory",
     "build_f2_deadband_trajectory",
@@ -60,9 +73,12 @@ __all__ = [
     "load_envelopes_config",
     "load_s13_identified_params",
     "make_damage_thresholds",
+    "make_random_perturbation_trajectory",
     "opening_hours_mask",
     "optimize_f1_best_static",
+    "optimize_f4_multistart",
     "optimize_f6_object_band",
     "prepare_climate_forcing",
+    "project_setpoints_np",
     "run_kramer_2017_f3",
 ]
