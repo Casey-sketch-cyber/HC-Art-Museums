@@ -213,6 +213,8 @@ $$M_{b,i} = \frac{A_{\text{eff},i}\cdot \mathrm{MBV}_{\text{eff}}\cdot 10^{-3}}{
    A 层使用集中围护传热 $U_{\text{wall/roof/win}} A$、单一短波透射比 $\mathrm{SHGC}$ 与集中太阳空气/蓄热分配比 `solar_to_air_fraction`、以及年均附近单一地温耦合 $U_{\text{ground}}$；B 层采用多层构造 `ConductionTransferFunction`（CTF）解析热延迟、逐窗朝向太阳角度透过与内表面长波辐射互换、`WindowMaterial:SimpleGlazingSystem` 以及 `Site:GroundTemperature:BuildingSurface` 逐月地面边界。
 4. **空气处理过程（盘管露点除湿+再热 vs 理想加减湿送风）**：
    B 层 `ZoneHVAC:IdealLoadsAirSystem` 在给定送风温湿限下独立提供所需的净加湿/净除湿与净显热负荷（不含冷水盘管过度降温引起的再热惩罚）；A 层除计算房间净显潜平衡外，还显式构建了固定盘管露点 $T_{\text{coil}}$ 的过冷除湿-再热耦合能耗模型，从而把物理负荷进一步映射为可供终端能耗与碳排优化使用的空调电耗分项。
+5. **低温人员潜热分配与南向低角日照对快响应藏品机械应变的影响（S3.5 补充诊断）**：
+   S3.5 跨层核验（[results_summary/S3.5/summary.md](../results_summary/S3.5/summary.md)）发现，对于快响应木雕（$\tau_{\text{surf}} = 3.33\text{ h}$），除第 1 条湿缓冲动力学差异（将 A 层 $\tau_b$ 压至 $0.05\text{ h}$ 可解释 Chicago、Golden、Tampa F4 与 Amsterdam F4 约 55%–74% 的应变跃升）外，还存在两项耦合差异：① EnergyPlus `People` 默认 `sensible_heat_fraction = Autocalculate` 在冬季 18 °C 展厅仅释放约 `27 W` 潜热（低于 A 层恒定 `45 W` / `1.85e-5 kg/s`），叠加 B 层瞬时湿容稀释，使晴冷冬日开馆时段 `W_B` 回升偏慢；② B 层精细角度太阳透射在冬季晴日使南展厅 `SPACE1-1` 比 A 层高 `+1.1 °C`，两者叠加使 `amsterdam F6` 干谷应变比由 A 层 `0.797` 升至 B 层 `1.236`（即使 B 层改用 EMPD 仍为 `1.104`，无法单靠更换湿缓冲模型消除）。慢响应板面画（$\tau_{\text{surf}} = 34.4\text{ h}$）及化学/霉菌积分指标则不受上述高频差异影响。据此，S4 保持 S1.2/S1.3 锁定的 B 层模型不变，所有最终达标宣称与节能率均以 **B 层实测温湿度序列** 为准：静态包络 `F6` 采用“A 层初搜 → B 层直接尾部微调（M3）”两阶段流程；动态控制器 `F4`/`F5` 在 A 层优化/训练时按藏品响应时间常数施加分层安全裕度（快响应木雕及含木雕混合组 `MaxSR_A <= 0.60`，慢响应板面画/家具 `MaxSR_A <= 0.75`，化学 `LM_A >= 0.76`，并统一加设 `T_cool_sp >= 13.5 °C`），最终全部投入 B 层闭环验收。
 
 ---
 
