@@ -52,6 +52,19 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-06 · antigravity · `antigravity/S3.5-strain-ab-gap`（完成 Task S3.5 快响应藏品 A/B 两层机械应变差异根因诊断与三类消除方案实测）
+- **逐时反事实归因诊断**（[scripts/v2/diagnose_s35_strain_gap.py](../scripts/v2/diagnose_s35_strain_gap.py)、[tests/test_s35_strain_diagnosis.py](../tests/test_s35_strain_diagnosis.py)、[results_summary/S3.5/summary.md](../results_summary/S3.5/summary.md) 与两幅矢量图）：
+  - 在 4 气候（`amsterdam`、`tampa`、`chicago`、`golden`）× `F6_seasonal_ATL` 与 `F4_best_ATL` 上对快响应 `wooden_sculpture`（$\tau_{\text{surf}} = 3.33\text{ h}$）及慢响应对照 `panel_painting`（$\tau_{\text{surf}} = 34.4\text{ h}$）逐时并排对比 A/B 两层 `RH`、24 h 日波幅分布及应变序列，并通过反事实湿空气分解（`SR(T_B, W_A)`、`SR(T_A, W_B)` 与 A 层 $\tau_b \to 0.05\text{ h}$ 极限）定位出三项耦合根因：
+    1. **湿缓冲动力学差异（普遍主因，解释 55%–74% 跃升）**：A 层双节点 $\tau_b = 8.0\text{ h}$ 缓冲使客流散湿/夜间渗透先作用于空气小湿容 $M_a$，而 B 层 `ZoneCapacitanceMultiplier`（$\approx 5.3\text{–}6.0\times$，$\tau_b \to 0$）瞬时稀释扰动导致 $W_B$ 滞钝，在开馆回升与夜间降温时放大 `RH` 波动；
+    2. **冬季低温人员潜热分配与南向低角日照差异（解释 `amsterdam F6` Day 5 南区 `SR_B = 1.236` 干谷）**：EnergyPlus `People`（`Autocalculate`）在 18 °C 仅释约 `27 W` 潜热（低于 A 层恒定 `45 W`），叠加瞬时湿容稀释令开馆时段 $W_B$ 仅升 `+0.46 g/kg`（A 层 `+1.21 g/kg`），且南向晴冬日照令 `SPACE1-1` 比 A 层高 `+1.1 °C`（单换温度即达 `SR(T_B, W_A) = 1.029`）；
+    3. **慢响应 `panel_painting` 滤波效应**：同轨迹下 `panel_painting` 在 Amsterdam 为 `0.51/0.57`（F6）与 `0.52/0.61`（F4），完全滤掉上述高频差异。
+- **三种消除方法定量评测与 S4 操作建议**（并同步更新 [docs/MODEL.md](MODEL.md) 第 6.4 节第 5 条）：
+  - **M1（B 层改用 EnergyPlus EMPD）**：零严重报错运行，在 `golden`（`0.914 -> 0.809`、`0.925 -> 0.790`）和 `tampa F6`（`0.808 -> 0.794`）明显缩差，使 `amsterdam F6` 由 `1.236` 降至 `1.104`（缩小 30%），但因热工日照与人员潜热差异仍在，**无法消除超限**（`amsterdam F4` `1.277`、`chicago F6` `0.871`、`tampa F4` `1.048`），且会破坏 S1.2/S1.3 锁定的 B 层口径，不建议替换 B 层。
+  - **M2（A 层保守机械应变裕度标定，40 组含 `retrofitted`/`historic` 三档验证）**：`MaxSR_A <= 0.60` 在 4 气候 × `modern` + `amsterdam`/`chicago` × `retrofitted`/`historic` 共 **8 / 8 组合上实现 100% B 层达标**（`amsterdam/modern` `0.799`、`chicago/modern` `0.728`、`tampa/modern` `0.601`、`golden/modern` `0.651`；`amsterdam` 改建/历史 `0.786/0.584`、`chicago` 改建/历史 `0.598/0.690`）。
+  - **M3（B 层直接 F6 季节尾部微调）**：从 A 层名义 F6 出发仅需 `2–13` 次 EnergyPlus 评估即可令 4/4 气候全部达到 `MaxSR_B <= 0.80`（`0.736–0.795`），且能耗代价远低于一刀切 M2（`amsterdam` `17.6` vs `18.7`、`chicago` `35.4` vs `38.7`、`golden` `35.7` vs `38.9`、`tampa` `84.8` vs `85.6 kWh/m²`）。
+  - **S4 明确建议**：保持 S1.2/S1.3 锁定 B 层为最终合规与节能率权威口径；静态 `F6` 采用“A 层初搜 → B 层直接尾部微调（M3）”；动态 `F4`/`F5` 在 A 层施加分层安全裕度（快响应木雕及混合组 `MaxSR_A <= 0.60`、慢响应板面画/家具 `<= 0.75`、化学 `LM_A >= 0.76`、供冷 `T_cool_sp >= 13.5 °C`）并最终投入 B 层复算。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`92 passed, 4 skipped in 288.16s`**；单核 PyTorch 下 **`96 passed in 413.22s`（0 failed, 0 skipped）**。
+
 ### 2026-12-06 · claude · main（记录用户的 G1 路线决定）
 - **用户选定路线 A**，已记入 `DECISIONS.md`。S4.1 卡追加：至少 3 个湿热或热带气候、先补 F4 收敛曲线、供冷 ≥ 13.5 °C、主结论在 B 层复算。S4.2 卡追加：先在 Tampa 板面画、纸本上做通。分工表写明时间盒到 2026-12-21，到期由用户决定是否按路线 B 收尾。
 
