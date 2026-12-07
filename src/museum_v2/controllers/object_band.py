@@ -410,6 +410,7 @@ def optimize_f6_object_band(
     rh_fine_step_percent: float = 1.0,
     transition_days: float = 3.0,
     warm_start_annual: tuple[float, float, float, float] | None = None,
+    extra_seed_bands: list[dict[str, Any]] | None = None,
 ) -> tuple[SetpointTrajectory, F6SearchReport]:
     """Search the widest lowest-energy safe static deadband (annual or 4-season) for ``object_profile``.
 
@@ -675,10 +676,31 @@ def optimize_f6_object_band(
         _, best_elec, best_viol, best_marg = _eval_seasonal_batch(seas_bands[None, :, :])
         best_key = _score_candidate(best_elec, best_viol, _seasonal_width(seas_bands))
 
-        # Seasonal Stage 2: per-season coarse O(N) coordinate + window-shift sweeps
-        for _ in range(2):
+        # Evaluate any caller-supplied feasible seed bands (guarantees strict monotonicity in threshold sweeps)
+        if extra_seed_bands:
+            seed_arrs = []
+            for sb_dict in extra_seed_bands:
+                if all(sn in sb_dict for sn in SEASON_NAMES):
+                    arr = np.zeros((4, 4), dtype=np.float64)
+                    for si, sn in enumerate(SEASON_NAMES):
+                        arr[si, 0] = float(sb_dict[sn]["t_lo_c"])
+                        arr[si, 1] = float(sb_dict[sn]["t_hi_c"])
+                        arr[si, 2] = float(sb_dict[sn]["rh_lo_percent"])
+                        arr[si, 3] = float(sb_dict[sn]["rh_hi_percent"])
+                    seed_arrs.append(arr)
+            if seed_arrs:
+                sb_seeds = np.stack(seed_arrs, axis=0)
+                idx_sd, e_sd, v_sd, m_sd = _eval_seasonal_batch(sb_seeds)
+                ksd = _score_candidate(e_sd, v_sd, _seasonal_width(sb_seeds[idx_sd]))
+                if ksd < best_key:
+                    best_key, best_elec, best_viol, best_marg = ksd, e_sd, v_sd, m_sd
+                    seas_bands = sb_seeds[idx_sd].copy()
+
+        # Seasonal Stage 2: per-season coarse O(N) coordinate + window-shift sweeps (forward & reverse order)
+        for pass_i in range(3):
             improved = False
-            for s in active_seasons:
+            s_order = active_seasons if pass_i % 2 == 0 else list(reversed(active_seasons))
+            for s in s_order:
                 pt = _coord_and_shift_pairs(
                     float(seas_bands[s, 0]),
                     float(seas_bands[s, 1]),
@@ -739,44 +761,70 @@ def optimize_f6_object_band(
 
         coarse_best_elec = best_elec
 
-        # Seasonal Stage 3: per-season local fine coordinate + shift refinement (0.5 C / 1.0% RH)
-        for s in active_seasons:
-            pt_f = _coord_and_shift_pairs(
-                float(seas_bands[s, 0]),
-                float(seas_bands[s, 1]),
-                bound_lo=t_outer_min_c,
-                bound_hi=t_outer_max_c,
-                step=t_fine_step_c,
-                radius=t_coarse_step_c,
-            )
-            sb_tf = np.broadcast_to(seas_bands[None, :, :], (len(pt_f), 4, 4)).copy()
-            for i, (a, b) in enumerate(pt_f):
-                sb_tf[i, s, 0] = a
-                sb_tf[i, s, 1] = b
-            idx_tf, e_tf, v_tf, m_tf = _eval_seasonal_batch(sb_tf)
-            ktf = _score_candidate(e_tf, v_tf, _seasonal_width(sb_tf[idx_tf]))
-            if ktf < best_key:
-                best_key, best_elec, best_viol, best_marg = ktf, e_tf, v_tf, m_tf
-                seas_bands = sb_tf[idx_tf].copy()
+        # Seasonal Stage 3: up to 2 passes of per-season local fine coordinate + shift + ridge refinement
+        for fine_pass in range(2):
+            fine_improved = False
+            s_order_f = active_seasons if fine_pass % 2 == 0 else list(reversed(active_seasons))
+            for s in s_order_f:
+                pt_f = _coord_and_shift_pairs(
+                    float(seas_bands[s, 0]),
+                    float(seas_bands[s, 1]),
+                    bound_lo=t_outer_min_c,
+                    bound_hi=t_outer_max_c,
+                    step=t_fine_step_c,
+                    radius=t_coarse_step_c,
+                )
+                sb_tf = np.broadcast_to(seas_bands[None, :, :], (len(pt_f), 4, 4)).copy()
+                for i, (a, b) in enumerate(pt_f):
+                    sb_tf[i, s, 0] = a
+                    sb_tf[i, s, 1] = b
+                idx_tf, e_tf, v_tf, m_tf = _eval_seasonal_batch(sb_tf)
+                ktf = _score_candidate(e_tf, v_tf, _seasonal_width(sb_tf[idx_tf]))
+                if ktf < best_key:
+                    best_key, best_elec, best_viol, best_marg = ktf, e_tf, v_tf, m_tf
+                    seas_bands = sb_tf[idx_tf].copy()
+                    fine_improved = True
 
-            pr_f = _coord_and_shift_pairs(
-                float(seas_bands[s, 2]),
-                float(seas_bands[s, 3]),
-                bound_lo=rh_outer_min_percent,
-                bound_hi=rh_outer_max_percent,
-                step=rh_fine_step_percent,
-                radius=rh_coarse_step_percent,
-                extra=extra_rh,
-            )
-            sb_rf = np.broadcast_to(seas_bands[None, :, :], (len(pr_f), 4, 4)).copy()
-            for i, (a, b) in enumerate(pr_f):
-                sb_rf[i, s, 2] = a
-                sb_rf[i, s, 3] = b
-            idx_rf, e_rf, v_rf, m_rf = _eval_seasonal_batch(sb_rf)
-            krf = _score_candidate(e_rf, v_rf, _seasonal_width(sb_rf[idx_rf]))
-            if krf < best_key:
-                best_key, best_elec, best_viol, best_marg = krf, e_rf, v_rf, m_rf
-                seas_bands = sb_rf[idx_rf].copy()
+                pr_f = _coord_and_shift_pairs(
+                    float(seas_bands[s, 2]),
+                    float(seas_bands[s, 3]),
+                    bound_lo=rh_outer_min_percent,
+                    bound_hi=rh_outer_max_percent,
+                    step=rh_fine_step_percent,
+                    radius=rh_coarse_step_percent,
+                    extra=extra_rh,
+                )
+                sb_rf = np.broadcast_to(seas_bands[None, :, :], (len(pr_f), 4, 4)).copy()
+                for i, (a, b) in enumerate(pr_f):
+                    sb_rf[i, s, 2] = a
+                    sb_rf[i, s, 3] = b
+                idx_rf, e_rf, v_rf, m_rf = _eval_seasonal_batch(sb_rf)
+                krf = _score_candidate(e_rf, v_rf, _seasonal_width(sb_rf[idx_rf]))
+                if krf < best_key:
+                    best_key, best_elec, best_viol, best_marg = krf, e_rf, v_rf, m_rf
+                    seas_bands = sb_rf[idx_rf].copy()
+                    fine_improved = True
+
+                # Fine coupled (T_hi, RH_hi) ridge move for season s
+                tr_f: list[tuple[float, float]] = [(float(seas_bands[s, 1]), float(seas_bands[s, 3]))]
+                for dt in (-2.0, -1.0, -0.5, 0.5, 1.0, 2.0):
+                    for slope in (2.0, 3.5):
+                        nth = round(float(np.clip(seas_bands[s, 1] + dt, seas_bands[s, 0], t_outer_max_c)), 4)
+                        nrh = round(float(np.clip(seas_bands[s, 3] - slope * dt, seas_bands[s, 2], rh_outer_max_percent)), 4)
+                        tr_f.append((nth, nrh))
+                tr_f = list(dict.fromkeys(tr_f))
+                sb_trf = np.broadcast_to(seas_bands[None, :, :], (len(tr_f), 4, 4)).copy()
+                for i, (nth, nrh) in enumerate(tr_f):
+                    sb_trf[i, s, 1] = nth
+                    sb_trf[i, s, 3] = nrh
+                idx_trf, e_trf, v_trf, m_trf = _eval_seasonal_batch(sb_trf)
+                ktrf = _score_candidate(e_trf, v_trf, _seasonal_width(sb_trf[idx_trf]))
+                if ktrf < best_key:
+                    best_key, best_elec, best_viol, best_marg = ktrf, e_trf, v_trf, m_trf
+                    seas_bands = sb_trf[idx_trf].copy()
+                    fine_improved = True
+            if not fine_improved:
+                break
 
         tl_f, th_f, rl_f, rh_f = _build_seasonal_batch(seas_bands[None, :, :])
         final_t_lo, final_t_hi, final_rh_lo, final_rh_hi = tl_f[0], th_f[0], rl_f[0], rh_f[0]

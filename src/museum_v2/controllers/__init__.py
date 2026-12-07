@@ -19,11 +19,13 @@ from .common import (
 from .deadband import build_f2_deadband_trajectory
 from .fixed import build_f0_trajectory
 from .foresight import (
+    F4_COOL_MIN_C,
     F4_VIOLATION_TOL,
     F4MultiStartReport,
     F4StartResult,
     audit_f4_constraints_exact,
     make_random_perturbation_trajectory,
+    make_s35_tiered_thresholds,
     optimize_f4_multistart,
     project_setpoints_np,
 )
@@ -47,6 +49,7 @@ __all__ = [
     "F1GridSearchReport",
     "F4MultiStartReport",
     "F4StartResult",
+    "F4_COOL_MIN_C",
     "F4_VIOLATION_TOL",
     "F6SearchReport",
     "F6_OUTER_RH_MAX_PERCENT",
@@ -74,6 +77,7 @@ __all__ = [
     "load_s13_identified_params",
     "make_damage_thresholds",
     "make_random_perturbation_trajectory",
+    "make_s35_tiered_thresholds",
     "opening_hours_mask",
     "optimize_f1_best_static",
     "optimize_f4_multistart",

@@ -103,7 +103,12 @@ def _const_compact_schedule(value: float, limits_name: str = "Any Number") -> di
     }
 
 
-def _configure_museum_schedules(ep: dict[str, Any]) -> None:
+def _configure_museum_schedules(
+    ep: dict[str, Any],
+    config: MuseumROMConfig | None = None,
+    *,
+    align_people_latent: bool = True,
+) -> None:
     """Install museum operating schedules (Tue-Sun 09:00-17:00 open, Mon closed)."""
     scheds = ep.setdefault("Schedule:Compact", {})
     limits = ep.setdefault("ScheduleTypeLimits", {})
@@ -116,6 +121,17 @@ def _configure_museum_schedules(ep: dict[str, Any]) -> None:
     scheds["Zone Control Type Sched"] = _const_compact_schedule(4.0, "Control Type")
     scheds["INFIL-SCH"] = _const_compact_schedule(1.0, "Fraction")
     scheds["Min OARequirements Sched"] = _const_compact_schedule(1.0, "Fraction")
+
+    # Align EnergyPlus People sensible/latent split with Layer A constants (75 W sens + ~45.4 W lat = 120.4 W)
+    # eliminating the S3.5/PR #21 winter Autocalculate discrepancy (~27 W latent at 18 C vs 45 W in Layer A).
+    if align_people_latent and config is not None:
+        q_sens = float(config.constants.person_sensible_w)
+        q_lat = float(config.constants.person_latent_kg_s) * 2_454_000.0  # h_fg at 20 C [J/kg]
+        q_tot = q_sens + q_lat
+        sens_frac = q_sens / max(q_tot, 1e-6)
+        scheds["ActSchd"] = _const_compact_schedule(round(q_tot, 4), "Any Number")
+        for pobj in ep.get("People", {}).values():
+            pobj["sensible_heat_fraction"] = round(sens_frac, 6)
 
     # Visitor schedule: Closed Mondays (0.05 staff only), open Tue-Sun 09:00-17:00
     scheds["OCCUPY-1"] = {
@@ -584,6 +600,7 @@ def build_museum_epjson(
     base_epjson_path: str | Path | None = None,
     output_path: str | Path | None = None,
     timestep_per_hour: int = 4,
+    align_people_latent: bool = True,
 ) -> dict[str, Any]:
     """Build an EnergyPlus 23.2 museum epJSON dictionary for the specified building tier.
 
@@ -619,7 +636,7 @@ def build_museum_epjson(
                 raise KeyError(f"Unknown zone '{zname}' in hourly_zone_setpoints.")
 
     ep["Timestep"] = {"Timestep 1": {"number_of_timesteps_per_hour": int(timestep_per_hour)}}
-    _configure_museum_schedules(ep)
+    _configure_museum_schedules(ep, config, align_people_latent=align_people_latent)
     _configure_envelope_and_infiltration(ep, config)
     _configure_per_zone_idealloads(ep, config, sp_map, hourly_zone_setpoints=hourly_zone_setpoints)
     _configure_outputs(ep)
