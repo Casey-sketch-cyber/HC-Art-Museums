@@ -219,8 +219,9 @@ def build_exogenous_causal_features(
     forecast: dict[str, np.ndarray],
     *,
     preconditioning_hours: int = 1,
+    ablate_day_of_year: bool = False,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Build ``(T, 20)`` normalized causal exogenous feature array plus ATL/open arrays."""
+    """Build ``(T, 26)`` normalized causal exogenous feature array plus ATL/open arrays."""
     t_out = np.asarray(forcing["t_out_c"], dtype=np.float64)
     rh_out = np.asarray(forcing["rh_out_percent"], dtype=np.float64)
     ghi_now = np.mean(np.asarray(forcing["solar_rad_w_m2"], dtype=np.float64), axis=1)
@@ -263,9 +264,9 @@ def build_exogenous_causal_features(
             np.cos(2.0 * math.pi * (h_arr % 24.0) / 24.0),
             np.sin(4.0 * math.pi * (h_arr % 24.0) / 24.0),
             np.cos(4.0 * math.pi * (h_arr % 24.0) / 24.0),
-            np.sin(2.0 * math.pi * h_arr / 8760.0),
-            np.cos(2.0 * math.pi * h_arr / 8760.0),
-            np.sin(4.0 * math.pi * h_arr / 8760.0),
+            np.zeros_like(h_arr) if ablate_day_of_year else np.sin(2.0 * math.pi * h_arr / 8760.0),
+            np.zeros_like(h_arr) if ablate_day_of_year else np.cos(2.0 * math.pi * h_arr / 8760.0),
+            np.zeros_like(h_arr) if ablate_day_of_year else np.sin(4.0 * math.pi * h_arr / 8760.0),
             open_mask.astype(np.float64),
             (t_lo_atl - 20.0) / 5.0,
             (t_hi_atl - 20.0) / 5.0,
@@ -309,6 +310,7 @@ class ClosedLoopMuseumSimulator:
         include_visitor_comfort: bool = True,
         t_cool_min_c: float = F4_COOL_MIN_C,
         dt_hours: float = 1.0,
+        ablate_day_of_year: bool = False,
     ) -> None:
         self.rom = rom
         self.forcing = forcing
@@ -390,7 +392,7 @@ class ClosedLoopMuseumSimulator:
         self.w_buf_init = prep["w_buffer_init"][0].copy()
 
         self.exog_feats, self.t_lo_atl, self.t_hi_atl, self.open_mask = build_exogenous_causal_features(
-            forcing, forecast
+            forcing, forecast, ablate_day_of_year=ablate_day_of_year
         )
         self.total_area_m2 = float(sum(z.floor_area_m2 for z in rom.config.zones))
 
@@ -762,6 +764,7 @@ def evaluate_policy_closed_loop(
     t_cool_min_c: float = F4_COOL_MIN_C,
     name: str = "F5_closed_loop",
     strategy: str = "F5a_DPC",
+    ablate_day_of_year: bool = False,
 ) -> tuple[SetpointTrajectory, dict[str, Any]]:
     """Run strict step-by-step causal closed-loop evaluation and audit on near-hard Layer A ROM."""
     sim = ClosedLoopMuseumSimulator(
@@ -773,6 +776,7 @@ def evaluate_policy_closed_loop(
         thresholds=thresholds_obs if thresholds_obs is not None else thresholds_audit,
         include_visitor_comfort=include_visitor_comfort,
         t_cool_min_c=t_cool_min_c,
+        ablate_day_of_year=ablate_day_of_year,
     )
     n_h = sim.n_hours
     nz = sim.n_zones
@@ -861,6 +865,7 @@ def train_f5a_dpc(
     rho_mult: float = 2.5,
     rho_max: float = 5.0e4,
     safety_margin_al: float = 0.004,
+    ablate_day_of_year: bool = False,
 ) -> tuple[Any, F5aDPCReport]:
     """Train causal neural feedback policy F5a via Differentiable Predictive Control.
 
@@ -888,7 +893,7 @@ def train_f5a_dpc(
     # Pre-build batched training tensors
     exog_list, al_list, ah_list, om_list = [], [], [], []
     for forc, fc in zip(train_forcings, train_forecasts):
-        ex, al, ah, om = build_exogenous_causal_features(forc, fc)
+        ex, al, ah, om = build_exogenous_causal_features(forc, fc, ablate_day_of_year=ablate_day_of_year)
         exog_list.append(ex)
         al_list.append(al)
         ah_list.append(ah)
@@ -926,6 +931,7 @@ def train_f5a_dpc(
         thresholds_audit=thr,
         include_visitor_comfort=include_visitor_comfort,
         t_cool_min_c=t_cool_min_c,
+        ablate_day_of_year=ablate_day_of_year,
     )
     e_scale = max(val_init["total_elec_kwh"], 1.0)
     best_state = {k: v.detach().clone() for k, v in policy.state_dict().items()}
@@ -980,6 +986,7 @@ def train_f5a_dpc(
                 thresholds=thr,
                 include_visitor_comfort=include_visitor_comfort,
                 t_cool_min_c=t_cool_min_c,
+                ablate_day_of_year=ablate_day_of_year,
             )
             obs = sim.reset()
             ta = np.empty((n_h, nz), dtype=np.float64)
@@ -1094,6 +1101,7 @@ def train_f5a_dpc(
             thresholds_audit=thr,
             include_visitor_comfort=include_visitor_comfort,
             t_cool_min_c=t_cool_min_c,
+            ablate_day_of_year=ablate_day_of_year,
         )
         v_eui = float(val_ev["eui_kwh_m2"])
         v_viol = float(val_ev["violation_a"])

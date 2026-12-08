@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="400" viewBox="0 0 860 400">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="430" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e293b">Task S4.2b Cross-Year Generalization (Zero-Retrain F5a on Disjoint TMYx Years, EnergyPlus Layer B)</text>
+<line x1="70" y1="292.4" x2="830" y2="292.4" stroke="#e2e8f0" stroke-width="1.3"/>
+<text x="62" y="296.4" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">0%</text>
+<line x1="70" y1="235.9" x2="830" y2="235.9" stroke="#e2e8f0" stroke-width="1.3"/>
+<text x="62" y="239.9" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">25%</text>
+<line x1="70" y1="179.3" x2="830" y2="179.3" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="6,4"/>
+<text x="62" y="183.3" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">50%</text>
+<line x1="70" y1="122.8" x2="830" y2="122.8" stroke="#e2e8f0" stroke-width="1.3"/>
+<text x="62" y="126.8" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">75%</text>
+<line x1="70" y1="66.3" x2="830" y2="66.3" stroke="#e2e8f0" stroke-width="1.3"/>
+<text x="62" y="70.3" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">100%</text>
+<rect x="117.0" y="135.8" width="44.0" height="156.6" fill="#2563eb" rx="2"/>
+<line x1="139.0" y1="159.4" x2="139.0" y2="112.3" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="135.0" y1="159.4" x2="143.0" y2="159.4" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="135.0" y1="112.3" x2="143.0" y2="112.3" stroke="#0f172a" stroke-width="1.5"/>
+<text x="139.0" y="107.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">69.2%</text>
+<rect x="169.0" y="131.0" width="44.0" height="161.4" fill="#059669" rx="2"/>
+<line x1="191.0" y1="154.3" x2="191.0" y2="107.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="187.0" y1="154.3" x2="195.0" y2="154.3" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="187.0" y1="107.6" x2="195.0" y2="107.6" stroke="#0f172a" stroke-width="1.5"/>
+<text x="191.0" y="102.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">71.4%</text>
+<text x="165.0" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Tampa</text>
+<text x="165.0" y="350" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">panel_painting</text>
+<rect x="307.0" y="148.8" width="44.0" height="143.6" fill="#2563eb" rx="2"/>
+<line x1="329.0" y1="200.7" x2="329.0" y2="97.0" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="325.0" y1="200.7" x2="333.0" y2="200.7" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="325.0" y1="97.0" x2="333.0" y2="97.0" stroke="#0f172a" stroke-width="1.5"/>
+<text x="329.0" y="92.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">63.5%</text>
+<rect x="359.0" y="183.2" width="44.0" height="109.2" fill="#059669" rx="2"/>
+<line x1="381.0" y1="254.9" x2="381.0" y2="111.5" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="377.0" y1="254.9" x2="385.0" y2="254.9" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="377.0" y1="111.5" x2="385.0" y2="111.5" stroke="#0f172a" stroke-width="1.5"/>
+<text x="381.0" y="106.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">48.3%</text>
+<text x="355.0" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Tampa</text>
+<text x="355.0" y="350" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">paper</text>
+<rect x="497.0" y="186.5" width="44.0" height="105.9" fill="#2563eb" rx="2"/>
+<line x1="519.0" y1="260.5" x2="519.0" y2="112.5" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="515.0" y1="260.5" x2="523.0" y2="260.5" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="515.0" y1="112.5" x2="523.0" y2="112.5" stroke="#0f172a" stroke-width="1.5"/>
+<text x="519.0" y="107.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">46.8%</text>
+<rect x="549.0" y="205.8" width="44.0" height="86.6" fill="#059669" rx="2"/>
+<line x1="571.0" y1="303.7" x2="571.0" y2="107.9" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="567.0" y1="303.7" x2="575.0" y2="303.7" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="567.0" y1="107.9" x2="575.0" y2="107.9" stroke="#0f172a" stroke-width="1.5"/>
+<text x="571.0" y="102.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">38.3%</text>
+<text x="545.0" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Guangzhou</text>
+<text x="545.0" y="350" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">panel_painting</text>
+<rect x="687.0" y="167.5" width="44.0" height="124.9" fill="#2563eb" rx="2"/>
+<line x1="709.0" y1="194.8" x2="709.0" y2="140.3" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="705.0" y1="194.8" x2="713.0" y2="194.8" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="705.0" y1="140.3" x2="713.0" y2="140.3" stroke="#0f172a" stroke-width="1.5"/>
+<text x="709.0" y="135.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">55.2%</text>
+<rect x="739.0" y="180.5" width="44.0" height="111.9" fill="#059669" rx="2"/>
+<line x1="761.0" y1="206.8" x2="761.0" y2="154.1" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="757.0" y1="206.8" x2="765.0" y2="206.8" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="757.0" y1="154.1" x2="765.0" y2="154.1" stroke="#0f172a" stroke-width="1.5"/>
+<text x="761.0" y="149.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">49.5%</text>
+<text x="735.0" y="335" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Guangzhou</text>
+<text x="735.0" y="350" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">paper</text>
+<rect x="190" y="368" width="14" height="12" fill="#2563eb" rx="2"/><text x="210" y="378" font-family="Arial,sans-serif" font-size="11" fill="#1e293b">S4.2 Original EPW (TMY3 / CSWD, 5 seeds)</text>
+<rect x="490" y="368" width="14" height="12" fill="#059669" rx="2"/><text x="510" y="378" font-family="Arial,sans-serif" font-size="11" fill="#1e293b">S4.2b Cross-Year TMYx (Zero Retrain, 5 seeds)</text>
+</svg>

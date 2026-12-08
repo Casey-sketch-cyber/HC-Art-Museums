@@ -58,6 +58,19 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-08 · antigravity · `antigravity/S4.2b-cross-year-test`（完成 Task S4.2b F5a 跨年份零重训泛化检验、无年历消融对照与广州种子 1005 诊断）
+- **完全无重叠年份官方近十年 TMYx 气象文件登记**（[results_summary/S4.2b/epw_registry_s42b.json](../results_summary/S4.2b/epw_registry_s42b.json)）：
+  - `tampa`（WMO `722110`）：`USA_FL_Tampa.Intl.AP.722110_TMYx.2009-2023.epw`（实含 `2011, 2016–2021`，均值 `23.6 °C / 71%`，SHA256 `db2a32640d18...`，对比 S4.2 TMY3 `1973–2005` 偏暖 `+1.3 °C`）；
+  - `guangzhou`（WMO `592870`）：`CHN_GD_Guangzhou.592870_TMYx.2007-2021.epw`（实含 `2007, 2009, 2014–2016, 2018–2019, 2021`，均值 `23.1 °C / 73%`，SHA256 `40eb5ce37b7d...`，对比 S4.2 CSWD `1971–2003` 偏暖 `+0.9 °C`、偏干 `-4%`）。
+- **零重训跨年份 EnergyPlus 23.2 Layer B 复核（含新年份 `F6_M3` / `F4` 精确分母）**（[scripts/v2/run_s42b_cross_year.py](../scripts/v2/run_s42b_cross_year.py)、[tests/test_s42b_cross_year.py](../tests/test_s42b_cross_year.py)、[results_summary/S4.2b/summary.md](../results_summary/S4.2b/summary.md) 与矢量图）：
+  - `tampa/panel_painting`：捕获 **`71.4% ± 10.3%`**（相对 S4.2 `69.2%` 变化 `+2.1 pp`），`5/5` 严格 `viol_B = 0.000`、`ATL = 100.0%`；
+  - `guangzhou/paper`：捕获 **`49.5% ± 11.6%`**（较 S4.2 `55.2%` 仅降 `-5.7 pp`），`5/5` 严格 `viol_B = 0.000`；
+  - `tampa/paper`：捕获 **`48.3% ± 31.7%`**（较 S4.2 `63.5%` 降 `-15.2 pp`，略超 `15 pp` 阈值触发无 DOY 消融），`5/5` 严格 `viol_B = 0.000`；
+  - `guangzhou/panel_painting`：捕获 **`38.3% ± 43.3%`**（4 个有效种子 `48.6%–56.9%`，降 `-8.5 pp`），化学 `LM_B`（`0.754–0.785`）与霉菌（`0.000`）全部达标，但机械应变 `MaxSR_B = 0.844–1.016`（`viol_B = 0.055–0.270`）；其中纯旧静态基线 `s1005 (F6_s41, Δu = 0)` 自身亦达 `0.976`（`viol_B = 0.220`），证实近十年气候变暖偏干要求静态包络定期随最新气象重标定。
+- **无“一年中第几天”特征消融对照（`tampa/paper`，5 种子）**：在 [src/museum_v2/controllers/dpc.py](../src/museum_v2/controllers/dpc.py) 新增 `ablate_day_of_year=True` 重训对照，去除 3 维年历 sin/cos 后原年捕获率升至 **`68.2% ± 13.2%`**，新年份 TMYx 捕获率升至 **`52.7% ± 18.6%`**（`5/5` 严格 `viol_B = 0.000`），实证 `F5a` 依赖实时物理/预报反馈而非记忆日历。
+- **广州板面画种子 1005 归因**：训练并未发散（训练 EUI 稳定收敛至 `73.36 kWh/m²`、验证 EUI 降至 `68.43 kWh/m²`），实因该种子验证年上 `iter 0 (F6)` 恰为 `0.0000` 违约，后续迭代存在 `0.0133–0.0343` 残余验证违约而被严格可行优先早停器保留为 `F6`。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`101 passed, 6 skipped in 292.37s`**；单核 PyTorch 下 **`107 passed in 412.76s`（0 failed, 0 skipped）**。
+
 ### 2026-12-08 · claude · main（审查 PR #23，合并）
 - **PR #23（S4.2）通过并合并**：F5a（DPC）在 6 个湿热组合上 B 层平均捕获 F4 收益的 49.5%（Tampa 66%、广州 51%、新加坡 31%），30/30 个种子在 B 层无违反；F5b（拉格朗日 PPO）为 −4.7%。G2：F5a 进正文，F5b 进补充材料。
 - **审查追加**：训练年是在测试 EPW 上叠加噪声生成的，策略又有一年中第几天的输入，存在记住天气序列的可能，新开 S4.2b 用其他年份做跨年检验；F4 尚未收敛，捕获率可能偏高，S4.5 用最终 F4 重算并重判 G2。

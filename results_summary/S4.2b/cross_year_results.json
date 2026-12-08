@@ -1,0 +1,3601 @@
+{
+  "git_commit": "4433d32",
+  "epw_registry": {
+    "tampa": {
+      "filename": "USA_FL_Tampa.Intl.AP.722110_TMYx.2009-2023.epw",
+      "dataset": "climate.onebuilding.org TMYx 2009-2023 (vs S4.1/S4.2 TMY3 1973-2005)",
+      "period": "2009-2023",
+      "wmo": "722110",
+      "source_url": "https://climate.onebuilding.org/WMO_Region_4_North_and_Central_America/USA_United_States_of_America/FL_Florida/USA_FL_Tampa.Intl.AP.722110_TMYx.2009-2023.zip",
+      "sha256": "db2a32640d18fe9f118039af5c9de93baef7f13ec5ad150d6e9c629b065ab845",
+      "size_bytes": 1609750,
+      "city": "Tampa.Intl.AP",
+      "latitude_deg": 27.962,
+      "longitude_deg": -82.54,
+      "elevation_m": 3.0,
+      "actual_years_in_epw": [
+        "2011",
+        "2016",
+        "2017",
+        "2018",
+        "2019",
+        "2020",
+        "2021"
+      ],
+      "t_out_mean_c": 23.62,
+      "t_out_min_c": 5.6,
+      "t_out_max_c": 35.6,
+      "rh_out_mean_pct": 70.77
+    },
+    "guangzhou": {
+      "filename": "CHN_GD_Guangzhou.592870_TMYx.2007-2021.epw",
+      "dataset": "climate.onebuilding.org TMYx 2007-2021 (vs S4.1/S4.2 CSWD 1971-2003)",
+      "period": "2007-2021",
+      "wmo": "592870",
+      "source_url": "https://climate.onebuilding.org/WMO_Region_2_Asia/CHN_China/GD_Guangdong/CHN_GD_Guangzhou.592870_TMYx.2007-2021.zip",
+      "sha256": "40eb5ce37b7dc8c42f6653bde104edf8756ccee582e089c0862571a17f728218",
+      "size_bytes": 1610815,
+      "city": "Guangzhou",
+      "latitude_deg": 23.2099,
+      "longitude_deg": 113.4822,
+      "elevation_m": 15.2,
+      "actual_years_in_epw": [
+        "2007",
+        "2009",
+        "2014",
+        "2015",
+        "2016",
+        "2018",
+        "2019",
+        "2021"
+      ],
+      "t_out_mean_c": 23.11,
+      "t_out_min_c": 4.0,
+      "t_out_max_c": 38.0,
+      "rh_out_mean_pct": 73.08
+    }
+  },
+  "summary_rows": [
+    {
+      "climate": "tampa",
+      "profile": "panel_painting",
+      "new_year_f6_m3_b": 85.32164914122941,
+      "new_year_f6_viol_b": 0.0,
+      "new_year_f4_b": 68.96817565155084,
+      "new_year_f4_viol_b": 0.0,
+      "new_year_f4_vs_f6_b_pct": 19.166851150063152,
+      "s42_orig_capture_b_pct": {
+        "n": 5,
+        "mean": 69.24404593521147,
+        "std": 8.380579089302705,
+        "ci95_half": 10.404195125551139,
+        "ci95_lo": 58.839850809660334,
+        "ci95_hi": 79.64824106076262,
+        "min": 60.71687927056679,
+        "max": 82.83381179105002
+      },
+      "capture_drop_pp": -2.14687652977652,
+      "triggered_no_doy_ablation": false,
+      "new_year_zero_retrain": {
+        "eui_b_kwh_m2": {
+          "n": 5,
+          "mean": 73.64675356188062,
+          "std": 1.3596524277197939,
+          "ci95_half": 1.6879608211063442,
+          "ci95_lo": 71.95879274077427,
+          "ci95_hi": 75.33471438298696,
+          "min": 71.38431645478656,
+          "max": 74.9930308257372
+        },
+        "saving_b_pct": {
+          "n": 5,
+          "mean": 13.683391843521244,
+          "std": 1.5935608856659775,
+          "ci95_half": 1.9783499710751387,
+          "ci95_lo": 11.705041872446106,
+          "ci95_hi": 15.661741814596382,
+          "min": 12.105507124452886,
+          "max": 16.335048404154687
+        },
+        "capture_b_pct": {
+          "n": 5,
+          "mean": 71.390922464988,
+          "std": 8.314150682287364,
+          "ci95_half": 10.32172658714795,
+          "ci95_lo": 61.069195877840045,
+          "ci95_hi": 81.71264905213594,
+          "min": 63.15855969076589,
+          "max": 85.22551918550725
+        },
+        "viol_b_max": 0.0,
+        "n_seeds_zero_viol_b": 5,
+        "atl_b_min_pct": 100.0
+      }
+    },
+    {
+      "climate": "tampa",
+      "profile": "paper",
+      "new_year_f6_m3_b": 89.21599903271947,
+      "new_year_f6_viol_b": 0.0,
+      "new_year_f4_b": 77.84759514693575,
+      "new_year_f4_viol_b": 0.0,
+      "new_year_f4_vs_f6_b_pct": 12.742561882442658,
+      "s42_orig_capture_b_pct": {
+        "n": 5,
+        "mean": 63.50247559431257,
+        "std": 18.467749357948232,
+        "ci95_half": 22.927063369060345,
+        "ci95_lo": 40.57541222525222,
+        "ci95_hi": 86.42953896337292,
+        "min": 45.16647322859287,
+        "max": 84.80165707837851
+      },
+      "capture_drop_pp": 15.202225101054808,
+      "triggered_no_doy_ablation": true,
+      "new_year_zero_retrain": {
+        "eui_b_kwh_m2": {
+          "n": 5,
+          "mean": 83.72503147880067,
+          "std": 2.9055952610703164,
+          "ci95_half": 3.6071946496680045,
+          "ci95_lo": 80.11783682913267,
+          "ci95_hi": 87.33222612846868,
+          "min": 80.48470728468885,
+          "max": 86.44694496737246
+        },
+        "saving_b_pct": {
+          "n": 5,
+          "mean": 6.154689308478187,
+          "std": 3.256809644652083,
+          "ci95_half": 4.043214993697584,
+          "ci95_lo": 2.1114743147806037,
+          "ci95_hi": 10.197904302175772,
+          "min": 3.103764005749094,
+          "max": 9.786688310051275
+        },
+        "capture_b_pct": {
+          "n": 5,
+          "mean": 48.300250493257764,
+          "std": 25.558515428043382,
+          "ci95_half": 31.7300008506808,
+          "ci95_lo": 16.570249642576965,
+          "ci95_hi": 80.03025134393856,
+          "min": 24.35745680015583,
+          "max": 76.80314524142798
+        },
+        "viol_b_max": 0.0,
+        "n_seeds_zero_viol_b": 5,
+        "atl_b_min_pct": 100.0
+      },
+      "no_doy_ablation": {
+        "orig_year_capture_b_pct": {
+          "n": 5,
+          "mean": 68.21592440452284,
+          "std": 10.669375211350758,
+          "ci95_half": 13.245655268417476,
+          "ci95_lo": 54.97026913610536,
+          "ci95_hi": 81.46157967294032,
+          "min": 53.75314749652742,
+          "max": 79.29455701991644
+        },
+        "new_year_capture_b_pct": {
+          "n": 5,
+          "mean": 52.7166868048997,
+          "std": 14.997783078337031,
+          "ci95_half": 18.619221886096486,
+          "ci95_lo": 34.09746491880321,
+          "ci95_hi": 71.33590869099619,
+          "min": 33.82709424139071,
+          "max": 69.3638538986334
+        },
+        "new_year_viol_b_max": 0.0,
+        "new_year_zero_viol_seeds": 5
+      }
+    },
+    {
+      "climate": "guangzhou",
+      "profile": "panel_painting",
+      "new_year_f6_m3_b": 80.84165026109679,
+      "new_year_f6_viol_b": 0.0,
+      "new_year_f4_b": 67.25011233123136,
+      "new_year_f4_viol_b": 0.0,
+      "new_year_f4_vs_f6_b_pct": 16.81254388791967,
+      "s42_orig_capture_b_pct": {
+        "n": 5,
+        "mean": 46.83760731292248,
+        "std": 26.363725532588994,
+        "ci95_half": 32.72964096569999,
+        "ci95_lo": 14.107966347222487,
+        "ci95_hi": 79.56724827862247,
+        "min": 0.0,
+        "max": 62.030312344268864
+      },
+      "capture_drop_pp": 8.540877058410068,
+      "triggered_no_doy_ablation": false,
+      "new_year_zero_retrain": {
+        "eui_b_kwh_m2": {
+          "n": 5,
+          "mean": 75.63653564265648,
+          "std": 4.740686645425544,
+          "ci95_half": 5.885396267074151,
+          "ci95_lo": 69.75113937558233,
+          "ci95_hi": 81.52193190973064,
+          "min": 73.1127641929207,
+          "max": 84.08193489995469
+        },
+        "saving_b_pct": {
+          "n": 5,
+          "mean": 6.43865458167811,
+          "std": 5.864163621245239,
+          "ci95_half": 7.28015354469621,
+          "ci95_lo": -0.8414989630181005,
+          "ci95_hi": 13.71880812637432,
+          "min": -4.008187151539649,
+          "max": 9.560524857191648
+        },
+        "capture_b_pct": {
+          "n": 5,
+          "mean": 38.29673025451241,
+          "std": 34.87969256965818,
+          "ci95_half": 43.301915481851765,
+          "ci95_lo": -5.005185227339354,
+          "ci95_hi": 81.59864573636418,
+          "min": -23.840456139535522,
+          "max": 56.8654269153235
+        },
+        "viol_b_max": 0.2701606135529655,
+        "n_seeds_zero_viol_b": 0,
+        "atl_b_min_pct": 100.0
+      }
+    },
+    {
+      "climate": "guangzhou",
+      "profile": "paper",
+      "new_year_f6_m3_b": 90.88602977925623,
+      "new_year_f6_viol_b": 0.0,
+      "new_year_f4_b": 75.83784839232737,
+      "new_year_f4_viol_b": 0.0,
+      "new_year_f4_vs_f6_b_pct": 16.557199630655937,
+      "s42_orig_capture_b_pct": {
+        "n": 5,
+        "mean": 55.228465621212464,
+        "std": 9.701599399158649,
+        "ci95_half": 12.044195526728766,
+        "ci95_lo": 43.1842700944837,
+        "ci95_hi": 67.27266114794124,
+        "min": 47.86480095722821,
+        "max": 69.49390093777308
+      },
+      "capture_drop_pp": 5.716593569284143,
+      "triggered_no_doy_ablation": false,
+      "new_year_zero_retrain": {
+        "eui_b_kwh_m2": {
+          "n": 5,
+          "mean": 83.43539346481792,
+          "std": 1.4113627725401512,
+          "ci95_half": 1.7521574012934173,
+          "ci95_lo": 81.6832360635245,
+          "ci95_hi": 85.18755086611134,
+          "min": 81.29493435395486,
+          "max": 84.5352938100253
+        },
+        "saving_b_pct": {
+          "n": 5,
+          "mean": 8.197779496512718,
+          "std": 1.5528929759260752,
+          "ci95_half": 1.9278621869049102,
+          "ci95_lo": 6.269917309607807,
+          "ci95_hi": 10.125641683417628,
+          "min": 6.987582123078311,
+          "max": 10.55288194301831
+        },
+        "capture_b_pct": {
+          "n": 5,
+          "mean": 49.51187205192832,
+          "std": 9.378959066549315,
+          "ci95_half": 11.643648865206892,
+          "ci95_lo": 37.86822318672143,
+          "ci95_hi": 61.15552091713521,
+          "min": 42.20268088173971,
+          "max": 63.73591053090565
+        },
+        "viol_b_max": 0.0,
+        "n_seeds_zero_viol_b": 5,
+        "atl_b_min_pct": 100.0
+      }
+    }
+  ],
+  "gz_seed1005_diagnosis": {
+    "case": "guangzhou/modern/panel_painting/F5a_DPC/seed1005",
+    "training_diverged": false,
+    "selected_initial_f6_by_strict_feasibility": true,
+    "iter0_val_eui_a": 80.95255802388024,
+    "iter0_val_viol_a": 0.0,
+    "min_train_eui_a_iters_1_10": 73.36207028656918,
+    "min_val_eui_a_iters_1_10": 68.43246953638348,
+    "val_viol_a_range_iters_1_10": [
+      0.013257089839600647,
+      0.03429179699890398
+    ],
+    "final_train_max_g": 0.0016405896074439272,
+    "explanation": "Training did NOT diverge: train EUI converged smoothly from 80.95 to 73.36-73.42 kWh/m2 (matching seeds 1001-1004) with final train_max_g = 0.0016 and val EUI dropping to 68.43 kWh/m2. However, on seed 1005's randomly perturbed validation year, iter 0 (F6) happened to have exact val_viol_a = 0.0000 while iters 1-10 had small residual validation violations (0.0133-0.0343 > 1e-6), so the strict feasibility-first checkpoint selector retained the initial iter 0 (F6) policy."
+  },
+  "denominators": {
+    "tampa__panel_painting": {
+      "climate": "tampa",
+      "profile": "panel_painting",
+      "derived_band_m3_new": {
+        "winter_DJF": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 19.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 66.75
+        },
+        "spring_MAM": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 20.0,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 60.75
+        },
+        "summer_JJA": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 20.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 58.5
+        },
+        "autumn_SON": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 19.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 62.5
+        }
+      },
+      "f6_m3_a_eui_kwh_m2": 89.05827444508445,
+      "f6_m3_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 39554.26332538255,
+          "eui_ideal_kwh_m2": 85.32164914122941,
+          "thermal_total_kwh": 109658.5880299258,
+          "thermal_eui_kwh_m2": 236.54217741954267,
+          "peak_elec_ideal_kw": 16.23413963345405,
+          "sens_heat_kwh": 1215.4744783530966,
+          "sens_cool_kwh": 75064.77071806815,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 33378.342833504554
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 22.474044408520655,
+          "open_t_min_c": 20.358399999999996,
+          "open_t_max_c": 23.628800000000005
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7617589102417633,
+            "lm_eq_worst": 0.7574883775177673,
+            "mould_index_max": 3.647142267511096e-11,
+            "mech_max_strain_ratio_worst": 0.5145552806039583
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7631558595184066,
+            "lm_eq_worst": 0.7582852169742142,
+            "mould_index_max": 1.264921094344967e-09,
+            "mech_max_strain_ratio_worst": 1.091508670392594
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7629370416520285,
+            "lm_eq_worst": 0.7587012291936541,
+            "mould_index_max": 7.761062017703212e-14,
+            "mech_max_strain_ratio_worst": 0.2713323466912815
+          },
+          "paper": {
+            "lm_eq_mean": 0.7388392985710878,
+            "lm_eq_worst": 0.7324049039939038,
+            "mould_index_max": 2.661885728968607e-09
+          },
+          "bronze": {
+            "hours_above_42_worst": 8556.0,
+            "frac_above_42_worst": 0.9767123287671233
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.3643858379907425,
+          "paper": 0.023460128008128283,
+          "mixed_organic": 0.3643858379907425
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.903760426630342,
+          "t_air_max_c": 23.628800000000005,
+          "rh_air_min_percent": 24.07146530632588,
+          "rh_air_max_percent": 67.35081037859842
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "n_supply_floor_diagnostics": 0,
+        "target_profile_violation_b": 0.0
+      },
+      "f4_a_eui_kwh_m2": 69.36770984219336,
+      "f4_n_grad_steps": 244,
+      "f4_converged": false,
+      "f4_stop_reason": "reused_saved_npz",
+      "f4_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 31972.956550302457,
+          "eui_ideal_kwh_m2": 68.96817565155084,
+          "thermal_total_kwh": 88922.6362868422,
+          "thermal_eui_kwh_m2": 191.8131027132643,
+          "peak_elec_ideal_kw": 20.229671482786642,
+          "sens_heat_kwh": 848.1292746397188,
+          "sens_cool_kwh": 55480.140948841836,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 32594.36606336064
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.57817611350401,
+          "open_t_min_c": 20.49921360949285,
+          "open_t_max_c": 26.028700000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8138025110771194,
+            "lm_eq_worst": 0.8099103372788,
+            "mould_index_max": 5.78475731729623e-18,
+            "mech_max_strain_ratio_worst": 0.4171016275281102
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8197316554753865,
+            "lm_eq_worst": 0.8139770076255115,
+            "mould_index_max": 5.559079850608867e-13,
+            "mech_max_strain_ratio_worst": 1.2797472286955387
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.813541299759532,
+            "lm_eq_worst": 0.8087922624764775,
+            "mould_index_max": 8.575422379359826e-21,
+            "mech_max_strain_ratio_worst": 0.1884963409446865
+          },
+          "paper": {
+            "lm_eq_mean": 0.7324486800757525,
+            "lm_eq_worst": 0.723962203713196,
+            "mould_index_max": 1.1891877468026257e-10
+          },
+          "bronze": {
+            "hours_above_42_worst": 7569.0,
+            "frac_above_42_worst": 0.864041095890411
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.5996840358694233,
+          "paper": 0.034717061715738705,
+          "mixed_organic": 0.5996840358694233
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.9733990881322,
+          "t_air_max_c": 29.999959721424506,
+          "rh_air_min_percent": 18.936594799533893,
+          "rh_air_max_percent": 68.1515826516088
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      }
+    },
+    "tampa__paper": {
+      "climate": "tampa",
+      "profile": "paper",
+      "derived_band_m3_new": {
+        "winter_DJF": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 19.0,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 65.0
+        },
+        "spring_MAM": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 19.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 61.0
+        },
+        "summer_JJA": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 19.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 61.0
+        },
+        "autumn_SON": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 19.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 61.0
+        }
+      },
+      "f6_m3_a_eui_kwh_m2": 92.16820381540975,
+      "f6_m3_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 41359.64499157842,
+          "eui_ideal_kwh_m2": 89.21599903271947,
+          "thermal_total_kwh": 114345.26073208821,
+          "thermal_eui_kwh_m2": 246.65169812137492,
+          "peak_elec_ideal_kw": 16.31281049642753,
+          "sens_heat_kwh": 1422.6397217300773,
+          "sens_cool_kwh": 78722.05370579711,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 34200.56730456103
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 22.474044404838114,
+          "open_t_min_c": 20.358399999999996,
+          "open_t_max_c": 23.628800000000002
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7827983182075597,
+            "lm_eq_worst": 0.7782668816840329,
+            "mould_index_max": 1.872415348156355e-12,
+            "mech_max_strain_ratio_worst": 0.5104049662629632
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7853275465233958,
+            "lm_eq_worst": 0.7801157988644337,
+            "mould_index_max": 3.5705302361092346e-11,
+            "mech_max_strain_ratio_worst": 1.0964342696357567
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7837020972237722,
+            "lm_eq_worst": 0.7791960079988804,
+            "mould_index_max": 2.2377757060866878e-14,
+            "mech_max_strain_ratio_worst": 0.2726704031675528
+          },
+          "paper": {
+            "lm_eq_mean": 0.7692564772730468,
+            "lm_eq_worst": 0.7622472232974298,
+            "mould_index_max": 6.603969716392424e-11
+          },
+          "bronze": {
+            "hours_above_42_worst": 8561.0,
+            "frac_above_42_worst": 0.977283105022831
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.37054283704469587,
+          "paper": 0.0,
+          "mixed_organic": 0.37054283704469587
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.8949467068609,
+          "t_air_max_c": 23.628800000000002,
+          "rh_air_min_percent": 24.077006638630316,
+          "rh_air_max_percent": 65.44212516011179
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "n_supply_floor_diagnostics": 0,
+        "target_profile_violation_b": 0.0
+      },
+      "f4_a_eui_kwh_m2": 78.7798421930668,
+      "f4_n_grad_steps": 244,
+      "f4_converged": false,
+      "f4_stop_reason": "reused_saved_npz",
+      "f4_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 36089.36663416794,
+          "eui_ideal_kwh_m2": 77.84759514693575,
+          "thermal_total_kwh": 100341.85131985712,
+          "thermal_eui_kwh_m2": 216.44524541050737,
+          "peak_elec_ideal_kw": 19.55877476039287,
+          "sens_heat_kwh": 971.2651971162958,
+          "sens_cool_kwh": 64168.80554096038,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35201.78058178045
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.32460483635873,
+          "open_t_min_c": 20.499180452384294,
+          "open_t_max_c": 26.028581202564073
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8656055448214858,
+            "lm_eq_worst": 0.8508086509175596,
+            "mould_index_max": 8.841756494589521e-19,
+            "mech_max_strain_ratio_worst": 0.418166334504415
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8723416671365707,
+            "lm_eq_worst": 0.8551780589480092,
+            "mould_index_max": 8.657345017646032e-14,
+            "mech_max_strain_ratio_worst": 1.155985324727179
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8653347539564991,
+            "lm_eq_worst": 0.8511302930932525,
+            "mould_index_max": 9.930955655576391e-21,
+            "mech_max_strain_ratio_worst": 0.18690045035331332
+          },
+          "paper": {
+            "lm_eq_mean": 0.8063075107492548,
+            "lm_eq_worst": 0.8031558693200773,
+            "mould_index_max": 1.4425703555224244e-11
+          },
+          "bronze": {
+            "hours_above_42_worst": 7795.0,
+            "frac_above_42_worst": 0.8898401826484018
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.44498165590897365,
+          "paper": 0.0,
+          "mixed_organic": 0.44498165590897365
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.97256082716018,
+          "t_air_max_c": 29.999999999999993,
+          "rh_air_min_percent": 18.992200618141606,
+          "rh_air_max_percent": 66.9518360552374
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      }
+    },
+    "guangzhou__panel_painting": {
+      "climate": "guangzhou",
+      "profile": "panel_painting",
+      "derived_band_m3_new": {
+        "winter_DJF": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 23.0,
+          "rh_lo_percent": 25.0,
+          "rh_hi_percent": 61.25
+        },
+        "spring_MAM": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 20.0,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 63.0
+        },
+        "summer_JJA": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 20.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 60.75
+        },
+        "autumn_SON": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 20.0,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 63.0
+        }
+      },
+      "f6_m3_a_eui_kwh_m2": 86.57084469714994,
+      "f6_m3_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 37477.38064454186,
+          "eui_ideal_kwh_m2": 80.84165026109679,
+          "thermal_total_kwh": 103244.52947191594,
+          "thermal_eui_kwh_m2": 222.70654990814282,
+          "peak_elec_ideal_kw": 18.166714243439344,
+          "sens_heat_kwh": 1405.8911878762299,
+          "sens_cool_kwh": 64646.43453040662,
+          "hum_kwh": 58.2863131469374,
+          "dehum_kwh": 37133.917440486155
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 22.7981004240964,
+          "open_t_min_c": 20.438144924952105,
+          "open_t_max_c": 23.854800000000008
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7614776319919964,
+            "lm_eq_worst": 0.7555096837632929,
+            "mould_index_max": 9.620927247185766e-13,
+            "mech_max_strain_ratio_worst": 0.7546130628542475
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7639464930519269,
+            "lm_eq_worst": 0.756960950254936,
+            "mould_index_max": 3.8167345125877314e-12,
+            "mech_max_strain_ratio_worst": 1.052347607856197
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7632503925703362,
+            "lm_eq_worst": 0.7574498325786907,
+            "mould_index_max": 3.3673238691502926e-13,
+            "mech_max_strain_ratio_worst": 0.607909761080267
+          },
+          "paper": {
+            "lm_eq_mean": 0.72977076419389,
+            "lm_eq_worst": 0.7204962128764111,
+            "mould_index_max": 6.5317412244117196e-12
+          },
+          "bronze": {
+            "hours_above_42_worst": 7998.0,
+            "frac_above_42_worst": 0.913013698630137
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.3154345098202463,
+          "paper": 0.03933838283145189,
+          "mixed_organic": 0.3154345098202463
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.214909216655602,
+          "t_air_max_c": 23.854800000000008,
+          "rh_air_min_percent": 24.765700556093083,
+          "rh_air_max_percent": 63.35198685363128
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "n_supply_floor_diagnostics": 0,
+        "target_profile_violation_b": 0.0
+      },
+      "f4_a_eui_kwh_m2": 68.75275841620542,
+      "f4_n_grad_steps": 244,
+      "f4_converged": false,
+      "f4_stop_reason": "reused_saved_npz",
+      "f4_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 31176.47957563555,
+          "eui_ideal_kwh_m2": 67.25011233123136,
+          "thermal_total_kwh": 86020.3734006707,
+          "thermal_eui_kwh_m2": 185.5526939767266,
+          "peak_elec_ideal_kw": 19.577443889572542,
+          "sens_heat_kwh": 1113.399737572145,
+          "sens_cool_kwh": 49435.04312475948,
+          "hum_kwh": 40.851717438233024,
+          "dehum_kwh": 35431.07882090083
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.360655441203903,
+          "open_t_min_c": 20.438082974408793,
+          "open_t_max_c": 26.254800000000003
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8061660713808196,
+            "lm_eq_worst": 0.8049209901889891,
+            "mould_index_max": 1.897539062624299e-16,
+            "mech_max_strain_ratio_worst": 0.7037685015610032
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8103073381350736,
+            "lm_eq_worst": 0.8084414439408024,
+            "mould_index_max": 1.6158375557032193e-06,
+            "mech_max_strain_ratio_worst": 1.8731745082133489
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8071334152648808,
+            "lm_eq_worst": 0.8057298484164618,
+            "mould_index_max": 4.4674899097411985e-20,
+            "mech_max_strain_ratio_worst": 0.3339235669063479
+          },
+          "paper": {
+            "lm_eq_mean": 0.7264338910747996,
+            "lm_eq_worst": 0.7222577602843088,
+            "mould_index_max": 7.786464341209559e-05
+          },
+          "bronze": {
+            "hours_above_42_worst": 7361.0,
+            "frac_above_42_worst": 0.840296803652968
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 1.341468135266686,
+          "paper": 0.03698965295425497,
+          "mixed_organic": 1.341468135266686
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.239429933375197,
+          "t_air_max_c": 29.99906904714208,
+          "rh_air_min_percent": 15.014198161973173,
+          "rh_air_max_percent": 74.83407376922474
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      }
+    },
+    "guangzhou__paper": {
+      "climate": "guangzhou",
+      "profile": "paper",
+      "derived_band_m3_new": {
+        "winter_DJF": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 18.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 75.0
+        },
+        "spring_MAM": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 18.5,
+          "rh_lo_percent": 31.0,
+          "rh_hi_percent": 71.0
+        },
+        "summer_JJA": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 20.0,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 59.25
+        },
+        "autumn_SON": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 18.5,
+          "rh_lo_percent": 32.0,
+          "rh_hi_percent": 75.0
+        }
+      },
+      "f6_m3_a_eui_kwh_m2": 95.03413266044973,
+      "f6_m3_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 42133.8545453654,
+          "eui_ideal_kwh_m2": 90.88602977925623,
+          "thermal_total_kwh": 115476.8203251496,
+          "thermal_eui_kwh_m2": 249.092560937789,
+          "peak_elec_ideal_kw": 15.238037304673938,
+          "sens_heat_kwh": 1927.5090563028998,
+          "sens_cool_kwh": 76585.87706263972,
+          "hum_kwh": 2.2496803550975724,
+          "dehum_kwh": 36961.184525851895
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 22.378957507867806,
+          "open_t_min_c": 20.170999999999996,
+          "open_t_max_c": 23.854800000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7633728389498198,
+            "lm_eq_worst": 0.7576547169116088,
+            "mould_index_max": 1.1007319493708663e-05,
+            "mech_max_strain_ratio_worst": 1.0886603334719596
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.769033047102498,
+            "lm_eq_worst": 0.7626449680620966,
+            "mould_index_max": 0.00425420398916353,
+            "mech_max_strain_ratio_worst": 1.7834270387306144
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7649022147413957,
+            "lm_eq_worst": 0.7591734140312619,
+            "mould_index_max": 2.0052273790257213e-07,
+            "mech_max_strain_ratio_worst": 0.7212652854470272
+          },
+          "paper": {
+            "lm_eq_mean": 0.7666437853955832,
+            "lm_eq_worst": 0.7582161010717633,
+            "mould_index_max": 0.011688625528315713
+          },
+          "bronze": {
+            "hours_above_42_worst": 8214.0,
+            "frac_above_42_worst": 0.9376712328767123
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.3608254168399494,
+          "wooden_sculpture": 1.2292837984132678,
+          "paper": 0.0,
+          "mixed_organic": 1.2292837984132678
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.136064920248543,
+          "t_air_max_c": 23.854800000000004,
+          "rh_air_min_percent": 17.10038397666313,
+          "rh_air_max_percent": 75.01097845277584
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "n_supply_floor_diagnostics": 0,
+        "target_profile_violation_b": 0.0
+      },
+      "f4_a_eui_kwh_m2": 78.52415744064864,
+      "f4_n_grad_steps": 244,
+      "f4_converged": false,
+      "f4_stop_reason": "reused_saved_npz",
+      "f4_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 35157.66813619905,
+          "eui_ideal_kwh_m2": 75.83784839232737,
+          "thermal_total_kwh": 97036.93638802253,
+          "thermal_eui_kwh_m2": 209.31628462223628,
+          "peak_elec_ideal_kw": 22.825536627450667,
+          "sens_heat_kwh": 1274.96820570228,
+          "sens_cool_kwh": 58990.91586099835,
+          "hum_kwh": 11.489616804469463,
+          "dehum_kwh": 36759.562704517426
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 23.92333249655677,
+          "open_t_min_c": 20.216299999999997,
+          "open_t_max_c": 26.239883073684815
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8354265990603773,
+            "lm_eq_worst": 0.8318127673923441,
+            "mould_index_max": 7.476900849468023e-16,
+            "mech_max_strain_ratio_worst": 1.0218689900426683
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8383652460278741,
+            "lm_eq_worst": 0.8326208288170723,
+            "mould_index_max": 8.108199704819726e-11,
+            "mech_max_strain_ratio_worst": 1.99928343528672
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8359927608339189,
+            "lm_eq_worst": 0.8325233448594027,
+            "mould_index_max": 1.0337722790325475e-17,
+            "mech_max_strain_ratio_worst": 0.3991459868895993
+          },
+          "paper": {
+            "lm_eq_mean": 0.7792927371709331,
+            "lm_eq_worst": 0.7751199098520513,
+            "mould_index_max": 3.66368791948864e-05
+          },
+          "bronze": {
+            "hours_above_42_worst": 7653.0,
+            "frac_above_42_worst": 0.8736301369863013
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.2773362375533353,
+          "wooden_sculpture": 1.4991042941083998,
+          "paper": 0.0,
+          "mixed_organic": 1.4991042941083998
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.09715434302828,
+          "t_air_max_c": 29.999999999999886,
+          "rh_air_min_percent": 15.008532177512103,
+          "rh_air_max_percent": 74.6923407185992
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      }
+    }
+  },
+  "zero_retrain_runs": {
+    "F5a_zero_retrain__tampa__panel_painting__s1005": {
+      "climate": "tampa",
+      "profile": "panel_painting",
+      "seed": 1005,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 76.45670058568795,
+          "std": 0.03194179180533502,
+          "ci95_half": 0.022848193874228186,
+          "ci95_lo": 76.43385239181373,
+          "ci95_hi": 76.47954877956218,
+          "min": 76.40717778271771,
+          "max": 76.51809541835065
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 17.36831689533314
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 34766.01916050351,
+          "eui_ideal_kwh_m2": 74.9930308257372,
+          "thermal_total_kwh": 96226.40114855468,
+          "thermal_eui_kwh_m2": 207.56789652182894,
+          "peak_elec_ideal_kw": 14.062421436505016,
+          "sens_heat_kwh": 1143.3274565064344,
+          "sens_cool_kwh": 58681.22237167962,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 36401.85132036862
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.52448774884041,
+          "open_t_min_c": 20.499289277377663,
+          "open_t_max_c": 26.028700000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.787133142825172,
+            "lm_eq_worst": 0.777742070859915,
+            "mould_index_max": 1.5710693527725523e-15,
+            "mech_max_strain_ratio_worst": 0.4964384451120377
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.799284085133441,
+            "lm_eq_worst": 0.7823059339742392,
+            "mould_index_max": 4.4967063764830477e-11,
+            "mech_max_strain_ratio_worst": 1.192931623809442
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7870741122355257,
+            "lm_eq_worst": 0.7780552846933011,
+            "mould_index_max": 2.0995701995675567e-18,
+            "mech_max_strain_ratio_worst": 0.20205321957917108
+          },
+          "paper": {
+            "lm_eq_mean": 0.7375780210623126,
+            "lm_eq_worst": 0.7244602502679899,
+            "mould_index_max": 2.932507297638112e-09
+          },
+          "bronze": {
+            "hours_above_42_worst": 8292.0,
+            "frac_above_42_worst": 0.9465753424657535
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.4911645297618025,
+          "paper": 0.03405299964268016,
+          "mixed_organic": 0.4911645297618025
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.97344234832384,
+          "t_air_max_c": 28.297542042356746,
+          "rh_air_min_percent": 21.25583171001247,
+          "rh_air_max_percent": 69.37527880395616
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 12.105507124452886,
+      "capture_of_new_f4_b_pct": 63.15855969076589
+    },
+    "F5a_zero_retrain__tampa__paper__s1001": {
+      "climate": "tampa",
+      "profile": "paper",
+      "seed": 1001,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 82.00832515329861,
+          "std": 0.013297230771097202,
+          "ci95_half": 0.009511605000118904,
+          "ci95_lo": 81.9988135482985,
+          "ci95_hi": 82.01783675829873,
+          "min": 81.99324437336587,
+          "max": 82.03408781810711
+        },
+        "violation_nom_max": 0.007656465195126305,
+        "realized_min_t_cool_sp_c": 17.05534199404228
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 37311.905450108905,
+          "eui_ideal_kwh_m2": 80.48470728468885,
+          "thermal_total_kwh": 103258.7935670745,
+          "thermal_eui_kwh_m2": 222.7373186804601,
+          "peak_elec_ideal_kw": 14.111479398252705,
+          "sens_heat_kwh": 1233.8086141573576,
+          "sens_cool_kwh": 66598.3764202095,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35426.60853270763
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.12844589195891,
+          "open_t_min_c": 20.49886573670175,
+          "open_t_max_c": 26.028700000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8119896149881214,
+            "lm_eq_worst": 0.8044366223050109,
+            "mould_index_max": 4.842492780073953e-16,
+            "mech_max_strain_ratio_worst": 0.49912978911736244
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8217328423515674,
+            "lm_eq_worst": 0.8143316727193857,
+            "mould_index_max": 2.8692372370951736e-10,
+            "mech_max_strain_ratio_worst": 1.1755614484159458
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8121917089884025,
+            "lm_eq_worst": 0.8043773613851016,
+            "mould_index_max": 1.3205523505076486e-17,
+            "mech_max_strain_ratio_worst": 0.21174336504580563
+          },
+          "paper": {
+            "lm_eq_mean": 0.7754808062259906,
+            "lm_eq_worst": 0.7623998087046268,
+            "mould_index_max": 3.3537540433647614e-08
+          },
+          "bronze": {
+            "hours_above_42_worst": 8333.0,
+            "frac_above_42_worst": 0.9512557077625571
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.4694518105199322,
+          "paper": 0.0,
+          "mixed_organic": 0.4694518105199322
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.96890528739159,
+          "t_air_max_c": 26.463619090032335,
+          "rh_air_min_percent": 21.714963076415067,
+          "rh_air_max_percent": 70.55521093356349
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 9.786688310051275,
+      "capture_of_new_f4_b_pct": 76.80314524142798
+    },
+    "F5a_zero_retrain__tampa__panel_painting__s1001": {
+      "climate": "tampa",
+      "profile": "panel_painting",
+      "seed": 1001,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 75.68870024370682,
+          "std": 0.023401655158043697,
+          "ci95_half": 0.01673937258396098,
+          "ci95_lo": 75.67196087112286,
+          "ci95_hi": 75.70543961629078,
+          "min": 75.66133413136288,
+          "max": 75.74060861492013
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 18.287526836226874
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 34216.237212283275,
+          "eui_ideal_kwh_m2": 73.80710803141412,
+          "thermal_total_kwh": 94995.03957084008,
+          "thermal_eui_kwh_m2": 204.91175299475844,
+          "peak_elec_ideal_kw": 14.06597665228787,
+          "sens_heat_kwh": 986.9674316573028,
+          "sens_cool_kwh": 58376.097966644564,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35631.974172538205
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.54260934805564,
+          "open_t_min_c": 20.49928134206868,
+          "open_t_max_c": 26.0287
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7800991408176803,
+            "lm_eq_worst": 0.7760148946857144,
+            "mould_index_max": 6.217853279623466e-16,
+            "mech_max_strain_ratio_worst": 0.4968454313481762
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7904786055103934,
+            "lm_eq_worst": 0.7826929533177815,
+            "mould_index_max": 4.056997277325947e-10,
+            "mech_max_strain_ratio_worst": 1.183962601720507
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7803634740161407,
+            "lm_eq_worst": 0.7762201943557699,
+            "mould_index_max": 1.0370454434866918e-18,
+            "mech_max_strain_ratio_worst": 0.19412438435217308
+          },
+          "paper": {
+            "lm_eq_mean": 0.7288244178378005,
+            "lm_eq_worst": 0.7208707467497149,
+            "mould_index_max": 5.612867122348391e-08
+          },
+          "bronze": {
+            "hours_above_42_worst": 8294.0,
+            "frac_above_42_worst": 0.9468036529680365
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.4799532521506336,
+          "paper": 0.03883900433371353,
+          "mixed_organic": 0.4799532521506336
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.972143688060669,
+          "t_air_max_c": 26.733452157813158,
+          "rh_air_min_percent": 21.758756962543703,
+          "rh_air_max_percent": 71.28506660057944
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 13.495450715861987,
+      "capture_of_new_f4_b_pct": 70.41036949784795
+    },
+    "F5a_zero_retrain__tampa__paper__s1002": {
+      "climate": "tampa",
+      "profile": "paper",
+      "seed": 1002,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 81.56358678288828,
+          "std": 0.034463682277699866,
+          "ci95_half": 0.024652120303694708,
+          "ci95_lo": 81.53893466258458,
+          "ci95_hi": 81.58823890319198,
+          "min": 81.50885649005954,
+          "max": 81.6287144451048
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 17.285687865245443
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 37397.99315014155,
+          "eui_ideal_kwh_m2": 80.6704052074927,
+          "thermal_total_kwh": 103528.55489538558,
+          "thermal_eui_kwh_m2": 223.3192150291973,
+          "peak_elec_ideal_kw": 14.066366195334943,
+          "sens_heat_kwh": 1221.6443335711708,
+          "sens_cool_kwh": 66321.4583810492,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35985.45218076519
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.275279646816024,
+          "open_t_min_c": 20.499276712928605,
+          "open_t_max_c": 26.028700000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8126754122522026,
+            "lm_eq_worst": 0.8044322940234102,
+            "mould_index_max": 8.247752001900333e-16,
+            "mech_max_strain_ratio_worst": 0.5046822406468292
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8220168070670966,
+            "lm_eq_worst": 0.8073568762453421,
+            "mould_index_max": 1.7158408684755444e-10,
+            "mech_max_strain_ratio_worst": 1.194441468400713
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8127638567856341,
+            "lm_eq_worst": 0.804378780190591,
+            "mould_index_max": 1.9305469364827912e-17,
+            "mech_max_strain_ratio_worst": 0.21118402463495273
+          },
+          "paper": {
+            "lm_eq_mean": 0.7757550379439337,
+            "lm_eq_worst": 0.7680995251792102,
+            "mould_index_max": 1.6329689279261794e-08
+          },
+          "bronze": {
+            "hours_above_42_worst": 8321.0,
+            "frac_above_42_worst": 0.9498858447488584
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.49305183550089116,
+          "paper": 0.0,
+          "mixed_organic": 0.49305183550089116
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.972006028628421,
+          "t_air_max_c": 26.448360214546803,
+          "rh_air_min_percent": 21.757107297945073,
+          "rh_air_max_percent": 70.22614112888184
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 9.578544115268734,
+      "capture_of_new_f4_b_pct": 75.16968882424288
+    },
+    "F5a_zero_retrain__tampa__paper__s1003": {
+      "climate": "tampa",
+      "profile": "paper",
+      "seed": 1003,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 86.76150149804269,
+          "std": 0.02684746074005026,
+          "ci95_half": 0.019204182149761037,
+          "ci95_lo": 86.74229731589293,
+          "ci95_hi": 86.78070568019245,
+          "min": 86.71716475686102,
+          "max": 86.80579539127854
+        },
+        "violation_nom_max": 0.0035657527048681046,
+        "realized_min_t_cool_sp_c": 16.6040395641291
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 40075.9392174242,
+          "eui_ideal_kwh_m2": 86.44694496737246,
+          "thermal_total_kwh": 110404.8589893385,
+          "thermal_eui_kwh_m2": 238.1519424261492,
+          "peak_elec_ideal_kw": 19.677985941318966,
+          "sens_heat_kwh": 1564.8925902197416,
+          "sens_cool_kwh": 73757.6519831504,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35082.31441596837
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.0896590559591,
+          "open_t_min_c": 20.49885490288335,
+          "open_t_max_c": 26.028700000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8076111731625252,
+            "lm_eq_worst": 0.7804588494829033,
+            "mould_index_max": 2.1891356282277087e-13,
+            "mech_max_strain_ratio_worst": 0.5627980050371464
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8146330304631274,
+            "lm_eq_worst": 0.7836521959962196,
+            "mould_index_max": 3.4833699221879535e-10,
+            "mech_max_strain_ratio_worst": 1.2479623330710163
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8071341712543759,
+            "lm_eq_worst": 0.780165589332559,
+            "mould_index_max": 8.874454265016837e-15,
+            "mech_max_strain_ratio_worst": 0.28116759764843574
+          },
+          "paper": {
+            "lm_eq_mean": 0.7779368712177829,
+            "lm_eq_worst": 0.7555652027793918,
+            "mould_index_max": 1.8876920821734542e-06
+          },
+          "bronze": {
+            "hours_above_42_worst": 8360.0,
+            "frac_above_42_worst": 0.954337899543379
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.5599529163387703,
+          "paper": 0.0,
+          "mixed_organic": 0.5599529163387703
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.963759911177121,
+          "t_air_max_c": 26.028700000000004,
+          "rh_air_min_percent": 21.79325691130156,
+          "rh_air_max_percent": 73.28970179125866
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 3.103764005749094,
+      "capture_of_new_f4_b_pct": 24.35745680015583
+    },
+    "F5a_zero_retrain__tampa__panel_painting__s1002": {
+      "climate": "tampa",
+      "profile": "panel_painting",
+      "seed": 1002,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 75.17395927998143,
+          "std": 0.02991841163200364,
+          "ci95_half": 0.021400855454289477,
+          "ci95_lo": 75.15255842452714,
+          "ci95_hi": 75.19536013543572,
+          "min": 75.13756758950949,
+          "max": 75.22901765407659
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 18.283297044661946
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 34189.2032574607,
+          "eui_ideal_kwh_m2": 73.7487936699685,
+          "thermal_total_kwh": 94573.22328259246,
+          "thermal_eui_kwh_m2": 204.001862168279,
+          "peak_elec_ideal_kw": 14.064466331592033,
+          "sens_heat_kwh": 1151.3385924686409,
+          "sens_cool_kwh": 58229.557921278,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35192.32676884582
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.58177660972008,
+          "open_t_min_c": 20.499287801095484,
+          "open_t_max_c": 26.028700000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7841879714720547,
+            "lm_eq_worst": 0.7764641777944508,
+            "mould_index_max": 9.94076735299337e-16,
+            "mech_max_strain_ratio_worst": 0.4973697574355311
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7963456985912127,
+            "lm_eq_worst": 0.7825143012850313,
+            "mould_index_max": 6.995986721810322e-10,
+            "mech_max_strain_ratio_worst": 1.1987899268563273
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7839804568594128,
+            "lm_eq_worst": 0.7766848335288823,
+            "mould_index_max": 9.346513662801291e-19,
+            "mech_max_strain_ratio_worst": 0.19044513360606236
+          },
+          "paper": {
+            "lm_eq_mean": 0.732168541304335,
+            "lm_eq_worst": 0.7196581211408971,
+            "mould_index_max": 8.947948280896468e-08
+          },
+          "bronze": {
+            "hours_above_42_worst": 8221.0,
+            "frac_above_42_worst": 0.9384703196347032
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.49848740857040913,
+          "paper": 0.04045583847880385,
+          "mixed_organic": 0.49848740857040913
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.972706139854528,
+          "t_air_max_c": 27.445993522869564,
+          "rh_air_min_percent": 21.256987243427517,
+          "rh_air_max_percent": 71.58125295566919
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 13.563797216465938,
+      "capture_of_new_f4_b_pct": 70.76695650355299
+    },
+    "F5a_zero_retrain__guangzhou__panel_painting__s1003": {
+      "climate": "guangzhou",
+      "profile": "panel_painting",
+      "seed": 1003,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 80.65964360945631,
+          "std": 0.03863767273133232,
+          "ci95_half": 0.027637805756000586,
+          "ci95_lo": 80.63200580370031,
+          "ci95_hi": 80.68728141521231,
+          "min": 80.58551617473255,
+          "max": 80.69741057250782
+        },
+        "violation_nom_max": 0.22844875046581975,
+        "realized_min_t_cool_sp_c": 17.25016224678404
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 34415.7037114342,
+          "eui_ideal_kwh_m2": 74.23737291881663,
+          "thermal_total_kwh": 94616.77069014388,
+          "thermal_eui_kwh_m2": 204.0957973427897,
+          "peak_elec_ideal_kw": 15.153835859614329,
+          "sens_heat_kwh": 1436.55732433437,
+          "sens_cool_kwh": 55094.12029260087,
+          "hum_kwh": 0.06836953309831414,
+          "dehum_kwh": 38086.02470367553
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.444816032671163,
+          "open_t_min_c": 20.319103877925016,
+          "open_t_max_c": 26.254800000000003
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7956925330975849,
+            "lm_eq_worst": 0.7847243545984485,
+            "mould_index_max": 1.4959937784370912e-13,
+            "mech_max_strain_ratio_worst": 1.0161284908423724
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8032094607145626,
+            "lm_eq_worst": 0.7921991195567851,
+            "mould_index_max": 1.9883385110003465e-07,
+            "mech_max_strain_ratio_worst": 1.8576936189363824
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7975285459394938,
+            "lm_eq_worst": 0.7865375866791092,
+            "mould_index_max": 4.164008713785783e-17,
+            "mech_max_strain_ratio_worst": 0.43344532530138385
+          },
+          "paper": {
+            "lm_eq_mean": 0.7429940209644565,
+            "lm_eq_worst": 0.7261653648677314,
+            "mould_index_max": 2.110594563420192e-05
+          },
+          "bronze": {
+            "hours_above_42_worst": 7869.0,
+            "frac_above_42_worst": 0.8982876712328767
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.2701606135529655,
+          "wooden_sculpture": 1.3221170236704778,
+          "paper": 0.03177951350969144,
+          "mixed_organic": 1.3221170236704778
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.216478221729572,
+          "t_air_max_c": 27.58104594556506,
+          "rh_air_min_percent": 16.146045325791192,
+          "rh_air_max_percent": 74.53415929680077
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.2701606135529655,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 8.169399462962614,
+      "capture_of_new_f4_b_pct": 48.59109672767949
+    },
+    "F5a_zero_retrain__tampa__paper__s1005": {
+      "climate": "tampa",
+      "profile": "paper",
+      "seed": 1005,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 85.96145835058829,
+          "std": 0.014825837240570213,
+          "ci95_half": 0.010605028223987185,
+          "ci95_lo": 85.9508533223643,
+          "ci95_hi": 85.97206337881228,
+          "min": 85.93335381158904,
+          "max": 85.97667832616747
+        },
+        "violation_nom_max": 0.004148580498493981,
+        "realized_min_t_cool_sp_c": 16.012951523681313
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 39768.14645435181,
+          "eui_ideal_kwh_m2": 85.7830118301771,
+          "thermal_total_kwh": 109585.48840494134,
+          "thermal_eui_kwh_m2": 236.38449579357047,
+          "peak_elec_ideal_kw": 21.021443120498542,
+          "sens_heat_kwh": 1539.2692651086081,
+          "sens_cool_kwh": 72733.06228174566,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35313.156858087066
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.00311049002829,
+          "open_t_min_c": 20.498820651053173,
+          "open_t_max_c": 26.028700000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8239441491389957,
+            "lm_eq_worst": 0.8053514586328565,
+            "mould_index_max": 2.20167878895944e-13,
+            "mech_max_strain_ratio_worst": 0.5371854415658606
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8317590407353798,
+            "lm_eq_worst": 0.8074234121480497,
+            "mould_index_max": 6.45429308830089e-10,
+            "mech_max_strain_ratio_worst": 1.2574494155428726
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8234922043492185,
+            "lm_eq_worst": 0.8049156402484724,
+            "mould_index_max": 1.838272590612754e-15,
+            "mech_max_strain_ratio_worst": 0.25881750993843294
+          },
+          "paper": {
+            "lm_eq_mean": 0.7937332669482547,
+            "lm_eq_worst": 0.7730888592652292,
+            "mould_index_max": 2.1417891635282303e-08
+          },
+          "bronze": {
+            "hours_above_42_worst": 8344.0,
+            "frac_above_42_worst": 0.9525114155251142
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.5718117694285907,
+          "paper": 0.0,
+          "mixed_organic": 0.5718117694285907
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.965391160179157,
+          "t_air_max_c": 26.773043395564294,
+          "rh_air_min_percent": 21.403209063248184,
+          "rh_air_max_percent": 70.2267814592999
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 3.8479501880412,
+      "capture_of_new_f4_b_pct": 30.197618214772803
+    },
+    "F5a_zero_retrain__guangzhou__panel_painting__s1005": {
+      "climate": "guangzhou",
+      "profile": "panel_painting",
+      "seed": 1005,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 86.9571766410068,
+          "std": 1.4979556132593925e-14,
+          "ci95_half": 1.0714984455262311e-14,
+          "ci95_lo": 86.95717664100678,
+          "ci95_hi": 86.95717664100681,
+          "min": 86.95717664100681,
+          "max": 86.95717664100681
+        },
+        "violation_nom_max": 0.19577623347985434,
+        "realized_min_t_cool_sp_c": 19.5
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 38979.54420027,
+          "eui_ideal_kwh_m2": 84.08193489995469,
+          "thermal_total_kwh": 107409.54570530773,
+          "thermal_eui_kwh_m2": 231.69081668135146,
+          "peak_elec_ideal_kw": 15.27121477553693,
+          "sens_heat_kwh": 1510.108973783575,
+          "sens_cool_kwh": 69048.68513652393,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 36850.75159500023
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 22.378957507987423,
+          "open_t_min_c": 20.170999999999992,
+          "open_t_max_c": 23.854800000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7596885314824043,
+            "lm_eq_worst": 0.7542713838665366,
+            "mould_index_max": 4.864492901021693e-10,
+            "mech_max_strain_ratio_worst": 0.9758500935622167
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7617728174191661,
+            "lm_eq_worst": 0.7556111511181295,
+            "mould_index_max": 1.1321662757157809e-08,
+            "mech_max_strain_ratio_worst": 1.626788443808393
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7616533651984077,
+            "lm_eq_worst": 0.7562464210187884,
+            "mould_index_max": 4.716765136900308e-12,
+            "mech_max_strain_ratio_worst": 0.6017403483815279
+          },
+          "paper": {
+            "lm_eq_mean": 0.7379405726903141,
+            "lm_eq_worst": 0.7296046212928786,
+            "mould_index_max": 2.91464026057092e-08
+          },
+          "bronze": {
+            "hours_above_42_worst": 8158.0,
+            "frac_above_42_worst": 0.9312785388127854
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.21981261695277088,
+          "wooden_sculpture": 1.033485554760491,
+          "paper": 0.02719383827616184,
+          "mixed_organic": 1.033485554760491
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.159684644728149,
+          "t_air_max_c": 23.854800000000004,
+          "rh_air_min_percent": 17.088885016322187,
+          "rh_air_max_percent": 68.87846680343459
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.21981261695277088,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": -4.008187151539649,
+      "capture_of_new_f4_b_pct": -23.840456139535522
+    },
+    "F5a_zero_retrain__tampa__panel_painting__s1004": {
+      "climate": "tampa",
+      "profile": "panel_painting",
+      "seed": 1004,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 75.80906844402368,
+          "std": 0.018648546221114004,
+          "ci95_half": 0.013339439507001985,
+          "ci95_lo": 75.79572900451667,
+          "ci95_hi": 75.82240788353069,
+          "min": 75.78106758176493,
+          "max": 75.84462927291341
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 17.83288798425798
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 34444.9775232392,
+          "eui_ideal_kwh_m2": 74.3005188274967,
+          "thermal_total_kwh": 95415.02251253056,
+          "thermal_eui_kwh_m2": 205.81768914888275,
+          "peak_elec_ideal_kw": 15.407566292540611,
+          "sens_heat_kwh": 1095.9971316530755,
+          "sens_cool_kwh": 59016.76755910041,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35302.257821777086
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.631076999024312,
+          "open_t_min_c": 20.49927685906431,
+          "open_t_max_c": 26.028700000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7873576739231314,
+            "lm_eq_worst": 0.7805459237650034,
+            "mould_index_max": 4.1518612991340255e-16,
+            "mech_max_strain_ratio_worst": 0.48551724741621
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7985135008508685,
+            "lm_eq_worst": 0.785599439426757,
+            "mould_index_max": 2.8243867547259535e-09,
+            "mech_max_strain_ratio_worst": 1.2424310211324494
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7876467240198036,
+            "lm_eq_worst": 0.7811550252445093,
+            "mould_index_max": 1.0822012264800082e-18,
+            "mech_max_strain_ratio_worst": 0.19203810210011987
+          },
+          "paper": {
+            "lm_eq_mean": 0.7371016694713901,
+            "lm_eq_worst": 0.7304510600250826,
+            "mould_index_max": 2.790558492836447e-07
+          },
+          "bronze": {
+            "hours_above_42_worst": 8239.0,
+            "frac_above_42_worst": 0.9405251141552512
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.5530387764155617,
+          "paper": 0.026065253299889807,
+          "mixed_organic": 0.5530387764155617
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.979080604012648,
+          "t_air_max_c": 27.463669407626917,
+          "rh_air_min_percent": 21.72028167196813,
+          "rh_air_max_percent": 71.62215558524262
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 12.917155756670724,
+      "capture_of_new_f4_b_pct": 67.39320744726587
+    },
+    "F5a_zero_retrain__guangzhou__panel_painting__s1002": {
+      "climate": "guangzhou",
+      "profile": "panel_painting",
+      "seed": 1002,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 78.33401453942106,
+          "std": 0.038795070941544295,
+          "ci95_half": 0.02775039383009163,
+          "ci95_lo": 78.30626414559097,
+          "ci95_hi": 78.36176493325115,
+          "min": 78.2727581956765,
+          "max": 78.38310843300543
+        },
+        "violation_nom_max": 0.026659450828158404,
+        "realized_min_t_cool_sp_c": 17.239063732235735
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 34060.33748529082,
+          "eui_ideal_kwh_m2": 73.47082008949894,
+          "thermal_total_kwh": 93820.9431341542,
+          "thermal_eui_kwh_m2": 202.37913486950578,
+          "peak_elec_ideal_kw": 16.35002753601716,
+          "sens_heat_kwh": 1296.886539837585,
+          "sens_cool_kwh": 53554.86441058077,
+          "hum_kwh": 38.62603470660766,
+          "dehum_kwh": 38930.56614902925
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.269546560027013,
+          "open_t_min_c": 20.170999999982016,
+          "open_t_max_c": 26.254800000000003
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7910585537556545,
+            "lm_eq_worst": 0.7841527493036456,
+            "mould_index_max": 2.5480669011548814e-12,
+            "mech_max_strain_ratio_worst": 0.8439500873115646
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7996687093275228,
+            "lm_eq_worst": 0.7904635548711118,
+            "mould_index_max": 6.205507101451606e-06,
+            "mech_max_strain_ratio_worst": 1.9287107990655692
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7918108757947547,
+            "lm_eq_worst": 0.7847550606202142,
+            "mould_index_max": 7.791702868147298e-17,
+            "mech_max_strain_ratio_worst": 0.4263544299076986
+          },
+          "paper": {
+            "lm_eq_mean": 0.7403399532644239,
+            "lm_eq_worst": 0.728926895184309,
+            "mould_index_max": 0.00016539876643741975
+          },
+          "bronze": {
+            "hours_above_42_worst": 7798.0,
+            "frac_above_42_worst": 0.8901826484018265
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.05493760913945572,
+          "wooden_sculpture": 1.4108884988319614,
+          "paper": 0.028097473087588032,
+          "mixed_organic": 1.4108884988319614
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.220965609167159,
+          "t_air_max_c": 26.71425391251856,
+          "rh_air_min_percent": 19.29133965984844,
+          "rh_air_max_percent": 75.17162353506247
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.05493760913945572,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 9.117614679799393,
+      "capture_of_new_f4_b_pct": 54.2310238152043
+    },
+    "F5a_zero_retrain__tampa__panel_painting__s1003": {
+      "climate": "tampa",
+      "profile": "panel_painting",
+      "seed": 1003,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 74.95268368527721,
+          "std": 0.04401228398614418,
+          "ci95_half": 0.03148230391994015,
+          "ci95_lo": 74.92120138135726,
+          "ci95_hi": 74.98416598919715,
+          "min": 74.88977087820459,
+          "max": 75.02794308094913
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 15.370774484796652
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 33093.0552652745,
+          "eui_ideal_kwh_m2": 71.38431645478656,
+          "thermal_total_kwh": 91800.34400311977,
+          "thermal_eui_kwh_m2": 198.0205440219154,
+          "peak_elec_ideal_kw": 14.067181784381741,
+          "sens_heat_kwh": 990.9508323072607,
+          "sens_cool_kwh": 55352.41219310612,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35456.980977706386
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.677310994775056,
+          "open_t_min_c": 20.48600000000001,
+          "open_t_max_c": 26.028700000000004
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.777661151888857,
+            "lm_eq_worst": 0.7625700955962742,
+            "mould_index_max": 1.263156524383576e-16,
+            "mech_max_strain_ratio_worst": 0.4622853715742008
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7883928436675025,
+            "lm_eq_worst": 0.7737849728081051,
+            "mould_index_max": 2.5091295129928043e-11,
+            "mech_max_strain_ratio_worst": 1.116971720852147
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7778992164777766,
+            "lm_eq_worst": 0.7627720225239201,
+            "mould_index_max": 2.3419554959259154e-19,
+            "mech_max_strain_ratio_worst": 0.17148948358343755
+          },
+          "paper": {
+            "lm_eq_mean": 0.7179366638529516,
+            "lm_eq_worst": 0.6976469349315383,
+            "mould_index_max": 8.287294738335441e-10
+          },
+          "bronze": {
+            "hours_above_42_worst": 8257.0,
+            "frac_above_42_worst": 0.9425799086757991
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.3962146510651837,
+          "paper": 0.06980408675794895,
+          "mixed_organic": 0.3962146510651837
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.971592565665375,
+          "t_air_max_c": 27.064832379349323,
+          "rh_air_min_percent": 21.812881643296315,
+          "rh_air_max_percent": 68.68265124881748
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 16.335048404154687,
+      "capture_of_new_f4_b_pct": 85.22551918550725
+    },
+    "F5a_zero_retrain__guangzhou__panel_painting__s1001": {
+      "climate": "guangzhou",
+      "profile": "panel_painting",
+      "seed": 1001,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 78.39006720203062,
+          "std": 0.04515179168773785,
+          "ci95_half": 0.03229740199101454,
+          "ci95_lo": 78.3577698000396,
+          "ci95_hi": 78.42236460402164,
+          "min": 78.32862617208512,
+          "max": 78.47814832362589
+        },
+        "violation_nom_max": 0.2663285419149472,
+        "realized_min_t_cool_sp_c": 18.62989386456066
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 33894.34635219611,
+          "eui_ideal_kwh_m2": 73.1127641929207,
+          "thermal_total_kwh": 93405.8471768545,
+          "thermal_eui_kwh_m2": 201.48374032411073,
+          "peak_elec_ideal_kw": 15.920681224903035,
+          "sens_heat_kwh": 1304.7231810002313,
+          "sens_cool_kwh": 53256.20268946327,
+          "hum_kwh": 4.213297203721936,
+          "dehum_kwh": 38840.70800918727
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.242550878143806,
+          "open_t_min_c": 20.438905534323133,
+          "open_t_max_c": 26.254800000000003
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7928206372844098,
+            "lm_eq_worst": 0.7837515717959765,
+            "mould_index_max": 3.8676880019748534e-12,
+            "mech_max_strain_ratio_worst": 1.0069564470517223
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.7998982565404044,
+            "lm_eq_worst": 0.792201974728354,
+            "mould_index_max": 2.3663823613207806e-05,
+            "mech_max_strain_ratio_worst": 2.0269166708587525
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.7942590038374746,
+            "lm_eq_worst": 0.7848888021384612,
+            "mould_index_max": 7.575460268266942e-17,
+            "mech_max_strain_ratio_worst": 0.4256997711954145
+          },
+          "paper": {
+            "lm_eq_mean": 0.7377292144285733,
+            "lm_eq_worst": 0.7236026113651114,
+            "mould_index_max": 0.0003620748923097053
+          },
+          "bronze": {
+            "hours_above_42_worst": 7749.0,
+            "frac_above_42_worst": 0.8845890410958904
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.2586955588146528,
+          "wooden_sculpture": 1.5336458385734404,
+          "paper": 0.03519651817985148,
+          "mixed_organic": 1.5336458385734404
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.223075088704784,
+          "t_air_max_c": 26.317039333485738,
+          "rh_air_min_percent": 15.623741702462512,
+          "rh_air_max_percent": 75.31548332646818
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.2586955588146528,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 9.560524857191648,
+      "capture_of_new_f4_b_pct": 56.8654269153235
+    },
+    "F5a_zero_retrain__guangzhou__panel_painting__s1004": {
+      "climate": "guangzhou",
+      "profile": "panel_painting",
+      "seed": 1004,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 77.35670459770883,
+          "std": 0.035083167972598465,
+          "ci95_half": 0.02509524288572187,
+          "ci95_lo": 77.3316093548231,
+          "ci95_hi": 77.38179984059455,
+          "min": 77.29582549950719,
+          "max": 77.4174452397637
+        },
+        "violation_nom_max": 0.22609920936382463,
+        "realized_min_t_cool_sp_c": 18.596333642704085
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 33971.776043704485,
+          "eui_ideal_kwh_m2": 73.27978611209147,
+          "thermal_total_kwh": 93669.65380550179,
+          "thermal_eui_kwh_m2": 202.05279191850943,
+          "peak_elec_ideal_kw": 15.61443486137536,
+          "sens_heat_kwh": 1287.9102910604104,
+          "sens_cool_kwh": 53063.994056571166,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 39317.74945787021
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.285940583922873,
+          "open_t_min_c": 20.438501015645073,
+          "open_t_max_c": 26.254800000000003
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.7999770242054043,
+            "lm_eq_worst": 0.7822052750927906,
+            "mould_index_max": 1.6181618530599052e-12,
+            "mech_max_strain_ratio_worst": 1.0134238846017367
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8087913739601127,
+            "lm_eq_worst": 0.7858637340831742,
+            "mould_index_max": 7.241168285834225e-06,
+            "mech_max_strain_ratio_worst": 1.9702931001794541
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8011276281701442,
+            "lm_eq_worst": 0.7828844381619369,
+            "mould_index_max": 5.674271444991263e-17,
+            "mech_max_strain_ratio_worst": 0.43494166412624996
+          },
+          "paper": {
+            "lm_eq_mean": 0.749468627060348,
+            "lm_eq_worst": 0.7260703294750044,
+            "mould_index_max": 0.0001257905886079549
+          },
+          "bronze": {
+            "hours_above_42_worst": 7823.0,
+            "frac_above_42_worst": 0.8930365296803653
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.26677985575217084,
+          "wooden_sculpture": 1.4628663752243176,
+          "paper": 0.03190622736666082,
+          "mixed_organic": 1.4628663752243176
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.217018352520057,
+          "t_air_max_c": 26.502908394782782,
+          "rh_air_min_percent": 15.387570552581987,
+          "rh_air_max_percent": 75.08196419497318
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.26677985575217084,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 9.353921059976546,
+      "capture_of_new_f4_b_pct": 55.6365599538903
+    },
+    "F5a_zero_retrain__guangzhou__paper__s1001": {
+      "climate": "guangzhou",
+      "profile": "paper",
+      "seed": 1001,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 88.51393770551222,
+          "std": 0.03707016179397665,
+          "ci95_half": 0.026516553885881842,
+          "ci95_lo": 88.48742115162634,
+          "ci95_hi": 88.5404542593981,
+          "min": 88.46568080515355,
+          "max": 88.57226673641698
+        },
+        "violation_nom_max": 0.0006349996410894102,
+        "realized_min_t_cool_sp_c": 16.91158319460644
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 39189.71685738963,
+          "eui_ideal_kwh_m2": 84.5352938100253,
+          "thermal_total_kwh": 107184.80777784635,
+          "thermal_eui_kwh_m2": 231.20603934046537,
+          "peak_elec_ideal_kw": 19.631583106533853,
+          "sens_heat_kwh": 1900.941003347033,
+          "sens_cool_kwh": 66520.6339631878,
+          "hum_kwh": 0.16976630822830083,
+          "dehum_kwh": 38763.063045003255
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 23.564970866922074,
+          "open_t_min_c": 20.4388949401849,
+          "open_t_max_c": 26.254799999999992
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8313610675371444,
+            "lm_eq_worst": 0.7979107599612342,
+            "mould_index_max": 4.9754973321348285e-11,
+            "mech_max_strain_ratio_worst": 1.0695080488120725
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8357101215478793,
+            "lm_eq_worst": 0.8030202800442968,
+            "mould_index_max": 2.478311447211988e-06,
+            "mech_max_strain_ratio_worst": 2.0527843276692135
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8312740122009696,
+            "lm_eq_worst": 0.7980537582066489,
+            "mould_index_max": 1.8215328590862437e-14,
+            "mech_max_strain_ratio_worst": 0.5545196932836156
+          },
+          "paper": {
+            "lm_eq_mean": 0.7994806223860493,
+            "lm_eq_worst": 0.7581941919678304,
+            "mould_index_max": 4.946896421495571e-05
+          },
+          "bronze": {
+            "hours_above_42_worst": 7905.0,
+            "frac_above_42_worst": 0.9023972602739726
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.3368850610150906,
+          "wooden_sculpture": 1.5659804095865166,
+          "paper": 0.0,
+          "mixed_organic": 1.5659804095865166
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.2164395176437,
+          "t_air_max_c": 26.254799999999992,
+          "rh_air_min_percent": 14.98000283169867,
+          "rh_air_max_percent": 74.70900100071654
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 6.987582123078311,
+      "capture_of_new_f4_b_pct": 42.20268088173971
+    },
+    "F5a_zero_retrain__tampa__paper__s1004": {
+      "climate": "tampa",
+      "profile": "paper",
+      "seed": 1004,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 85.5904174637711,
+          "std": 0.01744806100882576,
+          "ci95_half": 0.012480723783079304,
+          "ci95_lo": 85.57793673998802,
+          "ci95_hi": 85.60289818755419,
+          "min": 85.55818310731286,
+          "max": 85.61652773673848
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 15.737649704301345
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 39516.45244425959,
+          "eui_ideal_kwh_m2": 85.24008810427227,
+          "thermal_total_kwh": 108751.18808107146,
+          "thermal_eui_kwh_m2": 234.5848445416671,
+          "peak_elec_ideal_kw": 18.581672884749864,
+          "sens_heat_kwh": 1596.5521257213168,
+          "sens_cool_kwh": 71820.9516075819,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 35333.68434776825
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 24.193477855737388,
+          "open_t_min_c": 20.499089759529625,
+          "open_t_max_c": 26.0287
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8330259596767793,
+            "lm_eq_worst": 0.8117184810689871,
+            "mould_index_max": 6.795106369210355e-14,
+            "mech_max_strain_ratio_worst": 0.5334826819958145
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8409292042408831,
+            "lm_eq_worst": 0.8133293983371163,
+            "mould_index_max": 5.851089716646344e-10,
+            "mech_max_strain_ratio_worst": 1.1945327767215335
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8327848853730258,
+            "lm_eq_worst": 0.8117506774357011,
+            "mould_index_max": 1.0897504063056152e-16,
+            "mech_max_strain_ratio_worst": 0.21546372198449795
+          },
+          "paper": {
+            "lm_eq_mean": 0.7990328874115254,
+            "lm_eq_worst": 0.7885231097433619,
+            "mould_index_max": 2.8033360226637624e-08
+          },
+          "bronze": {
+            "hours_above_42_worst": 8331.0,
+            "frac_above_42_worst": 0.951027397260274
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.0,
+          "wooden_sculpture": 0.4931659709019168,
+          "paper": 0.0,
+          "mixed_organic": 0.4931659709019168
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 14.96802925734321,
+          "t_air_max_c": 26.0287,
+          "rh_air_min_percent": 21.793130031900173,
+          "rh_air_max_percent": 70.69310666948698
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 4.4564999232806315,
+      "capture_of_new_f4_b_pct": 34.97334338568935
+    },
+    "F5a_zero_retrain__guangzhou__paper__s1002": {
+      "climate": "guangzhou",
+      "profile": "paper",
+      "seed": 1002,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 87.81141506879965,
+          "std": 0.03513896578190008,
+          "ci95_half": 0.025135155460835067,
+          "ci95_lo": 87.78627991333882,
+          "ci95_hi": 87.83655022426048,
+          "min": 87.74118822121856,
+          "max": 87.85423109766417
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 16.8085838036237
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 39070.64536795572,
+          "eui_ideal_kwh_m2": 84.27844726580754,
+          "thermal_total_kwh": 107044.29801627736,
+          "thermal_eui_kwh_m2": 230.9029487613567,
+          "peak_elec_ideal_kw": 20.181725740880992,
+          "sens_heat_kwh": 1807.0255801267567,
+          "sens_cool_kwh": 66591.89663782562,
+          "hum_kwh": 0.1264929144007802,
+          "dehum_kwh": 38645.24930541058
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 23.48461060944088,
+          "open_t_min_c": 20.438889946849834,
+          "open_t_max_c": 26.254799999966142
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8209980794904881,
+            "lm_eq_worst": 0.8061206071908322,
+            "mould_index_max": 6.079358516192966e-11,
+            "mech_max_strain_ratio_worst": 1.0711355110709675
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8255263422227376,
+            "lm_eq_worst": 0.808949632100565,
+            "mould_index_max": 1.0847296525544846e-07,
+            "mech_max_strain_ratio_worst": 2.019365484073616
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8204409230126398,
+            "lm_eq_worst": 0.8055789789373761,
+            "mould_index_max": 1.606963825035092e-14,
+            "mech_max_strain_ratio_worst": 0.5639125654888274
+          },
+          "paper": {
+            "lm_eq_mean": 0.7909408773051261,
+            "lm_eq_worst": 0.7786165794774997,
+            "mould_index_max": 3.1978516389938136e-06
+          },
+          "bronze": {
+            "hours_above_42_worst": 7913.0,
+            "frac_above_42_worst": 0.903310502283105
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.3389193888387093,
+          "wooden_sculpture": 1.5242068550920198,
+          "paper": 0.0,
+          "mixed_organic": 1.5242068550920198
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.20719993376088,
+          "t_air_max_c": 26.254799999966142,
+          "rh_air_min_percent": 15.027222540834487,
+          "rh_air_max_percent": 73.42796870428744
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 7.270185010278444,
+      "capture_of_new_f4_b_pct": 43.90950868779508
+    },
+    "F5a_zero_retrain__guangzhou__paper__s1005": {
+      "climate": "guangzhou",
+      "profile": "paper",
+      "seed": 1005,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 86.6867218969214,
+          "std": 0.03280478200024749,
+          "ci95_half": 0.023465496979986476,
+          "ci95_lo": 86.66325639994142,
+          "ci95_hi": 86.71018739390138,
+          "min": 86.63388892274845,
+          "max": 86.73762737959159
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 16.663672560436556
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 38331.38103588141,
+          "eui_ideal_kwh_m2": 82.68379610406049,
+          "thermal_total_kwh": 105227.79833789666,
+          "thermal_eui_kwh_m2": 226.9846164453432,
+          "peak_elec_ideal_kw": 17.432727833675866,
+          "sens_heat_kwh": 1673.4620667508466,
+          "sens_cool_kwh": 64012.92772557498,
+          "hum_kwh": 0.0,
+          "dehum_kwh": 39541.40854557084
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 23.780753365126774,
+          "open_t_min_c": 20.438880340939786,
+          "open_t_max_c": 26.254800000000003
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.84649465526063,
+            "lm_eq_worst": 0.832152172502724,
+            "mould_index_max": 6.947729777658798e-13,
+            "mech_max_strain_ratio_worst": 1.0404581150549015
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8539813164619199,
+            "lm_eq_worst": 0.8383358013248238,
+            "mould_index_max": 1.2904611487614859e-07,
+            "mech_max_strain_ratio_worst": 2.007599643912641
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8466618249234938,
+            "lm_eq_worst": 0.8324749963498621,
+            "mould_index_max": 1.2968966567010051e-16,
+            "mech_max_strain_ratio_worst": 0.46812289399191076
+          },
+          "paper": {
+            "lm_eq_mean": 0.8127645266643114,
+            "lm_eq_worst": 0.7965355311100591,
+            "mould_index_max": 1.0616849768250227e-05
+          },
+          "bronze": {
+            "hours_above_42_worst": 7891.0,
+            "frac_above_42_worst": 0.9007990867579909
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.3005726438186268,
+          "wooden_sculpture": 1.509499554890801,
+          "paper": 0.0,
+          "mixed_organic": 1.509499554890801
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.209465301577863,
+          "t_air_max_c": 26.477506372592046,
+          "rh_air_min_percent": 15.364244675257908,
+          "rh_air_max_percent": 73.80617344713772
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 9.024746372041234,
+      "capture_of_new_f4_b_pct": 54.50647798756839
+    },
+    "F5a_zero_retrain__guangzhou__paper__s1003": {
+      "climate": "guangzhou",
+      "profile": "paper",
+      "seed": 1003,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 88.15839247795552,
+          "std": 0.03987488127026221,
+          "ci95_half": 0.028522789940125137,
+          "ci95_lo": 88.12986968801539,
+          "ci95_hi": 88.18691526789564,
+          "min": 88.107140438693,
+          "max": 88.23079556163829
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 16.49953465076826
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 39119.80840339803,
+          "eui_ideal_kwh_m2": 84.38449579024143,
+          "thermal_total_kwh": 107280.4763913731,
+          "thermal_eui_kwh_m2": 231.4124040453269,
+          "peak_elec_ideal_kw": 23.075510437576682,
+          "sens_heat_kwh": 1760.6103795850584,
+          "sens_cool_kwh": 66801.76665977086,
+          "hum_kwh": 0.4825294525389946,
+          "dehum_kwh": 38717.616822564654
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 23.39205101741608,
+          "open_t_min_c": 20.438903979725218,
+          "open_t_max_c": 26.254799999999996
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8256928695230166,
+            "lm_eq_worst": 0.8123372102961088,
+            "mould_index_max": 1.719036665774492e-11,
+            "mech_max_strain_ratio_worst": 1.0511703509552104
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8294735585661982,
+            "lm_eq_worst": 0.8144578372854628,
+            "mould_index_max": 2.932416642373819e-06,
+            "mech_max_strain_ratio_worst": 2.051642115919136
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8261340254699764,
+            "lm_eq_worst": 0.8125483314465536,
+            "mould_index_max": 1.1297240248724522e-14,
+            "mech_max_strain_ratio_worst": 0.5586540683309504
+          },
+          "paper": {
+            "lm_eq_mean": 0.7943327119334289,
+            "lm_eq_worst": 0.7818066876599736,
+            "mould_index_max": 5.849293637789906e-05
+          },
+          "bronze": {
+            "hours_above_42_worst": 7886.0,
+            "frac_above_42_worst": 0.9002283105022831
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.3139629386940129,
+          "wooden_sculpture": 1.5645526448989195,
+          "paper": 0.0,
+          "mixed_organic": 1.5645526448989195
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.222505347803562,
+          "t_air_max_c": 27.001026852678148,
+          "rh_air_min_percent": 14.998912735953155,
+          "rh_air_max_percent": 74.88981745513138
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 7.153502034147286,
+      "capture_of_new_f4_b_pct": 43.204782171632786
+    },
+    "F5a_zero_retrain__guangzhou__paper__s1004": {
+      "climate": "guangzhou",
+      "profile": "paper",
+      "seed": 1004,
+      "tag": "F5a_zero_retrain",
+      "ablate_day_of_year": false,
+      "layer_a_10fc": {
+        "eui_kwh_m2": {
+          "n": 10,
+          "mean": 84.8735421206028,
+          "std": 0.05203400307351723,
+          "ci95_half": 0.03722029739350239,
+          "ci95_lo": 84.8363218232093,
+          "ci95_hi": 84.91076241799631,
+          "min": 84.79192505235798,
+          "max": 84.95072196657098
+        },
+        "violation_nom_max": 0.0,
+        "realized_min_t_cool_sp_c": 17.9499374916726
+      },
+      "layer_b": {
+        "energy_b": {
+          "elec_ideal_kwh": 37687.51861714994,
+          "eui_ideal_kwh_m2": 81.29493435395486,
+          "thermal_total_kwh": 103391.65966097146,
+          "thermal_eui_kwh_m2": 223.02392126873198,
+          "peak_elec_ideal_kw": 18.703047772767025,
+          "sens_heat_kwh": 1678.0062092902494,
+          "sens_cool_kwh": 62557.13336554544,
+          "hum_kwh": 0.0178366825417757,
+          "dehum_kwh": 39156.502249453246
+        },
+        "comfort_b": {
+          "atl_90_open_compliance_frac": 1.0,
+          "open_t_mean_c": 23.88616259076024,
+          "open_t_min_c": 20.438895161926748,
+          "open_t_max_c": 26.254800000000003
+        },
+        "damage_b": {
+          "panel_painting": {
+            "lm_eq_mean": 0.8297517495781188,
+            "lm_eq_worst": 0.8188956909183313,
+            "mould_index_max": 2.0378694510818913e-13,
+            "mech_max_strain_ratio_worst": 1.0324857318704164
+          },
+          "wooden_sculpture": {
+            "lm_eq_mean": 0.8364342717897092,
+            "lm_eq_worst": 0.827288729787017,
+            "mould_index_max": 1.791742698454151e-06,
+            "mech_max_strain_ratio_worst": 1.9755541965688406
+          },
+          "wooden_furniture": {
+            "lm_eq_mean": 0.8309170506880722,
+            "lm_eq_worst": 0.8198653838889077,
+            "mould_index_max": 5.495480078175654e-17,
+            "mech_max_strain_ratio_worst": 0.4576294467736553
+          },
+          "paper": {
+            "lm_eq_mean": 0.7944972917950437,
+            "lm_eq_worst": 0.7798345195993919,
+            "mould_index_max": 0.00018342895104969662
+          },
+          "bronze": {
+            "hours_above_42_worst": 7882.0,
+            "frac_above_42_worst": 0.8997716894977169
+          }
+        },
+        "profile_damage_violation_b": {
+          "panel_painting": 0.2906071648380204,
+          "wooden_sculpture": 1.4694427457110506,
+          "paper": 0.0,
+          "mixed_organic": 1.4694427457110506
+        },
+        "climate_stats_b": {
+          "t_air_min_c": 15.218982563048986,
+          "t_air_max_c": 26.254800000000003,
+          "rh_air_min_percent": 15.14272149628731,
+          "rh_air_max_percent": 75.16219372811382
+        },
+        "n_warnings": 8,
+        "n_severe_errors": 0,
+        "target_profile_violation_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "saving_vs_new_f6_b_pct": 10.55288194301831,
+      "capture_of_new_f4_b_pct": 63.73591053090565
+    }
+  },
+  "no_doy_ablation_runs": {
+    "tampa__paper__s1002": {
+      "orig_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1002,
+        "tag": "F5a_no_doy_orig",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 80.77307619939228,
+            "std": 0.02791059360482519,
+            "ci95_half": 0.01996464874964615,
+            "ci95_lo": 80.75311155064263,
+            "ci95_hi": 80.79304084814193,
+            "min": 80.74074181795928,
+            "max": 80.8293773849909
+          },
+          "violation_nom_max": 0.0,
+          "realized_min_t_cool_sp_c": 17.77940964399978
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 37948.02230710424,
+            "eui_ideal_kwh_m2": 81.85686125046752,
+            "thermal_total_kwh": 104495.4615522463,
+            "thermal_eui_kwh_m2": 225.40490854471904,
+            "peak_elec_ideal_kw": 19.51580488589794,
+            "sens_heat_kwh": 1504.2894285376735,
+            "sens_cool_kwh": 67710.10465283299,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 35281.06747087564
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 23.766842664705063,
+            "open_t_min_c": 19.575300000059283,
+            "open_t_max_c": 25.931800000000003
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.8243946690352898,
+              "lm_eq_worst": 0.8169473898760676,
+              "mould_index_max": 1.389853046784059e-14,
+              "mech_max_strain_ratio_worst": 0.49286440305339574
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8345796009766115,
+              "lm_eq_worst": 0.8220848526846004,
+              "mould_index_max": 5.108537289205634e-09,
+              "mech_max_strain_ratio_worst": 1.834986209337241
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.8248101043306683,
+              "lm_eq_worst": 0.8170115137664032,
+              "mould_index_max": 4.9945400177769977e-17,
+              "mech_max_strain_ratio_worst": 0.2711388644348832
+            },
+            "paper": {
+              "lm_eq_mean": 0.7992069767314159,
+              "lm_eq_worst": 0.7881371544181424,
+              "mould_index_max": 4.518883792406219e-07
+            },
+            "bronze": {
+              "hours_above_42_worst": 8211.0,
+              "frac_above_42_worst": 0.9373287671232877
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 1.2937327616715513,
+            "paper": 0.0,
+            "mixed_organic": 1.2937327616715513
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 12.500367869493704,
+            "t_air_max_c": 26.453572825257513,
+            "rh_air_min_percent": 15.936241740530999,
+            "rh_air_max_percent": 72.33187997805997
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 11.914336094135846,
+        "capture_of_new_f4_b_pct": 76.4990787910071
+      },
+      "new_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1002,
+        "tag": "F5a_no_doy_new",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 82.77171845737946,
+            "std": 0.03253129301491245,
+            "ci95_half": 0.02326986833781503,
+            "ci95_lo": 82.74844858904164,
+            "ci95_hi": 82.79498832571728,
+            "min": 82.72737206074157,
+            "max": 82.82409918457293
+          },
+          "violation_nom_max": 0.0,
+          "realized_min_t_cool_sp_c": 17.89266770875796
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 37913.589410459215,
+            "eui_ideal_kwh_m2": 81.7825867910421,
+            "thermal_total_kwh": 104953.90688801173,
+            "thermal_eui_kwh_m2": 226.393811100351,
+            "peak_elec_ideal_kw": 16.371831106674925,
+            "sens_heat_kwh": 1239.4245273789559,
+            "sens_cool_kwh": 67679.81674996809,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 36034.66561066467
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 23.98573367641459,
+            "open_t_min_c": 20.49927645822776,
+            "open_t_max_c": 26.028700000000004
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.8234885408619353,
+              "lm_eq_worst": 0.8124493171520115,
+              "mould_index_max": 5.519491969508317e-16,
+              "mech_max_strain_ratio_worst": 0.5017049926618568
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8331060043627166,
+              "lm_eq_worst": 0.8151895079924941,
+              "mould_index_max": 1.396553190085883e-10,
+              "mech_max_strain_ratio_worst": 1.1906743084052427
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.8232766363154026,
+              "lm_eq_worst": 0.8122947883735075,
+              "mould_index_max": 1.3063987789222916e-17,
+              "mech_max_strain_ratio_worst": 0.21408529675161028
+            },
+            "paper": {
+              "lm_eq_mean": 0.7897262578114301,
+              "lm_eq_worst": 0.7827225273221364,
+              "mould_index_max": 6.746830562385138e-09
+            },
+            "bronze": {
+              "hours_above_42_worst": 8323.0,
+              "frac_above_42_worst": 0.9501141552511415
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 0.4883428855065533,
+            "paper": 0.0,
+            "mixed_organic": 0.4883428855065533
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 14.970421262618448,
+            "t_air_max_c": 26.469539905660536,
+            "rh_air_min_percent": 21.755998873774676,
+            "rh_air_max_percent": 70.01876549873985
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 8.331927369833293,
+        "capture_of_new_f4_b_pct": 65.38659530712927
+      }
+    },
+    "tampa__paper__s1001": {
+      "orig_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1001,
+        "tag": "F5a_no_doy_orig",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 80.55592881501437,
+            "std": 0.02167345152567049,
+            "ci95_half": 0.015503176071027308,
+            "ci95_lo": 80.54042563894335,
+            "ci95_hi": 80.57143199108539,
+            "min": 80.52951083715932,
+            "max": 80.59600296074986
+          },
+          "violation_nom_max": 0.0,
+          "realized_min_t_cool_sp_c": 16.483322755581007
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 37760.45649955083,
+            "eui_ideal_kwh_m2": 81.45226708848514,
+            "thermal_total_kwh": 103848.70216772344,
+            "thermal_eui_kwh_m2": 224.00979781212587,
+            "peak_elec_ideal_kw": 19.52805947542679,
+            "sens_heat_kwh": 1558.8971180898277,
+            "sens_cool_kwh": 67170.34686705598,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 35119.458182577626
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 23.908772051247368,
+            "open_t_min_c": 19.57530000005937,
+            "open_t_max_c": 25.931800000000003
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.8148536492916583,
+              "lm_eq_worst": 0.8095089366188138,
+              "mould_index_max": 9.824900196341737e-15,
+              "mech_max_strain_ratio_worst": 0.535595824894504
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8248711570422248,
+              "lm_eq_worst": 0.815213214167149,
+              "mould_index_max": 2.1333839723582262e-08,
+              "mech_max_strain_ratio_worst": 1.7065612704530844
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.8155908852857678,
+              "lm_eq_worst": 0.8101348965120887,
+              "mould_index_max": 5.128142774041022e-17,
+              "mech_max_strain_ratio_worst": 0.26909580336952976
+            },
+            "paper": {
+              "lm_eq_mean": 0.790230256576111,
+              "lm_eq_worst": 0.7836201295588462,
+              "mould_index_max": 3.4540657632915107e-06
+            },
+            "bronze": {
+              "hours_above_42_worst": 8216.0,
+              "frac_above_42_worst": 0.9378995433789954
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 1.1332015880663553,
+            "paper": 0.0,
+            "mixed_organic": 1.1332015880663553
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 12.498524806729097,
+            "t_air_max_c": 26.136718916955317,
+            "rh_air_min_percent": 15.884388651567061,
+            "rh_air_max_percent": 73.9669527621104
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 12.349717378321728,
+        "capture_of_new_f4_b_pct": 79.29455701991644
+      },
+      "new_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1001,
+        "tag": "F5a_no_doy_new",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 82.52853217381482,
+            "std": 0.018861570428966197,
+            "ci95_half": 0.013491817258086626,
+            "ci95_lo": 82.51504035655674,
+            "ci95_hi": 82.54202399107291,
+            "min": 82.50086032545039,
+            "max": 82.56526043643042
+          },
+          "violation_nom_max": 0.0,
+          "realized_min_t_cool_sp_c": 16.83216225147532
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 37703.97681169292,
+            "eui_ideal_kwh_m2": 81.33043597077788,
+            "thermal_total_kwh": 104220.51405035786,
+            "thermal_eui_kwh_m2": 224.81182521270486,
+            "peak_elec_ideal_kw": 15.400155344616557,
+            "sens_heat_kwh": 1305.5051783035533,
+            "sens_cool_kwh": 67080.00849372661,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 35835.0003783277
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 24.14914532958194,
+            "open_t_min_c": 20.49891664758475,
+            "open_t_max_c": 26.028700000000004
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.811553727794664,
+              "lm_eq_worst": 0.8071476183663795,
+              "mould_index_max": 7.058012162122142e-16,
+              "mech_max_strain_ratio_worst": 0.48980186223562655
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8208767899482152,
+              "lm_eq_worst": 0.8107164331152458,
+              "mould_index_max": 2.969501856389198e-10,
+              "mech_max_strain_ratio_worst": 1.1544375662264093
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.8119039365212272,
+              "lm_eq_worst": 0.807388894411351,
+              "mould_index_max": 1.4459962902792004e-17,
+              "mech_max_strain_ratio_worst": 0.21349506129361168
+            },
+            "paper": {
+              "lm_eq_mean": 0.7787183059262693,
+              "lm_eq_worst": 0.7728734492363388,
+              "mould_index_max": 2.3618927142316383e-08
+            },
+            "bronze": {
+              "hours_above_42_worst": 8315.0,
+              "frac_above_42_worst": 0.9492009132420092
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 0.4430469577830115,
+            "paper": 0.0,
+            "mixed_organic": 0.4430469577830115
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 14.96815949135451,
+            "t_air_max_c": 26.095953239051752,
+            "rh_air_min_percent": 21.748353030707854,
+            "rh_air_max_percent": 70.41331683930676
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 8.838732007080475,
+        "capture_of_new_f4_b_pct": 69.3638538986334
+      }
+    },
+    "tampa__paper__s1005": {
+      "orig_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1005,
+        "tag": "F5a_no_doy_orig",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 84.41293026301375,
+            "std": 0.015938631920927385,
+            "ci95_half": 0.011401018278457574,
+            "ci95_lo": 84.40152924473529,
+            "ci95_hi": 84.42433128129221,
+            "min": 84.39181675521897,
+            "max": 84.44920351967818
+          },
+          "violation_nom_max": 0.0,
+          "realized_min_t_cool_sp_c": 16.816262420873915
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 39474.186570407386,
+            "eui_ideal_kwh_m2": 85.14891729849087,
+            "thermal_total_kwh": 108313.0581354277,
+            "thermal_eui_kwh_m2": 233.6397638763297,
+            "peak_elec_ideal_kw": 21.248471510163707,
+            "sens_heat_kwh": 1748.1129227174029,
+            "sens_cool_kwh": 72646.15185881568,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 33918.79335389461
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 23.9031111393325,
+            "open_t_min_c": 19.57530000005939,
+            "open_t_max_c": 25.931800000000003
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.8253165253768276,
+              "lm_eq_worst": 0.8030974090926046,
+              "mould_index_max": 7.429957936602045e-13,
+              "mech_max_strain_ratio_worst": 0.5260937139774807
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8322513723066937,
+              "lm_eq_worst": 0.8052380212388647,
+              "mould_index_max": 2.8709123132938085e-09,
+              "mech_max_strain_ratio_worst": 1.8752014444292993
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.825756541879402,
+              "lm_eq_worst": 0.8036486831937304,
+              "mould_index_max": 2.226464728824957e-14,
+              "mech_max_strain_ratio_worst": 0.3468928053665943
+            },
+            "paper": {
+              "lm_eq_mean": 0.7989634181664631,
+              "lm_eq_worst": 0.7890889604531253,
+              "mould_index_max": 1.4361034292355297e-07
+            },
+            "bronze": {
+              "hours_above_42_worst": 8245.0,
+              "frac_above_42_worst": 0.9412100456621004
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 1.3440018055366239,
+            "paper": 0.0,
+            "mixed_organic": 1.3440018055366239
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 12.498159803040885,
+            "t_air_max_c": 26.51337168461606,
+            "rh_air_min_percent": 15.919663556244881,
+            "rh_air_max_percent": 71.87555192344452
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 8.371774869876878,
+        "capture_of_new_f4_b_pct": 53.75314749652742
+      },
+      "new_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1005,
+        "tag": "F5a_no_doy_new",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 86.37647705195914,
+            "std": 0.02130851406839137,
+            "ci95_half": 0.0152421336778298,
+            "ci95_lo": 86.36123491828131,
+            "ci95_hi": 86.39171918563697,
+            "min": 86.34634913559299,
+            "max": 86.41541828987172
+          },
+          "violation_nom_max": 0.0,
+          "realized_min_t_cool_sp_c": 16.892438287061783
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 39576.86296483356,
+            "eui_ideal_kwh_m2": 85.37039833653348,
+            "thermal_total_kwh": 109170.30504035763,
+            "thermal_eui_kwh_m2": 235.48891270380645,
+            "peak_elec_ideal_kw": 20.17947688940417,
+            "sens_heat_kwh": 1478.5620141541362,
+            "sens_cool_kwh": 72818.20606560301,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 34873.5369606005
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 24.13575784746287,
+            "open_t_min_c": 20.49836722069357,
+            "open_t_max_c": 26.0287
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.8216099705635127,
+              "lm_eq_worst": 0.7964074662213119,
+              "mould_index_max": 1.9798134124107436e-13,
+              "mech_max_strain_ratio_worst": 0.5393825205062922
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8281275466710201,
+              "lm_eq_worst": 0.799213209415469,
+              "mould_index_max": 1.8983676690357366e-10,
+              "mech_max_strain_ratio_worst": 1.2213255418315183
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.8214831432167149,
+              "lm_eq_worst": 0.7962180942924417,
+              "mould_index_max": 4.609097643803877e-15,
+              "mech_max_strain_ratio_worst": 0.27513918600259296
+            },
+            "paper": {
+              "lm_eq_mean": 0.7873984143014079,
+              "lm_eq_worst": 0.7757142236993537,
+              "mould_index_max": 1.0122515914169085e-08
+            },
+            "bronze": {
+              "hours_above_42_worst": 8352.0,
+              "frac_above_42_worst": 0.9534246575342465
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 0.5266569272893978,
+            "paper": 0.0,
+            "mixed_organic": 0.5266569272893978
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 14.963634557400496,
+            "t_air_max_c": 26.5272146812636,
+            "rh_air_min_percent": 21.67568475473249,
+            "rh_air_max_percent": 70.1276660715359
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 4.310438416741408,
+        "capture_of_new_f4_b_pct": 33.82709424139071
+      }
+    },
+    "tampa__paper__s1004": {
+      "orig_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1004,
+        "tag": "F5a_no_doy_orig",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 81.23198514724211,
+            "std": 0.02435169256879736,
+            "ci95_half": 0.017418941190536264,
+            "ci95_lo": 81.21456620605157,
+            "ci95_hi": 81.24940408843266,
+            "min": 81.1947792031211,
+            "max": 81.26727920344976
+          },
+          "violation_nom_max": 0.0,
+          "realized_min_t_cool_sp_c": 17.324877015415574
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 38357.66966130992,
+            "eui_ideal_kwh_m2": 82.74050273152983,
+            "thermal_total_kwh": 105480.69875622404,
+            "thermal_eui_kwh_m2": 227.53014248845753,
+            "peak_elec_ideal_kw": 19.52838689881161,
+            "sens_heat_kwh": 1588.5328814277798,
+            "sens_cool_kwh": 67775.60416914232,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 36116.561705653934
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 23.956579853461438,
+            "open_t_min_c": 19.57530000005928,
+            "open_t_max_c": 25.931800000000003
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.8329401591966136,
+              "lm_eq_worst": 0.8146722334570025,
+              "mould_index_max": 2.9424850200226134e-15,
+              "mech_max_strain_ratio_worst": 0.48291909774403147
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8422017454014998,
+              "lm_eq_worst": 0.8237682960026822,
+              "mould_index_max": 4.1016273569758624e-08,
+              "mech_max_strain_ratio_worst": 1.7065612900860052
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.8337780239702788,
+              "lm_eq_worst": 0.8151828516567792,
+              "mould_index_max": 3.472807918212531e-17,
+              "mech_max_strain_ratio_worst": 0.258038655400251
+            },
+            "paper": {
+              "lm_eq_mean": 0.8071199953965087,
+              "lm_eq_worst": 0.7806699842093792,
+              "mould_index_max": 1.1407847275671822e-05
+            },
+            "bronze": {
+              "hours_above_42_worst": 8230.0,
+              "frac_above_42_worst": 0.9394977168949772
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 1.1332016126075064,
+            "paper": 0.0,
+            "mixed_organic": 1.1332016126075064
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 12.500388731292201,
+            "t_air_max_c": 25.931800000000003,
+            "rh_air_min_percent": 15.933150835475587,
+            "rh_air_max_percent": 74.6087599871683
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 10.963454942267953,
+        "capture_of_new_f4_b_pct": 70.39370023001212
+      },
+      "new_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1004,
+        "tag": "F5a_no_doy_new",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 83.66278083342492,
+            "std": 0.0283843229786871,
+            "ci95_half": 0.0203035107848093,
+            "ci95_lo": 83.6424773226401,
+            "ci95_hi": 83.68308434420973,
+            "min": 83.62374010928319,
+            "max": 83.72316878198778
+          },
+          "violation_nom_max": 0.003950984825111951,
+          "realized_min_t_cool_sp_c": 17.353349500408864
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 38590.24217432364,
+            "eui_ideal_kwh_m2": 83.24217988809862,
+            "thermal_total_kwh": 106643.56046058648,
+            "thermal_eui_kwh_m2": 230.03852641469072,
+            "peak_elec_ideal_kw": 17.228812752743888,
+            "sens_heat_kwh": 1348.9319201686244,
+            "sens_cool_kwh": 68295.81578944645,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 36998.812750971396
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 24.158207161268177,
+            "open_t_min_c": 20.49909354477763,
+            "open_t_max_c": 26.028700000000004
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.8359978104098615,
+              "lm_eq_worst": 0.8130508031040067,
+              "mould_index_max": 1.904562307328624e-16,
+              "mech_max_strain_ratio_worst": 0.47846430997645567
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8449604405436191,
+              "lm_eq_worst": 0.8222250035364335,
+              "mould_index_max": 1.0299957381180198e-10,
+              "mech_max_strain_ratio_worst": 1.148552693697401
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.8361849947941655,
+              "lm_eq_worst": 0.8134400405214032,
+              "mould_index_max": 7.763844617526538e-18,
+              "mech_max_strain_ratio_worst": 0.21034274530020933
+            },
+            "paper": {
+              "lm_eq_mean": 0.8036574136674931,
+              "lm_eq_worst": 0.7694404437314415,
+              "mould_index_max": 1.190588039818922e-08
+            },
+            "bronze": {
+              "hours_above_42_worst": 8299.0,
+              "frac_above_42_worst": 0.9473744292237443
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 0.4356908671217513,
+            "paper": 0.0,
+            "mixed_organic": 0.4356908671217513
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 14.968537201637785,
+            "t_air_max_c": 26.028700000000004,
+            "rh_air_min_percent": 21.809124516614634,
+            "rh_air_max_percent": 70.00070740597577
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 6.695905677668848,
+        "capture_of_new_f4_b_pct": 52.547562565851095
+      }
+    },
+    "tampa__paper__s1003": {
+      "orig_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1003,
+        "tag": "F5a_no_doy_orig",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 83.07006112343873,
+            "std": 0.027472393531042392,
+            "ci95_half": 0.019651201078879653,
+            "ci95_lo": 83.05040992235985,
+            "ci95_hi": 83.08971232451762,
+            "min": 83.03440908213994,
+            "max": 83.11544973628963
+          },
+          "violation_nom_max": 0.0,
+          "realized_min_t_cool_sp_c": 15.948818666414546
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 38978.615061376564,
+            "eui_ideal_kwh_m2": 84.07993067446787,
+            "thermal_total_kwh": 107042.97598745188,
+            "thermal_eui_kwh_m2": 230.90009704146308,
+            "peak_elec_ideal_kw": 21.559634484031392,
+            "sens_heat_kwh": 1683.4385415250376,
+            "sens_cool_kwh": 71224.0094155365,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 34135.52803039035
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 24.035463913871734,
+            "open_t_min_c": 19.57530000005928,
+            "open_t_max_c": 25.931800000000003
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.8180286940565711,
+              "lm_eq_worst": 0.8013564151197408,
+              "mould_index_max": 2.1731255011269558e-13,
+              "mech_max_strain_ratio_worst": 0.5333208468885849
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8242976885570489,
+              "lm_eq_worst": 0.8034211002327758,
+              "mould_index_max": 9.302210090274161e-09,
+              "mech_max_strain_ratio_worst": 1.9220350575980945
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.8185293345509003,
+              "lm_eq_worst": 0.8018040616721104,
+              "mould_index_max": 6.2551181536249635e-15,
+              "mech_max_strain_ratio_worst": 0.3323816633996505
+            },
+            "paper": {
+              "lm_eq_mean": 0.7868082460208388,
+              "lm_eq_worst": 0.7811756824054517,
+              "mould_index_max": 5.451695689476168e-07
+            },
+            "bronze": {
+              "hours_above_42_worst": 8234.0,
+              "frac_above_42_worst": 0.9399543378995434
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 1.4025438219976178,
+            "paper": 0.0,
+            "mixed_organic": 1.4025438219976178
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 12.500398871671754,
+            "t_air_max_c": 26.684515501130793,
+            "rh_air_min_percent": 15.944605413785109,
+            "rh_air_max_percent": 72.23311693215403
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 9.522104787798284,
+        "capture_of_new_f4_b_pct": 61.13913848515119
+      },
+      "new_year": {
+        "climate": "tampa",
+        "profile": "paper",
+        "seed": 1003,
+        "tag": "F5a_no_doy_new",
+        "ablate_day_of_year": true,
+        "layer_a_10fc": {
+          "eui_kwh_m2": {
+            "n": 10,
+            "mean": 85.09001677697401,
+            "std": 0.02420623442193131,
+            "ci95_half": 0.017314893929805376,
+            "ci95_lo": 85.0727018830442,
+            "ci95_hi": 85.10733167090382,
+            "min": 85.05325760804168,
+            "max": 85.1284088521108
+          },
+          "violation_nom_max": 0.0032037955442983566,
+          "realized_min_t_cool_sp_c": 16.267572122895643
+        },
+        "layer_b": {
+          "energy_b": {
+            "elec_ideal_kwh": 39121.9729194703,
+            "eui_ideal_kwh_m2": 84.38916482122198,
+            "thermal_total_kwh": 108058.6538550144,
+            "thermal_eui_kwh_m2": 233.09099388471364,
+            "peak_elec_ideal_kw": 21.95522360606158,
+            "sens_heat_kwh": 1393.3974240694693,
+            "sens_cool_kwh": 71568.25849138168,
+            "hum_kwh": 0.0,
+            "dehum_kwh": 35096.99793956325
+          },
+          "comfort_b": {
+            "atl_90_open_compliance_frac": 1.0,
+            "open_t_mean_c": 24.252327350274594,
+            "open_t_min_c": 20.49908341239381,
+            "open_t_max_c": 26.028700000000004
+          },
+          "damage_b": {
+            "panel_painting": {
+              "lm_eq_mean": 0.8174150450003769,
+              "lm_eq_worst": 0.8006343580306121,
+              "mould_index_max": 6.146404785512442e-14,
+              "mech_max_strain_ratio_worst": 0.5450018699678517
+            },
+            "wooden_sculpture": {
+              "lm_eq_mean": 0.8229168069960204,
+              "lm_eq_worst": 0.8028278093880059,
+              "mould_index_max": 2.104570003110056e-10,
+              "mech_max_strain_ratio_worst": 1.2188844237650511
+            },
+            "wooden_furniture": {
+              "lm_eq_mean": 0.8173702136886123,
+              "lm_eq_worst": 0.8003231574450608,
+              "mould_index_max": 7.869922602312862e-16,
+              "mech_max_strain_ratio_worst": 0.25513266442282395
+            },
+            "paper": {
+              "lm_eq_mean": 0.7780167456804068,
+              "lm_eq_worst": 0.7624955485999807,
+              "mould_index_max": 1.278218428248108e-08
+            },
+            "bronze": {
+              "hours_above_42_worst": 8346.0,
+              "frac_above_42_worst": 0.9527397260273973
+            }
+          },
+          "profile_damage_violation_b": {
+            "panel_painting": 0.0,
+            "wooden_sculpture": 0.5236055297063138,
+            "paper": 0.0,
+            "mixed_organic": 0.5236055297063138
+          },
+          "climate_stats_b": {
+            "t_air_min_c": 14.965502603784584,
+            "t_air_max_c": 26.420089961157437,
+            "rh_air_min_percent": 21.69986639366457,
+            "rh_air_max_percent": 70.2382525784942
+          },
+          "n_warnings": 8,
+          "n_severe_errors": 0,
+          "target_profile_violation_b": 0.0,
+          "n_supply_floor_diagnostics": 0
+        },
+        "saving_vs_new_f6_b_pct": 5.410278721115111,
+        "capture_of_new_f4_b_pct": 42.458328011494025
+      }
+    }
+  }
+}
