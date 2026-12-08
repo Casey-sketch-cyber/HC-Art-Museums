@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="485" viewBox="0 0 970 485">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="485" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#1e293b">Task S4.2 Training Convergence (Held-Out Perturbed Validation Year EUI, Normalized Progress)</text>
+<rect x="67" y="64" width="252" height="158" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="193.0" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">tampa / panel_painting</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,83.8 92.2,157.3 117.4,142.0 142.6,140.8 167.8,141.0 193.0,158.3 218.2,147.1 243.4,148.6 268.6,148.7 293.8,153.1 319.0,159.6"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,111.8 92.2,185.8 117.4,185.2 142.6,179.4 167.8,199.2 193.0,201.9 218.2,187.5 243.4,202.7 268.6,194.7 293.8,204.2 319.0,195.8"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,84.3 92.2,169.0 117.4,165.4 142.6,164.6 167.8,163.4 193.0,158.5 218.2,162.3 243.4,160.3 268.6,168.8 293.8,176.2 319.0,174.3"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,95.5 92.2,164.1 117.4,161.3 142.6,161.8 167.8,149.9 193.0,160.2 218.2,159.0 243.4,172.7 268.6,181.7 293.8,177.7 319.0,174.5"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,123.6 92.2,186.5 117.4,186.1 142.6,188.6 167.8,182.9 193.0,179.2 218.2,184.7 243.4,198.3 268.6,196.2 293.8,200.7 319.0,201.9"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,83.8 95.0,87.4 123.0,85.6 151.0,85.0 179.0,86.6 207.0,83.3 235.0,81.2 263.0,82.3 291.0,81.9 319.0,81.0"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,111.8 95.0,110.0 123.0,112.9 151.0,114.3 179.0,117.1 207.0,121.5 235.0,126.0 263.0,130.4 291.0,127.6 319.0,126.9"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,84.3 95.0,83.6 123.0,81.3 151.0,81.5 179.0,82.1 207.0,83.9 235.0,87.2 263.0,88.7 291.0,85.5 319.0,85.0"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,95.5 95.0,93.5 123.0,98.0 151.0,96.4 179.0,96.0 207.0,98.1 235.0,94.6 263.0,93.9 291.0,93.5 319.0,91.2"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,123.6 95.0,122.3 123.0,123.3 151.0,121.0 179.0,125.2 207.0,125.2 235.0,122.2 263.0,124.6 291.0,121.2 319.0,119.0"/>
+<text x="63" y="72" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">93</text>
+<text x="63" y="222" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">68</text>
+<rect x="377" y="64" width="252" height="158" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="503.0" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">tampa / paper</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,100.7 402.2,136.0 427.4,146.4 452.6,134.8 477.8,137.2 503.0,153.9 528.2,138.1 553.4,155.0 578.6,167.4 603.8,166.0 629.0,173.2"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,128.9 402.2,172.9 427.4,171.4 452.6,175.2 477.8,159.4 503.0,186.6 528.2,184.9 553.4,193.6 578.6,194.5 603.8,199.8 629.0,204.5"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,80.8 402.2,134.9 427.4,128.4 452.6,120.5 477.8,140.1 503.0,138.3 528.2,133.5 553.4,139.9 578.6,139.6 603.8,140.3 629.0,135.0"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,93.8 402.2,127.5 427.4,123.7 452.6,136.9 477.8,146.3 503.0,143.0 528.2,147.0 553.4,142.9 578.6,150.0 603.8,157.0 629.0,163.2"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,121.0 402.2,174.3 427.4,168.5 452.6,172.1 477.8,160.7 503.0,177.6 528.2,173.2 553.4,177.8 578.6,170.8 603.8,183.2 629.0,181.2"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,100.7 405.0,107.4 433.0,111.9 461.0,118.0 489.0,119.9 517.0,113.7 545.0,111.5 573.0,109.9 601.0,104.1 629.0,104.8"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,128.9 405.0,128.4 433.0,137.7 461.0,142.0 489.0,148.6 517.0,153.0 545.0,156.8 573.0,151.3 601.0,146.7 629.0,142.4"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,80.8 405.0,81.4 433.0,90.3 461.0,102.5 489.0,111.7 517.0,117.4 545.0,113.8 573.0,110.3 601.0,98.4 629.0,97.7"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,93.8 405.0,89.7 433.0,98.7 461.0,95.5 489.0,101.4 517.0,108.5 545.0,108.2 573.0,110.5 601.0,102.5 629.0,100.6"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,121.0 405.0,119.3 433.0,128.1 461.0,129.9 489.0,140.6 517.0,137.0 545.0,129.4 573.0,124.5 601.0,117.5 629.0,115.7"/>
+<text x="373" y="72" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">102</text>
+<text x="373" y="222" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">74</text>
+<rect x="687" y="64" width="252" height="158" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="813.0" y="57" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">guangzhou / panel_painting</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,98.0 712.2,151.5 737.4,152.5 762.6,150.3 787.8,159.9 813.0,157.9 838.2,156.1 863.4,137.9 888.6,156.9 913.8,158.0 939.0,156.1"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,119.2 712.2,194.4 737.4,183.8 762.6,177.2 787.8,182.7 813.0,163.7 838.2,173.1 863.4,183.7 888.6,178.6 913.8,190.9 939.0,187.2"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,92.6 712.2,135.0 737.4,144.1 762.6,100.6 787.8,142.3 813.0,132.0 838.2,134.4 863.4,128.7 888.6,145.3 913.8,148.1 939.0,148.1"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,100.6 712.2,163.3 737.4,159.8 762.6,163.8 787.8,168.9 813.0,131.7 838.2,163.3 863.4,175.6 888.6,175.3 913.8,169.9 939.0,173.7"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,127.8 712.2,198.1 737.4,192.3 762.6,189.3 787.8,187.1 813.0,185.8 838.2,204.6 863.4,202.1 888.6,183.1 913.8,199.2 939.0,205.1"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,98.0 715.0,100.2 743.0,97.3 771.0,94.2 799.0,94.3 827.0,91.1 855.0,85.0 883.0,84.9 911.0,88.1 939.0,87.0"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,119.2 715.0,118.0 743.0,117.3 771.0,114.3 799.0,111.4 827.0,104.0 855.0,110.9 883.0,108.7 911.0,108.1 939.0,106.4"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,92.6 715.0,90.2 743.0,88.5 771.0,85.2 799.0,83.0 827.0,80.8 855.0,84.2 883.0,83.9 911.0,82.5 939.0,82.1"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,100.6 715.0,97.7 743.0,96.6 771.0,92.6 799.0,88.6 827.0,87.5 855.0,85.0 883.0,83.7 911.0,81.6 939.0,80.4"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,127.8 715.0,125.9 743.0,123.1 771.0,121.8 799.0,120.1 827.0,116.0 855.0,109.8 883.0,109.7 911.0,107.3 939.0,104.9"/>
+<text x="683" y="72" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">91</text>
+<text x="683" y="222" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">66</text>
+<rect x="67" y="274" width="252" height="158" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="193.0" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">guangzhou / paper</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,322.3 92.2,370.6 117.4,350.9 142.6,369.5 167.8,345.1 193.0,360.2 218.2,354.6 243.4,358.1 268.6,352.7 293.8,358.3 319.0,353.2"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,351.0 92.2,382.8 117.4,383.2 142.6,378.7 167.8,364.0 193.0,387.2 218.2,379.8 243.4,372.6 268.6,391.1 293.8,399.7 319.0,398.1"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,295.6 92.2,373.3 117.4,348.5 142.6,362.6 167.8,356.3 193.0,349.8 218.2,364.4 243.4,355.4 268.6,354.7 293.8,354.3 319.0,362.8"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,305.4 92.2,351.8 117.4,354.9 142.6,367.4 167.8,370.9 193.0,374.1 218.2,391.6 243.4,379.8 268.6,374.0 293.8,385.3 319.0,391.2"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="67.0,333.5 92.2,402.2 117.4,399.7 142.6,388.9 167.8,379.5 193.0,392.2 218.2,403.2 243.4,391.4 268.6,406.0 293.8,391.7 319.0,411.8"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,322.3 95.0,324.5 123.0,324.7 151.0,325.3 179.0,332.0 207.0,338.5 235.0,344.0 263.0,339.6 291.0,339.9 319.0,338.4"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,351.0 95.0,349.6 123.0,352.5 151.0,351.5 179.0,358.0 207.0,358.1 235.0,369.2 263.0,365.4 291.0,357.1 319.0,351.9"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,295.6 95.0,300.6 123.0,304.4 151.0,314.2 179.0,309.9 207.0,309.6 235.0,311.1 263.0,305.6 291.0,295.5 319.0,292.7"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,305.4 95.0,302.8 123.0,306.8 151.0,305.1 179.0,311.1 207.0,307.9 235.0,305.7 263.0,308.9 291.0,302.5 319.0,303.9"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="67.0,333.5 95.0,330.4 123.0,334.9 151.0,341.5 179.0,347.2 207.0,341.9 235.0,335.5 263.0,335.8 291.0,335.3 319.0,333.0"/>
+<text x="63" y="282" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">100</text>
+<text x="63" y="432" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">75</text>
+<rect x="377" y="274" width="252" height="158" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="503.0" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">singapore / panel_painting</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,309.2 402.2,343.4 427.4,334.3 452.6,338.7 477.8,322.8 503.0,356.0 528.2,342.7 553.4,353.8 578.6,353.3 603.8,375.6 629.0,370.5"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,341.3 402.2,374.6 427.4,345.2 452.6,337.7 477.8,340.9 503.0,335.1 528.2,349.9 553.4,365.1 578.6,360.2 603.8,373.1 629.0,375.8"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,308.6 402.2,345.9 427.4,330.6 452.6,319.8 477.8,319.4 503.0,323.3 528.2,313.2 553.4,316.6 578.6,336.1 603.8,334.8 629.0,341.7"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,320.9 402.2,356.7 427.4,349.9 452.6,331.9 477.8,357.6 503.0,381.6 528.2,378.7 553.4,392.2 578.6,396.5 603.8,385.1 629.0,398.7"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="377.0,341.8 402.2,378.3 427.4,383.4 452.6,375.9 477.8,360.1 503.0,379.3 528.2,384.1 553.4,379.0 578.6,390.9 603.8,404.9 629.0,409.6"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,309.2 405.0,300.7 433.0,294.2 461.0,303.8 489.0,312.7 517.0,311.6 545.0,307.5 573.0,306.8 601.0,311.2 629.0,312.3"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,341.3 405.0,328.5 433.0,326.6 461.0,337.8 489.0,345.9 517.0,345.2 545.0,342.9 573.0,344.6 601.0,342.0 629.0,338.5"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,308.6 405.0,302.3 433.0,295.2 461.0,298.5 489.0,302.9 517.0,308.8 545.0,314.9 573.0,313.9 601.0,304.2 629.0,301.4"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,320.9 405.0,315.5 433.0,307.6 461.0,305.7 489.0,318.4 517.0,323.7 545.0,322.9 573.0,318.6 601.0,314.5 629.0,312.8"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="377.0,341.8 405.0,334.6 433.0,324.2 461.0,333.8 489.0,343.5 517.0,342.9 545.0,342.2 573.0,345.0 601.0,339.9 629.0,338.9"/>
+<text x="373" y="282" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">152</text>
+<text x="373" y="432" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">118</text>
+<rect x="687" y="274" width="252" height="158" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="813.0" y="267" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">singapore / paper</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,326.3 712.2,354.0 737.4,338.5 762.6,352.6 787.8,348.5 813.0,348.7 838.2,352.7 863.4,362.2 888.6,365.4 913.8,367.3 939.0,367.5"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,353.1 712.2,392.0 737.4,347.6 762.6,377.4 787.8,381.8 813.0,381.8 838.2,389.0 863.4,375.6 888.6,376.8 913.8,392.0 939.0,392.9"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,326.3 712.2,344.3 737.4,335.3 762.6,336.0 787.8,323.2 813.0,316.3 838.2,323.9 863.4,343.8 888.6,337.8 913.8,346.0 939.0,357.8"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,339.3 712.2,363.2 737.4,344.2 762.6,351.6 787.8,359.7 813.0,346.9 838.2,353.4 863.4,365.7 888.6,374.4 913.8,388.9 939.0,392.7"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="1.4" opacity="0.75" points="687.0,357.0 712.2,383.3 737.4,356.1 762.6,376.8 787.8,351.6 813.0,373.9 838.2,389.5 863.4,406.9 888.6,397.4 913.8,401.4 939.0,410.9"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,326.3 715.0,312.9 743.0,300.4 771.0,297.2 799.0,315.6 827.0,320.2 855.0,320.3 883.0,313.8 911.0,318.2 939.0,319.8"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,353.1 715.0,336.8 743.0,327.8 771.0,326.9 799.0,334.0 827.0,335.4 855.0,343.2 883.0,355.5 911.0,357.4 939.0,358.6"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,326.3 715.0,312.5 743.0,300.4 771.0,293.3 799.0,303.4 827.0,310.2 855.0,318.1 883.0,322.3 911.0,320.8 939.0,321.7"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,339.3 715.0,325.1 743.0,309.4 771.0,303.1 799.0,317.0 827.0,318.6 855.0,324.8 883.0,331.0 911.0,333.2 939.0,332.4"/>
+<polyline fill="none" stroke="#f97316" stroke-width="1.4" opacity="0.75" points="687.0,357.0 715.0,341.5 743.0,327.1 771.0,328.5 799.0,341.4 827.0,350.3 855.0,349.2 883.0,357.7 911.0,360.9 939.0,359.9"/>
+<text x="683" y="282" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">161</text>
+<text x="683" y="432" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">123</text>
+</svg>

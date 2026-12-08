@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="420" viewBox="0 0 960 420">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="480" y="28" text-anchor="middle" font-family="Arial,sans-serif" font-size="16" font-weight="bold" fill="#1e293b">Gate G2 (Authoritative EnergyPlus 23.2 Layer B): F5a (DPC) vs F5b (Lagrangian PPO) Capture of F4 Dynamic Gain</text>
+<line x1="75" y1="301.4" x2="930" y2="301.4" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="67" y="305.4" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">0%</text>
+<line x1="75" y1="245.4" x2="930" y2="245.4" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="67" y="249.4" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">25%</text>
+<line x1="75" y1="189.4" x2="930" y2="189.4" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="67" y="193.4" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">50%</text>
+<line x1="75" y1="133.4" x2="930" y2="133.4" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="67" y="137.4" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">75%</text>
+<line x1="75" y1="77.4" x2="930" y2="77.4" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6,4"/>
+<text x="67" y="81.4" text-anchor="end" font-family="Arial,sans-serif" font-size="11" fill="#475569">100%</text>
+<text x="926" y="184.4" text-anchor="end" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#dc2626">Gate G2 Threshold (50% of F4)</text>
+<text x="926" y="72.4" text-anchor="end" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f766e">F4 Perfect-Foresight Local Optimum (100%)</text>
+<rect x="105.2" y="146.3" width="38.0" height="155.1" fill="#2563eb" rx="2"/>
+<line x1="124.2" y1="169.6" x2="124.2" y2="123.0" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="120.2" y1="169.6" x2="128.2" y2="169.6" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="120.2" y1="123.0" x2="128.2" y2="123.0" stroke="#0f172a" stroke-width="1.5"/>
+<text x="124.2" y="118.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">69.2%</text>
+<rect x="149.2" y="301.4" width="38.0" height="1.6" fill="#f97316" rx="2"/>
+<line x1="168.2" y1="305.0" x2="168.2" y2="300.9" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="164.2" y1="305.0" x2="172.2" y2="305.0" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="164.2" y1="300.9" x2="172.2" y2="300.9" stroke="#0f172a" stroke-width="1.5"/>
+<text x="168.2" y="295.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">-0.7%</text>
+<text x="146.2" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Tampa</text>
+<text x="146.2" y="370" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">panel_painting</text>
+<rect x="247.8" y="159.2" width="38.0" height="142.2" fill="#2563eb" rx="2"/>
+<line x1="266.8" y1="210.5" x2="266.8" y2="107.8" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="262.8" y1="210.5" x2="270.8" y2="210.5" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="262.8" y1="107.8" x2="270.8" y2="107.8" stroke="#0f172a" stroke-width="1.5"/>
+<text x="266.8" y="102.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">63.5%</text>
+<rect x="291.8" y="301.4" width="38.0" height="1.1" fill="#f97316" rx="2"/>
+<line x1="310.8" y1="305.5" x2="310.8" y2="299.5" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="306.8" y1="305.5" x2="314.8" y2="305.5" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="306.8" y1="299.5" x2="314.8" y2="299.5" stroke="#0f172a" stroke-width="1.5"/>
+<text x="310.8" y="294.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">-0.5%</text>
+<text x="288.8" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Tampa</text>
+<text x="288.8" y="370" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">paper</text>
+<rect x="390.2" y="196.5" width="38.0" height="104.9" fill="#2563eb" rx="2"/>
+<line x1="409.2" y1="269.8" x2="409.2" y2="123.2" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="405.2" y1="269.8" x2="413.2" y2="269.8" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="405.2" y1="123.2" x2="413.2" y2="123.2" stroke="#0f172a" stroke-width="1.5"/>
+<text x="409.2" y="118.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">46.8%</text>
+<rect x="434.2" y="301.4" width="38.0" height="9.8" fill="#f97316" rx="2"/>
+<line x1="453.2" y1="323.2" x2="453.2" y2="299.2" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="449.2" y1="323.2" x2="457.2" y2="323.2" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="449.2" y1="299.2" x2="457.2" y2="299.2" stroke="#0f172a" stroke-width="1.5"/>
+<text x="453.2" y="294.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">-4.4%</text>
+<text x="431.2" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Guangzhou</text>
+<text x="431.2" y="370" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">panel_painting</text>
+<rect x="532.8" y="177.7" width="38.0" height="123.7" fill="#2563eb" rx="2"/>
+<line x1="551.8" y1="204.7" x2="551.8" y2="150.7" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="547.8" y1="204.7" x2="555.8" y2="204.7" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="547.8" y1="150.7" x2="555.8" y2="150.7" stroke="#0f172a" stroke-width="1.5"/>
+<text x="551.8" y="145.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">55.2%</text>
+<rect x="576.8" y="300.9" width="38.0" height="1.0" fill="#f97316" rx="2"/>
+<line x1="595.8" y1="304.3" x2="595.8" y2="297.5" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="591.8" y1="304.3" x2="599.8" y2="304.3" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="591.8" y1="297.5" x2="599.8" y2="297.5" stroke="#0f172a" stroke-width="1.5"/>
+<text x="595.8" y="292.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">0.2%</text>
+<text x="573.8" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Guangzhou</text>
+<text x="573.8" y="370" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">paper</text>
+<rect x="675.2" y="218.7" width="38.0" height="82.7" fill="#2563eb" rx="2"/>
+<line x1="694.2" y1="267.3" x2="694.2" y2="170.2" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="690.2" y1="267.3" x2="698.2" y2="267.3" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="690.2" y1="170.2" x2="698.2" y2="170.2" stroke="#0f172a" stroke-width="1.5"/>
+<text x="694.2" y="165.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">36.9%</text>
+<rect x="719.2" y="301.4" width="38.0" height="29.0" fill="#f97316" rx="2"/>
+<line x1="738.2" y1="335.0" x2="738.2" y2="322.4" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="734.2" y1="335.0" x2="742.2" y2="335.0" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="734.2" y1="322.4" x2="742.2" y2="322.4" stroke="#0f172a" stroke-width="1.5"/>
+<text x="738.2" y="296.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">-12.9%</text>
+<text x="716.2" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Singapore</text>
+<text x="716.2" y="370" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">panel_painting</text>
+<rect x="817.8" y="244.2" width="38.0" height="57.2" fill="#2563eb" rx="2"/>
+<line x1="836.8" y1="312.5" x2="836.8" y2="175.9" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="832.8" y1="312.5" x2="840.8" y2="312.5" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="832.8" y1="175.9" x2="840.8" y2="175.9" stroke="#0f172a" stroke-width="1.5"/>
+<text x="836.8" y="170.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">25.5%</text>
+<rect x="861.8" y="301.4" width="38.0" height="21.7" fill="#f97316" rx="2"/>
+<line x1="880.8" y1="335.0" x2="880.8" y2="306.7" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="876.8" y1="335.0" x2="884.8" y2="335.0" stroke="#0f172a" stroke-width="1.5"/>
+<line x1="876.8" y1="306.7" x2="884.8" y2="306.7" stroke="#0f172a" stroke-width="1.5"/>
+<text x="880.8" y="296.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="bold" fill="#0f172a">-9.7%</text>
+<text x="858.8" y="355" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#1e293b">Singapore</text>
+<text x="858.8" y="370" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">paper</text>
+<rect x="330" y="388" width="14" height="12" fill="#2563eb" rx="2"/><text x="350" y="398" font-family="Arial,sans-serif" font-size="11" fill="#1e293b">F5a: Differentiable Predictive Control (5 seeds, 95% CI)</text>
+<rect x="650" y="388" width="14" height="12" fill="#f97316" rx="2"/><text x="670" y="398" font-family="Arial,sans-serif" font-size="11" fill="#1e293b">F5b: Lagrangian PPO (5 seeds, 95% CI)</text>
+</svg>
