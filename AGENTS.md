@@ -68,6 +68,9 @@
 6. **验证**：提交前运行测试，确认通过。当前没有自动化测试时，至少运行与改动对应的 mock 冒烟命令，并在交接记录里写明没有跑哪一项。
 7. **结束时**：更新 `docs/PROGRESS.md`（做了什么、没做完什么、遇到的坑）；重要的设计取舍写进 `docs/DECISIONS.md`。
 8. **沟通**：始终用中文回复用户。
+9. **论文写作（用户规定，2026-12-08）**：所有论文写作和修改必须按用户的写作方法进行。动笔前先读并遵守
+   https://github.com/Casey-sketch-cyber/paperwrite/blob/main/skills/research-paper-story-writing/SKILL.md
+   本项目的论文故事、提纲、术语和证据对照写在 `docs/PAPER_STORY.md`，格式按该仓库的 `templates/PAPER_STORY_TEMPLATE.md`。**实验全部完成之前不写稿**（见 `docs/PROGRESS.md` 当前分工）。
 
 ## 当前注意事项
 

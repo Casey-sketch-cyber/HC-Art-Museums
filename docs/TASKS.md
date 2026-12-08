@@ -225,10 +225,10 @@
 - **产出**：`results_summary/G3.md`。
 - **验收**：至少 3 个气候 × 1 档围护 × F0、F2、F3 和最终的文物约束方案在 EnergyPlus 闭环运行。对照 G3 的判据写明是否通过。
 
-- **PR #22 审查追加**：
-  - 论文主表里的 F4 组合把迭代加到相对变化 < 0.1%，或明确写成"下界"。
-  - 对温和气候和快响应藏品，F4 也做 M3 式的 B 层微调后再与 F6_M3 比；否则写"无额外收益"，不写负节能。
-  - Amsterdam 快响应木雕 F4 的 B 层违反（0.215、0.313）从结论中剔除。
+- **PR #22 审查追加（只列实验项，表述问题留到 S5.3）**：
+  - 湿热气候板面画、纸本的 F4（S4.1 表 4 的 18 个组合）继续迭代，直到相对变化 < 0.1% 或达到新上限，记录最终步数。
+  - 对温和气候和快响应藏品，F4 也做 M3 式的 B 层微调，再与 F6_M3 比较。
+  - Amsterdam 快响应木雕 F4 的 B 层违反（0.215、0.313）要么经 B 层微调消除，要么在结果里标为不可行。
 
 ### S4.6 未来气候（加分项，时间盒 1 周）
 
@@ -251,7 +251,10 @@
 
 ### S5.3 写稿和结论登记表
 
-- **产出**：`paper/iscience/main.tex`；`docs/CLAIMS.md`。
+- **前提**：S4.2–S4.5 全部完成（实验做完再写稿）。
+- **写作方法（用户规定）**：必须按 https://github.com/Casey-sketch-cyber/paperwrite 的 `skills/research-paper-story-writing/SKILL.md` 写，先按其 `templates/PAPER_STORY_TEMPLATE.md` 建 `docs/PAPER_STORY.md`（故事、提纲、术语、证据对照），再写正文；用该仓库的 `tools/readability_report.py` 自查可读性。
+- **表述要求汇总**：各 PR 审查记录里关于"论文里怎么写"的意见（例如 `PR18_S3.2.md`、`PR19_S3.3.md`、`PR22_S4.1.md` 的相应条目）在本任务统一处理，实验阶段不用管。
+- **产出**：`paper/iscience/main.tex`；`docs/PAPER_STORY.md`；`docs/CLAIMS.md`。
 - **验收**：`CLAIMS.md` 中稿内每条结论和每个数字对应到 `results_summary/` 下的文件和提交号。Limitations 一节包含 `PLAN_ISCIENCE.md` 第 8 节列出的各项。全文不出现第 10 节禁止的表述。
 
 ### S5.4 独立审稿式自查
