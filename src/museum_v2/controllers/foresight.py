@@ -71,12 +71,50 @@ from .object_band import (
 )
 
 F4_VIOLATION_TOL: float = 1e-6
+F4_COOL_MIN_C: float = 13.5
 F4_AIR_TEMP_TOL_C: float = 0.50
 F4_AIR_RH_TOL_PERCENT: float = 0.50
 F4_AIR_RH_LOW_EXCEED_FRAC_MAX: float = 0.005
 F4_OPEN_ATL_TIGHT_TOL_C: float = 0.25
 F4_OPEN_ATL_EXCEED_FRAC_MAX: float = 0.005
 F4_CAPACITY_TOL_REL: float = 1e-4
+
+_FAST_RESPONSE_PROFILES: frozenset[str] = frozenset({"wooden_sculpture", "mixed_organic", "mixed_all"})
+_SLOW_WOOD_PROFILES: frozenset[str] = frozenset({"panel_painting", "wooden_furniture"})
+
+
+def make_s35_tiered_thresholds(
+    object_profile: str,
+    sensitivity_mode: str = "nominal",
+    *,
+    for_dynamic: bool = False,
+) -> DamageThresholds:
+    """Return S3.5/PR #21 Layer A safety-margin thresholds stratified by object time constant.
+
+    * Static / seasonal M2 (``for_dynamic=False``):
+        - Fast-response wooden profiles (``wooden_sculpture``, ``mixed_organic``, ``mixed_all``):
+          ``mech_strain_ratio_max <= 0.60``, ``lm_min >= 0.76``.
+        - Slow-response wooden profiles (``panel_painting``, ``wooden_furniture``):
+          ``mech_strain_ratio_max <= 0.75``, ``lm_min >= 0.76``.
+    * Dynamic hourly F4/F5 control (``for_dynamic=True``):
+        - Slow-response wooden profiles & ``paper``: unchanged (``0.75``, ``0.76``).
+        - Fast-response wooden profiles: tightened to ``mech_strain_ratio_max <= 0.45`` and
+          ``lm_min >= 0.78`` to offset dynamic hourly RH excitation amplification between
+          Layer A ``tau_b = 8 h`` buffering and Layer B ``ZCM`` air-node response.
+    """
+    base = make_damage_thresholds(sensitivity_mode)
+    scale_lm = base.lm_min / 0.75
+    scale_sr = base.mech_strain_ratio_max / 0.80
+    if object_profile in _FAST_RESPONSE_PROFILES:
+        sr_a = round((0.45 if for_dynamic else 0.60) * scale_sr, 4)
+        lm_a = round((0.78 if for_dynamic else 0.76) * scale_lm, 4)
+    elif object_profile in _SLOW_WOOD_PROFILES:
+        sr_a = round(0.75 * scale_sr, 4)
+        lm_a = round(0.76 * scale_lm, 4)
+    else:
+        sr_a = base.mech_strain_ratio_max
+        lm_a = round(0.76 * scale_lm, 4)
+    return replace(base, lm_min=lm_a, mech_strain_ratio_max=sr_a)
 
 _OBJECT_SPECS_CACHE = load_object_specs()
 
@@ -120,6 +158,10 @@ class F4MultiStartReport:
     gaps_to_best_kwh: dict[str, float]
     gaps_to_best_percent: dict[str, float]
     max_feasible_spread_percent: float
+    convergence_history: tuple[dict[str, Any], ...] = ()
+    converged: bool = False
+    stop_reason: str = ""
+    t_cool_min_c: float = F4_COOL_MIN_C
 
 
 def project_setpoints_np(
@@ -130,6 +172,7 @@ def project_setpoints_np(
     *,
     t_outer_min: float = F6_OUTER_T_MIN_C,
     t_outer_max: float = F6_OUTER_T_MAX_C,
+    t_cool_min_c: float = F4_COOL_MIN_C,
     rh_outer_min: float = F6_OUTER_RH_MIN_PERCENT,
     rh_outer_max: float = F6_OUTER_RH_MAX_PERCENT,
     include_visitor_comfort: bool = True,
@@ -137,29 +180,30 @@ def project_setpoints_np(
     t_hi_atl: np.ndarray | None = None,
     open_mask_1d: np.ndarray | None = None,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Exact projection onto outer air box, ``lo <= hi`` ordering, and opening-hour ATL comfort."""
+    """Exact projection onto outer air box, ``t_cool >= t_cool_min_c``, ``lo <= hi``, and opening-hour ATL."""
+    tc_lo = max(float(t_outer_min), float(t_cool_min_c))
     th = np.clip(np.asarray(t_h, dtype=np.float64), t_outer_min, t_outer_max)
-    tc = np.clip(np.asarray(t_c, dtype=np.float64), t_outer_min, t_outer_max)
+    tc = np.clip(np.asarray(t_c, dtype=np.float64), tc_lo, t_outer_max)
     inv_t = th > tc
     if np.any(inv_t):
-        mid = 0.5 * (th + tc)
+        mid = np.maximum(tc_lo, 0.5 * (th + tc))
         th = np.where(inv_t, mid, th)
         tc = np.where(inv_t, mid, tc)
 
     if include_visitor_comfort and t_lo_atl is not None and t_hi_atl is not None and open_mask_1d is not None:
         if th.ndim == 2:
             al = np.clip(t_lo_atl[:, None], t_outer_min, t_outer_max)
-            ah = np.clip(t_hi_atl[:, None], al, t_outer_max)
+            ah = np.clip(t_hi_atl[:, None], np.maximum(al, tc_lo), t_outer_max)
             m = open_mask_1d[:, None]
         else:
             al = np.clip(t_lo_atl[None, :, None], t_outer_min, t_outer_max)
-            ah = np.clip(t_hi_atl[None, :, None], al, t_outer_max)
+            ah = np.clip(t_hi_atl[None, :, None], np.maximum(al, tc_lo), t_outer_max)
             m = open_mask_1d[None, :, None]
         th_o = np.clip(th, al, ah)
-        tc_o = np.clip(tc, al, ah)
+        tc_o = np.clip(tc, np.maximum(al, tc_lo), ah)
         inv_o = th_o > tc_o
         if np.any(inv_o):
-            mid_o = 0.5 * (th_o + tc_o)
+            mid_o = np.maximum(tc_lo, 0.5 * (th_o + tc_o))
             th_o = np.where(inv_o, mid_o, th_o)
             tc_o = np.where(inv_o, mid_o, tc_o)
         th = np.where(m, th_o, th)
@@ -265,6 +309,7 @@ def audit_f4_constraints_exact(
     include_visitor_comfort: bool = True,
     t_outer_min: float = F6_OUTER_T_MIN_C,
     t_outer_max: float = F6_OUTER_T_MAX_C,
+    t_cool_min_c: float = F4_COOL_MIN_C,
     rh_outer_min: float = F6_OUTER_RH_MIN_PERCENT,
     rh_outer_max: float = F6_OUTER_RH_MAX_PERCENT,
 ) -> tuple[np.ndarray, np.ndarray, list[dict[str, float]]]:
@@ -314,6 +359,7 @@ def audit_f4_constraints_exact(
     v_sp_box = np.maximum.reduce(
         [
             np.max(np.maximum(0.0, t_outer_min - t_h), axis=(1, 2)),
+            np.max(np.maximum(0.0, t_cool_min_c - t_c), axis=(1, 2)),
             np.max(np.maximum(0.0, t_c - t_outer_max), axis=(1, 2)),
             np.max(np.maximum(0.0, t_h - t_c), axis=(1, 2)),
             np.max(np.maximum(0.0, rh_outer_min - rh_h), axis=(1, 2)),
@@ -502,12 +548,15 @@ def optimize_f4_multistart(
     sensitivity_mode: str = "nominal",
     t_outer_min_c: float = F6_OUTER_T_MIN_C,
     t_outer_max_c: float = F6_OUTER_T_MAX_C,
+    t_cool_min_c: float = F4_COOL_MIN_C,
     rh_outer_min_percent: float = F6_OUTER_RH_MIN_PERCENT,
     rh_outer_max_percent: float = F6_OUTER_RH_MAX_PERCENT,
-    n_outer_stage1: int = 5,
+    n_outer_stage1: int = 10,
     n_inner_stage1: int = 16,
-    n_outer_stage2: int = 2,
-    n_inner_stage2: int = 12,
+    n_outer_stage2: int = 6,
+    n_inner_stage2: int = 14,
+    stop_rel_tol: float = 0.002,
+    stop_patience: int = 2,
     lr_t_c: float = 0.30,
     lr_rh_percent: float = 0.80,
     rho_init: float = 15.0,
@@ -561,6 +610,7 @@ def optimize_f4_multistart(
     tc_init = np.stack([tr.t_cool_sp_c for _, _, tr in initial_trajectories], axis=0).astype(np.float64)
     rh_init = np.stack([tr.rh_hum_sp_percent for _, _, tr in initial_trajectories], axis=0).astype(np.float64)
     rd_init = np.stack([tr.rh_dehum_sp_percent for _, _, tr in initial_trajectories], axis=0).astype(np.float64)
+    tc_lo_c = max(float(t_outer_min_c), float(t_cool_min_c))
     th_init, tc_init, rh_init, rd_init = project_setpoints_np(
         th_init,
         tc_init,
@@ -568,6 +618,7 @@ def optimize_f4_multistart(
         rd_init,
         t_outer_min=t_outer_min_c,
         t_outer_max=t_outer_max_c,
+        t_cool_min_c=tc_lo_c,
         rh_outer_min=rh_outer_min_percent,
         rh_outer_max=rh_outer_max_percent,
         include_visitor_comfort=include_visitor_comfort,
@@ -589,6 +640,7 @@ def optimize_f4_multistart(
         include_visitor_comfort=include_visitor_comfort,
         t_outer_min=t_outer_min_c,
         t_outer_max=t_outer_max_c,
+        t_cool_min_c=tc_lo_c,
         rh_outer_min=rh_outer_min_percent,
         rh_outer_max=rh_outer_max_percent,
     )
@@ -635,8 +687,9 @@ def optimize_f4_multistart(
 
     # Torch projection helper (in-place no_grad)
     al_t = torch.as_tensor(np.clip(t_lo_atl_np, t_outer_min_c, t_outer_max_c), dtype=torch.float64).view(1, n_hours, 1)
+    al_tc_t = torch.as_tensor(np.maximum(np.clip(t_lo_atl_np, t_outer_min_c, t_outer_max_c), tc_lo_c), dtype=torch.float64).view(1, n_hours, 1)
     ah_t = torch.as_tensor(
-        np.clip(t_hi_atl_np, np.clip(t_lo_atl_np, t_outer_min_c, t_outer_max_c), t_outer_max_c),
+        np.clip(t_hi_atl_np, np.maximum(np.clip(t_lo_atl_np, t_outer_min_c, t_outer_max_c), tc_lo_c), t_outer_max_c),
         dtype=torch.float64,
     ).view(1, n_hours, 1)
     om_t = torch.as_tensor(open_mask_np, dtype=torch.bool).view(1, n_hours, 1)
@@ -644,18 +697,18 @@ def optimize_f4_multistart(
     def _project_params_inplace() -> None:
         with torch.no_grad():
             p_th.clamp_(t_outer_min_c, t_outer_max_c)
-            p_tc.clamp_(t_outer_min_c, t_outer_max_c)
+            p_tc.clamp_(tc_lo_c, t_outer_max_c)
             inv = p_th > p_tc
             if inv.any():
-                mid = 0.5 * (p_th + p_tc)
+                mid = torch.clamp(0.5 * (p_th + p_tc), min=tc_lo_c)
                 p_th.copy_(torch.where(inv, mid, p_th))
                 p_tc.copy_(torch.where(inv, mid, p_tc))
             if include_visitor_comfort:
                 th_o = torch.clamp(p_th, al_t, ah_t)
-                tc_o = torch.clamp(p_tc, al_t, ah_t)
+                tc_o = torch.clamp(p_tc, al_tc_t, ah_t)
                 invo = th_o > tc_o
                 if invo.any():
-                    mido = 0.5 * (th_o + tc_o)
+                    mido = torch.clamp(0.5 * (th_o + tc_o), min=tc_lo_c)
                     th_o = torch.where(invo, mido, th_o)
                     tc_o = torch.where(invo, mido, tc_o)
                 p_th.copy_(torch.where(om_t, th_o, p_th))
@@ -668,7 +721,7 @@ def optimize_f4_multistart(
                 p_rh.copy_(torch.where(invr, midr, p_rh))
                 p_rd.copy_(torch.where(invr, midr, p_rd))
 
-    def _checkpoint_and_update_best(cur_th: np.ndarray, cur_tc: np.ndarray, cur_rh: np.ndarray, cur_rd: np.ndarray) -> None:
+    def _checkpoint_and_update_best(cur_th: np.ndarray, cur_tc: np.ndarray, cur_rh: np.ndarray, cur_rd: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
         c_e, c_v, c_bd = audit_f4_constraints_exact(
             rom_eval,
             forcing,
@@ -681,6 +734,7 @@ def optimize_f4_multistart(
             include_visitor_comfort=include_visitor_comfort,
             t_outer_min=t_outer_min_c,
             t_outer_max=t_outer_max_c,
+            t_cool_min_c=tc_lo_c,
             rh_outer_min=rh_outer_min_percent,
             rh_outer_max=rh_outer_max_percent,
         )
@@ -724,6 +778,7 @@ def optimize_f4_multistart(
                         include_visitor_comfort=include_visitor_comfort,
                         t_outer_min=t_outer_min_c,
                         t_outer_max=t_outer_max_c,
+                        t_cool_min_c=tc_lo_c,
                         rh_outer_min=rh_outer_min_percent,
                         rh_outer_max=rh_outer_max_percent,
                     )
@@ -739,22 +794,48 @@ def optimize_f4_multistart(
                             best_bd[i] = dict(bbd[0])
                     else:
                         lo_a = mid_a
+        return c_e, c_v
 
     # Lazy-init AL dual multipliers after first forward pass
     lam: torch.Tensor | None = None
     rho = torch.full((b_size, 1), float(rho_init), dtype=torch.float64)
     total_grad_steps = 0
 
+    def _best_feasible_elec() -> float:
+        feas_idx = [j for j in range(b_size) if best_viol[j] <= violation_tol]
+        if feas_idx:
+            return float(min(best_elec[j] for j in feas_idx))
+        return float(np.min(best_elec))
+
+    conv_history: list[dict[str, Any]] = [
+        {
+            "outer_iter": 0,
+            "stage": 0,
+            "grad_steps": 0,
+            "best_feasible_eui_kwh_m2": _best_feasible_elec() / total_area_m2,
+            "best_feasible_elec_kwh": _best_feasible_elec(),
+            "min_raw_violation": float(np.min(init_viols)),
+            "median_raw_violation": float(np.median(init_viols)),
+            "n_feasible_starts": int(np.sum(init_viols <= violation_tol)),
+            "rel_improvement_pct": 0.0,
+        }
+    ]
+    prev_best_e = _best_feasible_elec()
+    outer_counter = 0
+    converged_stage2 = False
+    stop_reason = "max_iterations_reached"
+
     stages = [
-        (rom_s1, n_outer_stage1, n_inner_stage1, lr_t_c, lr_rh_percent, 1e-4, 0.005),
-        (rom_s2, n_outer_stage2, n_inner_stage2, lr_t_c * 0.35, lr_rh_percent * 0.35, 0.0, 0.003),
+        (1, rom_s1, n_outer_stage1, n_inner_stage1, lr_t_c, lr_rh_percent, 1e-4, 0.005),
+        (2, rom_s2, n_outer_stage2, n_inner_stage2, lr_t_c * 0.35, lr_rh_percent * 0.35, 0.0, 0.003),
     ]
 
-    for rom_stage, n_outer, n_inner, lr_t, lr_r, w_tv, s_margin in stages:
+    for stage_num, rom_stage, n_outer, n_inner, lr_t, lr_r, w_tv, s_margin in stages:
         if n_outer <= 0 or n_inner <= 0:
             continue
+        no_imp_streak = 0
         for o_idx in range(n_outer):
-            decay = 0.78 ** o_idx
+            decay = 0.80 ** o_idx
             opt = torch.optim.Adam(
                 [
                     {"params": [p_th, p_tc], "lr": lr_t * decay},
@@ -822,12 +903,38 @@ def optimize_f4_multistart(
                     max_g = torch.max(torch.clamp(last_g_det, min=0.0), dim=1, keepdim=True).values
                     rho = torch.where(max_g > 1e-4, torch.clamp(rho * 2.2, max=float(rho_max)), rho)
 
-            _checkpoint_and_update_best(
+            _, c_v = _checkpoint_and_update_best(
                 p_th.detach().cpu().numpy(),
                 p_tc.detach().cpu().numpy(),
                 p_rh.detach().cpu().numpy(),
                 p_rd.detach().cpu().numpy(),
             )
+            outer_counter += 1
+            cur_best_e = _best_feasible_elec()
+            rel_imp = (prev_best_e - cur_best_e) / max(prev_best_e, 1e-6)
+            conv_history.append(
+                {
+                    "outer_iter": outer_counter,
+                    "stage": stage_num,
+                    "grad_steps": total_grad_steps,
+                    "best_feasible_eui_kwh_m2": cur_best_e / total_area_m2,
+                    "best_feasible_elec_kwh": cur_best_e,
+                    "min_raw_violation": float(np.min(c_v)),
+                    "median_raw_violation": float(np.median(c_v)),
+                    "n_feasible_starts": int(np.sum(best_viol <= violation_tol)),
+                    "rel_improvement_pct": 100.0 * rel_imp,
+                }
+            )
+            prev_best_e = cur_best_e
+            if stop_rel_tol > 0.0 and o_idx >= 2 and rel_imp < stop_rel_tol:
+                no_imp_streak += 1
+                if no_imp_streak >= stop_patience:
+                    if stage_num == 2:
+                        converged_stage2 = True
+                        stop_reason = f"converged_stage2_rel_tol_{stop_rel_tol:.4f}_patience_{stop_patience}"
+                    break
+            else:
+                no_imp_streak = 0
 
     # Assemble per-start reports
     start_results: list[F4StartResult] = []
@@ -908,4 +1015,8 @@ def optimize_f4_multistart(
         gaps_to_best_kwh=gaps_kwh,
         gaps_to_best_percent=gaps_pct,
         max_feasible_spread_percent=float(max(feas_gaps)),
+        convergence_history=tuple(conv_history),
+        converged=bool(converged_stage2),
+        stop_reason=stop_reason,
+        t_cool_min_c=float(tc_lo_c),
     )

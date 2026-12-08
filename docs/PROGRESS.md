@@ -52,6 +52,19 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-07 · antigravity · `antigravity/S4.1-full-matrix`（完成 Task S4.1 6 气候 × 3 围护等级路线 A 全矩阵扫描、F4 收敛与跨气候前沿图）
+- **开工前两项 PR #21 前置审计全部通过**（[src/museum_v2/eplus/build_model.py](../src/museum_v2/eplus/build_model.py)、[src/museum_v2/controllers/object_band.py](../src/museum_v2/controllers/object_band.py)、[docs/MODEL.md](MODEL.md) 第 6.4 节第 5 条）：
+  1. **A/B 两层人员潜热对齐**：在 `build_museum_epjson(..., align_people_latent=True)` 中固定 B 层 `ActSchd = 120.4 W` 且 `sensible_heat_fraction = 0.6229`（精确匹配 A 层 `75 W` 显热 + `45.4 W` 潜热），实测将 `amsterdam/modern/F6 wooden_sculpture` 的 Layer B `MaxSR` 从 `1.236` 降至 **`1.129`**（降幅 `-0.107`，`EUI_B`: `16.87 -> 17.05 kWh/m²`）。
+  2. **F6 搜索单调性修复**：升级 `optimize_f6_object_band`（3 轮正反向粗扫 + 2 轮含耦合 `(T_hi, RH_hi)` 脊线移动的细扫 + `extra_seed_bands`），在 `tampa/modern/wooden_sculpture`（`m_A = 0.50 -> 0.80`）上验证 Layer A EUI 严格单调下降（`93.39 -> 90.66 -> 89.88 -> 89.64 -> 88.87 kWh/m²`，`strictly_monotonic_layer_a = True`）。
+- **6 气候 × 3 围护等级 × 7 藏品配置全矩阵与路线 A 权威 Layer B 验证**（[scripts/v2/run_matrix.py](../scripts/v2/run_matrix.py)、[tests/test_run_matrix.py](../tests/test_run_matrix.py)、[results_summary/S4.1/summary.md](../results_summary/S4.1/summary.md) 与 3 幅纯 Python SVG 矢量图）：
+  - **6 个官方气象站登记（含 3 个湿热/热带气候 + 3 个对比气候）**：`singapore`（`Af` IWEC）、`guangzhou`（`Cwa` CSWD）、`tampa`（`Cfa` TMY3）、`amsterdam`（`Cfb` IWEC）、`chicago`（`Dfa` TMY3）、`golden`（`BSk` TMY3），全部 WMO/数据集来源与 SHA256 登记于 `results_summary/S4.1/epw_registry.json`。
+  - **全矩阵基线与 `F6_M3`**：完成 18 组气候 × 围护等级 × 9 套空气基线（含 72 次 B 层模拟）及 126 组 `F6_seasonal_ATL` 搜索，其中全部 **78 / 78 组** Layer B `F6_M3` 校准解严格达标（`viol_B <= 0.001`）。
+  - **收敛 F4（从最好可行静态基线出发的局部最优，不称全局最优）**：在 `src/museum_v2/controllers/foresight.py` 强制 `T_cool_sp >= 13.5 °C`（36 组零 `InitPurchasedAir` 报错）、记录逐外迭代收敛曲线并实施自适应早停（`rel_tol = 0.2%`、`patience = 2`、上限 `244` 步），结合 S3.5 分层动态安全裕度（慢响应木质 `MaxSR_A <= 0.75, LM_A >= 0.76`；快响应木质动态控制 `MaxSR_A <= 0.45, LM_A >= 0.78` 并采用 Layer A 可行 `F6` 初始种子），36 组 F4 中 **34 / 36 组实现 EnergyPlus Layer B 严格零违约（`viol_B = 0.000`）**、全部 `ATL = 100.0%`（含三大湿热气候全部 **24 / 24 组**；仅 `amsterdam/modern` 快响应木质残余 `viol_B = 0.215/0.313`，如实记入局限性）。
+  - **跨气候与围护档位主结论（EnergyPlus 23.2 Layer B 权威口径）**：
+    - 在 **3 / 3 湿热/热带气候 × 3 围护等级**的 `panel_painting` 与 `paper` 上（18 / 18 零违约），`F4` 相对 `F6_M3` 稳定节能：**`modern`** 达 **`+14.45%–+20.15%`**（`guangzhou` `+20.15%/+18.06%`、`tampa` `+19.41%/+15.57%`、`singapore` `+14.45%/+10.69%`，新加坡快响应木雕与混合有机亦达 `+11.20%/+5.50%`），**`retrofitted`** 达 `+6.80%–+20.44%`，**`historic`** 达 `+4.56%–+14.29%`，且呈现清晰的气密保温放大梯度（`modern > retrofitted > historic`）。
+    - 在温带/寒冷/半干旱气候（`amsterdam`、`chicago`、`golden`），动态收益约 `0%`，验证了“动态控制收益集中在湿热气候”的跨气候边界机制；同时揭示快响应木雕在非赤道气候受 A/B 湿缓冲动力学差异限制，保守裕度会吞噬动态调节空间（静态 B 层 `F6_M3` 更优）。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`94 passed, 4 skipped in 275.23s`**；单核 PyTorch 下 **`98 passed in 374.28s`（0 failed, 0 skipped）**。
+
 ### 2026-12-07 · claude · main（审查 PR #21，合并）
 - **PR #21（S3.5）通过并合并**：用反事实把木雕 A、B 应变差异拆成三个机制，其中湿缓冲动力学占 55–74%；EMPD 只能消掉一部分；8 组对比中 B 层应变都 ≥ A 层，以 B 层为准属保守选择。采纳的分层裕度已写进 S4.1、S4.2 卡（快响应 0.60、慢响应 0.75、LM 0.76，B 层核验）。审查追加两项开工前任务：两层人员潜热取值不一致（45 W 对约 27 W），要对齐；F6 搜索出现"约束更严、能耗更低"的不单调点，要修正。
 

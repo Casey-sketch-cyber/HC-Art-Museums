@@ -85,6 +85,11 @@ def test_build_museum_epjson_schema_and_s11b_moisture_multipliers():
         assert ep["ZoneInfiltration:DesignFlowRate"]["SPACE1-1 Infil 1"]["air_changes_per_hour"] == pytest.approx(
             cfg.envelope.infiltration_ach_design
         )
+        # Verify S4.1 People sensible/latent alignment (75 W sens + 45.4 W lat = 120.4 W total)
+        act_w = float(ep["Schedule:Compact"]["ActSchd"]["data"][-1]["field"])
+        assert act_w == pytest.approx(120.399, abs=0.05)
+        for pobj in ep["People"].values():
+            assert float(pobj["sensible_heat_fraction"]) == pytest.approx(75.0 / 120.399, abs=1e-3)
 
 
 def test_per_zone_independent_setpoints_in_epjson():

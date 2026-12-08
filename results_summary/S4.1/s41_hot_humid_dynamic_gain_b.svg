@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="430" viewBox="0 0 1140 430">
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#222;} .title{font-size:14px;font-weight:bold;} .sub{font-size:10px;font-weight:bold;} .lbl{font-size:9.5px;} .tick{font-size:8px;fill:#555;}</style>
+<rect width="1140" height="430" fill="#ffffff"/>
+<text x="62" y="25" class="title">Authoritative Layer B (EnergyPlus) Dynamic Gain: Converged F4 vs B-Verified F6_M3 [%] (Modern Tier, ATL)</text>
+<text x="62" y="44" class="lbl">Blue: Panel | Orange: Paper | Green: WoodSculp | Purple: MixOrg | Red dashed = 5.0% G1 gate | Warm tint = hot-humid/tropical climates</text>
+<rect x="62.0" y="72" width="163.2" height="296.0" fill="#fff7f2" stroke="#ddd"/>
+<text x="143.6" y="64" text-anchor="middle" class="sub">SINGAPORE</text>
+<line x1="62.0" y1="331.0" x2="225.2" y2="331.0" stroke="#eee"/>
+<text x="57.0" y="334.0" text-anchor="end" class="tick">0%</text>
+<line x1="62.0" y1="294.0" x2="225.2" y2="294.0" stroke="#eee"/>
+<text x="57.0" y="297.0" text-anchor="end" class="tick">5%</text>
+<line x1="62.0" y1="257.0" x2="225.2" y2="257.0" stroke="#eee"/>
+<text x="57.0" y="260.0" text-anchor="end" class="tick">10%</text>
+<line x1="62.0" y1="220.0" x2="225.2" y2="220.0" stroke="#eee"/>
+<text x="57.0" y="223.0" text-anchor="end" class="tick">15%</text>
+<line x1="62.0" y1="183.0" x2="225.2" y2="183.0" stroke="#eee"/>
+<text x="57.0" y="186.0" text-anchor="end" class="tick">20%</text>
+<line x1="62.0" y1="146.0" x2="225.2" y2="146.0" stroke="#eee"/>
+<text x="57.0" y="149.0" text-anchor="end" class="tick">25%</text>
+<line x1="62.0" y1="109.0" x2="225.2" y2="109.0" stroke="#eee"/>
+<text x="57.0" y="112.0" text-anchor="end" class="tick">30%</text>
+<line x1="62.0" y1="331.0" x2="225.2" y2="331.0" stroke="#888"/>
+<line x1="62.0" y1="294.0" x2="225.2" y2="294.0" stroke="#d62728" stroke-dasharray="4,3" stroke-width="1.3"/>
+<rect x="67.7" y="224.1" width="29.4" height="106.9" fill="#1f77b4" opacity="0.9"/>
+<text x="82.4" y="221.1" text-anchor="middle" class="tick">14.4</text>
+<text x="82.4" y="382.0" text-anchor="middle" class="tick">Pnl</text>
+<rect x="108.5" y="248.1" width="29.4" height="82.9" fill="#2ca02c" opacity="0.9"/>
+<text x="123.2" y="245.1" text-anchor="middle" class="tick">11.2</text>
+<text x="123.2" y="382.0" text-anchor="middle" class="tick">Scl</text>
+<rect x="149.3" y="251.9" width="29.4" height="79.1" fill="#ff7f0e" opacity="0.9"/>
+<text x="164.0" y="248.9" text-anchor="middle" class="tick">10.7</text>
+<text x="164.0" y="382.0" text-anchor="middle" class="tick">Pap</text>
+<rect x="190.1" y="290.3" width="29.4" height="40.7" fill="#9467bd" opacity="0.9"/>
+<text x="204.8" y="287.3" text-anchor="middle" class="tick">5.5</text>
+<text x="204.8" y="382.0" text-anchor="middle" class="tick">Mix</text>
+<rect x="240.2" y="72" width="163.2" height="296.0" fill="#fff7f2" stroke="#ddd"/>
+<text x="321.8" y="64" text-anchor="middle" class="sub">GUANGZHOU</text>
+<line x1="240.2" y1="331.0" x2="403.3" y2="331.0" stroke="#eee"/>
+<line x1="240.2" y1="294.0" x2="403.3" y2="294.0" stroke="#eee"/>
+<line x1="240.2" y1="257.0" x2="403.3" y2="257.0" stroke="#eee"/>
+<line x1="240.2" y1="220.0" x2="403.3" y2="220.0" stroke="#eee"/>
+<line x1="240.2" y1="183.0" x2="403.3" y2="183.0" stroke="#eee"/>
+<line x1="240.2" y1="146.0" x2="403.3" y2="146.0" stroke="#eee"/>
+<line x1="240.2" y1="109.0" x2="403.3" y2="109.0" stroke="#eee"/>
+<line x1="240.2" y1="331.0" x2="403.3" y2="331.0" stroke="#888"/>
+<line x1="240.2" y1="294.0" x2="403.3" y2="294.0" stroke="#d62728" stroke-dasharray="4,3" stroke-width="1.3"/>
+<rect x="245.9" y="181.9" width="29.4" height="149.1" fill="#1f77b4" opacity="0.9"/>
+<text x="260.6" y="178.9" text-anchor="middle" class="tick">20.2</text>
+<text x="260.6" y="382.0" text-anchor="middle" class="tick">Pnl</text>
+<rect x="286.7" y="331.0" width="29.4" height="37.0" fill="#2ca02c" opacity="0.9"/>
+<text x="301.4" y="377.0" text-anchor="middle" class="tick">-7.2</text>
+<text x="301.4" y="382.0" text-anchor="middle" class="tick">Scl</text>
+<rect x="327.5" y="197.4" width="29.4" height="133.6" fill="#ff7f0e" opacity="0.9"/>
+<text x="342.1" y="194.4" text-anchor="middle" class="tick">18.1</text>
+<text x="342.1" y="382.0" text-anchor="middle" class="tick">Pap</text>
+<rect x="368.3" y="331.0" width="29.4" height="6.3" fill="#9467bd" opacity="0.9"/>
+<text x="382.9" y="346.3" text-anchor="middle" class="tick">-0.9</text>
+<text x="382.9" y="382.0" text-anchor="middle" class="tick">Mix</text>
+<rect x="418.3" y="72" width="163.2" height="296.0" fill="#fff7f2" stroke="#ddd"/>
+<text x="499.9" y="64" text-anchor="middle" class="sub">TAMPA</text>
+<line x1="418.3" y1="331.0" x2="581.5" y2="331.0" stroke="#eee"/>
+<line x1="418.3" y1="294.0" x2="581.5" y2="294.0" stroke="#eee"/>
+<line x1="418.3" y1="257.0" x2="581.5" y2="257.0" stroke="#eee"/>
+<line x1="418.3" y1="220.0" x2="581.5" y2="220.0" stroke="#eee"/>
+<line x1="418.3" y1="183.0" x2="581.5" y2="183.0" stroke="#eee"/>
+<line x1="418.3" y1="146.0" x2="581.5" y2="146.0" stroke="#eee"/>
+<line x1="418.3" y1="109.0" x2="581.5" y2="109.0" stroke="#eee"/>
+<line x1="418.3" y1="331.0" x2="581.5" y2="331.0" stroke="#888"/>
+<line x1="418.3" y1="294.0" x2="581.5" y2="294.0" stroke="#d62728" stroke-dasharray="4,3" stroke-width="1.3"/>
+<rect x="424.0" y="187.4" width="29.4" height="143.6" fill="#1f77b4" opacity="0.9"/>
+<text x="438.7" y="184.4" text-anchor="middle" class="tick">19.4</text>
+<text x="438.7" y="382.0" text-anchor="middle" class="tick">Pnl</text>
+<rect x="464.8" y="331.0" width="29.4" height="14.9" fill="#2ca02c" opacity="0.9"/>
+<text x="479.5" y="354.9" text-anchor="middle" class="tick">-2.0</text>
+<text x="479.5" y="382.0" text-anchor="middle" class="tick">Scl</text>
+<rect x="505.6" y="215.7" width="29.4" height="115.3" fill="#ff7f0e" opacity="0.9"/>
+<text x="520.3" y="212.7" text-anchor="middle" class="tick">15.6</text>
+<text x="520.3" y="382.0" text-anchor="middle" class="tick">Pap</text>
+<rect x="546.4" y="331.0" width="29.4" height="16.7" fill="#9467bd" opacity="0.9"/>
+<text x="561.1" y="356.7" text-anchor="middle" class="tick">-2.3</text>
+<text x="561.1" y="382.0" text-anchor="middle" class="tick">Mix</text>
+<rect x="596.5" y="72" width="163.2" height="296.0" fill="#f7faff" stroke="#ddd"/>
+<text x="678.1" y="64" text-anchor="middle" class="sub">AMSTERDAM</text>
+<line x1="596.5" y1="331.0" x2="759.7" y2="331.0" stroke="#eee"/>
+<line x1="596.5" y1="294.0" x2="759.7" y2="294.0" stroke="#eee"/>
+<line x1="596.5" y1="257.0" x2="759.7" y2="257.0" stroke="#eee"/>
+<line x1="596.5" y1="220.0" x2="759.7" y2="220.0" stroke="#eee"/>
+<line x1="596.5" y1="183.0" x2="759.7" y2="183.0" stroke="#eee"/>
+<line x1="596.5" y1="146.0" x2="759.7" y2="146.0" stroke="#eee"/>
+<line x1="596.5" y1="109.0" x2="759.7" y2="109.0" stroke="#eee"/>
+<line x1="596.5" y1="331.0" x2="759.7" y2="331.0" stroke="#888"/>
+<line x1="596.5" y1="294.0" x2="759.7" y2="294.0" stroke="#d62728" stroke-dasharray="4,3" stroke-width="1.3"/>
+<rect x="602.2" y="331.0" width="29.4" height="22.8" fill="#1f77b4" opacity="0.9"/>
+<text x="616.9" y="362.8" text-anchor="middle" class="tick">-3.1</text>
+<text x="616.9" y="382.0" text-anchor="middle" class="tick">Pnl</text>
+<rect x="643.0" y="331.0" width="29.4" height="37.0" fill="#2ca02c" opacity="0.9"/>
+<text x="657.7" y="377.0" text-anchor="middle" class="tick">-39.2</text>
+<text x="657.7" y="382.0" text-anchor="middle" class="tick">Scl</text>
+<rect x="683.8" y="331.0" width="29.4" height="22.8" fill="#ff7f0e" opacity="0.9"/>
+<text x="698.5" y="362.8" text-anchor="middle" class="tick">-3.1</text>
+<text x="698.5" y="382.0" text-anchor="middle" class="tick">Pap</text>
+<rect x="724.6" y="331.0" width="29.4" height="37.0" fill="#9467bd" opacity="0.9"/>
+<text x="739.3" y="377.0" text-anchor="middle" class="tick">-38.6</text>
+<text x="739.3" y="382.0" text-anchor="middle" class="tick">Mix</text>
+<rect x="774.7" y="72" width="163.2" height="296.0" fill="#f7faff" stroke="#ddd"/>
+<text x="856.2" y="64" text-anchor="middle" class="sub">CHICAGO</text>
+<line x1="774.7" y1="331.0" x2="937.8" y2="331.0" stroke="#eee"/>
+<line x1="774.7" y1="294.0" x2="937.8" y2="294.0" stroke="#eee"/>
+<line x1="774.7" y1="257.0" x2="937.8" y2="257.0" stroke="#eee"/>
+<line x1="774.7" y1="220.0" x2="937.8" y2="220.0" stroke="#eee"/>
+<line x1="774.7" y1="183.0" x2="937.8" y2="183.0" stroke="#eee"/>
+<line x1="774.7" y1="146.0" x2="937.8" y2="146.0" stroke="#eee"/>
+<line x1="774.7" y1="109.0" x2="937.8" y2="109.0" stroke="#eee"/>
+<line x1="774.7" y1="331.0" x2="937.8" y2="331.0" stroke="#888"/>
+<line x1="774.7" y1="294.0" x2="937.8" y2="294.0" stroke="#d62728" stroke-dasharray="4,3" stroke-width="1.3"/>
+<rect x="780.4" y="331.0" width="29.4" height="37.0" fill="#1f77b4" opacity="0.9"/>
+<text x="795.1" y="377.0" text-anchor="middle" class="tick">-5.1</text>
+<text x="795.1" y="382.0" text-anchor="middle" class="tick">Pnl</text>
+<rect x="821.2" y="331.0" width="29.4" height="37.0" fill="#2ca02c" opacity="0.9"/>
+<text x="835.9" y="377.0" text-anchor="middle" class="tick">-20.3</text>
+<text x="835.9" y="382.0" text-anchor="middle" class="tick">Scl</text>
+<rect x="862.0" y="331.0" width="29.4" height="1.0" fill="#ff7f0e" opacity="0.9"/>
+<text x="876.6" y="328.0" text-anchor="middle" class="tick">0.0</text>
+<text x="876.6" y="382.0" text-anchor="middle" class="tick">Pap</text>
+<rect x="902.8" y="331.0" width="29.4" height="37.0" fill="#9467bd" opacity="0.9"/>
+<text x="917.4" y="377.0" text-anchor="middle" class="tick">-22.2</text>
+<text x="917.4" y="382.0" text-anchor="middle" class="tick">Mix</text>
+<rect x="952.8" y="72" width="163.2" height="296.0" fill="#f7faff" stroke="#ddd"/>
+<text x="1034.4" y="64" text-anchor="middle" class="sub">GOLDEN</text>
+<line x1="952.8" y1="331.0" x2="1116.0" y2="331.0" stroke="#eee"/>
+<line x1="952.8" y1="294.0" x2="1116.0" y2="294.0" stroke="#eee"/>
+<line x1="952.8" y1="257.0" x2="1116.0" y2="257.0" stroke="#eee"/>
+<line x1="952.8" y1="220.0" x2="1116.0" y2="220.0" stroke="#eee"/>
+<line x1="952.8" y1="183.0" x2="1116.0" y2="183.0" stroke="#eee"/>
+<line x1="952.8" y1="146.0" x2="1116.0" y2="146.0" stroke="#eee"/>
+<line x1="952.8" y1="109.0" x2="1116.0" y2="109.0" stroke="#eee"/>
+<line x1="952.8" y1="331.0" x2="1116.0" y2="331.0" stroke="#888"/>
+<line x1="952.8" y1="294.0" x2="1116.0" y2="294.0" stroke="#d62728" stroke-dasharray="4,3" stroke-width="1.3"/>
+<rect x="958.5" y="331.0" width="29.4" height="16.0" fill="#1f77b4" opacity="0.9"/>
+<text x="973.2" y="356.0" text-anchor="middle" class="tick">-2.2</text>
+<text x="973.2" y="382.0" text-anchor="middle" class="tick">Pnl</text>
+<rect x="999.3" y="331.0" width="29.4" height="37.0" fill="#2ca02c" opacity="0.9"/>
+<text x="1014.0" y="377.0" text-anchor="middle" class="tick">-22.1</text>
+<text x="1014.0" y="382.0" text-anchor="middle" class="tick">Scl</text>
+<rect x="1040.1" y="331.0" width="29.4" height="1.0" fill="#ff7f0e" opacity="0.9"/>
+<text x="1054.8" y="328.0" text-anchor="middle" class="tick">0.0</text>
+<text x="1054.8" y="382.0" text-anchor="middle" class="tick">Pap</text>
+<rect x="1080.9" y="331.0" width="29.4" height="37.0" fill="#9467bd" opacity="0.9"/>
+<text x="1095.6" y="377.0" text-anchor="middle" class="tick">-22.3</text>
+<text x="1095.6" y="382.0" text-anchor="middle" class="tick">Mix</text>
+</svg>

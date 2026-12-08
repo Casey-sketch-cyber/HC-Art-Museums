@@ -13,6 +13,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from src.museum_v2.controllers import (
+    F4_COOL_MIN_C,
     F4_VIOLATION_TOL,
     audit_f4_constraints_exact,
     build_calibrated_rom_config,
@@ -20,6 +21,7 @@ from src.museum_v2.controllers import (
     evaluate_rollout,
     make_damage_thresholds,
     make_random_perturbation_trajectory,
+    make_s35_tiered_thresholds,
     optimize_f4_multistart,
     optimize_f6_object_band,
     project_setpoints_np,
@@ -92,7 +94,16 @@ def test_projection_and_random_perturbation_preserve_bounds_and_atl():
         include_visitor_comfort=False,
     )
     assert np.all(th <= tc + 1e-9) and np.all(rh <= rd + 1e-9)
-    assert np.all((th >= 10.0) & (tc <= 30.0) & (rh >= 15.0) & (rd <= 75.0))
+    assert np.all((th >= 10.0) & (tc >= F4_COOL_MIN_C - 1e-9) & (tc <= 30.0) & (rh >= 15.0) & (rd <= 75.0))
+
+    # Verify S3.5 tiered Layer A thresholds (PR #21)
+    t_fast = make_s35_tiered_thresholds("wooden_sculpture")
+    t_mix = make_s35_tiered_thresholds("mixed_organic")
+    t_slow = make_s35_tiered_thresholds("panel_painting")
+    assert t_fast.mech_strain_ratio_max == pytest.approx(0.60)
+    assert t_mix.mech_strain_ratio_max == pytest.approx(0.60)
+    assert t_slow.mech_strain_ratio_max == pytest.approx(0.75)
+    assert t_fast.lm_min == pytest.approx(0.76)
 
 
 def test_exact_constraint_audit_detects_violation_and_accepts_f6():
@@ -202,7 +213,10 @@ def test_f4_multistart_improves_over_f2_never_worse_than_f6_and_zero_violation()
 
     # F4 initialized from F2 must strictly reduce electricity vs F2
     assert by_name["init_f2"].final_elec_kwh < by_name["init_f2"].init_elec_kwh
-    # Overall best must be <= both F2 and F6 initial electricity
+    # Overall best must be <= both F2 and F6 initial electricity, respect T_cool >= 13.5 C, and record convergence
     assert report.best_elec_kwh <= by_name["init_f2"].init_elec_kwh + 1e-6
     assert report.best_elec_kwh <= by_name["init_f6"].init_elec_kwh + 1e-6
+    assert np.all(report.best_trajectory.t_cool_sp_c >= F4_COOL_MIN_C - 1e-9)
+    assert len(report.convergence_history) >= 2
+    assert report.convergence_history[0]["outer_iter"] == 0
     assert set(report.gaps_to_best_kwh.keys()) == {"init_f2", "init_f6", "init_rand_0", "init_rand_1", "init_rand_2"}

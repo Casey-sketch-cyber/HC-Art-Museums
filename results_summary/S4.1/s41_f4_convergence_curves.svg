@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="480" viewBox="0 0 1140 480">
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#222;} .title{font-size:14px;font-weight:bold;} .sub{font-size:10px;font-weight:bold;} .lbl{font-size:9.5px;} .tick{font-size:8.5px;fill:#555;}</style>
+<rect width="1140" height="480" fill="#ffffff"/>
+<text x="62" y="24" class="title">Task S4.1 F4 Convergence Curves Across All 6 Climates (Modern Tier, T_cool >= 13.5 C, S3.5 Tiered Margins)</text>
+<text x="62" y="42" class="lbl">Blue: panel_painting | Orange: paper | Green: wooden_sculpture | Purple: mixed_organic | Stop criterion: rel_tol &lt; 0.2% for 2 outer iters</text>
+<rect x="62.0" y="72.0" width="334.7" height="148.0" fill="#fafafa" stroke="#ddd"/>
+<text x="229.3" y="65.0" text-anchor="middle" class="sub">SINGAPORE (Af)</text>
+<line x1="62.0" y1="220.0" x2="396.7" y2="220.0" stroke="#eee"/>
+<text x="58.0" y="223.0" text-anchor="end" class="tick">108</text>
+<line x1="62.0" y1="170.7" x2="396.7" y2="170.7" stroke="#eee"/>
+<text x="58.0" y="173.7" text-anchor="end" class="tick">140</text>
+<line x1="62.0" y1="121.3" x2="396.7" y2="121.3" stroke="#eee"/>
+<text x="58.0" y="124.3" text-anchor="end" class="tick">172</text>
+<line x1="62.0" y1="72.0" x2="396.7" y2="72.0" stroke="#eee"/>
+<text x="58.0" y="75.0" text-anchor="end" class="tick">204</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.8" points="62.0,168.1 83.9,118.8 105.9,184.5 127.8,193.5 149.8,193.5 171.7,195.6 193.7,195.6 215.6,196.8 237.6,198.3 259.5,198.6 281.5,199.4 300.7,199.4 319.9,201.5 339.1,201.6 358.3,201.6"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.8" points="62.0,160.1 83.9,164.4 105.9,168.0 127.8,175.4 149.8,181.9 171.7,185.2 193.7,187.1 215.6,187.1 237.6,189.9 259.5,189.9 281.5,190.4 300.7,190.4 319.9,192.1 339.1,192.6 358.3,193.7 377.5,194.0 396.7,195.1"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.8" points="62.0,162.3 83.9,95.2 105.9,181.2 127.8,182.0 149.8,184.5 171.7,184.5 193.7,184.6 212.9,187.9 232.1,187.9 251.3,187.9 270.5,188.6 289.7,188.9 308.9,189.4"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.8" points="62.0,153.5 83.9,161.4 105.9,161.4 127.8,165.7 149.8,166.1 171.7,166.4 190.9,172.1 210.1,173.3 229.3,175.0 248.5,175.6 267.7,176.1 286.9,177.6"/>
+<text x="62.0" y="233.0" text-anchor="middle" class="tick">0</text>
+<text x="229.3" y="233.0" text-anchor="middle" class="tick">122</text>
+<text x="396.7" y="233.0" text-anchor="middle" class="tick">244</text>
+<rect x="421.7" y="72.0" width="334.7" height="148.0" fill="#fafafa" stroke="#ddd"/>
+<text x="589.0" y="65.0" text-anchor="middle" class="sub">GUANGZHOU (Cwa)</text>
+<line x1="421.7" y1="220.0" x2="756.3" y2="220.0" stroke="#eee"/>
+<text x="417.7" y="223.0" text-anchor="end" class="tick">60</text>
+<line x1="421.7" y1="170.7" x2="756.3" y2="170.7" stroke="#eee"/>
+<text x="417.7" y="173.7" text-anchor="end" class="tick">77</text>
+<line x1="421.7" y1="121.3" x2="756.3" y2="121.3" stroke="#eee"/>
+<text x="417.7" y="124.3" text-anchor="end" class="tick">95</text>
+<line x1="421.7" y1="72.0" x2="756.3" y2="72.0" stroke="#eee"/>
+<text x="417.7" y="75.0" text-anchor="end" class="tick">113</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.8" points="421.7,152.9 443.6,171.9 465.6,172.2 487.5,186.6 509.4,191.3 531.4,191.3 553.3,192.3 575.3,193.0 597.2,193.8 619.2,193.9 641.1,193.9 660.3,198.8 679.5,199.5 698.7,200.1 717.9,200.9 737.1,200.9 756.3,201.5"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.8" points="421.7,126.0 443.6,126.2 465.6,126.2 487.5,126.2 509.4,126.2 528.7,126.2 547.9,126.2 567.1,126.2 586.3,126.2"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.8" points="421.7,141.5 443.6,95.3 465.6,162.6 487.5,165.5 509.4,166.0 531.4,166.3 553.3,167.0 575.3,167.6 597.2,168.3 619.2,168.4 641.1,168.8 660.3,172.1 679.5,172.5 698.7,173.0 717.9,173.8 737.1,173.9 756.3,174.6"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.8" points="421.7,112.2 443.6,114.0 465.6,114.4 487.5,114.4 509.4,114.4 528.7,114.4 547.9,114.4 567.1,114.4 586.3,114.4"/>
+<text x="421.7" y="233.0" text-anchor="middle" class="tick">0</text>
+<text x="589.0" y="233.0" text-anchor="middle" class="tick">122</text>
+<text x="756.3" y="233.0" text-anchor="middle" class="tick">244</text>
+<rect x="781.3" y="72.0" width="334.7" height="148.0" fill="#fafafa" stroke="#ddd"/>
+<text x="948.7" y="65.0" text-anchor="middle" class="sub">TAMPA (Cfa)</text>
+<line x1="781.3" y1="220.0" x2="1116.0" y2="220.0" stroke="#eee"/>
+<text x="777.3" y="223.0" text-anchor="end" class="tick">62</text>
+<line x1="781.3" y1="170.7" x2="1116.0" y2="170.7" stroke="#eee"/>
+<text x="777.3" y="173.7" text-anchor="end" class="tick">80</text>
+<line x1="781.3" y1="121.3" x2="1116.0" y2="121.3" stroke="#eee"/>
+<text x="777.3" y="124.3" text-anchor="end" class="tick">98</text>
+<line x1="781.3" y1="72.0" x2="1116.0" y2="72.0" stroke="#eee"/>
+<text x="777.3" y="75.0" text-anchor="end" class="tick">116</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.8" points="781.3,150.5 803.3,159.2 825.2,176.2 847.2,187.9 869.1,187.9 891.1,191.9 913.0,191.9 935.0,192.3 956.9,192.6 978.8,193.0 998.0,198.1 1017.2,199.3 1036.4,199.9 1055.7,200.6 1074.9,200.6 1094.1,201.4"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.8" points="781.3,120.4 803.3,122.4 825.2,123.2 847.2,123.6 869.1,123.6 888.3,123.6 907.5,123.6 926.7,123.6 945.9,123.6"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.8" points="781.3,143.1 803.3,102.3 825.2,156.1 847.2,163.1 869.1,165.9 891.1,166.8 913.0,167.6 935.0,168.2 956.9,168.2 978.8,169.4 1000.8,169.6 1020.0,173.1 1039.2,173.1 1058.4,174.4 1077.6,174.4 1096.8,175.1 1116.0,175.6"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.8" points="781.3,95.3 803.3,100.2 825.2,101.4 847.2,101.7 869.1,102.1 888.3,102.1 907.5,102.1 926.7,102.1 945.9,102.1"/>
+<text x="781.3" y="233.0" text-anchor="middle" class="tick">0</text>
+<text x="948.7" y="233.0" text-anchor="middle" class="tick">122</text>
+<text x="1116.0" y="233.0" text-anchor="middle" class="tick">244</text>
+<rect x="62.0" y="274.0" width="334.7" height="148.0" fill="#fafafa" stroke="#ddd"/>
+<text x="229.3" y="267.0" text-anchor="middle" class="sub">AMSTERDAM (Cfb)</text>
+<line x1="62.0" y1="422.0" x2="396.7" y2="422.0" stroke="#eee"/>
+<text x="58.0" y="425.0" text-anchor="end" class="tick">15</text>
+<line x1="62.0" y1="372.7" x2="396.7" y2="372.7" stroke="#eee"/>
+<text x="58.0" y="375.7" text-anchor="end" class="tick">20</text>
+<line x1="62.0" y1="323.3" x2="396.7" y2="323.3" stroke="#eee"/>
+<text x="58.0" y="326.3" text-anchor="end" class="tick">24</text>
+<line x1="62.0" y1="274.0" x2="396.7" y2="274.0" stroke="#eee"/>
+<text x="58.0" y="277.0" text-anchor="end" class="tick">28</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.8" points="62.0,402.2 98.2,402.2 134.4,402.2 170.5,402.2 206.7,402.2 238.4,402.5 270.0,402.5 301.7,402.5 333.4,402.5"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.8" points="62.0,298.0 98.2,299.0 134.4,299.0 170.5,299.0 206.7,299.0 238.4,299.0 270.0,299.0 301.7,319.8 333.4,324.9 365.0,326.6 396.7,328.0"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.8" points="62.0,402.2 98.2,402.2 134.4,402.2 170.5,402.2 206.7,402.2 238.4,402.5 270.0,402.5 301.7,402.5 333.4,402.5"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.8" points="62.0,298.0 98.2,298.9 134.4,299.3 170.5,299.3 206.7,299.3 238.4,299.3 270.0,299.3 301.7,304.1 333.4,316.4 365.0,317.4 396.7,320.2"/>
+<text x="62.0" y="435.0" text-anchor="middle" class="tick">0</text>
+<text x="229.3" y="435.0" text-anchor="middle" class="tick">74</text>
+<text x="396.7" y="435.0" text-anchor="middle" class="tick">148</text>
+<rect x="421.7" y="274.0" width="334.7" height="148.0" fill="#fafafa" stroke="#ddd"/>
+<text x="589.0" y="267.0" text-anchor="middle" class="sub">CHICAGO (Dfa)</text>
+<line x1="421.7" y1="422.0" x2="756.3" y2="422.0" stroke="#eee"/>
+<text x="417.7" y="425.0" text-anchor="end" class="tick">26</text>
+<line x1="421.7" y1="372.7" x2="756.3" y2="372.7" stroke="#eee"/>
+<text x="417.7" y="375.7" text-anchor="end" class="tick">35</text>
+<line x1="421.7" y1="323.3" x2="756.3" y2="323.3" stroke="#eee"/>
+<text x="417.7" y="326.3" text-anchor="end" class="tick">45</text>
+<line x1="421.7" y1="274.0" x2="756.3" y2="274.0" stroke="#eee"/>
+<text x="417.7" y="277.0" text-anchor="end" class="tick">55</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.8" points="421.7,297.0 466.3,388.0 510.9,396.3 555.5,396.3 600.2,396.3 639.2,396.3 678.2,396.3 717.3,396.3 756.3,396.3"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.8" points="421.7,295.1 466.3,296.0 510.9,296.4 555.5,296.4 600.2,296.4 639.2,296.4 678.2,296.4 717.3,296.4 756.3,296.4"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.8" points="421.7,407.6 466.3,407.6 510.9,407.6 555.5,407.6 600.2,407.6 639.2,407.6 678.2,407.6 717.3,407.6 756.3,407.6"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.8" points="421.7,294.6 466.3,294.6 510.9,294.6 555.5,294.6 600.2,294.6 639.2,294.6 678.2,294.6 717.3,294.6 756.3,294.6"/>
+<text x="421.7" y="435.0" text-anchor="middle" class="tick">0</text>
+<text x="589.0" y="435.0" text-anchor="middle" class="tick">60</text>
+<text x="756.3" y="435.0" text-anchor="middle" class="tick">120</text>
+<rect x="781.3" y="274.0" width="334.7" height="148.0" fill="#fafafa" stroke="#ddd"/>
+<text x="948.7" y="267.0" text-anchor="middle" class="sub">GOLDEN (BSk)</text>
+<line x1="781.3" y1="422.0" x2="1116.0" y2="422.0" stroke="#eee"/>
+<text x="777.3" y="425.0" text-anchor="end" class="tick">21</text>
+<line x1="781.3" y1="372.7" x2="1116.0" y2="372.7" stroke="#eee"/>
+<text x="777.3" y="375.7" text-anchor="end" class="tick">31</text>
+<line x1="781.3" y1="323.3" x2="1116.0" y2="323.3" stroke="#eee"/>
+<text x="777.3" y="326.3" text-anchor="end" class="tick">40</text>
+<line x1="781.3" y1="274.0" x2="1116.0" y2="274.0" stroke="#eee"/>
+<text x="777.3" y="277.0" text-anchor="end" class="tick">49</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.8" points="781.3,293.4 826.0,401.8 870.6,404.2 915.2,404.3 959.8,404.3 998.9,405.2 1037.9,405.2 1077.0,405.3 1116.0,405.3"/>
+<polyline fill="none" stroke="#2ca02c" stroke-width="1.8" points="781.3,316.4 826.0,318.0 870.6,318.6 915.2,318.6 959.8,318.6 998.9,318.6 1037.9,318.6 1077.0,318.6 1116.0,318.6"/>
+<polyline fill="none" stroke="#ff7f0e" stroke-width="1.8" points="781.3,409.3 826.0,409.3 870.6,409.3 915.2,409.3 959.8,409.3 998.9,409.3 1037.9,409.3 1077.0,409.3 1116.0,409.3"/>
+<polyline fill="none" stroke="#9467bd" stroke-width="1.8" points="781.3,316.4 826.0,317.6 870.6,318.0 915.2,318.2 959.8,318.2 998.9,318.2 1037.9,318.2 1077.0,318.2 1116.0,318.2"/>
+<text x="781.3" y="435.0" text-anchor="middle" class="tick">0</text>
+<text x="948.7" y="435.0" text-anchor="middle" class="tick">60</text>
+<text x="1116.0" y="435.0" text-anchor="middle" class="tick">120</text>
+</svg>
