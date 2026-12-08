@@ -57,6 +57,21 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-08 · antigravity · `antigravity/S4.2-f5-controllers`（完成 Task S4.2 因果实用动态控制器 F5a DPC & F5b 改造版 Lagrangian PPO 与关口 G2 报告）
+- **F5a（Differentiable Predictive Control）与 F5b（独立代价价值网络 Lagrangian PPO）实现及单元测试**：
+  - [src/museum_v2/controllers/dpc.py](../src/museum_v2/controllers/dpc.py)：构建严格因果 43 维观测（室内 5 区温湿度、在线一阶文物响应与累计化学寿命预算赤字、当前室外温湿含湿量、带增长误差的 24 h 不完美预报及相对日差、日历/开放时段/Kramer ATL 边界）与围绕可行 `F6` 的有界残差动作（结构投影保证 `T_cool_sp >= 13.5 °C` 与 100% ATL 舒适）、步进式因果仿真器 `ClosedLoopMuseumSimulator`（逐项对齐 `MuseumROM.forward()` 精度 `< 1e-10`），以及基于 `_MuseumRolloutFn` 的双通道闭环可微增广拉格朗日训练器。
+  - [src/museum_v2/controllers/lagrangian_ppo.py](../src/museum_v2/controllers/lagrangian_ppo.py)：在相同观测、动作空间与扰动训练/留出测试协议下，实现完全独立的代价价值网络 `cost_critic`（与 `reward_critic` 零权重共享、独立 GAE）、PID 拉格朗日乘子控制器 `PIDLagrangianUpdater` 及基于 `multiprocessing.Pipe` 的真跨进程 `SubprocMuseumVecEnv` `λ` 同步。
+  - [tests/test_f5_dpc.py](../tests/test_f5_dpc.py)、[tests/test_f5_lagrangian_ppo.py](../tests/test_f5_lagrangian_ppo.py)：补齐步进朴素参照校验、24 h 预报截断因果性校验、双通道闭环梯度校验、独立代价网络零共享校验、PID `λ` 动力学校验及真子进程 `set_attr("_lambda_scalar")` 跨进程同步测试。
+- **6 大湿热组合 × 5 种子实测与关口 G2 结论（EnergyPlus 23.2 Layer B 权威口径）**（[scripts/v2/run_f5_controllers.py](../scripts/v2/run_f5_controllers.py)、[results_summary/S4.2/summary.md](../results_summary/S4.2/summary.md)、[results_summary/S4.2/G2.md](../results_summary/S4.2/G2.md) 与 2 幅 SVG）：
+  - **严格训练/测试隔离**：仅在 4 年合成扰动气候 + 1 年扰动验证年上训练，在从未见过的官方 EPW 上以 10 组不完美 24 h 预报噪声做 Layer A 评估，并对全部 `6 × 5 × 2 = 60` 个策略种子执行 EnergyPlus 23.2 Layer B 闭环复算。
+  - **Layer B 零违约达标**：`F5a` **30 / 30**、`F5b` **30 / 30** 全部严格零违约（`viol_B = 0.000`、`ATL = 100.0%`、`Min T_cool >= 15.7 °C`、`0` 条 `InitPurchasedAir` 报错）。
+  - **F4 收益捕获率对比（5 种子均值 ± 95% CI）**：
+    - 亚热带季节性湿热气候（`tampa` `Cfa`、`guangzhou` `Cwa`）：**`F5a` 均值达 `58.7%`**（`tampa/panel` `69.2% ± 10.4%`、`tampa/paper` `63.5% ± 22.9%`、`guangzhou/paper` `55.2% ± 12.0%`、`guangzhou/panel` `46.8% ± 32.7%`（4/5 种子 `53.6%–62.0%`）），实现 `+9.5%–+13.4%` Layer B 实测节能；
+    - 赤道湿热气候（`singapore` `Af`）：`F5a` 捕获 **`36.9% ± 21.7%`**（`panel`）与 **`25.5% ± 30.5%`**（`paper`），拉动 6 组合总均值至 **`49.5%`**（3/6 达 ≥ 50%，如实报告不事后调参）；
+    - 无模型安全强化学习 **`F5b (Lagrangian PPO)`** 在 175 万步/种子下受 8,760 h 全年积分信用分配限制，6 组合均值为 **`-4.7%`**（F5a 显著领先 `+54.2` 个百分点）。
+  - **关口 G2 结论**：**选定 `F5a (DPC)`** 作为实用因果主控制器推进 S4.3/S4.5（`F5b` 入补充材料作无模型对照），同时在 `G2.md` 如实报告赤道新加坡 `< 50%` 的缺口。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`99 passed, 6 skipped in 275.68s`**；单核 PyTorch 下 **`105 passed in 396.37s`（0 failed, 0 skipped）**。
+
 ### 2026-12-08 · claude · main（按用户要求调整为"先做完实验"）
 - 用户规定：论文写作一律按 https://github.com/Casey-sketch-cyber/paperwrite 的方法；现阶段先把实验做完，暂不管表述。已在 `AGENTS.md` 加第 9 条，S5.3 卡写明写作方法和前提，分工表改为 S4.2 → S4.3 → S4.4 → S4.5（→ S4.6），写稿放到最后。S4.5 卡里 PR #22 追加的内容只保留实验项。
 

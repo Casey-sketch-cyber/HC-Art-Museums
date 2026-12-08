@@ -17,6 +17,17 @@ from .common import (
     prepare_climate_forcing,
 )
 from .deadband import build_f2_deadband_trajectory
+from .dpc import (
+    CAUSAL_OBS_DIM,
+    RESIDUAL_ACT_DIM,
+    ClosedLoopMuseumSimulator,
+    F5aDPCReport,
+    build_exogenous_causal_features,
+    evaluate_policy_closed_loop,
+    generate_noisy_forecast,
+    generate_perturbed_forcing,
+    train_f5a_dpc,
+)
 from .fixed import build_f0_trajectory
 from .foresight import (
     F4_COOL_MIN_C,
@@ -30,6 +41,16 @@ from .foresight import (
     project_setpoints_np,
 )
 from .kramer import KRAMER_ASHRAE_CLASSES, KramerResult, run_kramer_2017_f3
+from .lagrangian_ppo import (
+    CausalMuseumRLEnv,
+    DummyMuseumVecEnv,
+    F5bPPOReport,
+    PIDLagrangianConfig,
+    PIDLagrangianUpdater,
+    SubprocMuseumVecEnv,
+    compute_gae_np,
+    train_f5b_lagrangian_ppo,
+)
 from .object_band import (
     F6_OUTER_RH_MAX_PERCENT,
     F6_OUTER_RH_MIN_PERCENT,
@@ -45,12 +66,18 @@ from .object_band import (
 )
 
 __all__ = [
+    "CAUSAL_OBS_DIM",
+    "CausalMuseumRLEnv",
+    "ClosedLoopMuseumSimulator",
     "DamageThresholds",
+    "DummyMuseumVecEnv",
     "F1GridSearchReport",
     "F4MultiStartReport",
     "F4StartResult",
     "F4_COOL_MIN_C",
     "F4_VIOLATION_TOL",
+    "F5aDPCReport",
+    "F5bPPOReport",
     "F6SearchReport",
     "F6_OUTER_RH_MAX_PERCENT",
     "F6_OUTER_RH_MIN_PERCENT",
@@ -61,17 +88,26 @@ __all__ = [
     "NEAR_HARD_BETA_T",
     "NEAR_HARD_BETA_W",
     "OBJECT_PROFILES",
+    "PIDLagrangianConfig",
+    "PIDLagrangianUpdater",
+    "RESIDUAL_ACT_DIM",
     "SENSITIVITY_MODES",
     "SUPPORTED_ENVELOPES",
     "SetpointTrajectory",
+    "SubprocMuseumVecEnv",
     "audit_f4_constraints_exact",
     "build_calibrated_rom_config",
+    "build_exogenous_causal_features",
     "build_f0_trajectory",
     "build_f2_deadband_trajectory",
     "centered_moving_average_circular",
     "check_envelope_compliance",
     "check_object_damage_violation",
+    "compute_gae_np",
+    "evaluate_policy_closed_loop",
     "evaluate_rollout",
+    "generate_noisy_forecast",
+    "generate_perturbed_forcing",
     "kramer_adaptive_temperature_limits",
     "load_envelopes_config",
     "load_s13_identified_params",
@@ -85,4 +121,6 @@ __all__ = [
     "prepare_climate_forcing",
     "project_setpoints_np",
     "run_kramer_2017_f3",
+    "train_f5a_dpc",
+    "train_f5b_lagrangian_ppo",
 ]
