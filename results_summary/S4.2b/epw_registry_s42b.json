@@ -1,0 +1,55 @@
+{
+  "tampa": {
+    "filename": "USA_FL_Tampa.Intl.AP.722110_TMYx.2009-2023.epw",
+    "dataset": "climate.onebuilding.org TMYx 2009-2023 (vs S4.1/S4.2 TMY3 1973-2005)",
+    "period": "2009-2023",
+    "wmo": "722110",
+    "source_url": "https://climate.onebuilding.org/WMO_Region_4_North_and_Central_America/USA_United_States_of_America/FL_Florida/USA_FL_Tampa.Intl.AP.722110_TMYx.2009-2023.zip",
+    "sha256": "db2a32640d18fe9f118039af5c9de93baef7f13ec5ad150d6e9c629b065ab845",
+    "size_bytes": 1609750,
+    "city": "Tampa.Intl.AP",
+    "latitude_deg": 27.962,
+    "longitude_deg": -82.54,
+    "elevation_m": 3.0,
+    "actual_years_in_epw": [
+      "2011",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021"
+    ],
+    "t_out_mean_c": 23.62,
+    "t_out_min_c": 5.6,
+    "t_out_max_c": 35.6,
+    "rh_out_mean_pct": 70.77
+  },
+  "guangzhou": {
+    "filename": "CHN_GD_Guangzhou.592870_TMYx.2007-2021.epw",
+    "dataset": "climate.onebuilding.org TMYx 2007-2021 (vs S4.1/S4.2 CSWD 1971-2003)",
+    "period": "2007-2021",
+    "wmo": "592870",
+    "source_url": "https://climate.onebuilding.org/WMO_Region_2_Asia/CHN_China/GD_Guangdong/CHN_GD_Guangzhou.592870_TMYx.2007-2021.zip",
+    "sha256": "40eb5ce37b7dc8c42f6653bde104edf8756ccee582e089c0862571a17f728218",
+    "size_bytes": 1610815,
+    "city": "Guangzhou",
+    "latitude_deg": 23.2099,
+    "longitude_deg": 113.4822,
+    "elevation_m": 15.2,
+    "actual_years_in_epw": [
+      "2007",
+      "2009",
+      "2014",
+      "2015",
+      "2016",
+      "2018",
+      "2019",
+      "2021"
+    ],
+    "t_out_mean_c": 23.11,
+    "t_out_min_c": 4.0,
+    "t_out_max_c": 38.0,
+    "rh_out_mean_pct": 73.08
+  }
+}
