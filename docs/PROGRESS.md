@@ -58,6 +58,22 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-09 · antigravity · `antigravity/S4.3-load-flexibility`（完成 Task S4.3 真实分时电价与逐时碳强度下的负荷灵活性实验）
+- **真实分时电价与逐时电网碳强度登记**（[results_summary/S4.3/tariff_carbon_registry.json](../results_summary/S4.3/tariff_carbon_registry.json)、[configs/flexibility/oge_2023_tec_hourly_co2e.json](../configs/flexibility/oge_2023_tec_hourly_co2e.json)）：
+  - **Tampa Electric（TECO）官方 Schedule `GST`（2026-01-01 生效，适配 `463.6 m²` / `≤ 9,000 kWh/月` 博物馆）**：峰段 `$0.18921/kWh`、谷段 `$0.11876/kWh`（`1.59×`），基本费 `$0.66/天`（摘自 FPSC 批复 Section 6 费率书 PDF，SHA256 `93a2ef7783f2...`）；
+  - **TECO 官方 Schedule `GSDT` Secondary（2026-01-01 生效，商业需量+分时电价）**：电量 `$0.05216/$0.04081/kWh` + 全时段月最大需量 `$11.41/kW·月` + 峰段月最大需量 `$12.34/kW·月`（合计峰段需量 `$23.75/kW·月`，1 h 均值近似 30 min 需量）；
+  - **Open Grid Emissions（OGE v0.8.0）2023 年 `TEC`（Tampa Electric）实测逐时消费碳强度**：8,760 h 完整本地时序（Zenodo DOI `10.5281/zenodo.22052851`，SHA256 `970a180ccb93...`），均值 `404.1 kg CO2e/MWh`（范围 `278.8–538.7`），呈现真实光伏午间低碳谷（`09:00–15:00` 约 `352 kg/MWh`）与夜间高碳基荷（`00:00–05:00` 约 `431–444 kg/MWh`）；
+  - **广东省发改委工商业分时电价（粤发改价格〔2021〕331 号）**：峰平谷 `1.70 : 1.00 : 0.38` + 7–9 月及 `≥ 35 °C` 高温日尖峰 `2.125×`（尖峰/低谷 `5.59×`，用于广州对比）。
+- **电价/需量/碳感知控制器与单元测试**（[src/museum_v2/controllers/flexibility.py](../src/museum_v2/controllers/flexibility.py)、[src/museum_v2/controllers/foresight.py](../src/museum_v2/controllers/foresight.py)、[src/museum_v2/controllers/dpc.py](../src/museum_v2/controllers/dpc.py)、[tests/test_load_flexibility.py](../tests/test_load_flexibility.py)）：
+  - 为 `F4` 与 `F5a (DPC)` 扩展向后兼容的逐时加权目标、可微平滑月需量电费（`torch_monthly_demand_cost`，附有限差分梯度校验）与 6 维严格因果电网信号输入（碳控制采用扰动碳曲线训练 + 留出 2023 OGE 曲线叠加不完美日前碳预报测试，且 `F5a_flex` 统一 `ablate_day_of_year=True`），并附 8,760 h 朴素逐步循环参照测试。
+- **EnergyPlus 23.2 B 层权威实测结果**（[scripts/v2/run_load_flexibility.py](../scripts/v2/run_load_flexibility.py)、[results_summary/S4.3/summary.md](../results_summary/S4.3/summary.md) 与 2 幅纯 Python SVG）：
+  - **全量零违约**：全部 **`48 / 48`** 组新训练灵活性控制（`8` 组 `F4_flex` + `40` 组 `F5a_flex` 种子）在 B 层严格 `viol_B = 0.000`、`ATL = 100.0%`、`Min T_cool >= 13.5 °C`、`0` 条 `InitPurchasedAir` 报错；所有文物约束方案在纸本上全面优于 `F2`/`F3`（`LM_B = 0.76–0.87 >> 0.47–0.53`，霉菌 `0.000`），在板面画上化学寿命严格优于 `F2`（`0.76–0.85 >> 0.55–0.62`）且零屈服超限（`0.0%`）。
+  - **Tampa `TECO GST`（分时移峰）**：因果 `F5a_cost_gst` 将峰段电量较 `F6_M3` 削减 **`-42.2%`**（板面画，`15.33 ± 0.57 kWh/m²`，较 `F2_A1_ATL` 低 `-21.2%`）与 **`-32.2%`**（纸本，`19.17 ± 1.25 kWh/m²`，较 `F2_A1_ATL` 低 `-1.4%`），GST 电费较 `F6_M3` 降 **`-16.2%` / `-10.5%`**（较 `F0` 降 `-29.6%` / `-18.9%`）。
+  - **Tampa `TECO GSDT`（商业需量削峰）**：纯节能 `F4_energy` 会抬高月峰段需量 `+16.0%–+16.9%` 并推高 GSDT 账单 `+6.5%–+7.7%`；需量感知 `F4_cost_gsdt` 将月峰段需量削减 **`-23.0%` / `-24.4%`**（`21.70 / 22.03 W/m²`，低于 `F2_A1_ATL` `25.08` 与 `F3_A1` `29.66`）、GSDT 账单降 **`-13.8%` / `-15.0%`**，因果 `F5a_cost_gsdt` 降账单 **`-9.4%` / `-10.3%`**（`$11.07 / $11.50/m²`，优于 `F2_Bizot` 与 `F3_A1`）。
+  - **Tampa `OGE 2023 TEC`（光伏电网价-碳错配发现）**：TOU 夜间移峰会略微推高负荷加权碳强度（`388.7–392.0 kg/MWh`）；碳感知因果 `F5a_carbon_oge`（仅用不完美日前碳预报）将负荷加权碳强度降至 **`382.1 / 385.6 kg/MWh`**，年排放较 `F6_M3` 降 **`-14.5%` / `-11.2%`** 且 B 层双藏品均优于 `F5a_energy`。
+  - **广州广东分时电价（`5.59×` 尖峰/低谷）**：`F4_cost_gd` 削峰段电量 **`-47.7%` / `-48.0%`**、降 TOU 费用 **`-30.0%` / `-24.8%`**（板面画 `70.27 kWh_eq/m²` 低于 `F2_A1_ATL` `73.89` 与 `F3_A1` `76.86`）；因果 `F5a_cost_gd` 在纸本上降费 **`-23.0%`**（`5/5` 活跃，削峰 `-46.2%`、月峰需量 `-22.7%`），在板面画上 5 种子均值降 **`-22.5%`**（`4/5` 活跃种子 `71.22–73.02 kWh_eq/m²` 均低于 `F2_A1_ATL`，种子 `1005` 同 S4.2b 机制回退至 `F6_M3`）。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`107 passed, 7 skipped in 263.29s`**；单核 PyTorch 下 **`114 passed in 373.87s`（0 failed, 0 skipped）**。
+
 ### 2026-12-09 · claude · main（审查 PR #24，合并）
 - **PR #24（S4.2b）通过并合并**：已训练的 F5a 零重训，在 Tampa、广州的新年份（TMYx）上测试，捕获率变化 +2 到 −15 个百分点。去掉"一年中第几天"特征后，两个年份上都更好，没有记住日历的迹象。
 - **新发现**：广州板面画在新年份上 5 个种子都出现机械应变超限，连直接执行 S4.1 静态包络的种子也超限。问题在 F6 包络的跨年份稳健性，已追加到 S4.4（优先）。S4.5 追加：最终 F5a 统一用无日历特征版重训。
