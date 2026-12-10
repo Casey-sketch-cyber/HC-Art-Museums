@@ -1,0 +1,87 @@
+{
+  "git_commit": "a1cb232",
+  "tariffs": {
+    "TECO_GST_2026": {
+      "schedule": "GST (Time-of-Day General Service - Non-Demand, Optional)",
+      "effective_date": "2026-01-01",
+      "applicability": "Non-residential <= 9,000 kWh/month (matches 463.6 m^2 reference museum)",
+      "sheets": [
+        "6.320",
+        "6.321",
+        "6.322",
+        "6.020",
+        "6.021",
+        "6.025"
+      ],
+      "source_url": "https://www.tampaelectric.com/4a264f/siteassets/files/tariff/tariffsection6.pdf",
+      "source_pdf_sha256": "93a2ef7783f2d915a6597c5f468730a54d0a76ac65069e0f945ef0dc4bcbf720",
+      "on_peak_usd_per_kwh": 0.18921,
+      "off_peak_usd_per_kwh": 0.11876,
+      "peak_to_offpeak_ratio": 1.5932,
+      "basic_service_usd_per_day": 0.66,
+      "notes": "Excludes temporary 2025-2026 storm surcharge, Florida gross receipts tax (2.5641%), and franchise fees."
+    },
+    "TECO_GSDT_2026_Secondary": {
+      "schedule": "GSDT Secondary (Time-of-Day General Service - Demand, Optional)",
+      "effective_date": "2026-01-01",
+      "applicability": "Commercial > 9,000 kWh/month (or optional 12-mo election); evaluates commercial demand-charge flexibility",
+      "sheets": [
+        "6.330",
+        "6.331",
+        "6.332",
+        "6.020",
+        "6.021",
+        "6.025"
+      ],
+      "source_url": "https://www.tampaelectric.com/4a264f/siteassets/files/tariff/tariffsection6.pdf",
+      "source_pdf_sha256": "93a2ef7783f2d915a6597c5f468730a54d0a76ac65069e0f945ef0dc4bcbf720",
+      "on_peak_usd_per_kwh": 0.05216,
+      "off_peak_usd_per_kwh": 0.04081,
+      "all_billing_demand_usd_per_kw_mo": 11.41,
+      "peak_billing_demand_usd_per_kw_mo": 12.34,
+      "basic_service_usd_per_day": 1.12,
+      "notes": "Hourly average kW used as proxy for 30-min metered demand interval; excludes temporary storm surcharge & taxes."
+    },
+    "Guangdong_DRC_2021_331_TOU": {
+      "policy": "Guangdong DRC Notice on Improving Time-of-Use Electricity Pricing (Yue-Fa-Gai-Jia-Ge [2021] No. 331)",
+      "effective_date": "2021-10-01",
+      "region": "Guangdong Province excl. Shenzhen (includes Guangzhou)",
+      "peak_hours": "10:00-12:00, 14:00-19:00 (1.70x)",
+      "flat_hours": "08:00-10:00, 12:00-14:00, 19:00-24:00 (1.00x)",
+      "valley_hours": "00:00-08:00 (0.38x)",
+      "critical_peak_hours": "Jul-Sep + days with T_max >= 35 C: 11:00-12:00, 15:00-17:00 (2.125x = 1.25 * peak)",
+      "peak_to_valley_ratio": 4.4737,
+      "critical_to_valley_ratio": 5.5921,
+      "base_flat_rate": 1.0,
+      "n_critical_peak_hours": 279
+    }
+  },
+  "carbon_profiles": {
+    "OGE_2023_TEC_Consumed_CO2e": {
+      "dataset": "Open Grid Emissions Dataset 2005-2025 (v0.8.0)",
+      "publisher": "Singularity Energy / Open Grid Emissions Initiative",
+      "doi": "10.5281/zenodo.22052851",
+      "concept_doi": "10.5281/zenodo.7026722",
+      "archive_file": "results_2023.zip -> carbon_accounting/hourly/metric_units/TEC.csv",
+      "balancing_authority": "TEC (Tampa Electric Company, Florida, USA)",
+      "year": 2023,
+      "timezone_local": "UTC-05:00 (EST fixed, aligned 1:1 with TMY3 EPW 8760 local standard hours)",
+      "first_datetime_local": "2023-01-01 00:00:00-05:00",
+      "last_datetime_local": "2023-12-31 23:00:00-05:00",
+      "source_csv_sha256": "970a180ccb93201959559332103a58a05b6b985512658955c5d01d0f923d253c",
+      "source_csv_bytes": 1180847,
+      "units": "kg_per_MWh",
+      "n_hours": 8760,
+      "co2e_kg_per_mwh_stats": {
+        "mean": 404.106,
+        "min": 278.78,
+        "max": 538.71
+      },
+      "co2_kg_per_mwh_stats": {
+        "mean": 402.633,
+        "min": 277.42,
+        "max": 535.82
+      }
+    }
+  }
+}

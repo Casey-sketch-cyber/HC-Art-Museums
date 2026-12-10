@@ -58,6 +58,7 @@ from .common import (
     kramer_adaptive_temperature_limits,
     opening_hours_mask,
 )
+from .flexibility import exact_monthly_demand_cost, torch_monthly_demand_cost
 from .object_band import (
     F6_OUTER_RH_MAX_PERCENT,
     F6_OUTER_RH_MIN_PERCENT,
@@ -312,6 +313,8 @@ def audit_f4_constraints_exact(
     t_cool_min_c: float = F4_COOL_MIN_C,
     rh_outer_min: float = F6_OUTER_RH_MIN_PERCENT,
     rh_outer_max: float = F6_OUTER_RH_MAX_PERCENT,
+    hourly_objective_weight: np.ndarray | None = None,
+    monthly_demand_spec: dict[str, Any] | None = None,
 ) -> tuple[np.ndarray, np.ndarray, list[dict[str, float]]]:
     """Evaluate batched ``(B, T, 5)`` trajectories on exact near-hard ROM for energy and all constraints.
 
@@ -345,7 +348,27 @@ def audit_f4_constraints_exact(
         rh_dehum_sp_percent=rh_d,
         pressure_pa=patm,
     )
-    elecs = np.sum(out["total_elec_kwh"], axis=1)  # (B,)
+    elec_hr = np.asarray(out["total_elec_kwh"], dtype=np.float64)  # (B, T)
+    raw_elecs = np.sum(elec_hr, axis=1)  # (B,)
+    if hourly_objective_weight is not None:
+        w_np = np.asarray(hourly_objective_weight, dtype=np.float64)[:n_hours]
+        elecs = np.sum(elec_hr * w_np[None, :], axis=1)
+    else:
+        elecs = raw_elecs.copy()
+    if monthly_demand_spec is not None:
+        m_arr = np.asarray(monthly_demand_spec["month_of_hour"], dtype=np.int32)[:n_hours]
+        pk_arr = np.asarray(monthly_demand_spec["is_peak_mask"], dtype=bool)[:n_hours]
+        r_all = float(monthly_demand_spec["all_rate_per_kw_mo"])
+        r_pk = float(monthly_demand_spec["peak_rate_per_kw_mo"])
+        for i in range(b_size):
+            dem = exact_monthly_demand_cost(
+                elec_hr[i],
+                m_arr,
+                pk_arr,
+                all_rate_per_kw_mo=r_all,
+                peak_rate_per_kw_mo=r_pk,
+            )
+            elecs[i] += dem["total_demand_cost"]
     t_air = out["t_air_c"]  # (B, T, 5)
     rh_air = out["rh_air_percent"]  # (B, T, 5)
 
@@ -425,6 +448,8 @@ def audit_f4_constraints_exact(
             "comfort_violation": float(v_cmf[i]),
             "capacity_violation": float(v_cap[i]),
             "total_violation": float(total_v[i]),
+            "total_elec_kwh": float(raw_elecs[i]),
+            "objective_value": float(elecs[i]),
         }
         for i in range(b_size)
     ]
@@ -566,6 +591,8 @@ def optimize_f4_multistart(
     smooth_beta_t_stage2: float = 25.0,
     smooth_beta_w_stage2: float = 25000.0,
     violation_tol: float = F4_VIOLATION_TOL,
+    hourly_objective_weight: np.ndarray | None = None,
+    monthly_demand_spec: dict[str, Any] | None = None,
 ) -> F4MultiStartReport:
     """Optimize a batch of ``B`` initial trajectories simultaneously using PyTorch Augmented Lagrangian.
 
@@ -643,6 +670,8 @@ def optimize_f4_multistart(
         t_cool_min_c=tc_lo_c,
         rh_outer_min=rh_outer_min_percent,
         rh_outer_max=rh_outer_max_percent,
+        hourly_objective_weight=hourly_objective_weight,
+        monthly_demand_spec=monthly_demand_spec,
     )
 
     # Track per-start best strictly feasible (and best overall if not yet feasible)
@@ -654,8 +683,13 @@ def optimize_f4_multistart(
     best_viol = init_viols.copy()
     best_bd = [dict(x) for x in init_bds]
 
-    # Reference energy scale per start for balanced O(1) gradients
-    e_scale = torch.as_tensor(np.maximum(init_elecs, 100.0), dtype=torch.float64)
+    # Reference objective scale per start for balanced O(1) gradients
+    e_scale = torch.as_tensor(np.maximum(init_elecs, 1.0), dtype=torch.float64)
+    w_obj_t = (
+        torch.as_tensor(np.asarray(hourly_objective_weight, dtype=np.float64)[:n_hours], dtype=torch.float64).view(1, n_hours)
+        if hourly_objective_weight is not None
+        else None
+    )
 
     # Pre-convert static forcing to batched torch tensors
     t_out_t = torch.as_tensor(np.broadcast_to(t_out_np[None, :], (b_size, n_hours)).copy(), dtype=torch.float64)
@@ -737,6 +771,8 @@ def optimize_f4_multistart(
             t_cool_min_c=tc_lo_c,
             rh_outer_min=rh_outer_min_percent,
             rh_outer_max=rh_outer_max_percent,
+            hourly_objective_weight=hourly_objective_weight,
+            monthly_demand_spec=monthly_demand_spec,
         )
         for i in range(b_size):
             cur_feas = c_v[i] <= violation_tol
@@ -781,6 +817,8 @@ def optimize_f4_multistart(
                         t_cool_min_c=tc_lo_c,
                         rh_outer_min=rh_outer_min_percent,
                         rh_outer_max=rh_outer_max_percent,
+                        hourly_objective_weight=hourly_objective_weight,
+                        monthly_demand_spec=monthly_demand_spec,
                     )
                     if bv[0] <= violation_tol:
                         hi_a = mid_a
@@ -859,7 +897,14 @@ def optimize_f4_multistart(
                     rh_dehum_sp_percent=p_rd,
                     pressure_pa=patm,
                 )
-                elec_norm = torch.sum(out["total_elec_kwh"], dim=1) / e_scale  # (B,)
+                elec_hr_t = out["total_elec_kwh"]  # (B, T)
+                if w_obj_t is not None:
+                    obj_raw = torch.sum(elec_hr_t * w_obj_t, dim=1)
+                else:
+                    obj_raw = torch.sum(elec_hr_t, dim=1)
+                if monthly_demand_spec is not None:
+                    obj_raw = obj_raw + torch_monthly_demand_cost(elec_hr_t, monthly_demand_spec)
+                elec_norm = obj_raw / e_scale  # (B,)
                 g_val = _torch_constraints_batch(
                     rom_stage,
                     out,

@@ -63,6 +63,7 @@ from .common import (
     kramer_adaptive_temperature_limits,
     opening_hours_mask,
 )
+from .flexibility import torch_monthly_demand_cost
 from .foresight import (
     F4_COOL_MIN_C,
     F4_VIOLATION_TOL,
@@ -311,6 +312,7 @@ class ClosedLoopMuseumSimulator:
         t_cool_min_c: float = F4_COOL_MIN_C,
         dt_hours: float = 1.0,
         ablate_day_of_year: bool = False,
+        extra_exog_features: np.ndarray | None = None,
     ) -> None:
         self.rom = rom
         self.forcing = forcing
@@ -394,6 +396,11 @@ class ClosedLoopMuseumSimulator:
         self.exog_feats, self.t_lo_atl, self.t_hi_atl, self.open_mask = build_exogenous_causal_features(
             forcing, forecast, ablate_day_of_year=ablate_day_of_year
         )
+        if extra_exog_features is not None:
+            extra_arr = np.asarray(extra_exog_features, dtype=np.float64)
+            if extra_arr.ndim != 2 or extra_arr.shape[0] != self.n_hours:
+                raise ValueError(f"Expected extra_exog_features shape ({self.n_hours}, K), got {extra_arr.shape}")
+            self.exog_feats = np.concatenate([self.exog_feats, extra_arr], axis=1)
         self.total_area_m2 = float(sum(z.floor_area_m2 for z in rom.config.zones))
 
         # Object filter parameters for causal online preservation state
@@ -765,6 +772,9 @@ def evaluate_policy_closed_loop(
     name: str = "F5_closed_loop",
     strategy: str = "F5a_DPC",
     ablate_day_of_year: bool = False,
+    extra_exog_features: np.ndarray | None = None,
+    hourly_objective_weight: np.ndarray | None = None,
+    monthly_demand_spec: dict[str, Any] | None = None,
 ) -> tuple[SetpointTrajectory, dict[str, Any]]:
     """Run strict step-by-step causal closed-loop evaluation and audit on near-hard Layer A ROM."""
     sim = ClosedLoopMuseumSimulator(
@@ -777,6 +787,7 @@ def evaluate_policy_closed_loop(
         include_visitor_comfort=include_visitor_comfort,
         t_cool_min_c=t_cool_min_c,
         ablate_day_of_year=ablate_day_of_year,
+        extra_exog_features=extra_exog_features,
     )
     n_h = sim.n_hours
     nz = sim.n_zones
@@ -813,11 +824,15 @@ def evaluate_policy_closed_loop(
         thresholds=thresholds_audit,
         include_visitor_comfort=include_visitor_comfort,
         t_cool_min_c=t_cool_min_c,
+        hourly_objective_weight=hourly_objective_weight,
+        monthly_demand_spec=monthly_demand_spec,
     )
     total_area_m2 = float(sum(z.floor_area_m2 for z in rom_eval.config.zones))
+    raw_elec_kwh = float(bd_list[0].get("total_elec_kwh", e_arr[0]))
     audit = {
-        "total_elec_kwh": float(e_arr[0]),
-        "eui_kwh_m2": float(e_arr[0]) / total_area_m2,
+        "total_elec_kwh": raw_elec_kwh,
+        "eui_kwh_m2": raw_elec_kwh / total_area_m2,
+        "objective_value": float(e_arr[0]),
         "violation_a": float(v_arr[0]),
         "feasible_a": bool(v_arr[0] <= F4_VIOLATION_TOL),
         "realized_min_t_cool_sp_c": float(np.min(tc_arr)),
@@ -866,6 +881,11 @@ def train_f5a_dpc(
     rho_max: float = 5.0e4,
     safety_margin_al: float = 0.004,
     ablate_day_of_year: bool = False,
+    train_extra_exog_list: list[np.ndarray] | None = None,
+    val_extra_exog: np.ndarray | None = None,
+    train_hourly_weights_list: list[np.ndarray] | None = None,
+    val_hourly_weights: np.ndarray | None = None,
+    monthly_demand_spec: dict[str, Any] | None = None,
 ) -> tuple[Any, F5aDPCReport]:
     """Train causal neural feedback policy F5a via Differentiable Predictive Control.
 
@@ -892,14 +912,25 @@ def train_f5a_dpc(
 
     # Pre-build batched training tensors
     exog_list, al_list, ah_list, om_list = [], [], [], []
-    for forc, fc in zip(train_forcings, train_forecasts):
+    for idx_tr, (forc, fc) in enumerate(zip(train_forcings, train_forecasts)):
         ex, al, ah, om = build_exogenous_causal_features(forc, fc, ablate_day_of_year=ablate_day_of_year)
+        if train_extra_exog_list is not None:
+            ex = np.concatenate([ex, np.asarray(train_extra_exog_list[idx_tr], dtype=np.float64)], axis=1)
         exog_list.append(ex)
         al_list.append(al)
         ah_list.append(ah)
         om_list.append(om)
 
-    z_t = torch.as_tensor(np.stack(exog_list, axis=0), dtype=torch.float64)  # (B, T, 20)
+    z_t = torch.as_tensor(np.stack(exog_list, axis=0), dtype=torch.float64)  # (B, T, EXOG_DIM + K)
+    obs_dim_eff = int(z_t.shape[2]) + STATE_FEATURE_DIM
+    train_w_t = (
+        torch.as_tensor(
+            np.stack([np.asarray(w, dtype=np.float64)[:n_h] for w in train_hourly_weights_list], axis=0),
+            dtype=torch.float64,
+        )
+        if train_hourly_weights_list is not None
+        else None
+    )
     al_t = torch.as_tensor(np.stack(al_list, axis=0), dtype=torch.float64).unsqueeze(-1).expand(bsz, n_h, nz)
     ah_t = torch.as_tensor(np.stack(ah_list, axis=0), dtype=torch.float64).unsqueeze(-1).expand(bsz, n_h, nz)
     om_t = torch.as_tensor(np.stack(om_list, axis=0), dtype=torch.bool).unsqueeze(-1).expand(bsz, n_h, nz)
@@ -918,7 +949,7 @@ def train_f5a_dpc(
     f6_rh_t = torch.as_tensor(f6_traj.rh_hum_sp_percent, dtype=torch.float64).unsqueeze(0).expand(bsz, n_h, nz)
     f6_rd_t = torch.as_tensor(f6_traj.rh_dehum_sp_percent, dtype=torch.float64).unsqueeze(0).expand(bsz, n_h, nz)
 
-    policy = CausalFeedbackPolicyNet(obs_dim=CAUSAL_OBS_DIM, hidden_dim=hidden_dim, act_dim=RESIDUAL_ACT_DIM)
+    policy = CausalFeedbackPolicyNet(obs_dim=obs_dim_eff, hidden_dim=hidden_dim, act_dim=RESIDUAL_ACT_DIM)
 
     # Initial baseline validation audit (starts exactly at F6!)
     _, val_init = evaluate_policy_closed_loop(
@@ -932,9 +963,13 @@ def train_f5a_dpc(
         include_visitor_comfort=include_visitor_comfort,
         t_cool_min_c=t_cool_min_c,
         ablate_day_of_year=ablate_day_of_year,
+        extra_exog_features=val_extra_exog,
+        hourly_objective_weight=val_hourly_weights,
+        monthly_demand_spec=monthly_demand_spec,
     )
-    e_scale = max(val_init["total_elec_kwh"], 1.0)
+    e_scale = max(float(val_init["objective_value"]), 1.0)
     best_state = {k: v.detach().clone() for k, v in policy.state_dict().items()}
+    best_val_obj = float(val_init["objective_value"])
     best_val_eui = float(val_init["eui_kwh_m2"])
     best_val_viol = float(val_init["violation_a"])
     best_val_feas = bool(val_init["feasible_a"])
@@ -976,7 +1011,7 @@ def train_f5a_dpc(
 
     def _collect_pass0_states() -> torch.Tensor:
         t_list, r_list = [], []
-        for forc, fc in zip(train_forcings, train_forecasts):
+        for idx_tr, (forc, fc) in enumerate(zip(train_forcings, train_forecasts)):
             sim = ClosedLoopMuseumSimulator(
                 rom_smooth,
                 forc,
@@ -987,6 +1022,7 @@ def train_f5a_dpc(
                 include_visitor_comfort=include_visitor_comfort,
                 t_cool_min_c=t_cool_min_c,
                 ablate_day_of_year=ablate_day_of_year,
+                extra_exog_features=train_extra_exog_list[idx_tr] if train_extra_exog_list is not None else None,
             )
             obs = sim.reset()
             ta = np.empty((n_h, nz), dtype=np.float64)
@@ -1049,8 +1085,15 @@ def train_f5a_dpc(
                 pressure_pa=pressure_pa,
             )
 
-            elec_b = torch.sum(out2["e_total_elec_kwh"], dim=(1, 2))
-            obj_e = torch.mean(elec_b) / e_scale
+            elec_hr = torch.sum(out2["e_total_elec_kwh"], dim=2)  # (B, T)
+            elec_b = torch.sum(elec_hr, dim=1)
+            if train_w_t is not None:
+                obj_b = torch.sum(elec_hr * train_w_t, dim=1)
+            else:
+                obj_b = elec_b
+            if monthly_demand_spec is not None:
+                obj_b = obj_b + torch_monthly_demand_cost(elec_hr, monthly_demand_spec)
+            obj_e = torch.mean(obj_b) / e_scale
 
             g_shifted = _torch_constraints_batch(
                 rom_smooth,
@@ -1102,15 +1145,20 @@ def train_f5a_dpc(
             include_visitor_comfort=include_visitor_comfort,
             t_cool_min_c=t_cool_min_c,
             ablate_day_of_year=ablate_day_of_year,
+            extra_exog_features=val_extra_exog,
+            hourly_objective_weight=val_hourly_weights,
+            monthly_demand_spec=monthly_demand_spec,
         )
+        v_obj = float(val_ev["objective_value"])
         v_eui = float(val_ev["eui_kwh_m2"])
         v_viol = float(val_ev["violation_a"])
         v_feas = bool(val_ev["feasible_a"])
-        better = (v_feas and not best_val_feas) or (v_feas and best_val_feas and v_eui < best_val_eui) or (
+        better = (v_feas and not best_val_feas) or (v_feas and best_val_feas and v_obj < best_val_obj) or (
             (not v_feas) and (not best_val_feas) and v_viol < best_val_viol
         )
         if better:
             best_state = {k: v.detach().clone() for k, v in policy.state_dict().items()}
+            best_val_obj = v_obj
             best_val_eui = v_eui
             best_val_viol = v_viol
             best_val_feas = v_feas
@@ -1119,6 +1167,7 @@ def train_f5a_dpc(
             {
                 "outer_iter": o_idx + 1,
                 "grad_steps": grad_steps,
+                "val_obj_a": v_obj,
                 "val_eui_a": v_eui,
                 "val_viol_a": v_viol,
                 "val_feas_a": float(v_feas),
