@@ -601,6 +601,7 @@ def build_museum_epjson(
     output_path: str | Path | None = None,
     timestep_per_hour: int = 4,
     align_people_latent: bool = True,
+    config_override: MuseumROMConfig | None = None,
 ) -> dict[str, Any]:
     """Build an EnergyPlus 23.2 museum epJSON dictionary for the specified building tier.
 
@@ -617,7 +618,7 @@ def build_museum_epjson(
         Optional mapping ``zone_name -> (t_heat_seq, t_cool_seq, rh_hum_seq, rh_dehum_seq)``
         of 8760 hourly sequences exported via ``Schedule:File``.
     """
-    config = load_building_tier(tier)
+    config = config_override if config_override is not None else load_building_tier(tier)
     src_path = Path(base_epjson_path) if base_epjson_path is not None else DEFAULT_BASE_EPJSON
     ep = copy.deepcopy(json.loads(src_path.read_text(encoding="utf-8")))
 

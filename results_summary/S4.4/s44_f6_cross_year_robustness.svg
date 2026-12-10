@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="440" viewBox="0 0 1040 440">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="520" y="26" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#1a1a1a">Task S4.4 (Layer B EnergyPlus): F6_M3 Verbatim Cross-Year Robustness (6 Climates) &amp; Extra Margin Cost</text>
+<text x="278" y="56" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#222">A. Verbatim S4.1 F6_M3 on New TMYx Year (viol_B)</text>
+<text x="148.0" y="68" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#333">Panel</text>
+<text x="234.0" y="68" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#333">Sculp</text>
+<text x="320.0" y="68" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#333">Paper</text>
+<text x="406.0" y="68" text-anchor="middle" font-family="Arial" font-size="10.5" font-weight="bold" fill="#333">MixOrg</text>
+<text x="95" y="106.0" text-anchor="end" font-family="Arial" font-size="11" font-weight="bold" fill="#222">singapore</text>
+<rect x="105" y="76" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="146.5" y="98" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="146.5" y="114" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.16</text>
+<rect x="191" y="76" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="232.5" y="98" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="232.5" y="114" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.29</text>
+<rect x="277" y="76" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="318.5" y="98" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="318.5" y="114" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">LM 0.76</text>
+<rect x="363" y="76" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="404.5" y="98" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="404.5" y="114" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.20</text>
+<text x="95" y="158.0" text-anchor="end" font-family="Arial" font-size="11" font-weight="bold" fill="#222">guangzhou</text>
+<rect x="105" y="128" width="83" height="49" fill="#ffcdd2" stroke="#bdbdbd" rx="3"/>
+<text x="146.5" y="150" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#b71c1c">0.220</text>
+<text x="146.5" y="166" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.98</text>
+<rect x="191" y="128" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="232.5" y="150" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="232.5" y="166" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.75</text>
+<rect x="277" y="128" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="318.5" y="150" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="318.5" y="166" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">LM 0.76</text>
+<rect x="363" y="128" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="404.5" y="150" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="404.5" y="166" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.79</text>
+<text x="95" y="210.0" text-anchor="end" font-family="Arial" font-size="11" font-weight="bold" fill="#222">tampa</text>
+<rect x="105" y="180" width="83" height="49" fill="#fff3e0" stroke="#bdbdbd" rx="3"/>
+<text x="146.5" y="202" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#e65100">0.012</text>
+<text x="146.5" y="218" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.57</text>
+<rect x="191" y="180" width="83" height="49" fill="#ffcdd2" stroke="#bdbdbd" rx="3"/>
+<text x="232.5" y="202" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#b71c1c">0.154</text>
+<text x="232.5" y="218" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.92</text>
+<rect x="277" y="180" width="83" height="49" fill="#fff3e0" stroke="#bdbdbd" rx="3"/>
+<text x="318.5" y="202" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#e65100">0.012</text>
+<text x="318.5" y="218" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">LM 0.74</text>
+<rect x="363" y="180" width="83" height="49" fill="#fff3e0" stroke="#bdbdbd" rx="3"/>
+<text x="404.5" y="202" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#e65100">0.057</text>
+<text x="404.5" y="218" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.85</text>
+<text x="95" y="262.0" text-anchor="end" font-family="Arial" font-size="11" font-weight="bold" fill="#222">amsterdam</text>
+<rect x="105" y="232" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="146.5" y="254" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="146.5" y="270" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.69</text>
+<rect x="191" y="232" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="232.5" y="254" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="232.5" y="270" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.80</text>
+<rect x="277" y="232" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="318.5" y="254" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="318.5" y="270" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">LM 0.92</text>
+<rect x="363" y="232" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="404.5" y="254" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="404.5" y="270" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.80</text>
+<text x="95" y="314.0" text-anchor="end" font-family="Arial" font-size="11" font-weight="bold" fill="#222">chicago</text>
+<rect x="105" y="284" width="83" height="49" fill="#fff3e0" stroke="#bdbdbd" rx="3"/>
+<text x="146.5" y="306" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#e65100">0.092</text>
+<text x="146.5" y="322" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.87</text>
+<rect x="191" y="284" width="83" height="49" fill="#fff3e0" stroke="#bdbdbd" rx="3"/>
+<text x="232.5" y="306" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#e65100">0.052</text>
+<text x="232.5" y="322" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.84</text>
+<rect x="277" y="284" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="318.5" y="306" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="318.5" y="322" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">LM 0.90</text>
+<rect x="363" y="284" width="83" height="49" fill="#fff3e0" stroke="#bdbdbd" rx="3"/>
+<text x="404.5" y="306" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#e65100">0.052</text>
+<text x="404.5" y="322" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.84</text>
+<text x="95" y="366.0" text-anchor="end" font-family="Arial" font-size="11" font-weight="bold" fill="#222">golden</text>
+<rect x="105" y="336" width="83" height="49" fill="#fff3e0" stroke="#bdbdbd" rx="3"/>
+<text x="146.5" y="358" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#e65100">0.113</text>
+<text x="146.5" y="374" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.89</text>
+<rect x="191" y="336" width="83" height="49" fill="#fff3e0" stroke="#bdbdbd" rx="3"/>
+<text x="232.5" y="358" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#e65100">0.133</text>
+<text x="232.5" y="374" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.91</text>
+<rect x="277" y="336" width="83" height="49" fill="#e8f5e9" stroke="#bdbdbd" rx="3"/>
+<text x="318.5" y="358" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#1b5e20">0.000</text>
+<text x="318.5" y="374" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">LM 1.56</text>
+<rect x="363" y="336" width="83" height="49" fill="#fff3e0" stroke="#bdbdbd" rx="3"/>
+<text x="404.5" y="358" text-anchor="middle" font-family="Arial" font-size="11" font-weight="bold" fill="#e65100">0.133</text>
+<text x="404.5" y="374" text-anchor="middle" font-family="Arial" font-size="9" fill="#444">SR 0.91</text>
+<text x="757.5" y="56" text-anchor="middle" font-family="Arial" font-size="12" font-weight="bold" fill="#222">B. Cross-Year Extra Safety Margin vs Energy Penalty (%)</text>
+<rect x="520" y="76" width="475" height="284" fill="#fafafa" stroke="#333" stroke-width="1.1"/>
+<line x1="559.6" y1="76" x2="559.6" y2="360" stroke="#e0e0e0"/>
+<text x="559.6" y="376" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">+0%</text>
+<line x1="658.5" y1="76" x2="658.5" y2="360" stroke="#e0e0e0"/>
+<text x="658.5" y="376" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">+5%</text>
+<line x1="757.5" y1="76" x2="757.5" y2="360" stroke="#e0e0e0"/>
+<text x="757.5" y="376" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">+10%</text>
+<line x1="856.5" y1="76" x2="856.5" y2="360" stroke="#e0e0e0"/>
+<text x="856.5" y="376" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">+15%</text>
+<line x1="955.4" y1="76" x2="955.4" y2="360" stroke="#e0e0e0"/>
+<text x="955.4" y="376" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">+20%</text>
+<line x1="520" y1="360.0" x2="995" y2="360.0" stroke="#e0e0e0"/>
+<text x="514" y="364.0" text-anchor="end" font-family="Arial" font-size="10" fill="#444">0.00</text>
+<line x1="520" y1="289.0" x2="995" y2="289.0" stroke="#e0e0e0"/>
+<text x="514" y="293.0" text-anchor="end" font-family="Arial" font-size="10" fill="#444">0.15</text>
+<line x1="520" y1="218.0" x2="995" y2="218.0" stroke="#e0e0e0"/>
+<text x="514" y="222.0" text-anchor="end" font-family="Arial" font-size="10" fill="#444">0.30</text>
+<line x1="520" y1="147.0" x2="995" y2="147.0" stroke="#e0e0e0"/>
+<text x="514" y="151.0" text-anchor="end" font-family="Arial" font-size="10" fill="#444">0.45</text>
+<line x1="520" y1="76.0" x2="995" y2="76.0" stroke="#e0e0e0"/>
+<text x="514" y="80.0" text-anchor="end" font-family="Arial" font-size="10" fill="#444">0.60</text>
+<text x="757.5" y="396" text-anchor="middle" font-family="Arial" font-size="11" fill="#333">Old-Year EUI_B Penalty vs S4.1 F6_M3 (%)</text>
+<text x="482" y="218.0" text-anchor="middle" font-family="Arial" font-size="11" fill="#333" transform="rotate(-90 482 218.0)">New TMYx Year viol_B</text>
+<circle cx="559.6" cy="335.5" r="3.2" fill="#e53935"/>
+<circle cx="857.1" cy="360.0" r="3.2" fill="#e53935"/>
+<circle cx="856.5" cy="360.0" r="3.2" fill="#e53935"/>
+<circle cx="931.1" cy="360.0" r="3.2" fill="#e53935"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#e53935"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#e53935"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#e53935"/>
+<polyline points="559.6,335.5 857.1,360.0 856.5,360.0 931.1,360.0 995.0,360.0 995.0,360.0 995.0,360.0" fill="none" stroke="#e53935" stroke-width="2"/>
+<line x1="840" y1="92" x2="860" y2="92" stroke="#e53935" stroke-width="2.2"/>
+<text x="865" y="96" font-family="Arial" font-size="9.5" fill="#222">chicago/mixorg</text>
+<circle cx="559.6" cy="316.5" r="3.2" fill="#1e88e5"/>
+<circle cx="577.2" cy="316.4" r="3.2" fill="#1e88e5"/>
+<circle cx="595.0" cy="316.2" r="3.2" fill="#1e88e5"/>
+<circle cx="612.2" cy="316.0" r="3.2" fill="#1e88e5"/>
+<circle cx="647.1" cy="315.5" r="3.2" fill="#1e88e5"/>
+<circle cx="745.8" cy="360.0" r="3.2" fill="#1e88e5"/>
+<circle cx="842.2" cy="360.0" r="3.2" fill="#1e88e5"/>
+<polyline points="559.6,316.5 577.2,316.4 595.0,316.2 612.2,316.0 647.1,315.5 745.8,360.0 842.2,360.0" fill="none" stroke="#1e88e5" stroke-width="2"/>
+<line x1="840" y1="108" x2="860" y2="108" stroke="#1e88e5" stroke-width="2.2"/>
+<text x="865" y="112" font-family="Arial" font-size="9.5" fill="#222">chicago/panel</text>
+<circle cx="559.6" cy="335.5" r="3.2" fill="#43a047"/>
+<circle cx="857.1" cy="360.0" r="3.2" fill="#43a047"/>
+<circle cx="856.5" cy="360.0" r="3.2" fill="#43a047"/>
+<circle cx="931.1" cy="360.0" r="3.2" fill="#43a047"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#43a047"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#43a047"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#43a047"/>
+<polyline points="559.6,335.5 857.1,360.0 856.5,360.0 931.1,360.0 995.0,360.0 995.0,360.0 995.0,360.0" fill="none" stroke="#43a047" stroke-width="2"/>
+<line x1="840" y1="124" x2="860" y2="124" stroke="#43a047" stroke-width="2.2"/>
+<text x="865" y="128" font-family="Arial" font-size="9.5" fill="#222">chicago/sculp</text>
+<circle cx="559.6" cy="297.0" r="3.2" fill="#fb8c00"/>
+<circle cx="730.0" cy="360.0" r="3.2" fill="#fb8c00"/>
+<circle cx="787.0" cy="360.0" r="3.2" fill="#fb8c00"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#fb8c00"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#fb8c00"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#fb8c00"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#fb8c00"/>
+<polyline points="559.6,297.0 730.0,360.0 787.0,360.0 995.0,360.0 995.0,360.0 995.0,360.0 995.0,360.0" fill="none" stroke="#fb8c00" stroke-width="2"/>
+<line x1="840" y1="140" x2="860" y2="140" stroke="#fb8c00" stroke-width="2.2"/>
+<text x="865" y="144" font-family="Arial" font-size="9.5" fill="#222">golden/mixorg</text>
+<circle cx="559.6" cy="306.4" r="3.2" fill="#8e24aa"/>
+<circle cx="599.0" cy="329.1" r="3.2" fill="#8e24aa"/>
+<circle cx="634.4" cy="356.1" r="3.2" fill="#8e24aa"/>
+<circle cx="675.6" cy="360.0" r="3.2" fill="#8e24aa"/>
+<circle cx="739.1" cy="360.0" r="3.2" fill="#8e24aa"/>
+<circle cx="865.6" cy="360.0" r="3.2" fill="#8e24aa"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#8e24aa"/>
+<polyline points="559.6,306.4 599.0,329.1 634.4,356.1 675.6,360.0 739.1,360.0 865.6,360.0 995.0,360.0" fill="none" stroke="#8e24aa" stroke-width="2"/>
+<line x1="840" y1="156" x2="860" y2="156" stroke="#8e24aa" stroke-width="2.2"/>
+<text x="865" y="160" font-family="Arial" font-size="9.5" fill="#222">golden/panel</text>
+<circle cx="559.6" cy="297.0" r="3.2" fill="#00897b"/>
+<circle cx="730.0" cy="360.0" r="3.2" fill="#00897b"/>
+<circle cx="787.0" cy="360.0" r="3.2" fill="#00897b"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#00897b"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#00897b"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#00897b"/>
+<circle cx="995.0" cy="360.0" r="3.2" fill="#00897b"/>
+<polyline points="559.6,297.0 730.0,360.0 787.0,360.0 995.0,360.0 995.0,360.0 995.0,360.0 995.0,360.0" fill="none" stroke="#00897b" stroke-width="2"/>
+<line x1="840" y1="172" x2="860" y2="172" stroke="#00897b" stroke-width="2.2"/>
+<text x="865" y="176" font-family="Arial" font-size="9.5" fill="#222">golden/sculp</text>
+<circle cx="559.6" cy="256.0" r="3.2" fill="#6d4c41"/>
+<circle cx="652.0" cy="272.0" r="3.2" fill="#6d4c41"/>
+<circle cx="668.2" cy="276.2" r="3.2" fill="#6d4c41"/>
+<circle cx="811.3" cy="283.5" r="3.2" fill="#6d4c41"/>
+<circle cx="870.7" cy="305.7" r="3.2" fill="#6d4c41"/>
+<circle cx="979.0" cy="288.9" r="3.2" fill="#6d4c41"/>
+<circle cx="995.0" cy="308.4" r="3.2" fill="#6d4c41"/>
+<polyline points="559.6,256.0 652.0,272.0 668.2,276.2 811.3,283.5 870.7,305.7 979.0,288.9 995.0,308.4" fill="none" stroke="#6d4c41" stroke-width="2"/>
+<line x1="840" y1="188" x2="860" y2="188" stroke="#6d4c41" stroke-width="2.2"/>
+<text x="865" y="192" font-family="Arial" font-size="9.5" fill="#222">guangzhou/panel</text>
+</svg>

@@ -1,0 +1,137 @@
+{
+  "singapore": {
+    "filename": "SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.epw",
+    "wmo": "486980",
+    "period": "2009-2023",
+    "old_dataset": "IWEC (1982-1999)",
+    "source_url": "https://climate.onebuilding.org/WMO_Region_5_Southwest_Pacific/SGP_Singapore/SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.zip",
+    "sha256": "7db0f29857464a7ac2afb35e1e6f70d17bc0916fc15436ce7879f73ce36f6c94",
+    "bytes": 1610353,
+    "actual_years": [
+      "2009",
+      "2010",
+      "2011",
+      "2013",
+      "2014",
+      "2019",
+      "2021",
+      "2022",
+      "2023"
+    ],
+    "mean_t_out_c": 27.95,
+    "mean_rh_out_pct": 81.5,
+    "header_location": "LOCATION,Singapore-Changi.Intl.AP,SG,SGP,SRC-TMYx,486980,1.36780,103.9826,8.0,6.7"
+  },
+  "guangzhou": {
+    "filename": "CHN_GD_Guangzhou.592870_TMYx.2007-2021.epw",
+    "wmo": "592870",
+    "period": "2007-2021",
+    "old_dataset": "CSWD (1971-2003)",
+    "source_url": "https://climate.onebuilding.org/WMO_Region_2_Asia/CHN_China/GD_Guangdong/CHN_GD_Guangzhou.592870_TMYx.2007-2021.zip",
+    "sha256": "40eb5ce37b7dc8c42f6653bde104edf8756ccee582e089c0862571a17f728218",
+    "bytes": 1610815,
+    "actual_years": [
+      "2007",
+      "2009",
+      "2014",
+      "2015",
+      "2016",
+      "2018",
+      "2019",
+      "2021"
+    ],
+    "mean_t_out_c": 23.11,
+    "mean_rh_out_pct": 73.1,
+    "header_location": "LOCATION,Guangzhou,GD,CHN,SRC-TMYx,592870,23.20990,113.4822,8.0,15.2"
+  },
+  "tampa": {
+    "filename": "USA_FL_Tampa.Intl.AP.722110_TMYx.2009-2023.epw",
+    "wmo": "722110",
+    "period": "2009-2023",
+    "old_dataset": "TMY3 (1973-2005)",
+    "source_url": "https://climate.onebuilding.org/WMO_Region_4_North_and_Central_America/USA_United_States_of_America/FL_Florida/USA_FL_Tampa.Intl.AP.722110_TMYx.2009-2023.zip",
+    "sha256": "db2a32640d18fe9f118039af5c9de93baef7f13ec5ad150d6e9c629b065ab845",
+    "bytes": 1609750,
+    "actual_years": [
+      "2011",
+      "2016",
+      "2017",
+      "2018",
+      "2019",
+      "2020",
+      "2021"
+    ],
+    "mean_t_out_c": 23.62,
+    "mean_rh_out_pct": 70.8,
+    "header_location": "LOCATION,Tampa.Intl.AP,FL,USA,SRC-TMYx,722110,27.96200,-82.54000,-5.0,3.0"
+  },
+  "amsterdam": {
+    "filename": "NLD_NH_Amsterdam-Schipol.AP.062400_TMYx.2009-2023.epw",
+    "wmo": "062400",
+    "period": "2009-2023",
+    "old_dataset": "IWEC (1982-1999)",
+    "source_url": "https://climate.onebuilding.org/WMO_Region_6_Europe/NLD_Netherlands/NH_Noord-Holland/NLD_NH_Amsterdam-Schipol.AP.062400_TMYx.2009-2023.zip",
+    "sha256": "18753e17f61cd37ddaac699c6052bb7555422fb677b2b793653a675423cad7ff",
+    "bytes": 1591133,
+    "actual_years": [
+      "2009",
+      "2012",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2022",
+      "2023"
+    ],
+    "mean_t_out_c": 11.26,
+    "mean_rh_out_pct": 79.3,
+    "header_location": "LOCATION,Amsterdam-Schipol.AP,NH,NLD,SRC-TMYx,062400,52.31720,4.78970,1.0,-3.2"
+  },
+  "chicago": {
+    "filename": "USA_IL_Chicago.OHare.Intl.AP.725300_TMYx.2009-2023.epw",
+    "wmo": "725300",
+    "period": "2009-2023",
+    "old_dataset": "TMY3 (1973-2005)",
+    "source_url": "https://climate.onebuilding.org/WMO_Region_4_North_and_Central_America/USA_United_States_of_America/IL_Illinois/USA_IL_Chicago.OHare.Intl.AP.725300_TMYx.2009-2023.zip",
+    "sha256": "c0eaa70134386d6daf34ad36212ec6b5580e84771fb2683202d1b3695e447f17",
+    "bytes": 1594210,
+    "actual_years": [
+      "2011",
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2020",
+      "2022"
+    ],
+    "mean_t_out_c": 10.89,
+    "mean_rh_out_pct": 66.9,
+    "header_location": "LOCATION,Chicago.OHare.Intl.AP,IL,USA,SRC-TMYx,725300,41.96000,-87.93200,-6.0,201.8"
+  },
+  "golden": {
+    "filename": "USA_CO_Denver-Centennial.AP.724666_TMYx.2009-2023.epw",
+    "wmo": "724666",
+    "period": "2009-2023",
+    "old_dataset": "TMY3 (1973-2005)",
+    "source_url": "https://climate.onebuilding.org/WMO_Region_4_North_and_Central_America/USA_United_States_of_America/CO_Colorado/USA_CO_Denver-Centennial.AP.724666_TMYx.2009-2023.zip",
+    "sha256": "4dcf608db489d34b4791ff4ef7d95c66d408b73510ff65801a6ef8b1d13d05df",
+    "bytes": 1592817,
+    "actual_years": [
+      "2013",
+      "2014",
+      "2015",
+      "2016",
+      "2017",
+      "2018",
+      "2020",
+      "2021"
+    ],
+    "mean_t_out_c": 9.99,
+    "mean_rh_out_pct": 50.1,
+    "header_location": "LOCATION,Denver-Centennial.AP,CO,USA,SRC-TMYx,724666,39.57000,-104.8490,-7.0,1793.0"
+  }
+}

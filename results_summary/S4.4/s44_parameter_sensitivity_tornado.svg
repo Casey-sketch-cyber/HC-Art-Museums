@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="439" viewBox="0 0 920 439">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="460" y="26" text-anchor="middle" font-family="Arial" font-size="14.5" font-weight="bold" fill="#1a1a1a">Task S4.4 Sensitivity Range: Tampa Panel Painting F4 vs F6 Dynamic Saving (%)</text>
+<line x1="290.0" y1="58" x2="290.0" y2="382" stroke="#e0e0e0"/>
+<text x="290.0" y="400" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">0%</text>
+<line x1="399.6" y1="58" x2="399.6" y2="382" stroke="#e0e0e0"/>
+<text x="399.6" y="400" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">5%</text>
+<line x1="509.2" y1="58" x2="509.2" y2="382" stroke="#e0e0e0"/>
+<text x="509.2" y="400" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">10%</text>
+<line x1="618.8" y1="58" x2="618.8" y2="382" stroke="#e0e0e0"/>
+<text x="618.8" y="400" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">15%</text>
+<line x1="728.5" y1="58" x2="728.5" y2="382" stroke="#e0e0e0"/>
+<text x="728.5" y="400" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">20%</text>
+<line x1="838.1" y1="58" x2="838.1" y2="382" stroke="#e0e0e0"/>
+<text x="838.1" y="400" text-anchor="middle" font-family="Arial" font-size="10" fill="#444">25%</text>
+<line x1="399.6" y1="58" x2="399.6" y2="382" stroke="#c62828" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="399.6" y="52" text-anchor="middle" font-family="Arial" font-size="9.5" fill="#c62828">5% Gate G1</text>
+<text x="280" y="80" text-anchor="end" font-family="Arial" font-size="11" fill="#222">Infiltration (0.11 - 1.00 ACH, Layer B)</text>
+<rect x="529.7" y="67" width="214.7" height="18" fill="#90caf9" stroke="#1565c0" rx="2"/>
+<circle cx="738.2" cy="76" r="4.5" fill="#0d47a1"/>
+<text x="750.4" y="80" font-family="Arial" font-size="9.5" fill="#333">10.9% .. 20.7%</text>
+<text x="280" y="116" text-anchor="end" font-family="Arial" font-size="11" fill="#222">Envelope U-Value (Mod - His, Layer B)</text>
+<rect x="687.3" y="103" width="51.0" height="18" fill="#90caf9" stroke="#1565c0" rx="2"/>
+<circle cx="738.2" cy="112" r="4.5" fill="#0d47a1"/>
+<text x="744.2" y="116" font-family="Arial" font-size="9.5" fill="#333">18.1% .. 20.4%</text>
+<text x="280" y="152" text-anchor="end" font-family="Arial" font-size="11" fill="#222">Damage Thresholds (+-20%, Layer B)</text>
+<rect x="638.8" y="139" width="99.4" height="18" fill="#90caf9" stroke="#1565c0" rx="2"/>
+<circle cx="738.2" cy="148" r="4.5" fill="#0d47a1"/>
+<text x="744.2" y="152" font-family="Arial" font-size="9.5" fill="#333">15.9% .. 20.4%</text>
+<text x="280" y="188" text-anchor="end" font-family="Arial" font-size="11" fill="#222">Object Time Constant tau (0.5x - 2x, B)</text>
+<rect x="719.7" y="175" width="18.5" height="18" fill="#90caf9" stroke="#1565c0" rx="2"/>
+<circle cx="738.2" cy="184" r="4.5" fill="#0d47a1"/>
+<text x="744.2" y="188" font-family="Arial" font-size="9.5" fill="#333">19.6% .. 20.4%</text>
+<text x="280" y="224" text-anchor="end" font-family="Arial" font-size="11" fill="#222">Layer B Moisture Model (ZCM vs EMPD)</text>
+<rect x="659.6" y="211" width="55.8" height="18" fill="#90caf9" stroke="#1565c0" rx="2"/>
+<circle cx="715.4" cy="220" r="4.5" fill="#0d47a1"/>
+<text x="721.4" y="224" font-family="Arial" font-size="9.5" fill="#333">16.9% .. 19.4%</text>
+<text x="280" y="260" text-anchor="end" font-family="Arial" font-size="11" fill="#222">Moisture Buffer M_buf (Weak - 2x, Layer A)</text>
+<rect x="747.5" y="247" width="33.6" height="18" fill="#90caf9" stroke="#1565c0" rx="2"/>
+<circle cx="764.3" cy="256" r="4.5" fill="#0d47a1"/>
+<text x="787.2" y="260" font-family="Arial" font-size="9.5" fill="#333">20.9% .. 22.4%</text>
+<text x="280" y="296" text-anchor="end" font-family="Arial" font-size="11" fill="#222">Buffer Kinetics tau_b (0.5 - 24h, Layer A)</text>
+<rect x="764.3" y="283" width="79.3" height="18" fill="#90caf9" stroke="#1565c0" rx="2"/>
+<circle cx="764.3" cy="292" r="4.5" fill="#0d47a1"/>
+<text x="849.6" y="296" font-family="Arial" font-size="9.5" fill="#333">21.6% .. 25.3%</text>
+<text x="280" y="332" text-anchor="end" font-family="Arial" font-size="11" fill="#222">Internal Loads (0.5x - 2.0x, Layer A)</text>
+<rect x="653.4" y="319" width="180.0" height="18" fill="#90caf9" stroke="#1565c0" rx="2"/>
+<circle cx="764.3" cy="328" r="4.5" fill="#0d47a1"/>
+<text x="839.4" y="332" font-family="Arial" font-size="9.5" fill="#333">16.6% .. 24.8%</text>
+<text x="280" y="368" text-anchor="end" font-family="Arial" font-size="11" fill="#222">ROM Smoothing Beta (4/2.5k - 1k/1M, A)</text>
+<rect x="744.4" y="355" width="17.7" height="18" fill="#90caf9" stroke="#1565c0" rx="2"/>
+<circle cx="761.9" cy="364" r="4.5" fill="#0d47a1"/>
+<text x="768.1" y="368" font-family="Arial" font-size="9.5" fill="#333">20.7% .. 21.5%</text>
+<rect x="290" y="58" width="570" height="324" fill="none" stroke="#333" stroke-width="1.1"/>
+</svg>
