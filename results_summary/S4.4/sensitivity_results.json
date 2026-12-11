@@ -1,5 +1,5 @@
 {
-  "git_commit": "5bdefdb",
+  "git_commit": "57598b3",
   "tmyx_registry": {
     "singapore": {
       "filename": "SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.epw",
@@ -2244,7 +2244,18 @@
             "eui_penalty_new_pct": 31.07,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M2_p10",
+          "sr_cal": 0.7,
+          "lm_cal": 0.8,
+          "delta_sr": 0.1,
+          "delta_lm": 0.05,
+          "eui_penalty_old_pct": 15.0,
+          "eui_penalty_new_pct": 17.01,
+          "eui_old_kwh_m2": 39.93,
+          "eui_new_kwh_m2": 40.43
+        }
       },
       "m1b__chicago__panel_painting": {
         "climate": "chicago",
@@ -2569,7 +2580,18 @@
             "eui_penalty_new_pct": 16.89,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M5_p28",
+          "sr_cal": 0.52,
+          "lm_cal": 0.88,
+          "delta_sr": 0.28,
+          "delta_lm": 0.13,
+          "eui_penalty_old_pct": 9.41,
+          "eui_penalty_new_pct": 11.6,
+          "eui_old_kwh_m2": 31.47,
+          "eui_new_kwh_m2": 31.37
+        }
       },
       "m1b__chicago__wooden_sculpture": {
         "climate": "chicago",
@@ -2894,7 +2916,18 @@
             "eui_penalty_new_pct": 31.86,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M2_p10",
+          "sr_cal": 0.7,
+          "lm_cal": 0.8,
+          "delta_sr": 0.1,
+          "delta_lm": 0.05,
+          "eui_penalty_old_pct": 15.0,
+          "eui_penalty_new_pct": 17.01,
+          "eui_old_kwh_m2": 39.93,
+          "eui_new_kwh_m2": 40.43
+        }
       },
       "m1b__golden__mixed_organic": {
         "climate": "golden",
@@ -3331,7 +3364,18 @@
             "eui_penalty_new_pct": 36.04,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M1_p05",
+          "sr_cal": 0.75,
+          "lm_cal": 0.78,
+          "delta_sr": 0.05,
+          "delta_lm": 0.03,
+          "eui_penalty_old_pct": 8.61,
+          "eui_penalty_new_pct": 8.96,
+          "eui_old_kwh_m2": 37.82,
+          "eui_new_kwh_m2": 41.49
+        }
       },
       "m1b__golden__panel_painting": {
         "climate": "golden",
@@ -3656,7 +3700,18 @@
             "eui_penalty_new_pct": 29.68,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M3_p15",
+          "sr_cal": 0.65,
+          "lm_cal": 0.83,
+          "delta_sr": 0.15,
+          "delta_lm": 0.08,
+          "eui_penalty_old_pct": 5.86,
+          "eui_penalty_new_pct": 6.79,
+          "eui_old_kwh_m2": 27.78,
+          "eui_new_kwh_m2": 29.83
+        }
       },
       "m1b__golden__wooden_sculpture": {
         "climate": "golden",
@@ -3981,7 +4036,18 @@
             "eui_penalty_new_pct": 30.29,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M1_p05",
+          "sr_cal": 0.75,
+          "lm_cal": 0.78,
+          "delta_sr": 0.05,
+          "delta_lm": 0.03,
+          "eui_penalty_old_pct": 8.61,
+          "eui_penalty_new_pct": 8.96,
+          "eui_old_kwh_m2": 37.82,
+          "eui_new_kwh_m2": 41.49
+        }
       },
       "m1b__guangzhou__panel_painting": {
         "climate": "guangzhou",
@@ -4296,7 +4362,8 @@
             "eui_penalty_new_pct": 24.77,
             "cross_year_safe": false
           }
-        ]
+        ],
+        "min_cost_safe_tier": null
       },
       "m1b__singapore__panel_painting": {
         "climate": "singapore",
@@ -4621,7 +4688,18 @@
             "eui_penalty_new_pct": 15.23,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M0_nom",
+          "sr_cal": 0.8,
+          "lm_cal": 0.75,
+          "delta_sr": 0.0,
+          "delta_lm": 0.0,
+          "eui_penalty_old_pct": 0.0,
+          "eui_penalty_new_pct": 0.0,
+          "eui_old_kwh_m2": 132.49,
+          "eui_new_kwh_m2": 133.7
+        }
       },
       "m1b__tampa__mixed_organic": {
         "climate": "tampa",
@@ -5058,7 +5136,18 @@
             "eui_penalty_new_pct": 31.26,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M1_p05",
+          "sr_cal": 0.75,
+          "lm_cal": 0.78,
+          "delta_sr": 0.05,
+          "delta_lm": 0.03,
+          "eui_penalty_old_pct": 2.3,
+          "eui_penalty_new_pct": 1.87,
+          "eui_old_kwh_m2": 85.48,
+          "eui_new_kwh_m2": 85.38
+        }
       },
       "m1b__tampa__panel_painting": {
         "climate": "tampa",
@@ -5383,7 +5472,18 @@
             "eui_penalty_new_pct": 21.56,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M1_p05",
+          "sr_cal": 0.75,
+          "lm_cal": 0.78,
+          "delta_sr": 0.05,
+          "delta_lm": 0.03,
+          "eui_penalty_old_pct": 5.1,
+          "eui_penalty_new_pct": 5.33,
+          "eui_old_kwh_m2": 90.41,
+          "eui_new_kwh_m2": 91.19
+        }
       },
       "m1b__tampa__paper": {
         "climate": "tampa",
@@ -5694,7 +5794,18 @@
             "eui_penalty_new_pct": 17.24,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M1_p05",
+          "sr_cal": 0.75,
+          "lm_cal": 0.78,
+          "delta_sr": 0.05,
+          "delta_lm": 0.03,
+          "eui_penalty_old_pct": 0.84,
+          "eui_penalty_new_pct": 0.93,
+          "eui_old_kwh_m2": 93.71,
+          "eui_new_kwh_m2": 94.68
+        }
       },
       "m1b__tampa__wooden_sculpture": {
         "climate": "tampa",
@@ -6019,7 +6130,130 @@
             "eui_penalty_new_pct": 29.9,
             "cross_year_safe": true
           }
-        ]
+        ],
+        "min_cost_safe_tier": {
+          "tier": "M2_p10",
+          "sr_cal": 0.7,
+          "lm_cal": 0.8,
+          "delta_sr": 0.1,
+          "delta_lm": 0.05,
+          "eui_penalty_old_pct": 1.2,
+          "eui_penalty_new_pct": 0.72,
+          "eui_old_kwh_m2": 85.76,
+          "eui_new_kwh_m2": 85.3
+        }
+      }
+    },
+    "guangzhou_panel_diag": {
+      "M0_nom": {
+        "band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 68.5
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 65.25
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.75
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 63.5
+          }
+        },
+        "worst_zone": "SPACE5-1",
+        "peak_hour": 203,
+        "peak_month": 1,
+        "peak_day": 9,
+        "peak_hour_of_day": 11,
+        "peak_sr_exact": 0.9759,
+        "peak_sr_signed": -0.9759,
+        "peak_rh_surf_pct": 25.94,
+        "peak_rh_bulk_pct": 44.47,
+        "peak_rh_air_pct": 23.49,
+        "peak_t_air_c": 20.49,
+        "peak_sp_rh_lo_pct": 15.0,
+        "peak_sp_rh_hi_pct": 68.5,
+        "window_72h_rh_air_min_pct": 17.09,
+        "window_72h_rh_air_max_pct": 37.28,
+        "window_72h_t_out_min_c": 7.0,
+        "window_72h_rh_out_min_pct": 15.38,
+        "annual_rh_out_of_band_pct": 0.0,
+        "window_72h_below_sp_pct": 0.0,
+        "window_72h_above_sp_pct": 0.0,
+        "per_zone_max_sr": {
+          "SPACE1-1": 0.9429,
+          "SPACE2-1": 0.9475,
+          "SPACE3-1": 0.9365,
+          "SPACE4-1": 0.9342,
+          "SPACE5-1": 0.9759
+        }
+      },
+      "M6_p35": {
+        "band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 18.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.5
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 17.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 62.25
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 17.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 57.25
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 18.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 55.5
+          }
+        },
+        "worst_zone": "SPACE5-1",
+        "peak_hour": 206,
+        "peak_month": 1,
+        "peak_day": 9,
+        "peak_hour_of_day": 14,
+        "peak_sr_exact": 0.8872,
+        "peak_sr_signed": -0.8872,
+        "peak_rh_surf_pct": 26.65,
+        "peak_rh_bulk_pct": 43.67,
+        "peak_rh_air_pct": 25.32,
+        "peak_t_air_c": 20.49,
+        "peak_sp_rh_lo_pct": 15.0,
+        "peak_sp_rh_hi_pct": 60.5,
+        "window_72h_rh_air_min_pct": 17.11,
+        "window_72h_rh_air_max_pct": 41.38,
+        "window_72h_t_out_min_c": 7.0,
+        "window_72h_rh_out_min_pct": 15.38,
+        "annual_rh_out_of_band_pct": 0.0,
+        "window_72h_below_sp_pct": 0.0,
+        "window_72h_above_sp_pct": 0.0,
+        "per_zone_max_sr": {
+          "SPACE1-1": 0.8572,
+          "SPACE2-1": 0.8581,
+          "SPACE3-1": 0.8516,
+          "SPACE4-1": 0.8474,
+          "SPACE5-1": 0.8872
+        }
       }
     }
   },
@@ -6968,424 +7202,1065 @@
         "profile": "panel_painting",
         "mode": "cap",
         "label": "S1.1_weak",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 143.30973794045295,
-        "f2_a1_eui_a": 102.70328913999053,
-        "f6_eui_a": 86.10361072415243,
-        "f4_eui_a": 66.81241628505609,
+        "f2_a1_eui_a": 102.70328913999052,
+        "f6_eui_a": 87.44674713551059,
+        "f4_eui_a": 67.49919051188351,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 22.404628884726993,
-        "f4_vs_f0_a_pct": 53.37901161132713
+        "f4_vs_f6_a_pct": 22.81109049455623,
+        "f4_vs_f0_a_pct": 52.899787912576954
       },
       "m3a__tampa__panel_painting__cap__0.5x": {
         "climate": "tampa",
         "profile": "panel_painting",
         "mode": "cap",
         "label": "0.5x",
-        "f0_eui_a": 147.24344278390538,
-        "f2_a1_eui_a": 103.49887457299775,
-        "f6_eui_a": 86.4928755839073,
-        "f4_eui_a": 67.48813048618744,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 147.2434427839054,
+        "f2_a1_eui_a": 103.49887457299774,
+        "f6_eui_a": 88.04204495526017,
+        "f4_eui_a": 68.66489871590342,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 21.97261331574441,
-        "f4_vs_f0_a_pct": 54.16561226075576
+        "f4_vs_f6_a_pct": 22.00896883892636,
+        "f4_vs_f0_a_pct": 53.36641318780078
       },
       "m3a__tampa__panel_painting__cap__1.0x_nom": {
         "climate": "tampa",
         "profile": "panel_painting",
         "mode": "cap",
         "label": "1.0x_nom",
-        "f0_eui_a": 151.9775189006514,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 151.97751890065138,
         "f2_a1_eui_a": 104.43256439453295,
-        "f6_eui_a": 87.21505343829249,
-        "f4_eui_a": 68.3463289032847,
+        "f6_eui_a": 88.52225595369474,
+        "f4_eui_a": 69.27289042215826,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 21.634710742174835,
-        "f4_vs_f0_a_pct": 55.02865858208733
+        "f4_vs_f6_a_pct": 21.7452270326297,
+        "f4_vs_f0_a_pct": 54.418988464048844
       },
       "m3a__tampa__panel_painting__cap__2.0x": {
         "climate": "tampa",
         "profile": "panel_painting",
         "mode": "cap",
         "label": "2.0x",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 160.8345004009969,
-        "f2_a1_eui_a": 105.66655858018859,
-        "f6_eui_a": 87.81870461748198,
-        "f4_eui_a": 69.49077492737615,
+        "f2_a1_eui_a": 105.66655858018858,
+        "f6_eui_a": 89.42647679829872,
+        "f4_eui_a": 69.53759788282342,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 20.87018906728136,
-        "f4_vs_f0_a_pct": 56.79361408521189
+        "f4_vs_f6_a_pct": 22.240481373692756,
+        "f4_vs_f0_a_pct": 56.76450157805047
       },
       "m3a__tampa__panel_painting__tau_b__0.5h": {
         "climate": "tampa",
         "profile": "panel_painting",
         "mode": "tau_b",
         "label": "0.5h",
-        "f0_eui_a": 194.65363087967066,
-        "f2_a1_eui_a": 114.76388769272657,
-        "f6_eui_a": 88.96320241440452,
-        "f4_eui_a": 66.49665026228352,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 194.65363087967063,
+        "f2_a1_eui_a": 114.76388769272656,
+        "f6_eui_a": 92.20907350896654,
+        "f4_eui_a": 67.84303575916223,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 25.253758343217324,
-        "f4_vs_f0_a_pct": 65.8384742366353
+        "f4_vs_f6_a_pct": 26.424772338087656,
+        "f4_vs_f0_a_pct": 65.14679153295585
       },
       "m3a__tampa__panel_painting__tau_b__2.0h": {
         "climate": "tampa",
         "profile": "panel_painting",
         "mode": "tau_b",
         "label": "2.0h",
-        "f0_eui_a": 169.34598522392184,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 169.3459852239218,
         "f2_a1_eui_a": 109.27045063756401,
-        "f6_eui_a": 87.72711252902037,
-        "f4_eui_a": 67.72676546163662,
+        "f6_eui_a": 89.69837978947156,
+        "f4_eui_a": 69.00852504579812,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 22.798364713950416,
-        "f4_vs_f0_a_pct": 60.006866786901824
+        "f4_vs_f6_a_pct": 23.066029500459194,
+        "f4_vs_f0_a_pct": 59.24997870215231
       },
       "m3a__tampa__panel_painting__tau_b__8.0h_nom": {
         "climate": "tampa",
         "profile": "panel_painting",
         "mode": "tau_b",
         "label": "8.0h_nom",
-        "f0_eui_a": 151.9775189006514,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 151.97751890065138,
         "f2_a1_eui_a": 104.43256439453295,
-        "f6_eui_a": 87.21505343829249,
-        "f4_eui_a": 68.3463289032847,
+        "f6_eui_a": 88.52225595369474,
+        "f4_eui_a": 69.27289042215826,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 21.634710742174835,
-        "f4_vs_f0_a_pct": 55.02865858208733
+        "f4_vs_f6_a_pct": 21.7452270326297,
+        "f4_vs_f0_a_pct": 54.418988464048844
       },
       "m3a__tampa__panel_painting__tau_b__24.0h": {
         "climate": "tampa",
         "profile": "panel_painting",
         "mode": "tau_b",
         "label": "24.0h",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 145.87188330365814,
-        "f2_a1_eui_a": 102.80338530167131,
-        "f6_eui_a": 86.40258367274261,
-        "f4_eui_a": 67.52344269834111,
+        "f2_a1_eui_a": 102.80338530167133,
+        "f6_eui_a": 87.94535453585982,
+        "f4_eui_a": 68.3633384682455,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 21.85020420906382,
-        "f4_vs_f0_a_pct": 53.710447024407635
+        "f4_vs_f6_a_pct": 22.26611760332347,
+        "f4_vs_f0_a_pct": 53.134670698715034
       },
       "m3a__tampa__wooden_sculpture__cap__S1.1_weak": {
         "climate": "tampa",
         "profile": "wooden_sculpture",
         "mode": "cap",
         "label": "S1.1_weak",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 143.30973794045295,
-        "f2_a1_eui_a": 102.70328913999053,
-        "f6_eui_a": 88.49358121324939,
-        "f4_eui_a": 75.80858558121295,
+        "f2_a1_eui_a": 102.70328913999052,
+        "f6_eui_a": 95.03894745183567,
+        "f4_eui_a": 94.58324365822952,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 14.334368050343087,
-        "f4_vs_f0_a_pct": 47.10158104349308
+        "f4_vs_f6_a_pct": 0.47949162509095716,
+        "f4_vs_f0_a_pct": 34.00082575161077,
+        "layer_b_mode": "perturbed_zcm",
+        "f6_b": {
+          "eui_b_kwh_m2": 86.04806434128159,
+          "thermal_eui_b_kwh_m2": 235.4637048643236,
+          "peak_kw_b": 31.409782454276545,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.0326848544671966,
+            "wooden_sculpture_mould_margin": 0.09999999999999008,
+            "wooden_sculpture_sr_margin": 0.2738896111837764
+          },
+          "lm_b_worst": 0.7826848544671966,
+          "mould_b_max": 9.916006663119705e-15,
+          "max_sr_b_worst": 0.5261103888162236,
+          "min_t_cool_sp_c": 20.0,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 85.89003979492881,
+          "thermal_eui_b_kwh_m2": 235.00630160117737,
+          "peak_kw_b": 31.402921844016,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.032391607521869537,
+            "wooden_sculpture_mould_margin": 0.09999999999998974,
+            "wooden_sculpture_sr_margin": 0.2730658357107467
+          },
+          "lm_b_worst": 0.7823916075218695,
+          "mould_b_max": 1.026534238107885e-14,
+          "max_sr_b_worst": 0.5269341642892533,
+          "min_t_cool_sp_c": 19.912081175252897,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.1836468345482178
       },
       "m3a__tampa__wooden_sculpture__cap__0.5x": {
         "climate": "tampa",
         "profile": "wooden_sculpture",
         "mode": "cap",
         "label": "0.5x",
-        "f0_eui_a": 147.24344278390538,
-        "f2_a1_eui_a": 103.49887457299775,
-        "f6_eui_a": 88.50757252804513,
-        "f4_eui_a": 77.8494657310834,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 147.2434427839054,
+        "f2_a1_eui_a": 103.49887457299774,
+        "f6_eui_a": 96.37419713195422,
+        "f4_eui_a": 96.06096652972452,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 12.042028148026013,
-        "f4_vs_f0_a_pct": 47.12873846250977
+        "f4_vs_f6_a_pct": 0.32501500562523333,
+        "f4_vs_f0_a_pct": 34.76044520997538,
+        "layer_b_mode": "perturbed_zcm",
+        "f6_b": {
+          "eui_b_kwh_m2": 86.81319796257314,
+          "thermal_eui_b_kwh_m2": 237.3377655299107,
+          "peak_kw_b": 38.24749135518559,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.035049165929652015,
+            "wooden_sculpture_mould_margin": 0.09999999999998725,
+            "wooden_sculpture_sr_margin": 0.3687137803117136
+          },
+          "lm_b_worst": 0.785049165929652,
+          "mould_b_max": 1.2747619541997844e-14,
+          "max_sr_b_worst": 0.43128621968828645,
+          "min_t_cool_sp_c": 20.0,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 86.68764847734673,
+          "thermal_eui_b_kwh_m2": 236.99366628463508,
+          "peak_kw_b": 38.222877329045886,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.034620046073832844,
+            "wooden_sculpture_mould_margin": 0.09999999999998739,
+            "wooden_sculpture_sr_margin": 0.3684504794786379
+          },
+          "lm_b_worst": 0.7846200460738328,
+          "mould_b_max": 1.2612139403963964e-14,
+          "max_sr_b_worst": 0.43154952052136214,
+          "min_t_cool_sp_c": 19.953522470974246,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.14462027453537857
       },
       "m3a__tampa__wooden_sculpture__cap__1.0x_nom": {
         "climate": "tampa",
         "profile": "wooden_sculpture",
         "mode": "cap",
         "label": "1.0x_nom",
-        "f0_eui_a": 151.9775189006514,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 151.97751890065138,
         "f2_a1_eui_a": 104.43256439453295,
-        "f6_eui_a": 89.23543808909356,
-        "f4_eui_a": 78.12070780956526,
+        "f6_eui_a": 98.18959705526635,
+        "f4_eui_a": 96.74312352718394,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 12.455511529434354,
-        "f4_vs_f0_a_pct": 48.597194917602764
+        "f4_vs_f6_a_pct": 1.473143358830829,
+        "f4_vs_f0_a_pct": 36.34379332746871,
+        "layer_b_mode": "perturbed_zcm",
+        "f6_b": {
+          "eui_b_kwh_m2": 86.77365341496343,
+          "thermal_eui_b_kwh_m2": 237.16597417073143,
+          "peak_kw_b": 46.14135591484132,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.039454013395541,
+            "wooden_sculpture_mould_margin": 0.09999999999999307,
+            "wooden_sculpture_sr_margin": 0.3765675926557654
+          },
+          "lm_b_worst": 0.789454013395541,
+          "mould_b_max": 6.943054256982753e-15,
+          "max_sr_b_worst": 0.42343240734423465,
+          "min_t_cool_sp_c": 20.0,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 86.30680540412075,
+          "thermal_eui_b_kwh_m2": 235.8804897317557,
+          "peak_kw_b": 45.994910141855165,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.03757792946258176,
+            "wooden_sculpture_mould_margin": 0.09999999999999182,
+            "wooden_sculpture_sr_margin": 0.37957620189452396
+          },
+          "lm_b_worst": 0.7875779294625818,
+          "mould_b_max": 8.184089117368133e-15,
+          "max_sr_b_worst": 0.4204237981054761,
+          "min_t_cool_sp_c": 19.806625532543027,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.5380066327392615
       },
       "m3a__tampa__wooden_sculpture__cap__2.0x": {
         "climate": "tampa",
         "profile": "wooden_sculpture",
         "mode": "cap",
         "label": "2.0x",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 160.8345004009969,
-        "f2_a1_eui_a": 105.66655858018859,
-        "f6_eui_a": 89.73443677646681,
-        "f4_eui_a": 77.374977799544,
+        "f2_a1_eui_a": 105.66655858018858,
+        "f6_eui_a": 102.20492351415334,
+        "f4_eui_a": 101.10305436607048,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 13.773373323455377,
-        "f4_vs_f0_a_pct": 51.89155460636204
+        "f4_vs_f6_a_pct": 1.07809791367856,
+        "f4_vs_f0_a_pct": 37.13845343256724,
+        "layer_b_mode": "perturbed_zcm",
+        "f6_b": {
+          "eui_b_kwh_m2": 86.51129359797743,
+          "thermal_eui_b_kwh_m2": 236.64441121845724,
+          "peak_kw_b": 57.423380794131205,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.04560610280676991,
+            "wooden_sculpture_mould_margin": 0.09999999999999463,
+            "wooden_sculpture_sr_margin": 0.37937865173726826
+          },
+          "lm_b_worst": 0.7956061028067699,
+          "mould_b_max": 5.374800537665536e-15,
+          "max_sr_b_worst": 0.4206213482627318,
+          "min_t_cool_sp_c": 20.0,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 86.28537593087769,
+          "thermal_eui_b_kwh_m2": 236.00610445924931,
+          "peak_kw_b": 57.32215600995612,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.044324850141180705,
+            "wooden_sculpture_mould_margin": 0.0999999999999939,
+            "wooden_sculpture_sr_margin": 0.3802567680480968
+          },
+          "lm_b_worst": 0.7943248501411807,
+          "mould_b_max": 6.105070661994137e-15,
+          "max_sr_b_worst": 0.4197432319519032,
+          "min_t_cool_sp_c": 19.86136084299078,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.26114239852843685
       },
       "m3a__tampa__wooden_sculpture__tau_b__0.5h": {
         "climate": "tampa",
         "profile": "wooden_sculpture",
         "mode": "tau_b",
         "label": "0.5h",
-        "f0_eui_a": 194.65363087967066,
-        "f2_a1_eui_a": 114.76388769272657,
-        "f6_eui_a": 92.42072739756782,
-        "f4_eui_a": 75.58196680412284,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 194.65363087967063,
+        "f2_a1_eui_a": 114.76388769272656,
+        "f6_eui_a": 107.8787695676898,
+        "f4_eui_a": 105.44902768987379,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 18.21967979218492,
-        "f4_vs_f0_a_pct": 61.17104702205865
+        "f4_vs_f6_a_pct": 2.2522892016222373,
+        "f4_vs_f0_a_pct": 45.82735127347334,
+        "layer_b_mode": "nominal_zcm_transfer",
+        "f6_b": {
+          "eui_b_kwh_m2": 89.53861522592575,
+          "thermal_eui_b_kwh_m2": 244.13319411492228,
+          "peak_kw_b": 46.14135591484132,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.041048385370859974,
+            "wooden_sculpture_mould_margin": 0.09999999998927334,
+            "wooden_sculpture_sr_margin": 0.3703765527324453
+          },
+          "lm_b_worst": 0.79104838537086,
+          "mould_b_max": 1.0726668238775295e-11,
+          "max_sr_b_worst": 0.42962344726755475,
+          "min_t_cool_sp_c": 18.5,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 89.02758490240399,
+          "thermal_eui_b_kwh_m2": 242.7480059054636,
+          "peak_kw_b": 45.86055111593889,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.03838119110907923,
+            "wooden_sculpture_mould_margin": 0.09999999999044606,
+            "wooden_sculpture_sr_margin": 0.380416442452771
+          },
+          "lm_b_worst": 0.7883811911090792,
+          "mould_b_max": 9.553943467885091e-12,
+          "max_sr_b_worst": 0.41958355754722904,
+          "min_t_cool_sp_c": 18.266369671744688,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.5707373541932975
       },
       "m3a__tampa__wooden_sculpture__tau_b__2.0h": {
         "climate": "tampa",
         "profile": "wooden_sculpture",
         "mode": "tau_b",
         "label": "2.0h",
-        "f0_eui_a": 169.34598522392184,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 169.3459852239218,
         "f2_a1_eui_a": 109.27045063756401,
-        "f6_eui_a": 90.85476429568695,
-        "f4_eui_a": 75.71733074635141,
+        "f6_eui_a": 103.4742765227141,
+        "f4_eui_a": 102.15450495660261,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 16.66113347679902,
-        "f4_vs_f0_a_pct": 55.2883815661574
+        "f4_vs_f6_a_pct": 1.2754586071658007,
+        "f4_vs_f0_a_pct": 39.67704352628947,
+        "layer_b_mode": "nominal_zcm_transfer",
+        "f6_b": {
+          "eui_b_kwh_m2": 87.70125371615934,
+          "thermal_eui_b_kwh_m2": 239.55632223435038,
+          "peak_kw_b": 46.14135591484132,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.041098679622807,
+            "wooden_sculpture_mould_margin": 0.09999999999998856,
+            "wooden_sculpture_sr_margin": 0.3703765527324468
+          },
+          "lm_b_worst": 0.791098679622807,
+          "mould_b_max": 1.1443290895135447e-14,
+          "max_sr_b_worst": 0.42962344726755325,
+          "min_t_cool_sp_c": 19.5,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 87.4271156000802,
+          "thermal_eui_b_kwh_m2": 238.77402262085397,
+          "peak_kw_b": 45.994713622812036,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.03935615330266873,
+            "wooden_sculpture_mould_margin": 0.09999999999998686,
+            "wooden_sculpture_sr_margin": 0.3784598052977321
+          },
+          "lm_b_worst": 0.7893561533026687,
+          "mould_b_max": 1.314265612018761e-14,
+          "max_sr_b_worst": 0.42154019470226795,
+          "min_t_cool_sp_c": 19.363904710341757,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.31258175278357764
       },
       "m3a__tampa__wooden_sculpture__tau_b__8.0h_nom": {
         "climate": "tampa",
         "profile": "wooden_sculpture",
         "mode": "tau_b",
         "label": "8.0h_nom",
-        "f0_eui_a": 151.9775189006514,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 151.97751890065138,
         "f2_a1_eui_a": 104.43256439453295,
-        "f6_eui_a": 89.23543808909356,
-        "f4_eui_a": 78.26206742844455,
+        "f6_eui_a": 98.18959705526635,
+        "f4_eui_a": 96.74312352718394,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 12.297099555552231,
-        "f4_vs_f0_a_pct": 48.504181411459335
+        "f4_vs_f6_a_pct": 1.473143358830829,
+        "f4_vs_f0_a_pct": 36.34379332746871,
+        "layer_b_mode": "nominal_zcm_transfer",
+        "f6_b": {
+          "eui_b_kwh_m2": 86.77365341496343,
+          "thermal_eui_b_kwh_m2": 237.16597417073143,
+          "peak_kw_b": 46.14135591484132,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.039454013395541,
+            "wooden_sculpture_mould_margin": 0.09999999999999307,
+            "wooden_sculpture_sr_margin": 0.3765675926557654
+          },
+          "lm_b_worst": 0.789454013395541,
+          "mould_b_max": 6.943054256982753e-15,
+          "max_sr_b_worst": 0.42343240734423465,
+          "min_t_cool_sp_c": 20.0,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 86.30680540412075,
+          "thermal_eui_b_kwh_m2": 235.8804897317557,
+          "peak_kw_b": 45.994910141855165,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.03757792946258176,
+            "wooden_sculpture_mould_margin": 0.09999999999999182,
+            "wooden_sculpture_sr_margin": 0.37957620189452396
+          },
+          "lm_b_worst": 0.7875779294625818,
+          "mould_b_max": 8.184089117368133e-15,
+          "max_sr_b_worst": 0.4204237981054761,
+          "min_t_cool_sp_c": 19.806625532543027,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.5380066327392615
       },
       "m3a__tampa__wooden_sculpture__tau_b__24.0h": {
         "climate": "tampa",
         "profile": "wooden_sculpture",
         "mode": "tau_b",
         "label": "24.0h",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 145.87188330365814,
-        "f2_a1_eui_a": 102.80338530167131,
-        "f6_eui_a": 88.26692607421683,
-        "f4_eui_a": 74.7639010054302,
+        "f2_a1_eui_a": 102.80338530167133,
+        "f6_eui_a": 95.79685878809457,
+        "f4_eui_a": 95.48334201595152,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 15.297944167029199,
-        "f4_vs_f0_a_pct": 48.7468734123382
+        "f4_vs_f6_a_pct": 0.32727249735458913,
+        "f4_vs_f0_a_pct": 34.54301140598422,
+        "layer_b_mode": "nominal_zcm_transfer",
+        "f6_b": {
+          "eui_b_kwh_m2": 86.71109560909609,
+          "thermal_eui_b_kwh_m2": 237.02966940717388,
+          "peak_kw_b": 46.14135591484132,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.03786781974195552,
+            "wooden_sculpture_mould_margin": 0.09999999999998914,
+            "wooden_sculpture_sr_margin": 0.3765675927551147
+          },
+          "lm_b_worst": 0.7878678197419555,
+          "mould_b_max": 1.0872335135255853e-14,
+          "max_sr_b_worst": 0.42343240724488534,
+          "min_t_cool_sp_c": 20.0,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 86.58521589757946,
+          "thermal_eui_b_kwh_m2": 236.6868455836523,
+          "peak_kw_b": 46.13000919674119,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.03744456134587848,
+            "wooden_sculpture_mould_margin": 0.09999999999998921,
+            "wooden_sculpture_sr_margin": 0.3796714363324251
+          },
+          "lm_b_worst": 0.7874445613458785,
+          "mould_b_max": 1.0796636335413306e-14,
+          "max_sr_b_worst": 0.42032856366757493,
+          "min_t_cool_sp_c": 19.952868007817123,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.14517140007561705
       },
       "m3a__tampa__paper__cap__S1.1_weak": {
         "climate": "tampa",
         "profile": "paper",
         "mode": "cap",
         "label": "S1.1_weak",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 143.30973794045295,
-        "f2_a1_eui_a": 102.70328913999053,
-        "f6_eui_a": 92.06902519421388,
-        "f4_eui_a": 76.40805201007326,
+        "f2_a1_eui_a": 102.70328913999052,
+        "f6_eui_a": 90.35041327671296,
+        "f4_eui_a": 76.10368236304811,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 17.010034755016434,
-        "f4_vs_f0_a_pct": 46.68327979092265
+        "f4_vs_f6_a_pct": 15.768307412199542,
+        "f4_vs_f0_a_pct": 46.89566567020716
       },
       "m3a__tampa__paper__cap__0.5x": {
         "climate": "tampa",
         "profile": "paper",
         "mode": "cap",
         "label": "0.5x",
-        "f0_eui_a": 147.24344278390538,
-        "f2_a1_eui_a": 103.49887457299775,
-        "f6_eui_a": 92.66857608405778,
-        "f4_eui_a": 77.40421248709954,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 147.2434427839054,
+        "f2_a1_eui_a": 103.49887457299774,
+        "f6_eui_a": 91.034867351075,
+        "f4_eui_a": 76.69790374997831,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 16.471995407712146,
-        "f4_vs_f0_a_pct": 47.43113104146985
+        "f4_vs_f6_a_pct": 15.748870754989225,
+        "f4_vs_f0_a_pct": 47.91081877748525
       },
       "m3a__tampa__paper__cap__1.0x_nom": {
         "climate": "tampa",
         "profile": "paper",
         "mode": "cap",
         "label": "1.0x_nom",
-        "f0_eui_a": 151.9775189006514,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 151.97751890065138,
         "f2_a1_eui_a": 104.43256439453295,
-        "f6_eui_a": 95.06961801997764,
-        "f4_eui_a": 78.39245273615738,
+        "f6_eui_a": 91.19140262051125,
+        "f4_eui_a": 77.14272578743335,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 17.542055633710206,
-        "f4_vs_f0_a_pct": 48.41838891487431
+        "f4_vs_f6_a_pct": 15.405703201584492,
+        "f4_vs_f0_a_pct": 49.24069931825771
       },
       "m3a__tampa__paper__cap__2.0x": {
         "climate": "tampa",
         "profile": "paper",
         "mode": "cap",
         "label": "2.0x",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 160.8345004009969,
-        "f2_a1_eui_a": 105.66655858018859,
-        "f6_eui_a": 91.88612517366899,
-        "f4_eui_a": 78.50176663266703,
+        "f2_a1_eui_a": 105.66655858018858,
+        "f6_eui_a": 92.31453863851445,
+        "f4_eui_a": 79.45453899305653,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 14.566245464921835,
-        "f4_vs_f0_a_pct": 51.19096559696811
+        "f4_vs_f6_a_pct": 13.930633067251893,
+        "f4_vs_f0_a_pct": 50.59857257307459
       },
       "m3a__tampa__paper__tau_b__0.5h": {
         "climate": "tampa",
         "profile": "paper",
         "mode": "tau_b",
         "label": "0.5h",
-        "f0_eui_a": 194.65363087967066,
-        "f2_a1_eui_a": 114.76388769272657,
-        "f6_eui_a": 91.24675513583756,
-        "f4_eui_a": 77.75021742112035,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 194.65363087967063,
+        "f2_a1_eui_a": 114.76388769272656,
+        "f6_eui_a": 91.7556264814128,
+        "f4_eui_a": 78.74048941155874,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 14.791252241929184,
-        "f4_vs_f0_a_pct": 60.05714505824794
+        "f4_vs_f6_a_pct": 14.184565643492801,
+        "f4_vs_f0_a_pct": 59.54840962600184
       },
       "m3a__tampa__paper__tau_b__2.0h": {
         "climate": "tampa",
         "profile": "paper",
         "mode": "tau_b",
         "label": "2.0h",
-        "f0_eui_a": 169.34598522392184,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 169.3459852239218,
         "f2_a1_eui_a": 109.27045063756401,
-        "f6_eui_a": 90.46152686395386,
-        "f4_eui_a": 76.50728031960216,
+        "f6_eui_a": 91.84059500780617,
+        "f4_eui_a": 78.85157178471118,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 15.425614654213891,
-        "f4_vs_f0_a_pct": 54.82191076544356
+        "f4_vs_f6_a_pct": 14.143008570437683,
+        "f4_vs_f0_a_pct": 53.43759010262463
       },
       "m3a__tampa__paper__tau_b__8.0h_nom": {
         "climate": "tampa",
         "profile": "paper",
         "mode": "tau_b",
         "label": "8.0h_nom",
-        "f0_eui_a": 151.9775189006514,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 151.97751890065138,
         "f2_a1_eui_a": 104.43256439453295,
-        "f6_eui_a": 95.06961801997764,
-        "f4_eui_a": 78.39245273615738,
+        "f6_eui_a": 91.19140262051125,
+        "f4_eui_a": 77.29092980057003,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 17.542055633710206,
-        "f4_vs_f0_a_pct": 48.41838891487431
+        "f4_vs_f6_a_pct": 15.243183480560546,
+        "f4_vs_f0_a_pct": 49.14318225507051
       },
       "m3a__tampa__paper__tau_b__24.0h": {
         "climate": "tampa",
         "profile": "paper",
         "mode": "tau_b",
         "label": "24.0h",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 145.87188330365814,
-        "f2_a1_eui_a": 102.80338530167131,
-        "f6_eui_a": 96.31405504112648,
-        "f4_eui_a": 77.77635636155017,
+        "f2_a1_eui_a": 102.80338530167133,
+        "f6_eui_a": 90.91905385921041,
+        "f4_eui_a": 76.72963930652618,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 19.247137576816424,
-        "f4_vs_f0_a_pct": 46.68173564356818
+        "f4_vs_f6_a_pct": 15.606645637400451,
+        "f4_vs_f0_a_pct": 47.3992947998074
       },
       "m3a__amsterdam__wooden_sculpture__cap__S1.1_weak": {
         "climate": "amsterdam",
         "profile": "wooden_sculpture",
         "mode": "cap",
         "label": "S1.1_weak",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 131.14631439316358,
-        "f2_a1_eui_a": 47.15183808404873,
-        "f6_eui_a": 22.09461836636089,
-        "f4_eui_a": 18.847002738047273,
+        "f2_a1_eui_a": 47.15183808404874,
+        "f6_eui_a": 26.68957308862572,
+        "f4_eui_a": 26.395091630195797,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 14.698672656225282,
-        "f4_vs_f0_a_pct": 85.62902600408133
+        "f4_vs_f6_a_pct": 1.1033576949772324,
+        "f4_vs_f0_a_pct": 79.87355439431875,
+        "layer_b_mode": "perturbed_zcm",
+        "f6_b": {
+          "eui_b_kwh_m2": 19.6222455189044,
+          "thermal_eui_b_kwh_m2": 38.63986594983474,
+          "peak_kw_b": 32.05208441375303,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.2658754922031985,
+            "wooden_sculpture_mould_margin": 0.09999999999998556,
+            "wooden_sculpture_sr_margin": 0.21209809544422498
+          },
+          "lm_b_worst": 1.0158754922031985,
+          "mould_b_max": 1.4442679710579177e-14,
+          "max_sr_b_worst": 0.5879019045557751,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 19.57062781711754,
+          "thermal_eui_b_kwh_m2": 38.58527129271065,
+          "peak_kw_b": 31.96375794254535,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.26530851121802423,
+            "wooden_sculpture_mould_margin": 0.09999999999997979,
+            "wooden_sculpture_sr_margin": 0.21463775302899257
+          },
+          "lm_b_worst": 1.0153085112180242,
+          "mould_b_max": 2.021498886896362e-14,
+          "max_sr_b_worst": 0.5853622469710075,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.2630570580575532
       },
       "m3a__amsterdam__wooden_sculpture__cap__0.5x": {
         "climate": "amsterdam",
         "profile": "wooden_sculpture",
         "mode": "cap",
         "label": "0.5x",
-        "f0_eui_a": 131.76788142071416,
-        "f2_a1_eui_a": 47.16916392323834,
-        "f6_eui_a": 19.636774109623353,
-        "f4_eui_a": 18.37485722673548,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 131.76788142071413,
+        "f2_a1_eui_a": 47.16916392323833,
+        "f6_eui_a": 26.745062556658453,
+        "f4_eui_a": 25.787466130642333,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 6.4262942367374345,
-        "f4_vs_f0_a_pct": 86.05513192697737
+        "f4_vs_f6_a_pct": 3.5804605952500097,
+        "f4_vs_f0_a_pct": 80.42962681603188,
+        "layer_b_mode": "perturbed_zcm",
+        "f6_b": {
+          "eui_b_kwh_m2": 20.398440811949204,
+          "thermal_eui_b_kwh_m2": 39.547403671390846,
+          "peak_kw_b": 36.627820222599524,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.25733829528505314,
+            "wooden_sculpture_mould_margin": 0.09999999999998671,
+            "wooden_sculpture_sr_margin": 0.34892031319784683
+          },
+          "lm_b_worst": 1.0073382952850531,
+          "mould_b_max": 1.3291558263816979e-14,
+          "max_sr_b_worst": 0.4510796868021532,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 24.85746613564712,
+          "thermal_eui_b_kwh_m2": 47.47501072340347,
+          "peak_kw_b": 32.410402974170196,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.1249820058667292,
+          "viol_b_target": 0.1249820058667292,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.22545117505316414,
+            "wooden_sculpture_mould_margin": 0.09999990617764161,
+            "wooden_sculpture_sr_margin": -0.09998560469338336
+          },
+          "lm_b_worst": 0.9754511750531641,
+          "mould_b_max": 9.382235839791846e-08,
+          "max_sr_b_worst": 0.8999856046933834,
+          "min_t_cool_sp_c": 15.940895829106664,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": -21.85963802236229
       },
       "m3a__amsterdam__wooden_sculpture__cap__1.0x_nom": {
         "climate": "amsterdam",
         "profile": "wooden_sculpture",
         "mode": "cap",
         "label": "1.0x_nom",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 132.5226312459154,
         "f2_a1_eui_a": 47.442972766648964,
-        "f6_eui_a": 18.999285553153356,
-        "f4_eui_a": 18.080196185124656,
+        "f6_eui_a": 26.2999826480195,
+        "f4_eui_a": 25.167455095004854,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 4.837494365024463,
-        "f4_vs_f0_a_pct": 86.35689918382757
+        "f4_vs_f6_a_pct": 4.306191255604996,
+        "f4_vs_f0_a_pct": 81.00893797656121,
+        "layer_b_mode": "perturbed_zcm",
+        "f6_b": {
+          "eui_b_kwh_m2": 20.120973838707727,
+          "thermal_eui_b_kwh_m2": 39.591343182622374,
+          "peak_kw_b": 39.4753936152737,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.2627491660600352,
+            "wooden_sculpture_mould_margin": 0.09999999999998836,
+            "wooden_sculpture_sr_margin": 0.29955513458094873
+          },
+          "lm_b_worst": 1.0127491660600352,
+          "mould_b_max": 1.1639748222029865e-14,
+          "max_sr_b_worst": 0.5004448654190513,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 26.123801670957775,
+          "thermal_eui_b_kwh_m2": 49.43035939986358,
+          "peak_kw_b": 37.217248859831784,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.15566652329446498,
+          "viol_b_target": 0.15566652329446498,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.22915763882878493,
+            "wooden_sculpture_mould_margin": 0.0999999672191861,
+            "wooden_sculpture_sr_margin": -0.12453321863557199
+          },
+          "lm_b_worst": 0.9791576388287849,
+          "mould_b_max": 3.2780813911063944e-08,
+          "max_sr_b_worst": 0.924533218635572,
+          "min_t_cool_sp_c": 16.708593107512048,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": -29.833684395047058
       },
       "m3a__amsterdam__wooden_sculpture__cap__2.0x": {
         "climate": "amsterdam",
         "profile": "wooden_sculpture",
         "mode": "cap",
         "label": "2.0x",
-        "f0_eui_a": 133.96611789909778,
-        "f2_a1_eui_a": 48.49359097314122,
-        "f6_eui_a": 18.302392573889254,
-        "f4_eui_a": 17.838357224094015,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 133.96611789909775,
+        "f2_a1_eui_a": 48.49359097314121,
+        "f6_eui_a": 27.59856469134693,
+        "f4_eui_a": 26.8784015663874,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 2.5353808138573415,
-        "f4_vs_f0_a_pct": 86.68442625356232
+        "f4_vs_f6_a_pct": 2.6094223848725195,
+        "f4_vs_f0_a_pct": 79.93641826164433,
+        "layer_b_mode": "perturbed_zcm",
+        "f6_b": {
+          "eui_b_kwh_m2": 20.564613066782616,
+          "thermal_eui_b_kwh_m2": 40.8322832421533,
+          "peak_kw_b": 39.85969503394166,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.04612027614290748,
+          "viol_b_target": 0.04612027614290748,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.2666571941269873,
+            "wooden_sculpture_mould_margin": 0.09999999999999129,
+            "wooden_sculpture_sr_margin": -0.03689622091432598
+          },
+          "lm_b_worst": 1.0166571941269873,
+          "mould_b_max": 8.717998517881912e-15,
+          "max_sr_b_worst": 0.836896220914326,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 20.412395998152732,
+          "thermal_eui_b_kwh_m2": 40.62822100657972,
+          "peak_kw_b": 39.850737601115014,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.05270697831191398,
+          "viol_b_target": 0.05270697831191398,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.2648826986231232,
+            "wooden_sculpture_mould_margin": 0.09999999999998292,
+            "wooden_sculpture_sr_margin": -0.042165582649531186
+          },
+          "lm_b_worst": 1.0148826986231232,
+          "mould_b_max": 1.7081730136971502e-14,
+          "max_sr_b_worst": 0.8421655826495312,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.7401893151870471
       },
       "m3a__amsterdam__wooden_sculpture__tau_b__0.5h": {
         "climate": "amsterdam",
         "profile": "wooden_sculpture",
         "mode": "tau_b",
         "label": "0.5h",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 139.0143677055185,
-        "f2_a1_eui_a": 51.81368917542393,
-        "f6_eui_a": 20.32246009036409,
-        "f4_eui_a": 18.721071092899194,
+        "f2_a1_eui_a": 51.813689175423924,
+        "f6_eui_a": 31.05844538603459,
+        "f4_eui_a": 30.72087687019233,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 7.879897366481702,
-        "f4_vs_f0_a_pct": 86.53299554434759
+        "f4_vs_f6_a_pct": 1.0868815603824395,
+        "f4_vs_f0_a_pct": 77.90093399894464,
+        "layer_b_mode": "nominal_zcm_transfer",
+        "f6_b": {
+          "eui_b_kwh_m2": 21.018562841491924,
+          "thermal_eui_b_kwh_m2": 40.66049617298294,
+          "peak_kw_b": 42.16886174692229,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.2528863935467509,
+            "wooden_sculpture_mould_margin": 0.09999999999998851,
+            "wooden_sculpture_sr_margin": 0.3575261013323811
+          },
+          "lm_b_worst": 1.002886393546751,
+          "mould_b_max": 1.1494496736550627e-14,
+          "max_sr_b_worst": 0.44247389866761894,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 20.971360583688398,
+          "thermal_eui_b_kwh_m2": 40.60537758568169,
+          "peak_kw_b": 42.08368466834306,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.25246675599507773,
+            "wooden_sculpture_mould_margin": 0.0999999999999857,
+            "wooden_sculpture_sr_margin": 0.3525901005280074
+          },
+          "lm_b_worst": 1.0024667559950777,
+          "mould_b_max": 1.4305312381490085e-14,
+          "max_sr_b_worst": 0.44740989947199267,
+          "min_t_cool_sp_c": 20.257629014219138,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.2245741450521363
       },
       "m3a__amsterdam__wooden_sculpture__tau_b__2.0h": {
         "climate": "amsterdam",
         "profile": "wooden_sculpture",
         "mode": "tau_b",
         "label": "2.0h",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 135.33370023082173,
-        "f2_a1_eui_a": 49.9833231605973,
-        "f6_eui_a": 19.57652847011842,
-        "f4_eui_a": 18.39493692469445,
+        "f2_a1_eui_a": 49.98332316059731,
+        "f6_eui_a": 30.215779535369606,
+        "f4_eui_a": 29.850797675022132,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 6.035756274293215,
-        "f4_vs_f0_a_pct": 86.40771892490895
+        "f4_vs_f6_a_pct": 1.2079180678434511,
+        "f4_vs_f0_a_pct": 77.942820137106,
+        "layer_b_mode": "nominal_zcm_transfer",
+        "f6_b": {
+          "eui_b_kwh_m2": 21.86733098301868,
+          "thermal_eui_b_kwh_m2": 41.330487989115156,
+          "peak_kw_b": 44.753997809635116,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.2405380038120336,
+            "wooden_sculpture_mould_margin": 0.09999999999998851,
+            "wooden_sculpture_sr_margin": 0.09277624942290474
+          },
+          "lm_b_worst": 0.9905380038120336,
+          "mould_b_max": 1.149526143290969e-14,
+          "max_sr_b_worst": 0.7072237505770953,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 21.79388480860683,
+          "thermal_eui_b_kwh_m2": 41.26215419106935,
+          "peak_kw_b": 44.585215982057726,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.24045993415395495,
+            "wooden_sculpture_mould_margin": 0.0999999999999853,
+            "wooden_sculpture_sr_margin": 0.08816506684251424
+          },
+          "lm_b_worst": 0.990459934153955,
+          "mould_b_max": 1.470864351748006e-14,
+          "max_sr_b_worst": 0.7118349331574858,
+          "min_t_cool_sp_c": 20.267345042648316,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": 0.335871691286351
       },
       "m3a__amsterdam__wooden_sculpture__tau_b__8.0h_nom": {
         "climate": "amsterdam",
         "profile": "wooden_sculpture",
         "mode": "tau_b",
         "label": "8.0h_nom",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 132.5226312459154,
         "f2_a1_eui_a": 47.442972766648964,
-        "f6_eui_a": 18.999285553153356,
-        "f4_eui_a": 18.080196185124656,
+        "f6_eui_a": 26.2999826480195,
+        "f4_eui_a": 25.167455095004854,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 4.837494365024463,
-        "f4_vs_f0_a_pct": 86.35689918382757
+        "f4_vs_f6_a_pct": 4.306191255604996,
+        "f4_vs_f0_a_pct": 81.00893797656121,
+        "layer_b_mode": "nominal_zcm_transfer",
+        "f6_b": {
+          "eui_b_kwh_m2": 20.120973838707727,
+          "thermal_eui_b_kwh_m2": 39.591343182622374,
+          "peak_kw_b": 39.4753936152737,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.2627491660600352,
+            "wooden_sculpture_mould_margin": 0.09999999999998836,
+            "wooden_sculpture_sr_margin": 0.29955513458094873
+          },
+          "lm_b_worst": 1.0127491660600352,
+          "mould_b_max": 1.1639748222029865e-14,
+          "max_sr_b_worst": 0.5004448654190513,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 26.123801670957775,
+          "thermal_eui_b_kwh_m2": 49.43035939986358,
+          "peak_kw_b": 37.217248859831784,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.15566652329446498,
+          "viol_b_target": 0.15566652329446498,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.22915763882878493,
+            "wooden_sculpture_mould_margin": 0.0999999672191861,
+            "wooden_sculpture_sr_margin": -0.12453321863557199
+          },
+          "lm_b_worst": 0.9791576388287849,
+          "mould_b_max": 3.2780813911063944e-08,
+          "max_sr_b_worst": 0.924533218635572,
+          "min_t_cool_sp_c": 16.708593107512048,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": -29.833684395047058
       },
       "m3a__amsterdam__wooden_sculpture__tau_b__24.0h": {
         "climate": "amsterdam",
         "profile": "wooden_sculpture",
         "mode": "tau_b",
         "label": "24.0h",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 131.55428233315374,
-        "f2_a1_eui_a": 46.75032280099157,
-        "f6_eui_a": 18.932375858720125,
-        "f4_eui_a": 18.6889974004343,
+        "f2_a1_eui_a": 46.75032280099158,
+        "f6_eui_a": 26.1943584319355,
+        "f4_eui_a": 25.049974355515598,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 1.2855146131790252,
-        "f4_vs_f0_a_pct": 85.79369894390403
+        "f4_vs_f6_a_pct": 4.3688188790480025,
+        "f4_vs_f0_a_pct": 80.95845007000382,
+        "layer_b_mode": "nominal_zcm_transfer",
+        "f6_b": {
+          "eui_b_kwh_m2": 21.16395936675498,
+          "thermal_eui_b_kwh_m2": 40.66946695266751,
+          "peak_kw_b": 41.37111276421271,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.0,
+          "viol_b_target": 0.0,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.2537280908473274,
+            "wooden_sculpture_mould_margin": 0.09999999999998824,
+            "wooden_sculpture_sr_margin": 0.3583587144542675
+          },
+          "lm_b_worst": 1.0037280908473274,
+          "mould_b_max": 1.1765908795863574e-14,
+          "max_sr_b_worst": 0.44164128554573256,
+          "min_t_cool_sp_c": 20.267604166666665,
+          "n_supply_floor": 0
+        },
+        "f4_b": {
+          "eui_b_kwh_m2": 27.0793903131657,
+          "thermal_eui_b_kwh_m2": 50.4710715894774,
+          "peak_kw_b": 33.898224165998585,
+          "atl_b_pct": 100.0,
+          "viol_b_nominal": 0.34686259730484864,
+          "viol_b_target": 0.34686259730484864,
+          "margins_b_target": {
+            "wooden_sculpture_lm_margin": 0.2231435837851442,
+            "wooden_sculpture_mould_margin": 0.09999941754035127,
+            "wooden_sculpture_sr_margin": -0.2774900778438789
+          },
+          "lm_b_worst": 0.9731435837851442,
+          "mould_b_max": 5.82459648734671e-07,
+          "max_sr_b_worst": 1.077490077843879,
+          "min_t_cool_sp_c": 16.136291508491468,
+          "n_supply_floor": 0
+        },
+        "f4_vs_f6_b_pct": -27.950492835016806
       },
       "m3a__amsterdam__panel_painting__cap__S1.1_weak": {
         "climate": "amsterdam",
         "profile": "panel_painting",
         "mode": "cap",
         "label": "S1.1_weak",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 131.14631439316358,
-        "f2_a1_eui_a": 47.15183808404873,
+        "f2_a1_eui_a": 47.15183808404874,
         "f6_eui_a": 17.21989818641687,
         "f4_eui_a": 17.21989818641687,
         "f4_viol_a": 0.0,
@@ -7397,91 +8272,98 @@
         "profile": "panel_painting",
         "mode": "cap",
         "label": "0.5x",
-        "f0_eui_a": 131.76788142071416,
-        "f2_a1_eui_a": 47.16916392323834,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 131.76788142071413,
+        "f2_a1_eui_a": 47.16916392323833,
         "f6_eui_a": 17.180867756018177,
-        "f4_eui_a": 17.171727363887268,
+        "f4_eui_a": 17.171727248083997,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 0.053200992293929494,
-        "f4_vs_f0_a_pct": 86.96819955004008
+        "f4_vs_f6_a_pct": 0.053201666318505064,
+        "f4_vs_f0_a_pct": 86.96819963792439
       },
       "m3a__amsterdam__panel_painting__cap__1.0x_nom": {
         "climate": "amsterdam",
         "profile": "panel_painting",
         "mode": "cap",
         "label": "1.0x_nom",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 132.5226312459154,
         "f2_a1_eui_a": 47.442972766648964,
         "f6_eui_a": 17.149182227630217,
-        "f4_eui_a": 17.127813422344847,
+        "f4_eui_a": 17.127813422229586,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 0.12460538935169185,
-        "f4_vs_f0_a_pct": 87.07555587953756
+        "f4_vs_f6_a_pct": 0.12460539002379789,
+        "f4_vs_f0_a_pct": 87.07555587962453
       },
       "m3a__amsterdam__panel_painting__cap__2.0x": {
         "climate": "amsterdam",
         "profile": "panel_painting",
         "mode": "cap",
         "label": "2.0x",
-        "f0_eui_a": 133.96611789909778,
-        "f2_a1_eui_a": 48.49359097314122,
-        "f6_eui_a": 17.103183510974702,
-        "f4_eui_a": 17.079675025230078,
+        "threshold_protocol": "s35_tiered_dynamic",
+        "f0_eui_a": 133.96611789909775,
+        "f2_a1_eui_a": 48.49359097314121,
+        "f6_eui_a": 17.1031835109747,
+        "f4_eui_a": 17.07967502531753,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 0.1374509355497459,
-        "f4_vs_f0_a_pct": 87.25075019484079
+        "f4_vs_f6_a_pct": 0.1374509350383958,
+        "f4_vs_f0_a_pct": 87.25075019477552
       },
       "m3a__amsterdam__panel_painting__tau_b__0.5h": {
         "climate": "amsterdam",
         "profile": "panel_painting",
         "mode": "tau_b",
         "label": "0.5h",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 139.0143677055185,
-        "f2_a1_eui_a": 51.81368917542393,
+        "f2_a1_eui_a": 51.813689175423924,
         "f6_eui_a": 17.14892071533939,
-        "f4_eui_a": 17.14507515390333,
+        "f4_eui_a": 17.145075154362463,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 0.02242450997291537,
-        "f4_vs_f0_a_pct": 87.66668838848179
+        "f4_vs_f6_a_pct": 0.02242450729559586,
+        "f4_vs_f0_a_pct": 87.66668838815151
       },
       "m3a__amsterdam__panel_painting__tau_b__2.0h": {
         "climate": "amsterdam",
         "profile": "panel_painting",
         "mode": "tau_b",
         "label": "2.0h",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 135.33370023082173,
-        "f2_a1_eui_a": 49.9833231605973,
+        "f2_a1_eui_a": 49.98332316059731,
         "f6_eui_a": 17.137550148133013,
-        "f4_eui_a": 17.125307489365888,
+        "f4_eui_a": 17.125307489055448,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 0.07143762475559359,
-        "f4_vs_f0_a_pct": 87.34586621059101
+        "f4_vs_f6_a_pct": 0.07143762656705248,
+        "f4_vs_f0_a_pct": 87.3458662108204
       },
       "m3a__amsterdam__panel_painting__tau_b__8.0h_nom": {
         "climate": "amsterdam",
         "profile": "panel_painting",
         "mode": "tau_b",
         "label": "8.0h_nom",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 132.5226312459154,
         "f2_a1_eui_a": 47.442972766648964,
         "f6_eui_a": 17.149182227630217,
-        "f4_eui_a": 17.127813422344847,
+        "f4_eui_a": 17.127813422229586,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 0.12460538935169185,
-        "f4_vs_f0_a_pct": 87.07555587953756
+        "f4_vs_f6_a_pct": 0.12460539002379789,
+        "f4_vs_f0_a_pct": 87.07555587962453
       },
       "m3a__amsterdam__panel_painting__tau_b__24.0h": {
         "climate": "amsterdam",
         "profile": "panel_painting",
         "mode": "tau_b",
         "label": "24.0h",
+        "threshold_protocol": "s35_tiered_dynamic",
         "f0_eui_a": 131.55428233315374,
-        "f2_a1_eui_a": 46.75032280099157,
-        "f6_eui_a": 17.17874742667673,
-        "f4_eui_a": 17.168927767075477,
+        "f2_a1_eui_a": 46.75032280099158,
+        "f6_eui_a": 17.178747426676733,
+        "f4_eui_a": 17.168927766875612,
         "f4_viol_a": 0.0,
-        "f4_vs_f6_a_pct": 0.05716167399960267,
-        "f4_vs_f0_a_pct": 86.94916846294966
+        "f4_vs_f6_a_pct": 0.0571616751630668,
+        "f4_vs_f0_a_pct": 86.94916846310159
       }
     },
     "layer_b_zcm_vs_empd": {
@@ -8594,12 +9476,15 @@
       "factor": "u_value",
       "label": "u_modern",
       "ach": 0.22,
-      "u_wall": 0.382,
+      "u_wall": 0.3815,
+      "u_roof": 0.2691,
+      "u_window": 2.72,
+      "window_shgc": 0.68,
       "f6_eui_a": 88.52225595369474,
-      "f4_eui_a": 69.49461068996374,
-      "f4_vs_f6_a_pct": 21.494758644294162,
+      "f4_eui_a": 69.27289042215826,
+      "f4_vs_f6_a_pct": 21.7452270326297,
       "f6_b": {
-        "eui_b_kwh_m2": 87.71731479001035,
+        "eui_b_kwh_m2": 87.71731479001038,
         "thermal_eui_b_kwh_m2": 241.72595959717094,
         "peak_kw_b": 21.492289506538313,
         "atl_b_pct": 100.0,
@@ -8608,33 +9493,33 @@
         "margins_b_target": {
           "panel_painting_lm_margin": 0.01552612823208721,
           "panel_painting_mould_margin": 0.0999999999352342,
-          "panel_painting_sr_margin": 0.25173262903938187
+          "panel_painting_sr_margin": 0.25173262903939553
         },
         "lm_b_worst": 0.7655261282320872,
         "mould_b_max": 6.47658003085051e-11,
-        "max_sr_b_worst": 0.5482673709606182,
+        "max_sr_b_worst": 0.5482673709606045,
         "min_t_cool_sp_c": 19.0,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 69.78261741977678,
-        "thermal_eui_b_kwh_m2": 192.70568025857906,
-        "peak_kw_b": 19.805653195477603,
+        "eui_b_kwh_m2": 69.57923181144596,
+        "thermal_eui_b_kwh_m2": 192.15849101423544,
+        "peak_kw_b": 19.80099056401651,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.02485700419711634,
-          "panel_painting_mould_margin": 0.09999999999999974,
-          "panel_painting_sr_margin": 0.3144449221195036
+          "panel_painting_lm_margin": 0.022018969459833282,
+          "panel_painting_mould_margin": 0.09999999999999962,
+          "panel_painting_sr_margin": 0.31172111474961534
         },
-        "lm_b_worst": 0.7748570041971163,
-        "mould_b_max": 2.636750480555193e-16,
-        "max_sr_b_worst": 0.48555507788049646,
-        "min_t_cool_sp_c": 16.074764805521383,
+        "lm_b_worst": 0.7720189694598333,
+        "mould_b_max": 3.9546445532387277e-16,
+        "max_sr_b_worst": 0.4882788852503847,
+        "min_t_cool_sp_c": 16.148053964866197,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 20.44601731501709
+      "f4_vs_f6_b_pct": 20.677882151301393
     },
     "m4__tampa__panel_painting__u_value__u_retrofitted": {
       "climate": "tampa",
@@ -8643,46 +9528,49 @@
       "label": "u_retrofitted",
       "ach": 0.22,
       "u_wall": 0.85,
-      "f6_eui_a": 85.44284807292877,
-      "f4_eui_a": 64.37146399462692,
-      "f4_vs_f6_a_pct": 24.661378399180478,
+      "u_roof": 0.55,
+      "u_window": 2.1,
+      "window_shgc": 0.55,
+      "f6_eui_a": 85.44284807292875,
+      "f4_eui_a": 64.14951722511015,
+      "f4_vs_f6_a_pct": 24.921138899354027,
       "f6_b": {
-        "eui_b_kwh_m2": 83.23812605205057,
-        "thermal_eui_b_kwh_m2": 229.52687515822038,
-        "peak_kw_b": 18.77163122133087,
+        "eui_b_kwh_m2": 91.2826200124812,
+        "thermal_eui_b_kwh_m2": 250.85382936306715,
+        "peak_kw_b": 28.802155378144327,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.018486412212579184,
-          "panel_painting_mould_margin": 0.09999999999707387,
-          "panel_painting_sr_margin": 0.2673308651140288
+          "panel_painting_lm_margin": 0.019801556246661023,
+          "panel_painting_mould_margin": 0.09999999999730733,
+          "panel_painting_sr_margin": 0.27200792551731834
         },
-        "lm_b_worst": 0.7684864122125792,
-        "mould_b_max": 2.9261265428744657e-12,
-        "max_sr_b_worst": 0.5326691348859712,
+        "lm_b_worst": 0.769801556246661,
+        "mould_b_max": 2.6926748517569167e-12,
+        "max_sr_b_worst": 0.5279920744826817,
         "min_t_cool_sp_c": 19.0,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 68.1543115010329,
-        "thermal_eui_b_kwh_m2": 188.0866400335678,
-        "peak_kw_b": 21.209367551769244,
+        "eui_b_kwh_m2": 75.83490065611956,
+        "thermal_eui_b_kwh_m2": 208.64508239026307,
+        "peak_kw_b": 24.912650075599238,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.04108798282150705,
-          "panel_painting_mould_margin": 0.09999999999999994,
-          "panel_painting_sr_margin": 0.3177508388348703
+          "panel_painting_lm_margin": 0.03645025872147689,
+          "panel_painting_mould_margin": 0.09999999999999992,
+          "panel_painting_sr_margin": 0.341754513840428
         },
-        "lm_b_worst": 0.791087982821507,
-        "mould_b_max": 6.613228253904792e-17,
-        "max_sr_b_worst": 0.4822491611651297,
-        "min_t_cool_sp_c": 15.317749976648075,
+        "lm_b_worst": 0.7864502587214769,
+        "mould_b_max": 8.46461730280873e-17,
+        "max_sr_b_worst": 0.45824548615957206,
+        "min_t_cool_sp_c": 15.326731404117055,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 18.121280795756324
+      "f4_vs_f6_b_pct": 16.922957901788376
     },
     "m4__tampa__panel_painting__u_value__u_historic": {
       "climate": "tampa",
@@ -8690,47 +9578,50 @@
       "factor": "u_value",
       "label": "u_historic",
       "ach": 0.22,
-      "u_wall": 1.8,
+      "u_wall": 1.7999,
+      "u_roof": 1.35,
+      "u_window": 5.2,
+      "window_shgc": 0.76,
       "f6_eui_a": 100.39947673355728,
-      "f4_eui_a": 69.37432987052198,
-      "f4_vs_f6_a_pct": 30.901701754253796,
+      "f4_eui_a": 69.27425171513886,
+      "f4_vs_f6_a_pct": 31.001381711400093,
       "f6_b": {
-        "eui_b_kwh_m2": 86.9130271958588,
-        "thermal_eui_b_kwh_m2": 239.9892571578338,
-        "peak_kw_b": 25.829886571631086,
+        "eui_b_kwh_m2": 105.76124392004928,
+        "thermal_eui_b_kwh_m2": 290.2869691547829,
+        "peak_kw_b": 36.93415467132514,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.014243593205814475,
-          "panel_painting_mould_margin": 0.09999999973171698,
-          "panel_painting_sr_margin": 0.25427566496774023
+          "panel_painting_lm_margin": 0.01856524147311167,
+          "panel_painting_mould_margin": 0.09999999978404148,
+          "panel_painting_sr_margin": 0.27134990321660224
         },
-        "lm_b_worst": 0.7642435932058145,
-        "mould_b_max": 2.6828302768158586e-10,
-        "max_sr_b_worst": 0.5457243350322598,
+        "lm_b_worst": 0.7685652414731117,
+        "mould_b_max": 2.1595852528617028e-10,
+        "max_sr_b_worst": 0.5286500967833978,
         "min_t_cool_sp_c": 19.5,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 70.88287267495134,
-        "thermal_eui_b_kwh_m2": 195.73592687515813,
-        "peak_kw_b": 24.53043496443285,
+        "eui_b_kwh_m2": 88.32425690232004,
+        "thermal_eui_b_kwh_m2": 242.10022337003517,
+        "peak_kw_b": 34.56180451333613,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.03667855178328416,
-          "panel_painting_mould_margin": 0.09999999999999977,
-          "panel_painting_sr_margin": 0.36926678630561127
+          "panel_painting_lm_margin": 0.029848857524846784,
+          "panel_painting_mould_margin": 0.09999999999998925,
+          "panel_painting_sr_margin": 0.2374949701694169
         },
-        "lm_b_worst": 0.7866785517832842,
-        "mould_b_max": 2.3920257818911896e-16,
-        "max_sr_b_worst": 0.4307332136943888,
-        "min_t_cool_sp_c": 15.983793507004734,
+        "lm_b_worst": 0.7798488575248468,
+        "mould_b_max": 1.0755260215591179e-14,
+        "max_sr_b_worst": 0.5625050298305831,
+        "min_t_cool_sp_c": 15.825126029441323,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 18.443903104172694
+      "f4_vs_f6_b_pct": 16.48712361109407
     },
     "m4__tampa__paper__infiltration__ach_0.11": {
       "climate": "tampa",
@@ -8922,10 +9813,13 @@
       "factor": "u_value",
       "label": "u_modern",
       "ach": 0.22,
-      "u_wall": 0.382,
-      "f6_eui_a": 91.19140262051127,
-      "f4_eui_a": 77.00987585211288,
-      "f4_vs_f6_a_pct": 15.551385723733345,
+      "u_wall": 0.3815,
+      "u_roof": 0.2691,
+      "u_window": 2.72,
+      "window_shgc": 0.68,
+      "f6_eui_a": 91.19140262051125,
+      "f4_eui_a": 77.14272578743335,
+      "f4_vs_f6_a_pct": 15.405703201584492,
       "f6_b": {
         "eui_b_kwh_m2": 89.48517103855852,
         "thermal_eui_b_kwh_m2": 246.3549933819473,
@@ -8938,29 +9832,29 @@
           "paper_mould_margin": 0.09993308771415642
         },
         "lm_b_worst": 0.7707026108768127,
-        "mould_b_max": 6.691228584358446e-05,
+        "mould_b_max": 6.691228584358445e-05,
         "max_sr_b_worst": NaN,
         "min_t_cool_sp_c": 18.5,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 76.87583997934048,
-        "thermal_eui_b_kwh_m2": 212.50182532061845,
-        "peak_kw_b": 19.912081524536855,
+        "eui_b_kwh_m2": 77.00921039175931,
+        "thermal_eui_b_kwh_m2": 212.8695151417211,
+        "peak_kw_b": 19.89801222455396,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.032054207886865416,
-          "paper_mould_margin": 0.09999954583090877
+          "paper_lm_margin": 0.03192533604847636,
+          "paper_mould_margin": 0.09999938684917682
         },
-        "lm_b_worst": 0.7820542078868654,
-        "mould_b_max": 4.541690912377712e-07,
+        "lm_b_worst": 0.7819253360484764,
+        "mould_b_max": 6.131508231844911e-07,
         "max_sr_b_worst": NaN,
-        "min_t_cool_sp_c": 14.740654826858734,
+        "min_t_cool_sp_c": 14.779642980904612,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 14.090972742047692
+      "f4_vs_f6_b_pct": 13.941930827201979
     },
     "m4__tampa__paper__u_value__u_retrofitted": {
       "climate": "tampa",
@@ -8969,44 +9863,47 @@
       "label": "u_retrofitted",
       "ach": 0.22,
       "u_wall": 0.85,
-      "f6_eui_a": 88.68062034630951,
-      "f4_eui_a": 72.20746059579307,
-      "f4_vs_f6_a_pct": 18.575828277008647,
+      "u_roof": 0.55,
+      "u_window": 2.1,
+      "window_shgc": 0.55,
+      "f6_eui_a": 88.68062034630952,
+      "f4_eui_a": 72.23492760667682,
+      "f4_vs_f6_a_pct": 18.54485531947127,
       "f6_b": {
-        "eui_b_kwh_m2": 86.02993651639513,
-        "thermal_eui_b_kwh_m2": 236.77130289031848,
-        "peak_kw_b": 18.804651773345363,
+        "eui_b_kwh_m2": 94.3214312191947,
+        "thermal_eui_b_kwh_m2": 258.77705912299575,
+        "peak_kw_b": 28.83220023681131,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.022811519800654656,
-          "paper_mould_margin": 0.09999970852417607
+          "paper_lm_margin": 0.02540344529546168,
+          "paper_mould_margin": 0.09999969145939588
         },
-        "lm_b_worst": 0.7728115198006547,
-        "mould_b_max": 2.9147582392838083e-07,
+        "lm_b_worst": 0.7754034452954617,
+        "mould_b_max": 3.085406041238451e-07,
         "max_sr_b_worst": NaN,
         "min_t_cool_sp_c": 18.5,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 74.35548280933178,
-        "thermal_eui_b_kwh_m2": 205.28217532053645,
-        "peak_kw_b": 20.036498087991585,
+        "eui_b_kwh_m2": 82.69321897932736,
+        "thermal_eui_b_kwh_m2": 227.69300587496016,
+        "peak_kw_b": 24.951703353349988,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.041437210774479594,
-          "paper_mould_margin": 0.0999999322486924
+          "paper_lm_margin": 0.040741983882057076,
+          "paper_mould_margin": 0.09999897799668779
         },
-        "lm_b_worst": 0.7914372107744796,
-        "mould_b_max": 6.775130760042464e-08,
+        "lm_b_worst": 0.7907419838820571,
+        "mould_b_max": 1.0220033122141486e-06,
         "max_sr_b_worst": NaN,
-        "min_t_cool_sp_c": 15.25463947779035,
+        "min_t_cool_sp_c": 15.185346080504765,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 13.570222389782298
+      "f4_vs_f6_b_pct": 12.328282225536208
     },
     "m4__tampa__paper__u_value__u_historic": {
       "climate": "tampa",
@@ -9014,45 +9911,48 @@
       "factor": "u_value",
       "label": "u_historic",
       "ach": 0.22,
-      "u_wall": 1.8,
+      "u_wall": 1.7999,
+      "u_roof": 1.35,
+      "u_window": 5.2,
+      "window_shgc": 0.76,
       "f6_eui_a": 103.45497587558833,
-      "f4_eui_a": 78.47679943900361,
-      "f4_vs_f6_a_pct": 24.144006825367857,
+      "f4_eui_a": 78.26724709872259,
+      "f4_vs_f6_a_pct": 24.346560968856345,
       "f6_b": {
-        "eui_b_kwh_m2": 89.38271809284741,
-        "thermal_eui_b_kwh_m2": 246.5299719658879,
-        "peak_kw_b": 25.829891432575305,
+        "eui_b_kwh_m2": 108.56411909020856,
+        "thermal_eui_b_kwh_m2": 297.7651819205935,
+        "peak_kw_b": 36.934131178016194,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.01656183622914853,
-          "paper_mould_margin": 0.09999927618881316
+          "paper_lm_margin": 0.02363152857593187,
+          "paper_mould_margin": 0.09999924233068129
         },
-        "lm_b_worst": 0.7665618362291485,
-        "mould_b_max": 7.238111868482458e-07,
+        "lm_b_worst": 0.7736315285759319,
+        "mould_b_max": 7.57669318710549e-07,
         "max_sr_b_worst": NaN,
         "min_t_cool_sp_c": 19.5,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 76.58096511417304,
-        "thermal_eui_b_kwh_m2": 211.55235345618732,
-        "peak_kw_b": 24.52694409552853,
+        "eui_b_kwh_m2": 94.59467765654213,
+        "thermal_eui_b_kwh_m2": 259.5944590771577,
+        "peak_kw_b": 34.56644154221432,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.033459232048433374,
-          "paper_mould_margin": 0.09999845235727513
+          "paper_lm_margin": 0.0327157227934185,
+          "paper_mould_margin": 0.09952728714036695
         },
-        "lm_b_worst": 0.7834592320484334,
-        "mould_b_max": 1.547642724873144e-06,
+        "lm_b_worst": 0.7827157227934185,
+        "mould_b_max": 0.0004727128596330562,
         "max_sr_b_worst": NaN,
-        "min_t_cool_sp_c": 14.851706822002601,
+        "min_t_cool_sp_c": 15.16075976481159,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 14.322402866934961
+      "f4_vs_f6_b_pct": 12.867457085023537
     },
     "m4__guangzhou__panel_painting__infiltration__ach_0.11": {
       "climate": "guangzhou",
@@ -9252,12 +10152,15 @@
       "factor": "u_value",
       "label": "u_modern",
       "ach": 0.22,
-      "u_wall": 0.382,
-      "f6_eui_a": 85.48797692580975,
-      "f4_eui_a": 67.23640270904929,
-      "f4_vs_f6_a_pct": 21.349872664082323,
+      "u_wall": 0.3815,
+      "u_roof": 0.2691,
+      "u_window": 2.72,
+      "window_shgc": 0.68,
+      "f6_eui_a": 85.48797692580973,
+      "f4_eui_a": 67.16210178141527,
+      "f4_vs_f6_a_pct": 21.43678655572639,
       "f6_b": {
-        "eui_b_kwh_m2": 80.95134117663093,
+        "eui_b_kwh_m2": 80.95134117663095,
         "thermal_eui_b_kwh_m2": 222.37944490923766,
         "peak_kw_b": 15.833313662792456,
         "atl_b_pct": 100.0,
@@ -9266,33 +10169,33 @@
         "margins_b_target": {
           "panel_painting_lm_margin": 0.01617990467076591,
           "panel_painting_mould_margin": 0.09999999999453649,
-          "panel_painting_sr_margin": 0.1567722457661388
+          "panel_painting_sr_margin": 0.1567722457661238
         },
         "lm_b_worst": 0.7661799046707659,
-        "mould_b_max": 5.463516540885134e-12,
-        "max_sr_b_worst": 0.6432277542338612,
+        "mould_b_max": 5.463516540885135e-12,
+        "max_sr_b_worst": 0.6432277542338762,
         "min_t_cool_sp_c": 19.5,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 64.6792929713573,
-        "thermal_eui_b_kwh_m2": 177.78172322294748,
-        "peak_kw_b": 20.088174183415866,
+        "eui_b_kwh_m2": 64.5910132418758,
+        "thermal_eui_b_kwh_m2": 177.55043929723058,
+        "peak_kw_b": 19.74848381551592,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.030139000247921044,
-          "panel_painting_mould_margin": 0.09999999999995293,
-          "panel_painting_sr_margin": 0.28430965390706386
+          "panel_painting_lm_margin": 0.03368236974242489,
+          "panel_painting_mould_margin": 0.09999999999995597,
+          "panel_painting_sr_margin": 0.2865451653262099
         },
-        "lm_b_worst": 0.780139000247921,
-        "mould_b_max": 4.707468785993955e-14,
-        "max_sr_b_worst": 0.5156903460929362,
-        "min_t_cool_sp_c": 15.993991603809079,
+        "lm_b_worst": 0.7836823697424249,
+        "mould_b_max": 4.403776364659311e-14,
+        "max_sr_b_worst": 0.5134548346737902,
+        "min_t_cool_sp_c": 16.027049658564327,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 20.101023613393888
+      "f4_vs_f6_b_pct": 20.21007644463592
     },
     "m4__guangzhou__panel_painting__u_value__u_retrofitted": {
       "climate": "guangzhou",
@@ -9301,46 +10204,49 @@
       "label": "u_retrofitted",
       "ach": 0.22,
       "u_wall": 0.85,
+      "u_roof": 0.55,
+      "u_window": 2.1,
+      "window_shgc": 0.55,
       "f6_eui_a": 83.42229835629462,
-      "f4_eui_a": 63.772735574209015,
-      "f4_vs_f6_a_pct": 23.554329201244006,
+      "f4_eui_a": 63.692309416459565,
+      "f4_vs_f6_a_pct": 23.65073766676716,
       "f6_b": {
-        "eui_b_kwh_m2": 79.00679693430999,
-        "thermal_eui_b_kwh_m2": 216.96482157624956,
-        "peak_kw_b": 15.249706923239664,
+        "eui_b_kwh_m2": 85.35563541615987,
+        "thermal_eui_b_kwh_m2": 233.7040397508256,
+        "peak_kw_b": 20.693330795406663,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.017618525176431477,
-          "panel_painting_mould_margin": 0.0999999999961958,
-          "panel_painting_sr_margin": 0.2361021136812821
+          "panel_painting_lm_margin": 0.019338413919994135,
+          "panel_painting_mould_margin": 0.09999999999650133,
+          "panel_painting_sr_margin": 0.242840048646916
         },
-        "lm_b_worst": 0.7676185251764315,
-        "mould_b_max": 3.804202038172989e-12,
-        "max_sr_b_worst": 0.563897886318718,
+        "lm_b_worst": 0.7693384139199941,
+        "mould_b_max": 3.4986720282815212e-12,
+        "max_sr_b_worst": 0.557159951353084,
         "min_t_cool_sp_c": 19.5,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 64.15223964446378,
-        "thermal_eui_b_kwh_m2": 176.23680575408986,
-        "peak_kw_b": 20.534466768553223,
+        "eui_b_kwh_m2": 70.5553216211423,
+        "thermal_eui_b_kwh_m2": 193.1244401975525,
+        "peak_kw_b": 20.757298794289916,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.03820353550654665,
-          "panel_painting_mould_margin": 0.09999999999999944,
-          "panel_painting_sr_margin": 0.28554450080003524
+          "panel_painting_lm_margin": 0.03668315142293421,
+          "panel_painting_mould_margin": 0.09999999999998799,
+          "panel_painting_sr_margin": 0.2894009279971492
         },
-        "lm_b_worst": 0.7882035355065466,
-        "mould_b_max": 5.721666085527651e-16,
-        "max_sr_b_worst": 0.5144554991999648,
-        "min_t_cool_sp_c": 16.165075545476732,
+        "lm_b_worst": 0.7866831514229342,
+        "mould_b_max": 1.2017070089264948e-14,
+        "max_sr_b_worst": 0.5105990720028508,
+        "min_t_cool_sp_c": 16.13679814910281,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 18.801619438131375
+      "f4_vs_f6_b_pct": 17.339585983816036
     },
     "m4__guangzhou__panel_painting__u_value__u_historic": {
       "climate": "guangzhou",
@@ -9348,47 +10254,50 @@
       "factor": "u_value",
       "label": "u_historic",
       "ach": 0.22,
-      "u_wall": 1.8,
+      "u_wall": 1.7999,
+      "u_roof": 1.35,
+      "u_window": 5.2,
+      "window_shgc": 0.76,
       "f6_eui_a": 97.49587830262404,
-      "f4_eui_a": 68.62567910206019,
-      "f4_vs_f6_a_pct": 29.611712518709446,
+      "f4_eui_a": 68.82793962343978,
+      "f4_vs_f6_a_pct": 29.404257060180445,
       "f6_b": {
-        "eui_b_kwh_m2": 81.52119407740257,
-        "thermal_eui_b_kwh_m2": 223.93177791372275,
-        "peak_kw_b": 18.40616212789892,
+        "eui_b_kwh_m2": 97.17323709010692,
+        "thermal_eui_b_kwh_m2": 264.7294412912519,
+        "peak_kw_b": 31.641704031353697,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.014961522697846452,
-          "panel_painting_mould_margin": 0.09999999999437989,
-          "panel_painting_sr_margin": 0.13990724803769916
+          "panel_painting_lm_margin": 0.019117103079812736,
+          "panel_painting_mould_margin": 0.09999999999402576,
+          "panel_painting_sr_margin": 0.16606851239309517
         },
-        "lm_b_worst": 0.7649615226978465,
-        "mould_b_max": 5.620116579551264e-12,
-        "max_sr_b_worst": 0.6600927519623009,
+        "lm_b_worst": 0.7691171030798127,
+        "mould_b_max": 5.974247219179702e-12,
+        "max_sr_b_worst": 0.6339314876069049,
         "min_t_cool_sp_c": 19.0,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 65.54588881544817,
-        "thermal_eui_b_kwh_m2": 179.83192076128856,
-        "peak_kw_b": 17.730590974217954,
+        "eui_b_kwh_m2": 80.61316903180213,
+        "thermal_eui_b_kwh_m2": 218.9443147141378,
+        "peak_kw_b": 29.340298858907342,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "panel_painting_lm_margin": 0.03533959139989229,
-          "panel_painting_mould_margin": 0.09999999999994147,
-          "panel_painting_sr_margin": 0.29711309843680933
+          "panel_painting_lm_margin": 0.030776017912493625,
+          "panel_painting_mould_margin": 0.09999999999093213,
+          "panel_painting_sr_margin": 0.1744529618148304
         },
-        "lm_b_worst": 0.7853395913998923,
-        "mould_b_max": 5.853700551341067e-14,
-        "max_sr_b_worst": 0.5028869015631907,
-        "min_t_cool_sp_c": 15.083471022640047,
+        "lm_b_worst": 0.7807760179124936,
+        "mould_b_max": 9.067868637154383e-12,
+        "max_sr_b_worst": 0.6255470381851697,
+        "min_t_cool_sp_c": 15.078020783323826,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 19.596505476583435
+      "f4_vs_f6_b_pct": 17.04179932068019
     },
     "m4__guangzhou__paper__infiltration__ach_0.11": {
       "climate": "guangzhou",
@@ -9580,13 +10489,16 @@
       "factor": "u_value",
       "label": "u_modern",
       "ach": 0.22,
-      "u_wall": 0.382,
-      "f6_eui_a": 89.11075201606963,
-      "f4_eui_a": 74.89396260119683,
-      "f4_vs_f6_a_pct": 15.954067374842749,
+      "u_wall": 0.3815,
+      "u_roof": 0.2691,
+      "u_window": 2.72,
+      "window_shgc": 0.68,
+      "f6_eui_a": 89.11075201606964,
+      "f4_eui_a": 75.12390521255595,
+      "f4_vs_f6_a_pct": 15.696025998065185,
       "f6_b": {
-        "eui_b_kwh_m2": 84.18067047854571,
-        "thermal_eui_b_kwh_m2": 230.74095999002554,
+        "eui_b_kwh_m2": 84.18067047854572,
+        "thermal_eui_b_kwh_m2": 230.7409599900255,
         "peak_kw_b": 15.833313662792456,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
@@ -9602,23 +10514,23 @@
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 71.89590485763503,
-        "thermal_eui_b_kwh_m2": 198.01189363494112,
-        "peak_kw_b": 20.25000583021171,
+        "eui_b_kwh_m2": 72.11681450325469,
+        "thermal_eui_b_kwh_m2": 198.59216660097573,
+        "peak_kw_b": 20.24998328272949,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.03595368422976286,
-          "paper_mould_margin": 0.09999999924089842
+          "paper_lm_margin": 0.04249051823384831,
+          "paper_mould_margin": 0.09999999928286155
         },
-        "lm_b_worst": 0.7859536842297629,
-        "mould_b_max": 7.591015828939706e-10,
+        "lm_b_worst": 0.7924905182338483,
+        "mould_b_max": 7.171384657983511e-10,
         "max_sr_b_worst": NaN,
-        "min_t_cool_sp_c": 15.463705335134357,
+        "min_t_cool_sp_c": 15.41454282072451,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 14.593333066932
+      "f4_vs_f6_b_pct": 14.330909823729224
     },
     "m4__guangzhou__paper__u_value__u_retrofitted": {
       "climate": "guangzhou",
@@ -9627,44 +10539,47 @@
       "label": "u_retrofitted",
       "ach": 0.22,
       "u_wall": 0.85,
+      "u_roof": 0.55,
+      "u_window": 2.1,
+      "window_shgc": 0.55,
       "f6_eui_a": 87.44288674882863,
-      "f4_eui_a": 71.43923938199909,
-      "f4_vs_f6_a_pct": 18.30182872713077,
+      "f4_eui_a": 71.41353656685872,
+      "f4_vs_f6_a_pct": 18.3312225590318,
       "f6_b": {
-        "eui_b_kwh_m2": 82.5779600957947,
-        "thermal_eui_b_kwh_m2": 226.20991611353406,
-        "peak_kw_b": 15.309588307031117,
+        "eui_b_kwh_m2": 89.151464311615,
+        "thermal_eui_b_kwh_m2": 243.5693262797321,
+        "peak_kw_b": 20.744602392354103,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.02257930956086751,
-          "paper_mould_margin": 0.09999999998394653
+          "paper_lm_margin": 0.02596042759115036,
+          "paper_mould_margin": 0.09999999998351135
         },
-        "lm_b_worst": 0.7725793095608675,
-        "mould_b_max": 1.6053473685287553e-11,
+        "lm_b_worst": 0.7759604275911504,
+        "mould_b_max": 1.6488663021780816e-11,
         "max_sr_b_worst": NaN,
         "min_t_cool_sp_c": 19.0,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 70.10764734829097,
-        "thermal_eui_b_kwh_m2": 193.079970776875,
-        "peak_kw_b": 20.504610446997766,
+        "eui_b_kwh_m2": 76.65395880827093,
+        "thermal_eui_b_kwh_m2": 210.3834423769344,
+        "peak_kw_b": 22.044722210257017,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.04001763437754724,
-          "paper_mould_margin": 0.09999999995986607
+          "paper_lm_margin": 0.03795231933773646,
+          "paper_mould_margin": 0.09999999866810584
         },
-        "lm_b_worst": 0.7900176343775472,
-        "mould_b_max": 4.013394397683447e-11,
+        "lm_b_worst": 0.7879523193377365,
+        "mould_b_max": 1.3318941692208767e-09,
         "max_sr_b_worst": NaN,
-        "min_t_cool_sp_c": 15.840010928873195,
+        "min_t_cool_sp_c": 15.824886714407196,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 15.101260352081258
+      "f4_vs_f6_b_pct": 14.01828405157878
     },
     "m4__guangzhou__paper__u_value__u_historic": {
       "climate": "guangzhou",
@@ -9672,47 +10587,148 @@
       "factor": "u_value",
       "label": "u_historic",
       "ach": 0.22,
-      "u_wall": 1.8,
+      "u_wall": 1.7999,
+      "u_roof": 1.35,
+      "u_window": 5.2,
+      "window_shgc": 0.76,
       "f6_eui_a": 113.55855071314227,
-      "f4_eui_a": 88.7256991489982,
-      "f4_vs_f6_a_pct": 21.867883491110927,
+      "f4_eui_a": 87.52222605118362,
+      "f4_vs_f6_a_pct": 22.927665506870042,
       "f6_b": {
-        "eui_b_kwh_m2": 91.58613647176617,
-        "thermal_eui_b_kwh_m2": 249.4038126212454,
-        "peak_kw_b": 18.360457100883984,
+        "eui_b_kwh_m2": 108.6989832522294,
+        "thermal_eui_b_kwh_m2": 294.26850325887835,
+        "peak_kw_b": 31.63178858640861,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.013366233716783138,
-          "paper_mould_margin": 0.09999207975613927
+          "paper_lm_margin": 0.02212245491366671,
+          "paper_mould_margin": 0.09999145391568035
         },
-        "lm_b_worst": 0.7633662337167831,
-        "mould_b_max": 7.92024386073635e-06,
+        "lm_b_worst": 0.7721224549136667,
+        "mould_b_max": 8.546084319657989e-06,
         "max_sr_b_worst": NaN,
         "min_t_cool_sp_c": 18.5,
         "n_supply_floor": 0
       },
       "f4_b": {
-        "eui_b_kwh_m2": 77.28111615558184,
-        "thermal_eui_b_kwh_m2": 211.56253369378945,
-        "peak_kw_b": 21.286021034277802,
+        "eui_b_kwh_m2": 92.53185835881716,
+        "thermal_eui_b_kwh_m2": 251.59015128014877,
+        "peak_kw_b": 29.029690424564166,
         "atl_b_pct": 100.0,
         "viol_b_nominal": 0.0,
         "viol_b_target": 0.0,
         "margins_b_target": {
-          "paper_lm_margin": 0.007543317331466182,
-          "paper_mould_margin": 0.09996822122607948
+          "paper_lm_margin": 0.012932618195761858,
+          "paper_mould_margin": 0.09985596398479102
         },
-        "lm_b_worst": 0.7575433173314662,
-        "mould_b_max": 3.177877392052629e-05,
+        "lm_b_worst": 0.7629326181957619,
+        "mould_b_max": 0.00014403601520898894,
         "max_sr_b_worst": NaN,
-        "min_t_cool_sp_c": 13.595053655000081,
+        "min_t_cool_sp_c": 13.5,
         "n_supply_floor": 0
       },
-      "f4_vs_f6_b_pct": 15.619198349516822
+      "f4_vs_f6_b_pct": 14.873299095997433
     }
   },
+  "module4_s41_tier_decomposition": [
+    {
+      "climate": "tampa",
+      "profile": "panel_painting",
+      "transition": "modern->retrofitted",
+      "s41_from_pct": 19.41,
+      "s41_to_pct": 20.44,
+      "s41_shift_pp": 1.04,
+      "delta_infil_pp": -2.56,
+      "delta_u_pp": -3.75,
+      "sum_infil_u_pp": -6.31,
+      "residual_pp": 7.35
+    },
+    {
+      "climate": "tampa",
+      "profile": "panel_painting",
+      "transition": "modern->historic",
+      "s41_from_pct": 19.41,
+      "s41_to_pct": 14.29,
+      "s41_shift_pp": -5.12,
+      "delta_infil_pp": -9.51,
+      "delta_u_pp": -4.19,
+      "sum_infil_u_pp": -13.7,
+      "residual_pp": 8.59
+    },
+    {
+      "climate": "tampa",
+      "profile": "paper",
+      "transition": "modern->retrofitted",
+      "s41_from_pct": 15.57,
+      "s41_to_pct": 13.37,
+      "s41_shift_pp": -2.21,
+      "delta_infil_pp": -2.17,
+      "delta_u_pp": -1.61,
+      "sum_infil_u_pp": -3.78,
+      "residual_pp": 1.57
+    },
+    {
+      "climate": "tampa",
+      "profile": "paper",
+      "transition": "modern->historic",
+      "s41_from_pct": 15.57,
+      "s41_to_pct": 12.19,
+      "s41_shift_pp": -3.38,
+      "delta_infil_pp": -6.35,
+      "delta_u_pp": -1.07,
+      "sum_infil_u_pp": -7.43,
+      "residual_pp": 4.05
+    },
+    {
+      "climate": "guangzhou",
+      "profile": "panel_painting",
+      "transition": "modern->retrofitted",
+      "s41_from_pct": 20.15,
+      "s41_to_pct": 15.66,
+      "s41_shift_pp": -4.49,
+      "delta_infil_pp": -3.92,
+      "delta_u_pp": -2.87,
+      "sum_infil_u_pp": -6.79,
+      "residual_pp": 2.29
+    },
+    {
+      "climate": "guangzhou",
+      "profile": "panel_painting",
+      "transition": "modern->historic",
+      "s41_from_pct": 20.15,
+      "s41_to_pct": 8.72,
+      "s41_shift_pp": -11.43,
+      "delta_infil_pp": -9.15,
+      "delta_u_pp": -3.17,
+      "sum_infil_u_pp": -12.32,
+      "residual_pp": 0.89
+    },
+    {
+      "climate": "guangzhou",
+      "profile": "paper",
+      "transition": "modern->retrofitted",
+      "s41_from_pct": 18.06,
+      "s41_to_pct": 13.55,
+      "s41_shift_pp": -4.5,
+      "delta_infil_pp": -1.81,
+      "delta_u_pp": -0.31,
+      "sum_infil_u_pp": -2.12,
+      "residual_pp": -2.38
+    },
+    {
+      "climate": "guangzhou",
+      "profile": "paper",
+      "transition": "modern->historic",
+      "s41_from_pct": 18.06,
+      "s41_to_pct": 8.11,
+      "s41_shift_pp": -9.94,
+      "delta_infil_pp": -6.92,
+      "delta_u_pp": 0.54,
+      "sum_infil_u_pp": -6.38,
+      "residual_pp": -3.56
+    }
+  ],
   "module5_sec57_oat": {
     "m5__tampa__panel_painting__tau__0.5x": {
       "climate": "tampa",
@@ -10170,38 +11186,38 @@
       "param": "internal_loads",
       "label": "0.5x",
       "f0_eui_a": 146.1684684141292,
-      "f2_a1_eui_a": 92.83850383098343,
-      "f6_eui_a": 73.40638609381706,
-      "f4_eui_a": 55.21246016359734,
+      "f2_a1_eui_a": 92.83850383098344,
+      "f6_eui_a": 75.5104429059442,
+      "f4_eui_a": 56.151955817072974,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 24.785208615183652,
-      "f4_vs_f0_a_pct": 62.22683266601137
+      "f4_vs_f6_a_pct": 25.636834249514546,
+      "f4_vs_f0_a_pct": 61.58408415556394
     },
     "m5__tampa__panel_painting__internal_loads__1.0x_nom": {
       "climate": "tampa",
       "profile": "panel_painting",
       "param": "internal_loads",
       "label": "1.0x_nom",
-      "f0_eui_a": 151.9775189006514,
+      "f0_eui_a": 151.97751890065138,
       "f2_a1_eui_a": 104.43256439453295,
-      "f6_eui_a": 87.21505343829249,
-      "f4_eui_a": 68.3463289032847,
+      "f6_eui_a": 88.52225595369474,
+      "f4_eui_a": 69.27289042215826,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 21.634710742174835,
-      "f4_vs_f0_a_pct": 55.02865858208733
+      "f4_vs_f6_a_pct": 21.7452270326297,
+      "f4_vs_f0_a_pct": 54.418988464048844
     },
     "m5__tampa__panel_painting__internal_loads__2.0x": {
       "climate": "tampa",
       "profile": "panel_painting",
       "param": "internal_loads",
       "label": "2.0x",
-      "f0_eui_a": 174.3293887568791,
-      "f2_a1_eui_a": 133.9175327806465,
-      "f6_eui_a": 117.72048875556162,
-      "f4_eui_a": 98.20960037382432,
+      "f0_eui_a": 174.32938875687907,
+      "f2_a1_eui_a": 133.91753278064624,
+      "f6_eui_a": 118.88857739752358,
+      "f4_eui_a": 99.25122271762496,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 16.573910444978104,
-      "f4_vs_f0_a_pct": 43.66434651429424
+      "f4_vs_f6_a_pct": 16.517444408673413,
+      "f4_vs_f0_a_pct": 43.06684407868752
     },
     "m5__tampa__paper__threshold__stricter_20pct": {
       "climate": "tampa",
@@ -10353,38 +11369,38 @@
       "param": "internal_loads",
       "label": "0.5x",
       "f0_eui_a": 146.1684684141292,
-      "f2_a1_eui_a": 92.83850383098343,
-      "f6_eui_a": 76.58519585420063,
-      "f4_eui_a": 62.87463301268949,
+      "f2_a1_eui_a": 92.83850383098344,
+      "f6_eui_a": 77.26976611330858,
+      "f4_eui_a": 63.47431239257085,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 17.902367015699326,
-      "f4_vs_f0_a_pct": 56.984817796304014
+      "f4_vs_f6_a_pct": 17.853624275901183,
+      "f4_vs_f0_a_pct": 56.574551898065046
     },
     "m5__tampa__paper__internal_loads__1.0x_nom": {
       "climate": "tampa",
       "profile": "paper",
       "param": "internal_loads",
       "label": "1.0x_nom",
-      "f0_eui_a": 151.9775189006514,
+      "f0_eui_a": 151.97751890065138,
       "f2_a1_eui_a": 104.43256439453295,
-      "f6_eui_a": 95.06961801997764,
-      "f4_eui_a": 78.39245273615738,
+      "f6_eui_a": 91.19140262051125,
+      "f4_eui_a": 77.14272578743335,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 17.542055633710206,
-      "f4_vs_f0_a_pct": 48.41838891487431
+      "f4_vs_f6_a_pct": 15.405703201584492,
+      "f4_vs_f0_a_pct": 49.24069931825771
     },
     "m5__tampa__paper__internal_loads__2.0x": {
       "climate": "tampa",
       "profile": "paper",
       "param": "internal_loads",
       "label": "2.0x",
-      "f0_eui_a": 174.3293887568791,
-      "f2_a1_eui_a": 133.9175327806465,
-      "f6_eui_a": 122.00135970106179,
-      "f4_eui_a": 109.6698079439019,
+      "f0_eui_a": 174.32938875687907,
+      "f2_a1_eui_a": 133.91753278064624,
+      "f6_eui_a": 123.11275074939196,
+      "f4_eui_a": 111.35501375117022,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 10.107716657728828,
-      "f4_vs_f0_a_pct": 37.09046493770013
+      "f4_vs_f6_a_pct": 9.550381196628257,
+      "f4_vs_f0_a_pct": 36.123785814182675
     },
     "m5__amsterdam__panel_painting__tau__0.5x": {
       "climate": "amsterdam",
@@ -10394,10 +11410,10 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422226552,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539004148981,
+      "f4_vs_f0_a_pct": 87.07555587962682
     },
     "m5__amsterdam__panel_painting__tau__1.0x_nom": {
       "climate": "amsterdam",
@@ -10407,10 +11423,10 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422226552,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539004148981,
+      "f4_vs_f0_a_pct": 87.07555587962682
     },
     "m5__amsterdam__panel_painting__tau__2.0x": {
       "climate": "amsterdam",
@@ -10420,10 +11436,10 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422226552,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539004148981,
+      "f4_vs_f0_a_pct": 87.07555587962682
     },
     "m5__amsterdam__wooden_sculpture__tau__0.5x": {
       "climate": "amsterdam",
@@ -10432,11 +11448,48 @@
       "label": "0.5x",
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
-      "f6_eui_a": 20.83537925235515,
-      "f4_eui_a": 20.092354671280436,
+      "f6_eui_a": 27.290326209844316,
+      "f4_eui_a": 27.290326209844316,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 3.5661677768151265,
-      "f4_vs_f0_a_pct": 84.83854834273846
+      "f4_vs_f6_a_pct": 0.0,
+      "f4_vs_f0_a_pct": 79.40704470378114,
+      "f6_b": {
+        "eui_b_kwh_m2": 20.52773264644827,
+        "thermal_eui_b_kwh_m2": 40.114838643984974,
+        "peak_kw_b": 41.3711127642127,
+        "atl_b_pct": 100.0,
+        "viol_b_nominal": 0.0,
+        "viol_b_target": 0.0,
+        "margins_b_target": {
+          "wooden_sculpture_lm_margin": 0.26430191955054183,
+          "wooden_sculpture_mould_margin": 0.0999999999999954,
+          "wooden_sculpture_sr_margin": 0.28228269936709915
+        },
+        "lm_b_worst": 1.011692228746358,
+        "mould_b_max": 1.9247484094521758e-15,
+        "max_sr_b_worst": 0.5029083108128045,
+        "min_t_cool_sp_c": 20.267604166666665,
+        "n_supply_floor": 0
+      },
+      "f4_b": {
+        "eui_b_kwh_m2": 20.52773264644827,
+        "thermal_eui_b_kwh_m2": 40.114838643984974,
+        "peak_kw_b": 41.3711127642127,
+        "atl_b_pct": 100.0,
+        "viol_b_nominal": 0.0,
+        "viol_b_target": 0.0,
+        "margins_b_target": {
+          "wooden_sculpture_lm_margin": 0.26430191955054183,
+          "wooden_sculpture_mould_margin": 0.0999999999999954,
+          "wooden_sculpture_sr_margin": 0.28228269936709915
+        },
+        "lm_b_worst": 1.011692228746358,
+        "mould_b_max": 1.9247484094521758e-15,
+        "max_sr_b_worst": 0.5029083108128045,
+        "min_t_cool_sp_c": 20.267604166666665,
+        "n_supply_floor": 0
+      },
+      "f4_vs_f6_b_pct": 0.0
     },
     "m5__amsterdam__wooden_sculpture__tau__1.0x_nom": {
       "climate": "amsterdam",
@@ -10445,11 +11498,48 @@
       "label": "1.0x_nom",
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
-      "f6_eui_a": 18.999285553153356,
-      "f4_eui_a": 18.080196185124656,
+      "f6_eui_a": 26.2999826480195,
+      "f4_eui_a": 25.072014910179632,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 4.837494365024463,
-      "f4_vs_f0_a_pct": 86.35689918382757
+      "f4_vs_f6_a_pct": 4.669081931627586,
+      "f4_vs_f0_a_pct": 81.08095600391846,
+      "f6_b": {
+        "eui_b_kwh_m2": 20.120973838707727,
+        "thermal_eui_b_kwh_m2": 39.591343182622374,
+        "peak_kw_b": 39.4753936152737,
+        "atl_b_pct": 100.0,
+        "viol_b_nominal": 0.0,
+        "viol_b_target": 0.0,
+        "margins_b_target": {
+          "wooden_sculpture_lm_margin": 0.2627491660600352,
+          "wooden_sculpture_mould_margin": 0.09999999999998836,
+          "wooden_sculpture_sr_margin": 0.29955513458094873
+        },
+        "lm_b_worst": 1.0127491660600352,
+        "mould_b_max": 1.1639748222029865e-14,
+        "max_sr_b_worst": 0.5004448654190513,
+        "min_t_cool_sp_c": 20.267604166666665,
+        "n_supply_floor": 0
+      },
+      "f4_b": {
+        "eui_b_kwh_m2": 25.966666452462302,
+        "thermal_eui_b_kwh_m2": 49.201885755684465,
+        "peak_kw_b": 37.51150659170112,
+        "atl_b_pct": 100.0,
+        "viol_b_nominal": 0.15388288569094133,
+        "viol_b_target": 0.15388288569094133,
+        "margins_b_target": {
+          "wooden_sculpture_lm_margin": 0.23075206737080456,
+          "wooden_sculpture_mould_margin": 0.09999996917402375,
+          "wooden_sculpture_sr_margin": -0.12310630855275306
+        },
+        "lm_b_worst": 0.9807520673708046,
+        "mould_b_max": 3.082597625417785e-08,
+        "max_sr_b_worst": 0.9231063085527531,
+        "min_t_cool_sp_c": 16.566680753903395,
+        "n_supply_floor": 0
+      },
+      "f4_vs_f6_b_pct": -29.052732042764866
     },
     "m5__amsterdam__wooden_sculpture__tau__2.0x": {
       "climate": "amsterdam",
@@ -10458,11 +11548,48 @@
       "label": "2.0x",
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
-      "f6_eui_a": 17.894880874251932,
-      "f4_eui_a": 17.325844939248768,
+      "f6_eui_a": 26.10439350613788,
+      "f4_eui_a": 23.155498612736555,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 3.1798811012032058,
-      "f4_vs_f0_a_pct": 86.92612365423223
+      "f4_vs_f6_a_pct": 11.296546279491059,
+      "f4_vs_f0_a_pct": 82.52713638792149,
+      "f6_b": {
+        "eui_b_kwh_m2": 20.558232046062308,
+        "thermal_eui_b_kwh_m2": 39.78402135771668,
+        "peak_kw_b": 39.47539361527369,
+        "atl_b_pct": 100.0,
+        "viol_b_nominal": 0.014532870034065087,
+        "viol_b_target": 0.0,
+        "margins_b_target": {
+          "wooden_sculpture_lm_margin": 0.24695260269830377,
+          "wooden_sculpture_mould_margin": 0.09999999999999681,
+          "wooden_sculpture_sr_margin": 0.15416122337843685
+        },
+        "lm_b_worst": 1.0010959309451262,
+        "mould_b_max": 1.1461862577838283e-14,
+        "max_sr_b_worst": 0.8116262960272521,
+        "min_t_cool_sp_c": 20.267604166666665,
+        "n_supply_floor": 0
+      },
+      "f4_b": {
+        "eui_b_kwh_m2": 25.717172053762802,
+        "thermal_eui_b_kwh_m2": 47.98149715229407,
+        "peak_kw_b": 34.42093672941332,
+        "atl_b_pct": 100.0,
+        "viol_b_nominal": 0.39838173277928324,
+        "viol_b_target": 0.05182831068638247,
+        "margins_b_target": {
+          "wooden_sculpture_lm_margin": 0.20903103455744865,
+          "wooden_sculpture_mould_margin": 0.09999997822303887,
+          "wooden_sculpture_sr_margin": -0.041462648549105974
+        },
+        "lm_b_worst": 0.9658521429764331,
+        "mould_b_max": 8.855559709584999e-07,
+        "max_sr_b_worst": 1.1187053862234266,
+        "min_t_cool_sp_c": 19.26002358726694,
+        "n_supply_floor": 0
+      },
+      "f4_vs_f6_b_pct": -25.094278516467224
     },
     "m5__amsterdam__panel_painting__threshold__stricter_20pct": {
       "climate": "amsterdam",
@@ -10472,10 +11599,10 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422226552,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539004148981,
+      "f4_vs_f0_a_pct": 87.07555587962682
     },
     "m5__amsterdam__panel_painting__threshold__nominal": {
       "climate": "amsterdam",
@@ -10485,10 +11612,10 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422226552,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539004148981,
+      "f4_vs_f0_a_pct": 87.07555587962682
     },
     "m5__amsterdam__panel_painting__threshold__looser_20pct": {
       "climate": "amsterdam",
@@ -10498,10 +11625,10 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422226552,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539004148981,
+      "f4_vs_f0_a_pct": 87.07555587962682
     },
     "m5__amsterdam__panel_painting__internal_loads__0.5x": {
       "climate": "amsterdam",
@@ -10524,23 +11651,23 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422226552,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539004148981,
+      "f4_vs_f0_a_pct": 87.07555587962682
     },
     "m5__amsterdam__panel_painting__internal_loads__2.0x": {
       "climate": "amsterdam",
       "profile": "panel_painting",
       "param": "internal_loads",
       "label": "2.0x",
-      "f0_eui_a": 134.5315576685511,
-      "f2_a1_eui_a": 62.00839723188457,
-      "f6_eui_a": 30.56610304854915,
-      "f4_eui_a": 30.535525107809608,
+      "f0_eui_a": 134.53155766855107,
+      "f2_a1_eui_a": 62.00839723188459,
+      "f6_eui_a": 30.566103048549145,
+      "f4_eui_a": 30.535525220678355,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.10003872816555194,
-      "f4_vs_f0_a_pct": 77.30233289720708
+      "f4_vs_f6_a_pct": 0.10003835890437851,
+      "f4_vs_f0_a_pct": 77.30233281330948
     },
     "m5__amsterdam__paper__threshold__stricter_20pct": {
       "climate": "amsterdam",
@@ -10550,10 +11677,10 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422226552,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539004148981,
+      "f4_vs_f0_a_pct": 87.07555587962682
     },
     "m5__amsterdam__paper__threshold__nominal": {
       "climate": "amsterdam",
@@ -10563,10 +11690,10 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422226552,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539004148981,
+      "f4_vs_f0_a_pct": 87.07555587962682
     },
     "m5__amsterdam__paper__threshold__looser_20pct": {
       "climate": "amsterdam",
@@ -10576,10 +11703,10 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422229586,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539002379789,
+      "f4_vs_f0_a_pct": 87.07555587962453
     },
     "m5__amsterdam__paper__internal_loads__0.5x": {
       "climate": "amsterdam",
@@ -10602,23 +11729,23 @@
       "f0_eui_a": 132.5226312459154,
       "f2_a1_eui_a": 47.442972766648964,
       "f6_eui_a": 17.149182227630217,
-      "f4_eui_a": 17.127813422344847,
+      "f4_eui_a": 17.127813422229586,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.12460538935169185,
-      "f4_vs_f0_a_pct": 87.07555587953756
+      "f4_vs_f6_a_pct": 0.12460539002379789,
+      "f4_vs_f0_a_pct": 87.07555587962453
     },
     "m5__amsterdam__paper__internal_loads__2.0x": {
       "climate": "amsterdam",
       "profile": "paper",
       "param": "internal_loads",
       "label": "2.0x",
-      "f0_eui_a": 134.5315576685511,
-      "f2_a1_eui_a": 62.00839723188457,
-      "f6_eui_a": 30.56610304854915,
-      "f4_eui_a": 30.535525107809608,
+      "f0_eui_a": 134.53155766855107,
+      "f2_a1_eui_a": 62.00839723188459,
+      "f6_eui_a": 30.566103048549145,
+      "f4_eui_a": 30.535525084594234,
       "f4_viol_a": 0.0,
-      "f4_vs_f6_a_pct": 0.10003872816555194,
-      "f4_vs_f0_a_pct": 77.30233289720708
+      "f4_vs_f6_a_pct": 0.10003880411691193,
+      "f4_vs_f0_a_pct": 77.30233291446353
     }
   },
   "module6_smooth_beta": {
@@ -10629,52 +11756,52 @@
         "controllers": {
           "F0": {
             "eui_kwh_m2": 151.60754953293448,
-            "heat_kwh_m2": 13.980763531635441,
-            "cool_kwh_m2": 87.51445939136349,
-            "hum_kwh_m2": 3.563747040173156,
-            "reheat_kwh_m2": 33.346189774941486
+            "heat_kwh_m2": 13.98076353163544,
+            "cool_kwh_m2": 87.51445939136347,
+            "hum_kwh_m2": 3.5637470401731566,
+            "reheat_kwh_m2": 33.34618977494148
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 101.50282558591256,
             "heat_kwh_m2": 7.607051554316329,
-            "cool_kwh_m2": 51.500616514680466,
-            "hum_kwh_m2": 8.712330086563238,
-            "reheat_kwh_m2": 25.452511552038455
+            "cool_kwh_m2": 51.50061651468047,
+            "hum_kwh_m2": 8.71233008656324,
+            "reheat_kwh_m2": 25.452511552038448
           },
           "F2_Bizot_ATL": {
             "eui_kwh_m2": 95.4252642897219,
             "heat_kwh_m2": 1.4613796619584307,
-            "cool_kwh_m2": 54.4131145405815,
-            "hum_kwh_m2": 1.005735078768269,
-            "reheat_kwh_m2": 30.275390372184276
+            "cool_kwh_m2": 54.41311454058151,
+            "hum_kwh_m2": 1.0057350787682693,
+            "reheat_kwh_m2": 30.275390372184273
           },
           "F3_A1": {
-            "eui_kwh_m2": 104.40993614090337,
-            "heat_kwh_m2": 9.118004615839077,
+            "eui_kwh_m2": 104.40993614090338,
+            "heat_kwh_m2": 9.118004615839075,
             "cool_kwh_m2": 50.63339077772225,
             "hum_kwh_m2": 13.722621470226777,
             "reheat_kwh_m2": 22.679712948361853
           },
           "F6_M3": {
-            "eui_kwh_m2": 86.03125072045064,
+            "eui_kwh_m2": 86.03125072045063,
             "heat_kwh_m2": 2.4572564709851648,
             "cool_kwh_m2": 72.4748256095249,
-            "hum_kwh_m2": 0.09752695336493647,
+            "hum_kwh_m2": 0.09752695336493619,
             "reheat_kwh_m2": 1.565175229260708
           },
           "F4": {
-            "eui_kwh_m2": 68.19975616617975,
-            "heat_kwh_m2": 1.5796876671504019,
+            "eui_kwh_m2": 68.19975616617972,
+            "heat_kwh_m2": 1.5796876671504017,
             "cool_kwh_m2": 58.777559373711405,
-            "hum_kwh_m2": 0.02797593307085716,
-            "reheat_kwh_m2": 0.22107151500347114
+            "hum_kwh_m2": 0.02797593307085723,
+            "reheat_kwh_m2": 0.22107151500347155
           },
           "F5a_s1001": {
             "eui_kwh_m2": 73.63766905248153,
             "heat_kwh_m2": 1.8828754876449072,
-            "cool_kwh_m2": 62.7461399188884,
-            "hum_kwh_m2": 0.0007146471625783012,
-            "reheat_kwh_m2": 0.8700544846588881
+            "cool_kwh_m2": 62.746139918888396,
+            "hum_kwh_m2": 0.0007146471625782914,
+            "reheat_kwh_m2": 0.8700544846588877
           }
         },
         "ranking": [
@@ -10686,7 +11813,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": 20.72676429198086,
+        "f4_vs_f6_pct": 20.726764291980878,
         "bias_vs_b1000_pct": {
           "F0": -0.243,
           "F2_A1_ATL": -2.838,
@@ -10702,52 +11829,52 @@
         "beta_w": 8000.0,
         "controllers": {
           "F0": {
-            "eui_kwh_m2": 151.93872714498872,
-            "heat_kwh_m2": 13.980763531622426,
-            "cool_kwh_m2": 87.59165151892505,
+            "eui_kwh_m2": 151.9387271449887,
+            "heat_kwh_m2": 13.980763531622427,
+            "cool_kwh_m2": 87.591651518925,
             "hum_kwh_m2": 3.556859832173704,
-            "reheat_kwh_m2": 33.58777998078934
+            "reheat_kwh_m2": 33.58777998078933
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 103.82631422284578,
-            "heat_kwh_m2": 7.77477163136015,
-            "cool_kwh_m2": 52.00561207498223,
-            "hum_kwh_m2": 9.324023510153502,
+            "heat_kwh_m2": 7.7747716313601485,
+            "cool_kwh_m2": 52.00561207498224,
+            "hum_kwh_m2": 9.324023510153504,
             "reheat_kwh_m2": 26.360994659014082
           },
           "F2_Bizot_ATL": {
-            "eui_kwh_m2": 96.95525926408185,
-            "heat_kwh_m2": 1.52461560479282,
+            "eui_kwh_m2": 96.95525926408183,
+            "heat_kwh_m2": 1.5246156047928203,
             "cool_kwh_m2": 54.79911056291997,
             "hum_kwh_m2": 1.0443084221992154,
-            "reheat_kwh_m2": 31.226268662586904
+            "reheat_kwh_m2": 31.226268662586897
           },
           "F3_A1": {
             "eui_kwh_m2": 106.76621005881404,
             "heat_kwh_m2": 9.294393872466152,
             "cool_kwh_m2": 51.138487199466034,
-            "hum_kwh_m2": 14.3936891518128,
-            "reheat_kwh_m2": 23.55169838328347
+            "hum_kwh_m2": 14.393689151812797,
+            "reheat_kwh_m2": 23.551698383283465
           },
           "F6_M3": {
             "eui_kwh_m2": 87.03678735437482,
-            "heat_kwh_m2": 2.4815128836970755,
-            "cool_kwh_m2": 72.85430020358753,
-            "hum_kwh_m2": 0.12794865182731854,
-            "reheat_kwh_m2": 2.0658804335132577
+            "heat_kwh_m2": 2.4815128836970746,
+            "cool_kwh_m2": 72.8543002035875,
+            "hum_kwh_m2": 0.1279486518273185,
+            "reheat_kwh_m2": 2.0658804335132546
           },
           "F4": {
             "eui_kwh_m2": 68.30339547969379,
-            "heat_kwh_m2": 1.6459339028360838,
+            "heat_kwh_m2": 1.6459339028360842,
             "cool_kwh_m2": 58.992652694433446,
-            "hum_kwh_m2": 0.004730529435498801,
-            "reheat_kwh_m2": 0.04451303814899892
+            "hum_kwh_m2": 0.004730529435498774,
+            "reheat_kwh_m2": 0.044513038148998735
           },
           "F5a_s1001": {
             "eui_kwh_m2": 74.41852091816571,
             "heat_kwh_m2": 1.9468819446413843,
             "cool_kwh_m2": 63.09150187817534,
-            "hum_kwh_m2": 0.005538051383604053,
+            "hum_kwh_m2": 0.005538051383604044,
             "reheat_kwh_m2": 1.1775911958749974
           }
         },
@@ -10776,53 +11903,53 @@
         "beta_w": 25000.0,
         "controllers": {
           "F0": {
-            "eui_kwh_m2": 151.97370594696338,
+            "eui_kwh_m2": 151.9737059469634,
             "heat_kwh_m2": 13.980763531626272,
-            "cool_kwh_m2": 87.59968782466164,
+            "cool_kwh_m2": 87.59968782466163,
             "hum_kwh_m2": 3.556859726110002,
-            "reheat_kwh_m2": 33.61269724924502
+            "reheat_kwh_m2": 33.612697249245
           },
           "F2_A1_ATL": {
-            "eui_kwh_m2": 104.20237193668171,
-            "heat_kwh_m2": 7.8275888575370285,
+            "eui_kwh_m2": 104.2023719366817,
+            "heat_kwh_m2": 7.827588857537026,
             "cool_kwh_m2": 52.08204504565565,
             "hum_kwh_m2": 9.420509236568613,
-            "reheat_kwh_m2": 26.490672407212003
+            "reheat_kwh_m2": 26.490672407212006
           },
           "F2_Bizot_ATL": {
-            "eui_kwh_m2": 97.13178342187669,
+            "eui_kwh_m2": 97.13178342187668,
             "heat_kwh_m2": 1.5592934774714509,
             "cool_kwh_m2": 54.83976588302036,
             "hum_kwh_m2": 1.059964312979569,
-            "reheat_kwh_m2": 31.30167107628997
+            "reheat_kwh_m2": 31.301671076289974
           },
           "F3_A1": {
-            "eui_kwh_m2": 107.30750053189006,
+            "eui_kwh_m2": 107.30750053189007,
             "heat_kwh_m2": 9.353143839342469,
-            "cool_kwh_m2": 51.25529998371922,
-            "hum_kwh_m2": 14.45924230203936,
+            "cool_kwh_m2": 51.25529998371921,
+            "hum_kwh_m2": 14.459242302039359,
             "reheat_kwh_m2": 23.821408976442736
           },
           "F6_M3": {
-            "eui_kwh_m2": 87.11665459997064,
+            "eui_kwh_m2": 87.11665459997063,
             "heat_kwh_m2": 2.4864526591832856,
-            "cool_kwh_m2": 72.89113932034938,
+            "cool_kwh_m2": 72.8911393203494,
             "hum_kwh_m2": 0.12975262533018822,
-            "reheat_kwh_m2": 2.095988808934181
+            "reheat_kwh_m2": 2.095988808934177
           },
           "F4": {
-            "eui_kwh_m2": 68.35646347471081,
+            "eui_kwh_m2": 68.35646347471082,
             "heat_kwh_m2": 1.6600712628414789,
-            "cool_kwh_m2": 59.03519175827713,
-            "hum_kwh_m2": 0.003258112366623709,
-            "reheat_kwh_m2": 0.036760846065577675
+            "cool_kwh_m2": 59.03519175827712,
+            "hum_kwh_m2": 0.0032581123666236777,
+            "reheat_kwh_m2": 0.03676084606557746
           },
           "F5a_s1001": {
             "eui_kwh_m2": 74.5109540536175,
-            "heat_kwh_m2": 1.9633577009529963,
-            "cool_kwh_m2": 63.126301414976425,
-            "hum_kwh_m2": 0.012835542900856834,
-            "reheat_kwh_m2": 1.204997567695949
+            "heat_kwh_m2": 1.9633577009529966,
+            "cool_kwh_m2": 63.12630141497643,
+            "hum_kwh_m2": 0.012835542900856898,
+            "reheat_kwh_m2": 1.2049975676959492
           }
         },
         "ranking": [
@@ -10834,7 +11961,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": 21.534563294934145,
+        "f4_vs_f6_pct": 21.534563294934117,
         "bias_vs_b1000_pct": {
           "F0": -0.003,
           "F2_A1_ATL": -0.254,
@@ -10850,53 +11977,53 @@
         "beta_w": 200000.0,
         "controllers": {
           "F0": {
-            "eui_kwh_m2": 151.9775189006514,
-            "heat_kwh_m2": 13.980763531640223,
-            "cool_kwh_m2": 87.60055995057017,
-            "hum_kwh_m2": 3.5568597258753645,
-            "reheat_kwh_m2": 33.61541762991063
+            "eui_kwh_m2": 151.97751890065138,
+            "heat_kwh_m2": 13.98076353164022,
+            "cool_kwh_m2": 87.60055995057019,
+            "hum_kwh_m2": 3.5568597258753654,
+            "reheat_kwh_m2": 33.61541762991062
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 104.43256439453295,
-            "heat_kwh_m2": 7.853836138973759,
-            "cool_kwh_m2": 52.13135846015889,
-            "hum_kwh_m2": 9.43584579316983,
-            "reheat_kwh_m2": 26.61702135183526
+            "heat_kwh_m2": 7.85383613897376,
+            "cool_kwh_m2": 52.131358460158886,
+            "hum_kwh_m2": 9.435845793169833,
+            "reheat_kwh_m2": 26.617021351835255
           },
           "F2_Bizot_ATL": {
-            "eui_kwh_m2": 97.19971486204558,
+            "eui_kwh_m2": 97.19971486204557,
             "heat_kwh_m2": 1.5870359821565063,
-            "cool_kwh_m2": 54.8524094514068,
+            "cool_kwh_m2": 54.85240945140679,
             "hum_kwh_m2": 1.0658577334807653,
-            "reheat_kwh_m2": 31.31970511925693
+            "reheat_kwh_m2": 31.319705119256927
           },
           "F3_A1": {
-            "eui_kwh_m2": 107.9538991232187,
+            "eui_kwh_m2": 107.95389912321872,
             "heat_kwh_m2": 9.380565315934067,
-            "cool_kwh_m2": 51.39936498319674,
+            "cool_kwh_m2": 51.39936498319675,
             "hum_kwh_m2": 14.47238737851053,
-            "reheat_kwh_m2": 24.246202428210857
+            "reheat_kwh_m2": 24.246202428210868
           },
           "F6_M3": {
             "eui_kwh_m2": 87.12061268762788,
             "heat_kwh_m2": 2.4887035715799595,
             "cool_kwh_m2": 72.89394945636971,
-            "hum_kwh_m2": 0.13282092078089175,
-            "reheat_kwh_m2": 2.091437767088729
+            "hum_kwh_m2": 0.1328209207808917,
+            "reheat_kwh_m2": 2.091437767088727
           },
           "F4": {
-            "eui_kwh_m2": 68.369320675063,
+            "eui_kwh_m2": 68.36932067506298,
             "heat_kwh_m2": 1.6645002157946194,
             "cool_kwh_m2": 59.03970397378045,
-            "hum_kwh_m2": 0.006177809646734666,
-            "reheat_kwh_m2": 0.036895002144728344
+            "hum_kwh_m2": 0.006177809646734636,
+            "reheat_kwh_m2": 0.036895002144728434
           },
           "F5a_s1001": {
-            "eui_kwh_m2": 74.53324927203062,
-            "heat_kwh_m2": 1.9717419551834583,
-            "cool_kwh_m2": 63.13132546760491,
-            "hum_kwh_m2": 0.018704339455383454,
-            "reheat_kwh_m2": 1.2067604718626546
+            "eui_kwh_m2": 74.53324927203059,
+            "heat_kwh_m2": 1.9717419551834579,
+            "cool_kwh_m2": 63.13132546760489,
+            "hum_kwh_m2": 0.018704339455383436,
+            "reheat_kwh_m2": 1.2067604718626532
           }
         },
         "ranking": [
@@ -10908,7 +12035,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": 21.52337022674289,
+        "f4_vs_f6_pct": 21.52337022674291,
         "bias_vs_b1000_pct": {
           "F0": -0.0,
           "F2_A1_ATL": -0.033,
@@ -10927,50 +12054,50 @@
             "eui_kwh_m2": 151.9775736032,
             "heat_kwh_m2": 13.98076353164095,
             "cool_kwh_m2": 87.60057246542311,
-            "hum_kwh_m2": 3.556859725872006,
-            "reheat_kwh_m2": 33.61545665471568
+            "hum_kwh_m2": 3.5568597258720067,
+            "reheat_kwh_m2": 33.61545665471567
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 104.46720476494632,
             "heat_kwh_m2": 7.856424855543626,
             "cool_kwh_m2": 52.13902897014376,
-            "hum_kwh_m2": 9.43677094999139,
-            "reheat_kwh_m2": 26.638502731229625
+            "hum_kwh_m2": 9.436770949991391,
+            "reheat_kwh_m2": 26.638502731229618
           },
           "F2_Bizot_ATL": {
             "eui_kwh_m2": 97.20946748597511,
             "heat_kwh_m2": 1.5904648816273417,
             "cool_kwh_m2": 54.8540742597375,
-            "hum_kwh_m2": 1.0665689292100649,
-            "reheat_kwh_m2": 31.32314483205959
+            "hum_kwh_m2": 1.066568929210065,
+            "reheat_kwh_m2": 31.32314483205958
           },
           "F3_A1": {
             "eui_kwh_m2": 108.08651871172232,
             "heat_kwh_m2": 9.382741723858157,
-            "cool_kwh_m2": 51.429357019983584,
-            "hum_kwh_m2": 14.473910349712929,
-            "reheat_kwh_m2": 24.33749917385968
+            "cool_kwh_m2": 51.42935701998358,
+            "hum_kwh_m2": 14.473910349712927,
+            "reheat_kwh_m2": 24.337499173859666
           },
           "F6_M3": {
             "eui_kwh_m2": 87.12169631447615,
             "heat_kwh_m2": 2.4894053482604184,
             "cool_kwh_m2": 72.89404995324927,
-            "hum_kwh_m2": 0.13330097133404584,
-            "reheat_kwh_m2": 2.0911911610306992
+            "hum_kwh_m2": 0.13330097133404578,
+            "reheat_kwh_m2": 2.091191161030697
           },
           "F4": {
             "eui_kwh_m2": 68.37045201361424,
             "heat_kwh_m2": 1.665023872620988,
             "cool_kwh_m2": 59.03992655637899,
-            "hum_kwh_m2": 0.006374946241577428,
-            "reheat_kwh_m2": 0.03702200388403395
+            "hum_kwh_m2": 0.006374946241577316,
+            "reheat_kwh_m2": 0.037022003884034184
           },
           "F5a_s1001": {
-            "eui_kwh_m2": 74.53548623331795,
-            "heat_kwh_m2": 1.9728738005484197,
+            "eui_kwh_m2": 74.53548623331794,
+            "heat_kwh_m2": 1.9728738005484199,
             "cool_kwh_m2": 63.13160281298826,
-            "hum_kwh_m2": 0.019491973825095838,
-            "reheat_kwh_m2": 1.206694794680262
+            "hum_kwh_m2": 0.019491973825096078,
+            "reheat_kwh_m2": 1.2066947946802606
           }
         },
         "ranking": [
@@ -11001,52 +12128,52 @@
         "controllers": {
           "F0": {
             "eui_kwh_m2": 151.60754953293448,
-            "heat_kwh_m2": 13.980763531635441,
-            "cool_kwh_m2": 87.51445939136349,
-            "hum_kwh_m2": 3.563747040173156,
-            "reheat_kwh_m2": 33.346189774941486
+            "heat_kwh_m2": 13.98076353163544,
+            "cool_kwh_m2": 87.51445939136347,
+            "hum_kwh_m2": 3.5637470401731566,
+            "reheat_kwh_m2": 33.34618977494148
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 101.50282558591256,
             "heat_kwh_m2": 7.607051554316329,
-            "cool_kwh_m2": 51.500616514680466,
-            "hum_kwh_m2": 8.712330086563238,
-            "reheat_kwh_m2": 25.452511552038455
+            "cool_kwh_m2": 51.50061651468047,
+            "hum_kwh_m2": 8.71233008656324,
+            "reheat_kwh_m2": 25.452511552038448
           },
           "F2_Bizot_ATL": {
             "eui_kwh_m2": 95.4252642897219,
             "heat_kwh_m2": 1.4613796619584307,
-            "cool_kwh_m2": 54.4131145405815,
-            "hum_kwh_m2": 1.005735078768269,
-            "reheat_kwh_m2": 30.275390372184276
+            "cool_kwh_m2": 54.41311454058151,
+            "hum_kwh_m2": 1.0057350787682693,
+            "reheat_kwh_m2": 30.275390372184273
           },
           "F3_A1": {
-            "eui_kwh_m2": 104.40993614090337,
-            "heat_kwh_m2": 9.118004615839077,
+            "eui_kwh_m2": 104.40993614090338,
+            "heat_kwh_m2": 9.118004615839075,
             "cool_kwh_m2": 50.63339077772225,
             "hum_kwh_m2": 13.722621470226777,
             "reheat_kwh_m2": 22.679712948361853
           },
           "F6_M3": {
             "eui_kwh_m2": 94.0397072916606,
-            "heat_kwh_m2": 3.6470265667757595,
+            "heat_kwh_m2": 3.64702656677576,
             "cool_kwh_m2": 78.20378288160359,
-            "hum_kwh_m2": 1.833749820239501,
-            "reheat_kwh_m2": 0.13153299181723282
+            "hum_kwh_m2": 1.8337498202395008,
+            "reheat_kwh_m2": 0.1315329918172321
           },
           "F4": {
             "eui_kwh_m2": 77.81287701068325,
             "heat_kwh_m2": 1.8326683496551317,
-            "cool_kwh_m2": 67.07472077824372,
-            "hum_kwh_m2": 0.08459013095894881,
-            "reheat_kwh_m2": 0.1562285287951287
+            "cool_kwh_m2": 67.0747207782437,
+            "hum_kwh_m2": 0.0845901309589489,
+            "reheat_kwh_m2": 0.1562285287951277
           },
           "F5a_s1001": {
-            "eui_kwh_m2": 79.3649318981383,
-            "heat_kwh_m2": 2.1203526108177946,
-            "cool_kwh_m2": 67.9333559952879,
-            "hum_kwh_m2": 0.006532169405822936,
-            "reheat_kwh_m2": 0.5080768592129088
+            "eui_kwh_m2": 79.36493189813827,
+            "heat_kwh_m2": 2.120352610817795,
+            "cool_kwh_m2": 67.93335599528788,
+            "hum_kwh_m2": 0.006532169405822943,
+            "reheat_kwh_m2": 0.5080768592129083
           }
         },
         "ranking": [
@@ -11074,53 +12201,53 @@
         "beta_w": 8000.0,
         "controllers": {
           "F0": {
-            "eui_kwh_m2": 151.93872714498872,
-            "heat_kwh_m2": 13.980763531622426,
-            "cool_kwh_m2": 87.59165151892505,
+            "eui_kwh_m2": 151.9387271449887,
+            "heat_kwh_m2": 13.980763531622427,
+            "cool_kwh_m2": 87.591651518925,
             "hum_kwh_m2": 3.556859832173704,
-            "reheat_kwh_m2": 33.58777998078934
+            "reheat_kwh_m2": 33.58777998078933
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 103.82631422284578,
-            "heat_kwh_m2": 7.77477163136015,
-            "cool_kwh_m2": 52.00561207498223,
-            "hum_kwh_m2": 9.324023510153502,
+            "heat_kwh_m2": 7.7747716313601485,
+            "cool_kwh_m2": 52.00561207498224,
+            "hum_kwh_m2": 9.324023510153504,
             "reheat_kwh_m2": 26.360994659014082
           },
           "F2_Bizot_ATL": {
-            "eui_kwh_m2": 96.95525926408185,
-            "heat_kwh_m2": 1.52461560479282,
+            "eui_kwh_m2": 96.95525926408183,
+            "heat_kwh_m2": 1.5246156047928203,
             "cool_kwh_m2": 54.79911056291997,
             "hum_kwh_m2": 1.0443084221992154,
-            "reheat_kwh_m2": 31.226268662586904
+            "reheat_kwh_m2": 31.226268662586897
           },
           "F3_A1": {
             "eui_kwh_m2": 106.76621005881404,
             "heat_kwh_m2": 9.294393872466152,
             "cool_kwh_m2": 51.138487199466034,
-            "hum_kwh_m2": 14.3936891518128,
-            "reheat_kwh_m2": 23.55169838328347
+            "hum_kwh_m2": 14.393689151812797,
+            "reheat_kwh_m2": 23.551698383283465
           },
           "F6_M3": {
             "eui_kwh_m2": 94.79895078631118,
-            "heat_kwh_m2": 3.6710451516326095,
+            "heat_kwh_m2": 3.671045151632608,
             "cool_kwh_m2": 78.45615902073617,
-            "hum_kwh_m2": 2.0646951847244353,
-            "reheat_kwh_m2": 0.3333701363290172
+            "hum_kwh_m2": 2.0646951847244357,
+            "reheat_kwh_m2": 0.33337013632902707
           },
           "F4": {
-            "eui_kwh_m2": 77.82900284902824,
+            "eui_kwh_m2": 77.82900284902823,
             "heat_kwh_m2": 1.9226529803786012,
-            "cool_kwh_m2": 67.18802752598302,
-            "hum_kwh_m2": 0.008350564680772493,
-            "reheat_kwh_m2": 0.03512126918053181
+            "cool_kwh_m2": 67.188027525983,
+            "hum_kwh_m2": 0.008350564680772535,
+            "reheat_kwh_m2": 0.035121269180530955
           },
           "F5a_s1001": {
             "eui_kwh_m2": 79.95144521236999,
             "heat_kwh_m2": 2.2195330854379023,
             "cool_kwh_m2": 68.2122562339545,
-            "hum_kwh_m2": 0.02679622972182645,
-            "reheat_kwh_m2": 0.6503176455129753
+            "hum_kwh_m2": 0.02679622972182653,
+            "reheat_kwh_m2": 0.6503176455129743
           }
         },
         "ranking": [
@@ -11132,7 +12259,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": 17.900987085326868,
+        "f4_vs_f6_pct": 17.900987085326882,
         "bias_vs_b1000_pct": {
           "F0": -0.026,
           "F2_A1_ATL": -0.613,
@@ -11148,53 +12275,53 @@
         "beta_w": 25000.0,
         "controllers": {
           "F0": {
-            "eui_kwh_m2": 151.97370594696338,
+            "eui_kwh_m2": 151.9737059469634,
             "heat_kwh_m2": 13.980763531626272,
-            "cool_kwh_m2": 87.59968782466164,
+            "cool_kwh_m2": 87.59968782466163,
             "hum_kwh_m2": 3.556859726110002,
-            "reheat_kwh_m2": 33.61269724924502
+            "reheat_kwh_m2": 33.612697249245
           },
           "F2_A1_ATL": {
-            "eui_kwh_m2": 104.20237193668171,
-            "heat_kwh_m2": 7.8275888575370285,
+            "eui_kwh_m2": 104.2023719366817,
+            "heat_kwh_m2": 7.827588857537026,
             "cool_kwh_m2": 52.08204504565565,
             "hum_kwh_m2": 9.420509236568613,
-            "reheat_kwh_m2": 26.490672407212003
+            "reheat_kwh_m2": 26.490672407212006
           },
           "F2_Bizot_ATL": {
-            "eui_kwh_m2": 97.13178342187669,
+            "eui_kwh_m2": 97.13178342187668,
             "heat_kwh_m2": 1.5592934774714509,
             "cool_kwh_m2": 54.83976588302036,
             "hum_kwh_m2": 1.059964312979569,
-            "reheat_kwh_m2": 31.30167107628997
+            "reheat_kwh_m2": 31.301671076289974
           },
           "F3_A1": {
-            "eui_kwh_m2": 107.30750053189006,
+            "eui_kwh_m2": 107.30750053189007,
             "heat_kwh_m2": 9.353143839342469,
-            "cool_kwh_m2": 51.25529998371922,
-            "hum_kwh_m2": 14.45924230203936,
+            "cool_kwh_m2": 51.25529998371921,
+            "hum_kwh_m2": 14.459242302039359,
             "reheat_kwh_m2": 23.821408976442736
           },
           "F6_M3": {
             "eui_kwh_m2": 95.0031417290456,
-            "heat_kwh_m2": 3.674951458516011,
-            "cool_kwh_m2": 78.51944905891054,
+            "heat_kwh_m2": 3.6749514585160106,
+            "cool_kwh_m2": 78.51944905891052,
             "hum_kwh_m2": 2.0864601062869346,
-            "reheat_kwh_m2": 0.4354403714702449
+            "reheat_kwh_m2": 0.4354403714702437
           },
           "F4": {
             "eui_kwh_m2": 77.8654850569766,
-            "heat_kwh_m2": 1.938531919969197,
+            "heat_kwh_m2": 1.9385319199691966,
             "cool_kwh_m2": 67.22226005238856,
-            "hum_kwh_m2": 0.0021733365572247938,
-            "reheat_kwh_m2": 0.0233881361614184
+            "hum_kwh_m2": 0.0021733365572248267,
+            "reheat_kwh_m2": 0.02338813616141819
           },
           "F5a_s1001": {
-            "eui_kwh_m2": 80.05477985878768,
+            "eui_kwh_m2": 80.05477985878767,
             "heat_kwh_m2": 2.240149978177682,
-            "cool_kwh_m2": 68.24574935729366,
+            "cool_kwh_m2": 68.24574935729365,
             "hum_kwh_m2": 0.04778493463465957,
-            "reheat_kwh_m2": 0.6718251387127178
+            "reheat_kwh_m2": 0.6718251387127175
           }
         },
         "ranking": [
@@ -11222,53 +12349,53 @@
         "beta_w": 200000.0,
         "controllers": {
           "F0": {
-            "eui_kwh_m2": 151.9775189006514,
-            "heat_kwh_m2": 13.980763531640223,
-            "cool_kwh_m2": 87.60055995057017,
-            "hum_kwh_m2": 3.5568597258753645,
-            "reheat_kwh_m2": 33.61541762991063
+            "eui_kwh_m2": 151.97751890065138,
+            "heat_kwh_m2": 13.98076353164022,
+            "cool_kwh_m2": 87.60055995057019,
+            "hum_kwh_m2": 3.5568597258753654,
+            "reheat_kwh_m2": 33.61541762991062
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 104.43256439453295,
-            "heat_kwh_m2": 7.853836138973759,
-            "cool_kwh_m2": 52.13135846015889,
-            "hum_kwh_m2": 9.43584579316983,
-            "reheat_kwh_m2": 26.61702135183526
+            "heat_kwh_m2": 7.85383613897376,
+            "cool_kwh_m2": 52.131358460158886,
+            "hum_kwh_m2": 9.435845793169833,
+            "reheat_kwh_m2": 26.617021351835255
           },
           "F2_Bizot_ATL": {
-            "eui_kwh_m2": 97.19971486204558,
+            "eui_kwh_m2": 97.19971486204557,
             "heat_kwh_m2": 1.5870359821565063,
-            "cool_kwh_m2": 54.8524094514068,
+            "cool_kwh_m2": 54.85240945140679,
             "hum_kwh_m2": 1.0658577334807653,
-            "reheat_kwh_m2": 31.31970511925693
+            "reheat_kwh_m2": 31.319705119256927
           },
           "F3_A1": {
-            "eui_kwh_m2": 107.9538991232187,
+            "eui_kwh_m2": 107.95389912321872,
             "heat_kwh_m2": 9.380565315934067,
-            "cool_kwh_m2": 51.39936498319674,
+            "cool_kwh_m2": 51.39936498319675,
             "hum_kwh_m2": 14.47238737851053,
-            "reheat_kwh_m2": 24.246202428210857
+            "reheat_kwh_m2": 24.246202428210868
           },
           "F6_M3": {
-            "eui_kwh_m2": 95.06961801997764,
+            "eui_kwh_m2": 95.06961801997767,
             "heat_kwh_m2": 3.6770915488967812,
-            "cool_kwh_m2": 78.53615902741325,
+            "cool_kwh_m2": 78.53615902741326,
             "hum_kwh_m2": 2.0901756217590264,
-            "reheat_kwh_m2": 0.47539164799498457
+            "reheat_kwh_m2": 0.47539164799499
           },
           "F4": {
-            "eui_kwh_m2": 77.88361872790495,
+            "eui_kwh_m2": 77.88361872790493,
             "heat_kwh_m2": 1.9406875327735884,
-            "cool_kwh_m2": 67.229183583445,
-            "hum_kwh_m2": 0.010229922661408663,
-            "reheat_kwh_m2": 0.023122429843699294
+            "cool_kwh_m2": 67.22918358344499,
+            "hum_kwh_m2": 0.010229922661408868,
+            "reheat_kwh_m2": 0.02312242984369895
           },
           "F5a_s1001": {
             "eui_kwh_m2": 80.08934330795991,
             "heat_kwh_m2": 2.251673932384071,
-            "cool_kwh_m2": 68.25193803086107,
-            "hum_kwh_m2": 0.061536517817661396,
-            "reheat_kwh_m2": 0.6731199633069551
+            "cool_kwh_m2": 68.25193803086106,
+            "hum_kwh_m2": 0.06153651781766214,
+            "reheat_kwh_m2": 0.6731199633069557
           }
         },
         "ranking": [
@@ -11280,7 +12407,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": 18.07727815679377,
+        "f4_vs_f6_pct": 18.07727815679381,
         "bias_vs_b1000_pct": {
           "F0": -0.0,
           "F2_A1_ATL": -0.033,
@@ -11299,50 +12426,50 @@
             "eui_kwh_m2": 151.9775736032,
             "heat_kwh_m2": 13.98076353164095,
             "cool_kwh_m2": 87.60057246542311,
-            "hum_kwh_m2": 3.556859725872006,
-            "reheat_kwh_m2": 33.61545665471568
+            "hum_kwh_m2": 3.5568597258720067,
+            "reheat_kwh_m2": 33.61545665471567
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 104.46720476494632,
             "heat_kwh_m2": 7.856424855543626,
             "cool_kwh_m2": 52.13902897014376,
-            "hum_kwh_m2": 9.43677094999139,
-            "reheat_kwh_m2": 26.638502731229625
+            "hum_kwh_m2": 9.436770949991391,
+            "reheat_kwh_m2": 26.638502731229618
           },
           "F2_Bizot_ATL": {
             "eui_kwh_m2": 97.20946748597511,
             "heat_kwh_m2": 1.5904648816273417,
             "cool_kwh_m2": 54.8540742597375,
-            "hum_kwh_m2": 1.0665689292100649,
-            "reheat_kwh_m2": 31.32314483205959
+            "hum_kwh_m2": 1.066568929210065,
+            "reheat_kwh_m2": 31.32314483205958
           },
           "F3_A1": {
             "eui_kwh_m2": 108.08651871172232,
             "heat_kwh_m2": 9.382741723858157,
-            "cool_kwh_m2": 51.429357019983584,
-            "hum_kwh_m2": 14.473910349712929,
-            "reheat_kwh_m2": 24.33749917385968
+            "cool_kwh_m2": 51.42935701998358,
+            "hum_kwh_m2": 14.473910349712927,
+            "reheat_kwh_m2": 24.337499173859666
           },
           "F6_M3": {
-            "eui_kwh_m2": 95.07016116379658,
-            "heat_kwh_m2": 3.677507585345846,
+            "eui_kwh_m2": 95.07016116379657,
+            "heat_kwh_m2": 3.6775075853458463,
             "cool_kwh_m2": 78.53623346500864,
-            "hum_kwh_m2": 2.0904623903967137,
-            "reheat_kwh_m2": 0.47513171196735465
+            "hum_kwh_m2": 2.0904623903967128,
+            "reheat_kwh_m2": 0.4751317119673589
           },
           "F4": {
             "eui_kwh_m2": 77.88437827568674,
-            "heat_kwh_m2": 1.9408194358923108,
+            "heat_kwh_m2": 1.940819435892311,
             "cool_kwh_m2": 67.22938812530359,
-            "hum_kwh_m2": 0.010608481928279194,
-            "reheat_kwh_m2": 0.023121434275505708
+            "hum_kwh_m2": 0.010608481928279446,
+            "reheat_kwh_m2": 0.02312143427550539
           },
           "F5a_s1001": {
             "eui_kwh_m2": 80.0944189150977,
             "heat_kwh_m2": 2.254469377758631,
             "cool_kwh_m2": 68.25252757786912,
-            "hum_kwh_m2": 0.06304809519179337,
-            "reheat_kwh_m2": 0.67306218301808
+            "hum_kwh_m2": 0.06304809519179302,
+            "reheat_kwh_m2": 0.6730621830180796
           }
         },
         "ranking": [
@@ -11354,7 +12481,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": 18.07694725424986,
+        "f4_vs_f6_pct": 18.076947254249845,
         "bias_vs_b1000_pct": {
           "F0": 0.0,
           "F2_A1_ATL": 0.0,
@@ -11373,45 +12500,45 @@
         "controllers": {
           "F0": {
             "eui_kwh_m2": 132.22358499819782,
-            "heat_kwh_m2": 72.67503400542937,
-            "cool_kwh_m2": 24.200826834564037,
-            "hum_kwh_m2": 18.83820499725998,
-            "reheat_kwh_m2": 9.552221388478898
+            "heat_kwh_m2": 72.67503400542935,
+            "cool_kwh_m2": 24.200826834564033,
+            "hum_kwh_m2": 18.838204997259986,
+            "reheat_kwh_m2": 9.552221388478893
           },
           "F2_A1_ATL": {
-            "eui_kwh_m2": 47.10306300760244,
-            "heat_kwh_m2": 19.57050171922062,
-            "cool_kwh_m2": 14.385023270363847,
-            "hum_kwh_m2": 3.3590277766920185,
-            "reheat_kwh_m2": 6.803754944110284
+            "eui_kwh_m2": 47.10306300760242,
+            "heat_kwh_m2": 19.570501719220616,
+            "cool_kwh_m2": 14.385023270363842,
+            "hum_kwh_m2": 3.359027776692018,
+            "reheat_kwh_m2": 6.803754944110281
           },
           "F2_Bizot_ATL": {
             "eui_kwh_m2": 31.87537413727607,
-            "heat_kwh_m2": 12.592736444530633,
+            "heat_kwh_m2": 12.592736444530631,
             "cool_kwh_m2": 10.765475373900383,
-            "hum_kwh_m2": 2.854689209369966,
-            "reheat_kwh_m2": 3.555278929584246
+            "hum_kwh_m2": 2.854689209369965,
+            "reheat_kwh_m2": 3.555278929584247
           },
           "F3_A1": {
             "eui_kwh_m2": 56.17907754157445,
             "heat_kwh_m2": 28.943595072700294,
             "cool_kwh_m2": 13.3066354524608,
-            "hum_kwh_m2": 3.1896444742641585,
-            "reheat_kwh_m2": 7.514317405239958
+            "hum_kwh_m2": 3.189644474264158,
+            "reheat_kwh_m2": 7.514317405239957
           },
           "F6_M3": {
             "eui_kwh_m2": 17.114230501252493,
             "heat_kwh_m2": 6.826426762218821,
             "cool_kwh_m2": 8.878368474770529,
-            "hum_kwh_m2": 0.00010189662607794062,
-            "reheat_kwh_m2": 0.01297510945224148
+            "hum_kwh_m2": 0.00010189662607794063,
+            "reheat_kwh_m2": 0.012975109452241475
           },
           "F4": {
-            "eui_kwh_m2": 17.12568036377993,
+            "eui_kwh_m2": 17.125680363779935,
             "heat_kwh_m2": 6.826784494465063,
             "cool_kwh_m2": 8.883262913795706,
-            "hum_kwh_m2": 0.0014168722585108555,
-            "reheat_kwh_m2": 0.01700651765318068
+            "hum_kwh_m2": 0.001416872258510854,
+            "reheat_kwh_m2": 0.017006517653180675
           }
         },
         "ranking": [
@@ -11422,7 +12549,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": -0.06690258452812516,
+        "f4_vs_f6_pct": -0.0669025845281459,
         "bias_vs_b1000_pct": {
           "F0": -0.226,
           "F2_A1_ATL": -0.757,
@@ -11439,44 +12566,44 @@
           "F0": {
             "eui_kwh_m2": 132.50282870872653,
             "heat_kwh_m2": 72.67503400529482,
-            "cool_kwh_m2": 24.264004139706003,
-            "hum_kwh_m2": 18.824259490456576,
-            "reheat_kwh_m2": 9.766120567834811
+            "cool_kwh_m2": 24.264004139706,
+            "hum_kwh_m2": 18.824259490456573,
+            "reheat_kwh_m2": 9.76612056783481
           },
           "F2_A1_ATL": {
-            "eui_kwh_m2": 46.84560071713252,
-            "heat_kwh_m2": 19.959893202948116,
-            "cool_kwh_m2": 14.243648603082518,
-            "hum_kwh_m2": 3.215913713023703,
-            "reheat_kwh_m2": 6.463728378919899
+            "eui_kwh_m2": 46.84560071713251,
+            "heat_kwh_m2": 19.959893202948113,
+            "cool_kwh_m2": 14.243648603082512,
+            "hum_kwh_m2": 3.2159137130237037,
+            "reheat_kwh_m2": 6.463728378919896
           },
           "F2_Bizot_ATL": {
-            "eui_kwh_m2": 32.33266620984529,
+            "eui_kwh_m2": 32.3326662098453,
             "heat_kwh_m2": 12.798046501079716,
             "cool_kwh_m2": 10.800817273198732,
-            "hum_kwh_m2": 2.870164987540452,
-            "reheat_kwh_m2": 3.7362892312398017
+            "hum_kwh_m2": 2.8701649875404516,
+            "reheat_kwh_m2": 3.7362892312398026
           },
           "F3_A1": {
             "eui_kwh_m2": 55.81419622198131,
-            "heat_kwh_m2": 29.364902948449625,
-            "cool_kwh_m2": 13.130325858963218,
-            "hum_kwh_m2": 3.02983471969135,
-            "reheat_kwh_m2": 7.093702839942762
+            "heat_kwh_m2": 29.36490294844962,
+            "cool_kwh_m2": 13.13032585896322,
+            "hum_kwh_m2": 3.0298347196913493,
+            "reheat_kwh_m2": 7.093702839942763
           },
           "F6_M3": {
             "eui_kwh_m2": 17.115464616712263,
-            "heat_kwh_m2": 6.896197996494634,
-            "cool_kwh_m2": 8.822775973568394,
+            "heat_kwh_m2": 6.896197996494633,
+            "cool_kwh_m2": 8.822775973568392,
             "hum_kwh_m2": 2.4334564965273054e-06,
-            "reheat_kwh_m2": 0.0049204540748480005
+            "reheat_kwh_m2": 0.004920454074848015
           },
           "F4": {
-            "eui_kwh_m2": 17.111367247519997,
+            "eui_kwh_m2": 17.111367247519993,
             "heat_kwh_m2": 6.888254974605577,
-            "cool_kwh_m2": 8.823674868871267,
-            "hum_kwh_m2": 5.484191935080611e-06,
-            "reheat_kwh_m2": 0.007930422309027565
+            "cool_kwh_m2": 8.823674868871269,
+            "hum_kwh_m2": 5.484191935078206e-06,
+            "reheat_kwh_m2": 0.007930422309027652
           }
         },
         "ranking": [
@@ -11487,7 +12614,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": 0.023939573269106833,
+        "f4_vs_f6_pct": 0.02393957326912759,
         "bias_vs_b1000_pct": {
           "F0": -0.015,
           "F2_A1_ATL": -1.299,
@@ -11504,44 +12631,44 @@
           "F0": {
             "eui_kwh_m2": 132.5206843903401,
             "heat_kwh_m2": 72.67503400539266,
-            "cool_kwh_m2": 24.268024510823768,
+            "cool_kwh_m2": 24.268024510823764,
             "hum_kwh_m2": 18.824259341677653,
-            "reheat_kwh_m2": 9.778929084492232
+            "reheat_kwh_m2": 9.77892908449223
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 47.26793903621558,
             "heat_kwh_m2": 20.057211133156418,
             "cool_kwh_m2": 14.321410084417485,
-            "hum_kwh_m2": 3.2727629972096435,
-            "reheat_kwh_m2": 6.631610878531426
+            "hum_kwh_m2": 3.272762997209644,
+            "reheat_kwh_m2": 6.631610878531422
           },
           "F2_Bizot_ATL": {
-            "eui_kwh_m2": 32.663232203714855,
-            "heat_kwh_m2": 12.848970933904285,
-            "cool_kwh_m2": 10.860994956096157,
+            "eui_kwh_m2": 32.66323220371485,
+            "heat_kwh_m2": 12.848970933904283,
+            "cool_kwh_m2": 10.860994956096159,
             "hum_kwh_m2": 2.9238248174805856,
             "reheat_kwh_m2": 3.884488368558548
           },
           "F3_A1": {
-            "eui_kwh_m2": 56.26814517478751,
-            "heat_kwh_m2": 29.45593805404994,
-            "cool_kwh_m2": 13.21795223965165,
-            "hum_kwh_m2": 3.085262000609696,
-            "reheat_kwh_m2": 7.288970568965139
+            "eui_kwh_m2": 56.268145174787506,
+            "heat_kwh_m2": 29.455938054049938,
+            "cool_kwh_m2": 13.217952239651652,
+            "hum_kwh_m2": 3.0852620006096956,
+            "reheat_kwh_m2": 7.288970568965141
           },
           "F6_M3": {
-            "eui_kwh_m2": 17.137379137217575,
-            "heat_kwh_m2": 6.917490180320456,
+            "eui_kwh_m2": 17.13737913721757,
+            "heat_kwh_m2": 6.917490180320457,
             "cool_kwh_m2": 8.822193604651513,
-            "hum_kwh_m2": 2.0549612612506267e-06,
-            "reheat_kwh_m2": 0.005372895142541617
+            "hum_kwh_m2": 2.0549612612506262e-06,
+            "reheat_kwh_m2": 0.005372895142541618
           },
           "F4": {
-            "eui_kwh_m2": 17.123230418500043,
-            "heat_kwh_m2": 6.902443093280563,
+            "eui_kwh_m2": 17.12323041850004,
+            "heat_kwh_m2": 6.902443093280564,
             "cool_kwh_m2": 8.820772188340143,
-            "hum_kwh_m2": 1.8490632676968265e-06,
-            "reheat_kwh_m2": 0.008328403749486386
+            "hum_kwh_m2": 1.8490632676968261e-06,
+            "reheat_kwh_m2": 0.008328403749486405
           }
         },
         "ranking": [
@@ -11552,7 +12679,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": 0.08256057477776844,
+        "f4_vs_f6_pct": 0.08256057477776846,
         "bias_vs_b1000_pct": {
           "F0": -0.001,
           "F2_A1_ATL": -0.409,
@@ -11569,44 +12696,44 @@
           "F0": {
             "eui_kwh_m2": 132.5226312459154,
             "heat_kwh_m2": 72.67503400543097,
-            "cool_kwh_m2": 24.26846276490753,
-            "hum_kwh_m2": 18.82425934148889,
+            "cool_kwh_m2": 24.268462764907525,
+            "hum_kwh_m2": 18.824259341488894,
             "reheat_kwh_m2": 9.780325724035453
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 47.442972766648964,
             "heat_kwh_m2": 20.092752019385774,
-            "cool_kwh_m2": 14.357702028312557,
-            "hum_kwh_m2": 3.2865845829810807,
-            "reheat_kwh_m2": 6.711282197553466
+            "cool_kwh_m2": 14.357702028312556,
+            "hum_kwh_m2": 3.286584582981081,
+            "reheat_kwh_m2": 6.711282197553461
           },
           "F2_Bizot_ATL": {
-            "eui_kwh_m2": 32.83529846812093,
-            "heat_kwh_m2": 12.868506820612163,
-            "cool_kwh_m2": 10.897384471771389,
+            "eui_kwh_m2": 32.83529846812094,
+            "heat_kwh_m2": 12.868506820612161,
+            "cool_kwh_m2": 10.89738447177139,
             "hum_kwh_m2": 2.9366817969287013,
-            "reheat_kwh_m2": 3.9781374989955656
+            "reheat_kwh_m2": 3.978137498995565
           },
           "F3_A1": {
-            "eui_kwh_m2": 56.45941902682868,
-            "heat_kwh_m2": 29.49608708017272,
+            "eui_kwh_m2": 56.459419026828684,
+            "heat_kwh_m2": 29.496087080172725,
             "cool_kwh_m2": 13.258695222100597,
-            "hum_kwh_m2": 3.0998539784308026,
-            "reheat_kwh_m2": 7.374061536027628
+            "hum_kwh_m2": 3.0998539784308017,
+            "reheat_kwh_m2": 7.374061536027638
           },
           "F6_M3": {
             "eui_kwh_m2": 17.149182227630217,
             "heat_kwh_m2": 6.927200673959429,
             "cool_kwh_m2": 8.823629393382483,
             "hum_kwh_m2": 8.761319787410004e-06,
-            "reheat_kwh_m2": 0.005466228918222955
+            "reheat_kwh_m2": 0.00546622891822295
           },
           "F4": {
             "eui_kwh_m2": 17.128663997150625,
             "heat_kwh_m2": 6.9073418581316215,
-            "cool_kwh_m2": 8.82102112750274,
+            "cool_kwh_m2": 8.821021127502743,
             "hum_kwh_m2": 3.6587600569048905e-08,
-            "reheat_kwh_m2": 0.008395460200943644
+            "reheat_kwh_m2": 0.008395460200943627
           }
         },
         "ranking": [
@@ -11633,45 +12760,45 @@
         "controllers": {
           "F0": {
             "eui_kwh_m2": 132.52265373378094,
-            "heat_kwh_m2": 72.67503400543153,
-            "cool_kwh_m2": 24.268467826350385,
+            "heat_kwh_m2": 72.6750340054315,
+            "cool_kwh_m2": 24.268467826350392,
             "hum_kwh_m2": 18.82425934148704,
-            "reheat_kwh_m2": 9.78034185726563
+            "reheat_kwh_m2": 9.780341857265627
           },
           "F2_A1_ATL": {
             "eui_kwh_m2": 47.462134609393026,
-            "heat_kwh_m2": 20.095739027278267,
+            "heat_kwh_m2": 20.095739027278263,
             "cool_kwh_m2": 14.361824171885905,
-            "hum_kwh_m2": 3.287394156992445,
-            "reheat_kwh_m2": 6.721446825223777
+            "hum_kwh_m2": 3.287394156992448,
+            "reheat_kwh_m2": 6.721446825223772
           },
           "F2_Bizot_ATL": {
             "eui_kwh_m2": 32.865595277976965,
-            "heat_kwh_m2": 12.871060267579452,
-            "cool_kwh_m2": 10.904113468765539,
+            "heat_kwh_m2": 12.871060267579454,
+            "cool_kwh_m2": 10.904113468765537,
             "hum_kwh_m2": 2.9377935071943826,
-            "reheat_kwh_m2": 3.996312564417502
+            "reheat_kwh_m2": 3.9963125644174986
           },
           "F3_A1": {
-            "eui_kwh_m2": 56.48779138322091,
-            "heat_kwh_m2": 29.501365402770507,
-            "cool_kwh_m2": 13.265120699915403,
-            "hum_kwh_m2": 3.1007413198537295,
+            "eui_kwh_m2": 56.487791383220916,
+            "heat_kwh_m2": 29.501365402770503,
+            "cool_kwh_m2": 13.265120699915405,
+            "hum_kwh_m2": 3.100741319853729,
             "reheat_kwh_m2": 7.388219668877284
           },
           "F6_M3": {
-            "eui_kwh_m2": 17.15109820096792,
-            "heat_kwh_m2": 6.9286880889833125,
+            "eui_kwh_m2": 17.151098200967915,
+            "heat_kwh_m2": 6.928688088983312,
             "cool_kwh_m2": 8.823959535633037,
             "hum_kwh_m2": 8.839706307205007e-06,
-            "reheat_kwh_m2": 0.005465800763488653
+            "reheat_kwh_m2": 0.005465800763488655
           },
           "F4": {
-            "eui_kwh_m2": 17.129225645690397,
-            "heat_kwh_m2": 6.907808831244627,
+            "eui_kwh_m2": 17.129225645690394,
+            "heat_kwh_m2": 6.907808831244629,
             "cool_kwh_m2": 8.821089246486446,
-            "hum_kwh_m2": 4.84054248938444e-08,
-            "reheat_kwh_m2": 0.008395537093201691
+            "hum_kwh_m2": 4.840542489384441e-08,
+            "reheat_kwh_m2": 0.00839553709320167
           }
         },
         "ranking": [
@@ -11682,7 +12809,7 @@
           "F3_A1",
           "F0"
         ],
-        "f4_vs_f6_pct": 0.12752859916741355,
+        "f4_vs_f6_pct": 0.12752859916741358,
         "bias_vs_b1000_pct": {
           "F0": 0.0,
           "F2_A1_ATL": 0.0,
