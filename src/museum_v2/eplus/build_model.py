@@ -206,8 +206,41 @@ def _configure_museum_schedules(
     }
 
 
+def compute_construction_u_value(
+    ep: dict[str, Any],
+    construction_name: str,
+    *,
+    r_film: float = R_FILM_EXT,
+) -> float:
+    """Compute steady-state 1D U-value [W/(m2*K)] from an epJSON Construction's layers."""
+    constr = ep["Construction"][construction_name]
+    mats = ep.get("Material", {})
+    nomass = ep.get("Material:NoMass", {})
+    ordered_keys = ["outside_layer"] + sorted(
+        (k for k in constr if k.startswith("layer_")),
+        key=lambda s: int(s.split("_")[1]),
+    )
+    r_total = float(r_film)
+    for k in ordered_keys:
+        if k not in constr:
+            continue
+        mname = constr[k]
+        if mname in mats:
+            m = mats[mname]
+            r_total += float(m["thickness"]) / float(m["conductivity"])
+        elif mname in nomass:
+            r_total += float(nomass[mname]["thermal_resistance"])
+        else:
+            raise KeyError(f"Material '{mname}' in construction '{construction_name}' not found.")
+    return 1.0 / r_total
+
+
 def _configure_envelope_and_infiltration(ep: dict[str, Any], config: MuseumROMConfig) -> None:
-    """Apply tier U-values, glazing SHGC, partition U, and constant design ACH infiltration."""
+    """Apply tier U-values, glazing SHGC, partition U, and constant design ACH infiltration.
+
+    Note: ``u_ground_w_m2_k`` is used only by the Layer A ROM; EnergyPlus ``FLOOR-SLAB-1``
+    remains unchanged across all three tiers (coupled to ``Site:GroundTemperature:BuildingSurface``).
+    """
     env = config.envelope
     mats = ep.setdefault("Material", {})
     nomass = ep.setdefault("Material:NoMass", {})
@@ -215,8 +248,45 @@ def _configure_envelope_and_infiltration(ep: dict[str, Any], config: MuseumROMCo
 
     # 1. Exterior Walls (WALL-1)
     if config.tier == "modern":
-        # Preserve original lightweight framed WALL-1 (U_with_film = 0.3815 W/(m2*K))
-        pass
+        # Preserve original lightweight framed WALL-1 (U_with_film = 0.3815 W/(m2*K)) by default.
+        # When config_override supplies a different u_wall_w_m2_k (e.g., S4.4 U-value mechanism test),
+        # adjust the insulation resistance while preserving WD01/PW03/GP01 modern thermal mass.
+        wall_default_u = 0.382
+        if abs(float(env.u_wall_w_m2_k) - wall_default_u) > 1e-3:
+            r_target_mat = max(0.05, 1.0 / float(env.u_wall_w_m2_k) - R_FILM_EXT)
+            r_struct = sum(
+                float(mats[m]["thickness"]) / float(mats[m]["conductivity"])
+                for m in ("WD01", "PW03", "GP01")
+            )
+            r_insul = r_target_mat - r_struct
+            if r_insul >= 0.01:
+                nomass["INSUL-WALL-MOD-OVR"] = {
+                    "roughness": "Rough",
+                    "thermal_resistance": round(r_insul, 4),
+                    "thermal_absorptance": 0.9,
+                    "solar_absorptance": 0.75,
+                    "visible_absorptance": 0.75,
+                }
+                constructions["WALL-1"] = {
+                    "outside_layer": "WD01",
+                    "layer_2": "PW03",
+                    "layer_3": "INSUL-WALL-MOD-OVR",
+                    "layer_4": "GP01",
+                }
+            else:
+                scale = r_struct / r_target_mat
+                new_layers = []
+                for m in ("WD01", "PW03", "GP01"):
+                    m_ovr = f"{m}-WALL-OVR"
+                    mc = dict(mats[m])
+                    mc["conductivity"] = round(float(mc["conductivity"]) * scale, 5)
+                    mats[m_ovr] = mc
+                    new_layers.append(m_ovr)
+                constructions["WALL-1"] = {
+                    "outside_layer": new_layers[0],
+                    "layer_2": new_layers[1],
+                    "layer_3": new_layers[2],
+                }
     elif config.tier == "retrofitted":
         # 240 mm brick masonry + mineral interior retrofit insulation yielding target U_wall
         mats["MASONRY-BRICK-240"] = {
@@ -254,7 +324,44 @@ def _configure_envelope_and_infiltration(ep: dict[str, Any], config: MuseumROMCo
 
     # 2. Exterior Roof (ROOF-1)
     if config.tier == "modern":
-        pass
+        # Preserve original ROOF-1 (U_with_film = 0.2691 W/(m2*K)) by default; when overridden,
+        # adjust insulation resistance while preserving RG01/BR01/WD01 modern roof thermal mass.
+        roof_default_u = 0.269
+        if abs(float(env.u_roof_w_m2_k) - roof_default_u) > 1e-3:
+            r_target_mat = max(0.05, 1.0 / float(env.u_roof_w_m2_k) - R_FILM_EXT)
+            r_struct = sum(
+                float(mats[m]["thickness"]) / float(mats[m]["conductivity"])
+                for m in ("RG01", "BR01", "WD01")
+            )
+            r_insul = r_target_mat - r_struct
+            if r_insul >= 0.01:
+                nomass["INSUL-ROOF-MOD-OVR"] = {
+                    "roughness": "VeryRough",
+                    "thermal_resistance": round(r_insul, 4),
+                    "thermal_absorptance": 0.9,
+                    "solar_absorptance": 0.5,
+                    "visible_absorptance": 0.5,
+                }
+                constructions["ROOF-1"] = {
+                    "outside_layer": "RG01",
+                    "layer_2": "BR01",
+                    "layer_3": "INSUL-ROOF-MOD-OVR",
+                    "layer_4": "WD01",
+                }
+            else:
+                scale = r_struct / r_target_mat
+                new_layers = []
+                for m in ("RG01", "BR01", "WD01"):
+                    m_ovr = f"{m}-ROOF-OVR"
+                    mc = dict(mats[m])
+                    mc["conductivity"] = round(float(mc["conductivity"]) * scale, 5)
+                    mats[m_ovr] = mc
+                    new_layers.append(m_ovr)
+                constructions["ROOF-1"] = {
+                    "outside_layer": new_layers[0],
+                    "layer_2": new_layers[1],
+                    "layer_3": new_layers[2],
+                }
     elif config.tier == "retrofitted":
         mats["CONC-SLAB-100"] = {
             "roughness": "MediumRough",
