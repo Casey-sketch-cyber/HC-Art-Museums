@@ -41,7 +41,7 @@ antigravity 按下面的顺序做：
 
 ## 待办
 
-- [ ] **antigravity 的 PR #26（S4.4）被退回**：按 `docs/code_reviews/PR26_S4.4.md` 的第 1–3 项修改（U 值没有接入 EnergyPlus 墙和屋顶需重跑；跨年份裕度报最小代价；木雕湿缓冲各行改口径或标注），改完推送到同一分支，状态改回"待审查"。
+- [x] **antigravity 的 PR #26（S4.4）被退回**：已按 `docs/code_reviews/PR26_S4.4.md` 全部 3 项必改与 4 项建议完成修复并重跑：① 修复 `build_museum_epjson` 在 `tier="modern"` 传入 `config_override` 时按目标 `U_wall`/`U_roof` 调整 `WALL-1`/`ROOF-1` 保温层热阻（保留现代结构热容，并写明 `FLOOR-SLAB-1` 未接入 `u_ground`），补齐构造 `U` 值单测并重跑模块 4 全部 12 组 U 值 B 层实验，按 S4.1 分档差距给出 `ΔInfil`/`ΔU+SHGC`/残差分解并撤回无依据的“80%–100%”表述；② 跨年份表 1.3 并列报告首个安全档位与全安全档位最小代价（如 Tampa 木雕 `M1 +8.4%` vs `M2 +1.2%`），并注明路径依赖上界与事后选档局限；③ 统一模块 3A/4/5 为 S3.5 动态阈值，补跑全部 16 组木雕湿缓冲与 3 组 Amsterdam 木雕 `τ` 的 B 层核验，文首新增第 0 节各模块口径对照表；④ 完成建议项 4–7（广州板面画残余 `0.109` 诊断定位至 1 月 9 日干冷锋且旧 CSWD 未标定 `rh_lo=15%`、加强 `tau_scale` 违规断言、第 7 节全由脚本动态生成并记录实际代码提交号 `57598b3`、渗透率统一锚定 `0.22 ACH`）。双环境全量回归通过，现重新推送待审查。
 - [x] **antigravity 的 PR #11（S2.4）被退回**：已按审查意见完成全部修改：① `results_summary/S2.4/summary.md` 第 4 节逐条补齐已核对的原文出处（D1 OpenAlex 摘要英文原话、D2 终期报告 PDF 具体章节与表号、D3 Zenodo 元数据原话、D4 OpenAlex 摘要及 Table 2/ONAC 校准），未出自原论文的发现一律改写为"本文实测计算/数据分析显示"；② `scripts/v2/eval_real_traces.py` 增加段均值初始化 `segment_mean` 与 `first_sample` 并列输出，新增第 3.2 节双初值对比表并撤回受初值瞬态主导的两项短期超限宣称（D3 回廊 `S12` 与 D4 `234132342d58` 木板画），同时补充单元测试及建议修改项 3–5（`std_ratio` 与 D2 Dry 整数量化解释、D4 小米传感器限定、D3/D4 家具参考均值局限）。现重新提交待审查。
 - [x] **antigravity 的 PR #10（S2.3）被退回**：已按审查意见修复，改为未归一化 LogSumExp 上界（$\gamma = 1000$，作用于无量纲应变比）并补齐整年波形与单次尖峰回归测试，同时将 `docs/DAMAGE_MODELS.md` 的本机链接替换为相对路径，现已复审合并。
 - [x] 实验室计算主机硬件配置已实测登记：WSL2 Ubuntu 22.04，CPU 为 Intel Xeon Gold 6226R @ 2.90 GHz（32 物理核 / 64 线程），内存 235 GiB，GPU 为 2× NVIDIA RTX A6000（每卡 48 GiB；运行前须先检查其他课题进程占用，避免抢占在跑显存）
@@ -59,10 +59,42 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-11 · antigravity · `antigravity/S4.4-sensitivity-analysis`（按 PR #26 第 1 轮审查意见完成全部必改项与建议项修订）
+- **必改项 1 — 修复 EnergyPlus `WALL-1`/`ROOF-1` U 值覆盖并重跑模块 4 全部 12 组 U 值 B 层实验**（[src/museum_v2/eplus/build_model.py](../src/museum_v2/eplus/build_model.py)、[src/museum_v2/eplus/__init__.py](../src/museum_v2/eplus/__init__.py)、[tests/test_sensitivity.py](../tests/test_sensitivity.py)）：
+  - 在 `_configure_envelope_and_infiltration` 中，当 `tier="modern"` 且 `config_override` 传入不同 `u_wall_w_m2_k`/`u_roof_w_m2_k` 时，保留现代结构层热容（`WD01/PW03/GP01`、`RG01/BR01/WD01`）并用 `Material:NoMass` 调整保温层热阻精确匹配目标 `U` 值（默认现代参数字节级不变；新增 `compute_construction_u_value` 实测并记录实际 epJSON `U_wall`/`U_roof`；明确说明 `u_ground_w_m2_k` 仅用于 A 层、EnergyPlus `FLOOR-SLAB-1` 三档相同）。
+  - 实测 12 组真实 `WALL-1`/`ROOF-1` U 值重跑结果（`results_summary/S4.4/summary.md` 第 4.1–4.2 节）：`u_modern -> u_historic` 使 B 层动态收益变化 **`-4.2` 至 `+0.5 pp`**（`tampa/panel` `+20.7% -> +16.5%`、`tampa/paper` `+13.9% -> +12.9%`、`gz/panel` `+20.2% -> +17.0%`、`gz/paper` `+14.3% -> +14.9%`，与 A 层 `+7.2` 至 `+9.3 pp` 方向相反）；对照 S4.1 实际 `modern -> historic` 分档差距（`-11.4` 至 `-3.4 pp`），仅改渗透率（`0.22 -> 1.00 ACH`）贡献 `-9.5` 至 `-6.3 pp`，`U+SHGC` 在 3/4 组合叠加 `-1.1` 至 `-4.2 pp`，未拆分因素（3× 蓄热、2.32× 湿缓冲、区间换气、HVAC COP 及非线性交互）在 Tampa 产生 `+4.0` 至 `+8.6 pp` 正向抵消残差；已撤回无依据的“80%–100%”说法。
+- **必改项 2 — 跨年份裕度并列报告首个安全档位与全安全档位最小代价**（`results_summary/S4.4/summary.md` 第 1.3 节）：
+  - 基于现有 `m1b` JSON 计算 `min_cost_safe_tier`：如 `tampa/wooden_sculpture` 首个安全档 `M1_p05` 为 `+8.4%`，而全安全档最小代价在 `M2_p10` 仅 **`+1.2%`（旧年）/ `+0.7%`（新年）**；明确标注所有代价均为依赖搜索路径的上界（含 B 层单向收紧不回放宽局限），且安全档位系事后根据 TMYx B 层结果选定、未经第三独立年代前瞻验证。
+- **必改项 3 — 统一模块 3A/4/5 阈值口径、补跑全部木雕 B 层核验并新增第 0 节口径总表**（[scripts/v2/run_sensitivity.py](../scripts/v2/run_sensitivity.py)、`results_summary/S4.4/summary.md` 第 0、3.1、5 节）：
+  - 模块 3A 与模块 5 全部统一为 S3.5 分层动态阈值（消除 Tampa `paper` 名义基准 `95.1 (+17.5%)` 与 `91.2 (+15.6%)` 的分裂），并对模块 3A 全部 16 组木雕（`cap` 同步缩放 EnergyPlus `ZCM`、`tau_b` 在名义 `ZCM` 核验迁移）及模块 5 的 Amsterdam 木雕 3 组 `τ` 补齐 EnergyPlus B 层核验：Tampa 木雕 8/8 严格 `viol_B = 0.000`（B 层收益 `+0.1%–+0.6%`）；Amsterdam 木雕在 `tau_b = 0.5–2.0 h`（贴近 ZCM）恢复 `viol_B = 0.000`（`SR = 0.45/0.71`），而在 `24 h` 恶化至 `viol_B = 0.347`（`SR = 1.08`），直接印证 S3.5 湿缓冲动力学机制。
+- **建议项 4–7 全部落实**：
+  - **建议 4（广州板面画残余 `0.109` 诊断，第 1.4 节）**：`M0_nom`（`-0.976`）与 `M6_p35`（`-0.887`）均在 `M01-D09`（`SPACE5-1` 最严，全部 5 区 `0.847–0.887`）达峰；EnergyPlus 全年 `0.00%` 越出设定带，因旧 CSWD 缺少极端冬季干冷锋，四季 `rh_lo` 均停留在 `15.0%`，新 TMYx `7.0 °C / 15.4% RH` 干冷锋令室内合法飘降至 `17.1% RH` 触发干缩应变。
+  - **建议 5**：加强 `test_audit_f4_constraints_forwards_tau_scale`，断言 `tau_scale=0.5` 的木雕损伤违规严格大于 `tau_scale=1.0`。
+  - **建议 6**：第 7 节完全由 `_write_summary_md` 动态生成、零手改；代码先提交为 `57598b3` 后重生成结果，JSON 与 `summary.md` 准确登记代码提交号 `57598b3`。
+  - **建议 7**：渗透率变化严格按 `modern (0.22 ACH)` 锚定（`-6.3` 至 `-9.5 pp`），`0.11 ACH` 单独报告并注明广州 `paper` 粗步长搜索差异。
+- **全量回归测试**（计算主机双环境）：WSL `.venv` 下 **`111 passed, 7 skipped in 255.53s`**；单核 PyTorch（`OMP_NUM_THREADS=1`）下 **`118 passed in 320.85s`（0 failed, 0 skipped）**。
+
 ### 2026-12-10 · claude · main（审查 PR #26，退回）
 - **PR #26（S4.4）第 1 轮退回**。跨年份检验、快响应裕度网格、湿缓冲、阈值、τ、内扰、β 各项都做了，F6 跨年份 11 / 24 超限的结果可信。
 - **必须改**：① 模块 4 中 B 层的"只改 U 值"实验因 `tier="modern"` 分支不读 U 值，墙和屋顶没有变，只换了窗；A 层方向相反（U 值变差，动态收益变大），"80%–100% 来自气密性"没有依据。② 跨年份所需裕度的代价随档位不单调（Tampa 木雕 M1 +8.4%，M2 +1.2%），应报最小代价并注明是上界。③ 模块 3A 的木雕各行用名义阈值、没做 B 层，处在已知不可行区间；各模块"名义"口径不一致，F4 是简化版，没有写明。
 - 详见 `docs/code_reviews/PR26_S4.4.md`。
+
+### 2026-12-10 · antigravity · `antigravity/S4.4-sensitivity-analysis`（完成 Task S4.4 全参数敏感性分析与 6 气候 F6 跨年份稳健性实测）
+- **向后兼容敏感性扩展与单元测试**（[src/museum_v2/eplus/build_model.py](../src/museum_v2/eplus/build_model.py)、[src/museum_v2/controllers/object_band.py](../src/museum_v2/controllers/object_band.py)、[src/museum_v2/controllers/foresight.py](../src/museum_v2/controllers/foresight.py)、[tests/test_sensitivity.py](../tests/test_sensitivity.py)）：
+  - 在 `build_museum_epjson` 增加 `config_override`（默认 `None`）以支持 EnergyPlus B 层渗透率/传热系数单因子扰动；在 `check_object_damage_violation`、`optimize_f6_object_band` 与 `optimize_f4_multistart` 增加 `tau_scale`（默认 `1.0`）以支持文物响应时间常数 `×0.5/×2.0` 扫描。
+- **六大敏感性模块完整实测**（[scripts/v2/run_sensitivity.py](../scripts/v2/run_sensitivity.py)、[results_summary/S4.4/summary.md](../results_summary/S4.4/summary.md)、[results_summary/S4.4/epw_registry_s44.json](../results_summary/S4.4/epw_registry_s44.json) 及 3 幅纯 Python SVG）：
+  1. **优先级项（PR #24）：6 气候同站点近十年官方 TMYx `F6_M3` 跨年份稳健性（EnergyPlus 23.2 B 层）**：
+     - 集齐全部 6 个 WMO 同站点 TMYx（`singapore 486980`、`guangzhou 592870`、`tampa 722110`、`amsterdam 062400`、`chicago 725300`、`golden 724666`，来源/年份/SHA256 全部登记）。
+     - S4.1 `F6_M3` 原样迁移至新年份 **`13 / 24` 达标**（`singapore 4/4`、`amsterdam 4/4`、`guangzhou 3/4`、`chicago 1/4`、`golden 1/4`、`tampa 0/4`）、**`11 / 24` 超限**（`viol_B = 0.012–0.220`）。
+     - **所需额外标定裕度与节能代价**：`M1_p05`（`ΔSR = -0.05, ΔLM = +0.03`）即可消除 **`8 / 11`** 超限（Tampa 纸本/板面画/混合有机 EUI 代价 `+0.8%–+5.1%`，Tampa 木雕 `+8.4%`，Golden 木质 `+8.6%`，Chicago 木质 `+15.0%`）；`golden/panel_painting` 需 `M3_p15`（`+5.9%`），`chicago/panel_painting` 需 `M5_p28`（`+9.4%`），而 `guangzhou/panel_painting` 即使收严至 `M6_p35`（`SR <= 0.45`, `+25.6%` 代价）仍残余 `viol_B = 0.109`——实证静态包络需随近期气象定期重标定或结合在线反馈。
+  2. **气密性 vs 围护 U 值机制检验（PR #22，EnergyPlus 23.2 B 层）**：
+     - 固定现代 U 值仅增大渗透率（`0.11 -> 1.00 ACH`），Tampa 与广州双藏品 B 层动态节能幅度骤降 **`-6.4` 至 `-12.0` 个百分点**（`tampa/panel` `+20.7% -> +10.9%`、`tampa/paper` `+15.1% -> +7.7%`、`gz/panel` `+19.8% -> +10.9%`、`gz/paper` `+19.7% -> +7.7%`）；
+     - 固定 `ACH = 0.22` 仅把墙/屋顶/窗 U 值从 `modern` 退化至 `historic`，B 层动态节能几乎不变（`tampa/panel` `+20.4% -> +18.4%`、`tampa/paper` `+14.1% -> +14.3%`、`gz/panel` `+20.1% -> +19.6%`、`gz/paper` `+14.6% -> +15.6%`）；
+     - 证实现代馆“动态收益更高”约 **`80%–100%`** 由**气密性（抑制湿空气渗透）**驱动，而非保温 U 值。
+  3. **快响应木雕 A 层裕度网格（PR #22，`MaxSR_A ∈ {0.45, 0.60, 0.75} × LM_A ∈ {0.76, 0.78}`）**：赤道 `singapore` 6/6 全零违约（`+4.8%–+14.4%`）；`tampa` 仅 `MaxSR_A <= 0.60` 零违约（`0.75` 导致 `MaxSR_B = 0.84–0.94`）；`amsterdam` 仅 `(0.45, 0.76)` 零违约（`0.60/0.75` 升至 `1.25–1.29`）。
+  4. **湿缓冲容量（含 S1.1 弱缓冲下限）、动力学 `tau_b`（`0.5–24 h`）与 B 层 `ZCM` vs `EMPD`**：S1.1 弱缓冲下 Tampa 动态收益仍达 `+22.4% / +17.0%`；B 层改用 `EMPD` 后 Tampa 板面画保持 `+16.9%`（`viol_B = 0.000`，`MaxSR_B` 降至 `0.43`）、纸本保持 `+13.9%`（ZCM 训练轨迹迁移残余 `viol_B = 0.020`），Amsterdam 木雕违约由 `0.215` 降至 `0.157`。
+  5. **第 5.7 节单因子扫描（`τ ×0.5/×2`、损伤阈值 `±20%`、内扰 `×0.5/×2`、平滑参数 `smooth_beta`）**：主排序与湿热 `>= 5%` 动态收益在全范围稳健成立（Tampa 板面画 B 层 `τ` 扫描 `+19.6%–+20.4%`、阈值 `±20%` 扫描 `+15.9%–+20.4%`、内扰 `0.5×–2×` A 层 `+24.8%–+16.6%`）；近硬报告参数 `(200, 200000)` 相对超硬 `(1000, 1M)` 最大偏差 **`<= 0.12%`** 且排序 100% 不变。
+- **全量回归测试**（计算主机双环境）：`.venv` 下 **`111 passed, 7 skipped in 285.92s`**；单核 PyTorch 下 **`118 passed in 381.58s`（0 failed, 0 skipped）**。
 
 ### 2026-12-10 · claude · main（审查 PR #25，合并）
 - **PR #25（S4.3）通过并合并**：用 Tampa Electric 两种真实电价、广东 331 号文分时电价和 Open Grid Emissions 2023 年逐时碳强度，在 B 层比较各方案。按电价优化的 F5a 把 Tampa 峰时用电降低 32–42%、电费降低 10–16%；广东电价更陡，效果更大。发现夜间电价最低时恰好碳强度最高，按电价转移负荷会推高单位电量碳排放。

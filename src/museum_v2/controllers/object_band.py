@@ -165,6 +165,8 @@ def check_object_damage_violation(
     rh_air_batch: np.ndarray,
     object_profile: str,
     thresholds: DamageThresholds,
+    *,
+    tau_scale: float = 1.0,
 ) -> tuple[np.ndarray, list[dict[str, float]]]:
     """Vectorized exact damage constraint evaluation for batch ``(B, T, 5)`` air trajectories.
 
@@ -184,8 +186,8 @@ def check_object_damage_violation(
         if cat in ("panel_painting", "wooden_sculpture", "wooden_furniture"):
             assert rh_periodic is not None
             spec = _OBJECT_SPECS_CACHE[cat]
-            tau_s = float(spec.surface.tau_hours)
-            tau_b = float(spec.bulk.tau_hours)
+            tau_s = float(spec.surface.tau_hours) * float(tau_scale)
+            tau_b = float(spec.bulk.tau_hours) * float(tau_scale)
             if abs(tau_s - tau_b) <= 1e-12:
                 rh_bulk = first_order_lowpass(rh_periodic, tau_b, dt_hours=1.0, time_axis=1)[:, n_hours:, :]
                 rh_surf = rh_bulk
@@ -278,6 +280,7 @@ def _eval_band_candidates(
     thresholds: DamageThresholds,
     *,
     chunk_size: int = 32,
+    tau_scale: float = 1.0,
 ) -> tuple[np.ndarray, np.ndarray, list[dict[str, float]]]:
     """Evaluate batch ``(B, T, 5)`` deadbands for annual electricity [kWh] and exact damage violation."""
     n_cand = t_lo_b.shape[0]
@@ -313,7 +316,7 @@ def _eval_band_candidates(
         )
         elecs[start:end] = np.sum(out["total_elec_kwh"], axis=1)
         v_chunk, m_chunk = check_object_damage_violation(
-            out["t_air_c"], out["rh_air_percent"], object_profile, thresholds
+            out["t_air_c"], out["rh_air_percent"], object_profile, thresholds, tau_scale=tau_scale
         )
         viols[start:end] = v_chunk
         all_margins.extend(m_chunk)
@@ -411,6 +414,7 @@ def optimize_f6_object_band(
     transition_days: float = 3.0,
     warm_start_annual: tuple[float, float, float, float] | None = None,
     extra_seed_bands: list[dict[str, Any]] | None = None,
+    tau_scale: float = 1.0,
 ) -> tuple[SetpointTrajectory, F6SearchReport]:
     """Search the widest lowest-energy safe static deadband (annual or 4-season) for ``object_profile``.
 
@@ -469,7 +473,7 @@ def optimize_f6_object_band(
     ) -> tuple[int, float, float, dict[str, float]]:
         nonlocal n_evals
         tl, th, rl, rh = _build_annual_batch(bands)
-        elecs, viols, margs = _eval_band_candidates(rom, forcing, tl, th, rl, rh, object_profile, thr)
+        elecs, viols, margs = _eval_band_candidates(rom, forcing, tl, th, rl, rh, object_profile, thr, tau_scale=tau_scale)
         n_evals += len(bands)
         best_idx = 0
         best_key = _score_candidate(
@@ -662,7 +666,7 @@ def optimize_f6_object_band(
         def _eval_seasonal_batch(sb_batch: np.ndarray) -> tuple[int, float, float, dict[str, float]]:
             nonlocal n_evals
             tl, th, rl, rh = _build_seasonal_batch(sb_batch)
-            elecs, viols, margs = _eval_band_candidates(rom, forcing, tl, th, rl, rh, object_profile, thr)
+            elecs, viols, margs = _eval_band_candidates(rom, forcing, tl, th, rl, rh, object_profile, thr, tau_scale=tau_scale)
             n_evals += sb_batch.shape[0]
             best_idx = 0
             bkey = _score_candidate(elecs[0], viols[0], _seasonal_width(sb_batch[0]))

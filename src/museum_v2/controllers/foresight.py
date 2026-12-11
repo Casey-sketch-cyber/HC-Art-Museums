@@ -315,6 +315,7 @@ def audit_f4_constraints_exact(
     rh_outer_max: float = F6_OUTER_RH_MAX_PERCENT,
     hourly_objective_weight: np.ndarray | None = None,
     monthly_demand_spec: dict[str, Any] | None = None,
+    tau_scale: float = 1.0,
 ) -> tuple[np.ndarray, np.ndarray, list[dict[str, float]]]:
     """Evaluate batched ``(B, T, 5)`` trajectories on exact near-hard ROM for energy and all constraints.
 
@@ -373,7 +374,7 @@ def audit_f4_constraints_exact(
     rh_air = out["rh_air_percent"]  # (B, T, 5)
 
     # 1. Object damage violation (exact)
-    v_dmg, _ = check_object_damage_violation(t_air, rh_air, object_profile, thresholds)
+    v_dmg, _ = check_object_damage_violation(t_air, rh_air, object_profile, thresholds, tau_scale=tau_scale)
 
     # 2a. Air outer limits (strict 100% setpoint box + realized air tracking limits)
     # Upper realized RH is strictly enforced on 100% of zone-hours (prevents mould/condensation);
@@ -472,6 +473,7 @@ def _torch_constraints_batch(
     rh_outer_min: float,
     rh_outer_max: float,
     safety_margin: float = 0.005,
+    tau_scale: float = 1.0,
 ) -> "torch.Tensor":
     """Compute differentiable ``(B, M)`` normalized inequality constraint vector ``g <= 0``."""
     t_air = out["t_air_c"]  # (B, T, 5)
@@ -489,8 +491,8 @@ def _torch_constraints_batch(
         if cat in ("panel_painting", "wooden_sculpture", "wooden_furniture"):
             assert rh_periodic is not None
             spec = _OBJECT_SPECS_CACHE[cat]
-            tau_s = float(spec.surface.tau_hours)
-            tau_b = float(spec.bulk.tau_hours)
+            tau_s = float(spec.surface.tau_hours) * float(tau_scale)
+            tau_b = float(spec.bulk.tau_hours) * float(tau_scale)
             if abs(tau_s - tau_b) <= 1e-12:
                 rh_bulk = first_order_lowpass(rh_periodic, tau_b, dt_hours=1.0, time_axis=1)[:, n_hours:, :]
                 rh_surf = rh_bulk
@@ -593,6 +595,7 @@ def optimize_f4_multistart(
     violation_tol: float = F4_VIOLATION_TOL,
     hourly_objective_weight: np.ndarray | None = None,
     monthly_demand_spec: dict[str, Any] | None = None,
+    tau_scale: float = 1.0,
 ) -> F4MultiStartReport:
     """Optimize a batch of ``B`` initial trajectories simultaneously using PyTorch Augmented Lagrangian.
 
@@ -672,6 +675,7 @@ def optimize_f4_multistart(
         rh_outer_max=rh_outer_max_percent,
         hourly_objective_weight=hourly_objective_weight,
         monthly_demand_spec=monthly_demand_spec,
+        tau_scale=tau_scale,
     )
 
     # Track per-start best strictly feasible (and best overall if not yet feasible)
@@ -773,6 +777,7 @@ def optimize_f4_multistart(
             rh_outer_max=rh_outer_max_percent,
             hourly_objective_weight=hourly_objective_weight,
             monthly_demand_spec=monthly_demand_spec,
+            tau_scale=tau_scale,
         )
         for i in range(b_size):
             cur_feas = c_v[i] <= violation_tol
@@ -819,6 +824,7 @@ def optimize_f4_multistart(
                         rh_outer_max=rh_outer_max_percent,
                         hourly_objective_weight=hourly_objective_weight,
                         monthly_demand_spec=monthly_demand_spec,
+                        tau_scale=tau_scale,
                     )
                     if bv[0] <= violation_tol:
                         hi_a = mid_a
@@ -915,6 +921,7 @@ def optimize_f4_multistart(
                     rh_outer_min=rh_outer_min_percent,
                     rh_outer_max=rh_outer_max_percent,
                     safety_margin=s_margin,
+                    tau_scale=tau_scale,
                 )  # (B, M)
                 if lam is None:
                     lam = torch.zeros_like(g_val.detach())
