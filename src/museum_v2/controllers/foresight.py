@@ -586,6 +586,8 @@ def optimize_f4_multistart(
     stop_patience: int = 2,
     lr_t_c: float = 0.30,
     lr_rh_percent: float = 0.80,
+    lr_decay: float = 0.80,
+    lr_min_factor: float = 0.0,
     rho_init: float = 15.0,
     rho_max: float = 600.0,
     smooth_beta_t_stage1: float = 4.0,
@@ -879,7 +881,7 @@ def optimize_f4_multistart(
             continue
         no_imp_streak = 0
         for o_idx in range(n_outer):
-            decay = 0.80 ** o_idx
+            decay = max(float(lr_decay) ** o_idx, float(lr_min_factor))
             opt = torch.optim.Adam(
                 [
                     {"params": [p_th, p_tc], "lr": lr_t * decay},
