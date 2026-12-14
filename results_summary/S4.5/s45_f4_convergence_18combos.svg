@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="440" viewBox="0 0 1160 440">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="580" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#0f172a">S4.5 Module 1: Converged F4 (&lt; 0.1% Rel. Tol.) vs S4.1 (244-Step) Layer B Dynamic Savings Over F6_M3 (18 Hot-Humid Combos)</text>
+<text x="580" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#475569">All 18/18 strictly Layer B compliant (viol_B = 0.000, ATL = 100%, Min T_cool &gt;= 13.5 C) | Numbers above bars show converged gain (%)</text>
+<line x1="64" y1="332.0" x2="1136" y2="332.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="56" y="336.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">0%</text>
+<line x1="64" y1="277.2" x2="1136" y2="277.2" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5,4"/>
+<text x="56" y="281.2" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">5%</text>
+<line x1="64" y1="222.4" x2="1136" y2="222.4" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="56" y="226.4" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">10%</text>
+<line x1="64" y1="167.6" x2="1136" y2="167.6" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="56" y="171.6" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">15%</text>
+<line x1="64" y1="112.8" x2="1136" y2="112.8" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="56" y="116.8" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">20%</text>
+<line x1="64" y1="58.0" x2="1136" y2="58.0" stroke="#e2e8f0" stroke-width="1.0"/>
+<text x="56" y="62.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">25%</text>
+<rect x="73.8" y="173.7" width="19.0" height="158.3" fill="#93c5fd" rx="2"/>
+<rect x="94.8" y="168.4" width="19.0" height="163.6" fill="#1d4ed8" rx="2"/>
+<text x="104.3" y="164.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">14.9</text>
+<text x="93.8" y="346.0" text-anchor="end" transform="rotate(-42 93.8,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">SIN/mod/pan</text>
+<rect x="133.3" y="214.8" width="19.0" height="117.2" fill="#93c5fd" rx="2"/>
+<rect x="154.3" y="210.4" width="19.0" height="121.6" fill="#1d4ed8" rx="2"/>
+<text x="163.8" y="206.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">11.1</text>
+<text x="153.3" y="346.0" text-anchor="end" transform="rotate(-42 153.3,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">SIN/mod/pap</text>
+<rect x="192.9" y="214.4" width="19.0" height="117.6" fill="#93c5fd" rx="2"/>
+<rect x="213.9" y="222.8" width="19.0" height="109.2" fill="#1d4ed8" rx="2"/>
+<text x="223.4" y="218.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">10.0</text>
+<text x="212.9" y="346.0" text-anchor="end" transform="rotate(-42 212.9,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">SIN/ret/pan</text>
+<rect x="252.4" y="257.5" width="19.0" height="74.5" fill="#93c5fd" rx="2"/>
+<rect x="273.4" y="253.8" width="19.0" height="78.2" fill="#1d4ed8" rx="2"/>
+<text x="282.9" y="249.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">7.1</text>
+<text x="272.4" y="346.0" text-anchor="end" transform="rotate(-42 272.4,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">SIN/ret/pap</text>
+<rect x="312.0" y="280.8" width="19.0" height="51.2" fill="#93c5fd" rx="2"/>
+<rect x="333.0" y="278.8" width="19.0" height="53.2" fill="#1d4ed8" rx="2"/>
+<text x="342.5" y="274.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">4.9</text>
+<text x="332.0" y="346.0" text-anchor="end" transform="rotate(-42 332.0,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">SIN/his/pan</text>
+<rect x="371.6" y="282.0" width="19.0" height="50.0" fill="#93c5fd" rx="2"/>
+<rect x="392.6" y="274.8" width="19.0" height="57.2" fill="#1d4ed8" rx="2"/>
+<text x="402.1" y="270.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">5.2</text>
+<text x="391.6" y="346.0" text-anchor="end" transform="rotate(-42 391.6,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">SIN/his/pap</text>
+<line x1="421.3" y1="58" x2="421.3" y2="332.0" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<rect x="431.1" y="111.1" width="19.0" height="220.9" fill="#93c5fd" rx="2"/>
+<rect x="452.1" y="110.4" width="19.0" height="221.6" fill="#1d4ed8" rx="2"/>
+<text x="461.6" y="106.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">20.2</text>
+<text x="451.1" y="346.0" text-anchor="end" transform="rotate(-42 451.1,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">GUA/mod/pan</text>
+<rect x="490.7" y="134.1" width="19.0" height="197.9" fill="#93c5fd" rx="2"/>
+<rect x="511.7" y="135.2" width="19.0" height="196.8" fill="#1d4ed8" rx="2"/>
+<text x="521.2" y="131.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">18.0</text>
+<text x="510.7" y="346.0" text-anchor="end" transform="rotate(-42 510.7,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">GUA/mod/pap</text>
+<rect x="550.2" y="160.4" width="19.0" height="171.6" fill="#93c5fd" rx="2"/>
+<rect x="571.2" y="174.8" width="19.0" height="157.2" fill="#1d4ed8" rx="2"/>
+<text x="580.7" y="170.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">14.3</text>
+<text x="570.2" y="346.0" text-anchor="end" transform="rotate(-42 570.2,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">GUA/ret/pan</text>
+<rect x="609.8" y="183.5" width="19.0" height="148.5" fill="#93c5fd" rx="2"/>
+<rect x="630.8" y="172.2" width="19.0" height="159.8" fill="#1d4ed8" rx="2"/>
+<text x="640.3" y="168.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">14.6</text>
+<text x="629.8" y="346.0" text-anchor="end" transform="rotate(-42 629.8,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">GUA/ret/pap</text>
+<rect x="669.3" y="236.4" width="19.0" height="95.6" fill="#93c5fd" rx="2"/>
+<rect x="690.3" y="237.6" width="19.0" height="94.4" fill="#1d4ed8" rx="2"/>
+<text x="699.8" y="233.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">8.6</text>
+<text x="689.3" y="346.0" text-anchor="end" transform="rotate(-42 689.3,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">GUA/his/pan</text>
+<rect x="728.9" y="243.1" width="19.0" height="88.9" fill="#93c5fd" rx="2"/>
+<rect x="749.9" y="241.4" width="19.0" height="90.6" fill="#1d4ed8" rx="2"/>
+<text x="759.4" y="237.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">8.3</text>
+<text x="748.9" y="346.0" text-anchor="end" transform="rotate(-42 748.9,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">GUA/his/pap</text>
+<line x1="778.7" y1="58" x2="778.7" y2="332.0" stroke="#cbd5e1" stroke-dasharray="3,3"/>
+<rect x="788.4" y="119.3" width="19.0" height="212.7" fill="#93c5fd" rx="2"/>
+<rect x="809.4" y="124.0" width="19.0" height="208.0" fill="#1d4ed8" rx="2"/>
+<text x="818.9" y="120.0" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">19.0</text>
+<text x="808.4" y="346.0" text-anchor="end" transform="rotate(-42 808.4,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">TAM/mod/pan</text>
+<rect x="848.0" y="161.3" width="19.0" height="170.7" fill="#93c5fd" rx="2"/>
+<rect x="869.0" y="163.5" width="19.0" height="168.5" fill="#1d4ed8" rx="2"/>
+<text x="878.5" y="159.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">15.4</text>
+<text x="868.0" y="346.0" text-anchor="end" transform="rotate(-42 868.0,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">TAM/mod/pap</text>
+<rect x="907.6" y="108.0" width="19.0" height="224.0" fill="#93c5fd" rx="2"/>
+<rect x="928.6" y="128.7" width="19.0" height="203.3" fill="#1d4ed8" rx="2"/>
+<text x="938.1" y="124.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">18.5</text>
+<text x="927.6" y="346.0" text-anchor="end" transform="rotate(-42 927.6,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">TAM/ret/pan</text>
+<rect x="967.1" y="185.5" width="19.0" height="146.5" fill="#93c5fd" rx="2"/>
+<rect x="988.1" y="177.6" width="19.0" height="154.4" fill="#1d4ed8" rx="2"/>
+<text x="997.6" y="173.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">14.1</text>
+<text x="987.1" y="346.0" text-anchor="end" transform="rotate(-42 987.1,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">TAM/ret/pap</text>
+<rect x="1026.7" y="175.4" width="19.0" height="156.6" fill="#93c5fd" rx="2"/>
+<rect x="1047.7" y="182.1" width="19.0" height="149.9" fill="#1d4ed8" rx="2"/>
+<text x="1057.2" y="178.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">13.7</text>
+<text x="1046.7" y="346.0" text-anchor="end" transform="rotate(-42 1046.7,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">TAM/his/pan</text>
+<rect x="1086.2" y="198.4" width="19.0" height="133.6" fill="#93c5fd" rx="2"/>
+<rect x="1107.2" y="195.1" width="19.0" height="136.9" fill="#1d4ed8" rx="2"/>
+<text x="1116.7" y="191.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.5" font-weight="bold" fill="#1e3a8a">12.5</text>
+<text x="1106.2" y="346.0" text-anchor="end" transform="rotate(-42 1106.2,346.0)" font-family="Arial,sans-serif" font-size="9.5" fill="#1e293b">TAM/his/pap</text>
+<rect x="360" y="414" width="14" height="11" fill="#93c5fd" rx="2"/><text x="380" y="423" font-family="Arial,sans-serif" font-size="11" fill="#1e293b">S4.1 F4 (up to 244 steps)</text>
+<rect x="570" y="414" width="14" height="11" fill="#1d4ed8" rx="2"/><text x="590" y="423" font-family="Arial,sans-serif" font-size="11" fill="#1e293b">S4.5 Converged F4 (&lt; 0.1% rel. tol.)</text>
+</svg>

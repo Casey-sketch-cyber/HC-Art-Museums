@@ -59,6 +59,25 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-14 · antigravity · `antigravity/S4.5-layer-b-gate-g3`（完成 Task S4.5 B 层复算、关口 G3 与 PR #22–#26 全部追加实验项）
+- **向后兼容代码扩展与单元测试**（[src/museum_v2/controllers/object_band.py](../src/museum_v2/controllers/object_band.py)、[src/museum_v2/controllers/foresight.py](../src/museum_v2/controllers/foresight.py)、[src/museum_v2/controllers/dpc.py](../src/museum_v2/controllers/dpc.py)、[scripts/v2/run_g3_verify.py](../scripts/v2/run_g3_verify.py)、[tests/test_s45_gate_g3.py](../tests/test_s45_gate_g3.py)，代码提交 `e30e702`）：
+  - `object_band.py`：修复 Stage 1 种子带与 `extra_seed_bands` 未按自定义 `rh_outer_min_percent`（如 `30%`/`35%`）截断的问题（默认 `[10, 30] °C × [15, 75]% RH` 逐字不变）；
+  - `foresight.py`：为 `optimize_f4_multistart` 增加可选 `lr_decay=0.80` 与 `lr_min_factor=0.0` 以支持续跑至 `< 0.1%` 收敛；
+  - `dpc.py`：为 `train_f5a_dpc` 增加可选 `val_violation_tol`、`val_fallback_thresholds` 与 `track_alt_selectors`（`_f5a_checkpoint_rank_key` 支持同一次训练内并行审计 `strict_1e6_s35`、`relaxed_1e3_s35`、`relaxed_1e3_b_consistent` 三套早停规则）。
+- **六大模块完整 EnergyPlus 23.2 B 层实测结果**（[results_summary/G3.md](../results_summary/G3.md)、[results_summary/S4.5/g3_results.json](../results_summary/S4.5/g3_results.json) 及 3 幅纯 Python SVG）：
+  1. **M1（PR #22 — 18 组湿热 + 4 组 S4.2b 新年份 F4 收敛至 `< 0.1%`）**：全部 **`22 / 22`** 组在 `276–532` 步触发连续 3 轮 `< 0.1%` 收敛，**`22 / 22`** B 层零违约（`viol_B = 0.000`、`ATL = 100.0%`、`Min T_cool >= 13.5 °C`、`0` 项 `InitPurchasedAir`）。18 组原年湿热组合中 **`17 / 18`** 达到 `≥ 5.0%` B 层动态节能（新加坡 `historic/paper` 由 `+4.56%` 升至 `+5.21%`；仅 `singapore/historic/panel_painting` 为 `+4.86%`）。因 A 层计入盘管再热而 B 层 IdealLoads 不计，续跑中 A 层电耗 18/18 单调下降（`-0.09` 至 `-4.25 kWh/m²`），而 B 层 IdealLoads 相对 S4.1 变动 `-1.89` 至 `+1.03 pp`。
+  2. **M2（PR #22 — 温和气候与快响应藏品 F4 B 层 M3 微调及 Amsterdam 违反消除）**：
+     - 直接对 S4.1 违反的 `amsterdam/modern` 快响应 F4 轨迹做局部 B 层 M3 微调，仅 2–3 次 EnergyPlus 评估即彻底消除违约（`wooden_sculpture`：`0.215 -> 0.000`，`MaxSR_B = 0.785`，`EUI = 25.08`；`mixed_organic`：`0.313 -> 0.000`，`MaxSR_B = 0.724`，`EUI = 24.98`）；
+     - 18 组非湿热慢响应 `modern` 组合全部按与 `F6_M3` 对称的“名义 A 层优化 + 直接 B 层 M3 微调”流程重算，彻底消除 `-2%` 至 `-39%` 负收益伪影，全部 `18 / 18` 满足 `viol_B <= 0.00085`、`ATL = 100.0%`：湿热快响应木质恢复真实 B 层动态收益（`singapore` `+16.02% / +11.92%`、`guangzhou` `+12.22% / +3.49%`、`tampa` `+7.23% / +9.08%`），半干旱 `golden` 木雕/混合有机达 `+15.06% / +13.06%`（动态局部加湿避免全季加湿），温和/寒冷 `amsterdam`/`chicago` 慢响应/纸本为 `+0.00%`、木质仅 `+1.93%–+2.31%`。
+  3. **M3 & M4（PR #23、#24、#25 — 无日历特征最终 F5a 重训、早停容差对照与重判关口 G2）**：
+     - 6 组湿热 `modern` × 5 种子（`30` 种子）统一以 `ablate_day_of_year=True` 重训并同轨审计三套早停规则：仅放宽至 `1e-3`（保持 S3.5 阈值）仍令广州板面画种子 `1005` 退回 F6（`80.28`），采用两层 B 层一致早停规则（`relaxed_1e3_b_consistent`）后成功挽救 `s1005` 至第 `7` 轮（`70.41 kWh/m²`、`viol_B = 0.000`），全部 **`30 / 30`** 种子 B 层零违约、`ATL = 100.0%`、`0` 退回。
+     - **重判关口 G2（分母为收敛 `F4_final`）**：旧 S4.2 F5a 换用收敛分母后 6 组均值由 `49.5% -> 49.6%`（广州 `51.0% -> 51.1%`）；最终无日历特征 F5a 6 组总均值达 **`53.6%`**（`4/6` 组 `≥ 50%`；`tampa` **`70.4%`**、`guangzhou` **`62.4%` 稳居 ≥ 50%**、`singapore` **`28.0%`** 仍低于 50% 如实报告），远超 S4.2 F5b（`-4.5%`）；跨年份零重训（S4.2b TMYx，换用收敛新年份 `F4_new_final`）4 组捕获率均升至 `55.9%–70.5%`（`tampa` 与 `guangzhou/paper` 15/15 零违约）。
+  4. **M5（PR #26 — 广州板面画 F6 RH 下限 30%/35% 与冬季干冷锋 EPW 核实）**：
+     - 实测核对两份气象文件：旧 CSWD（1971–2003）全年及冬季 `min(RH) = 25.0%`、`RH < 20%` 为 **`0 h`**（`< 25%` 为 `0 h`）；新 TMYx（2007–2021）`min(RH) = 12.0%`、`RH < 20%` 为 **`15 h`**（全在冬季 DJF，`< 25%` 为 `49 h`），实证确认旧文件缺乏极端低湿干冷锋。
+     - 在旧 CSWD 上将 `F6` 设 `rh_outer_min = 30%` 或 `35%` 重新标定并原样迁移至新 TMYx B 层：超限由 `0.220`（`MaxSR_B = 0.976`）**完全降至 `0.000`**（`MaxSR_B = 0.784 / 0.788`、`LM_B = 0.753 / 0.751`），旧年 B 层能耗 `79.52 / 79.88`（较 S4.1 `80.28` 为 `-0.9% / -0.5%`）、新年 `83.48 / 83.97`（较 `rh15` `84.08` 略低，较新年重标 F6 `80.84` 代价 `+3.3% / +3.9%`）。
+  5. **M6（关口 G3 A/B 一致性审计）**：覆盖全部 6 气候 `modern` 及 18 组跨围护组合。湿热 `modern` 动态收益 **`12 / 12`** 满足 `≤ 5 pp`（最大 `3.96 pp`），同物理无再热口径全 **`24 / 24`** 组均 `≤ 5 pp`（最大 `3.11 pp`），湿热对象控制排序 **`6 / 6`** 不变；但因 A 层盘管再热口径使湿热 `F2/F3 vs F0` 差距达 `5.4–26.5 pp`（剔除再热后 `15/18` 满足 `≤ 5 pp`）且半干旱 `golden` 出现 `F2_A1`/`F2_Bizot` 排序微翻（`67.9` vs `68.2`），严格 G3（`strict_g3_all_pairs_pass = False`）触发计划书第 6 节 B 层权威条款——正文所有节能与保护数字以 EnergyPlus 23.2 B 层为准。
+- **全量回归测试**（计算主机双环境）：WSL `.venv` 下 **`115 passed, 8 skipped in 266.91s`**；单核 PyTorch 容器（`OMP_NUM_THREADS=1`）下 **`123 passed in 334.95s`（0 failed, 0 skipped）**。
+
 ### 2026-12-11 · claude · main（审查 PR #26 第 2 轮，合并）
 - **PR #26（S4.4）第 2 轮通过并合并**。第 1 轮的 3 项必改都已落实：U 值已真正接入 EnergyPlus 的墙和屋顶并重跑（审查者本机核对构造 U 值与目标一致，默认模型逐字不变）；跨年份裕度同时报首个安全档位和最小代价；各模块统一用动态裕度阈值，木雕湿缓冲各行补了 B 层核验，并加了口径表。
 - **主要结果**：S4.1 的 F6 包络原样迁移到新年份，24 组中 11 组超限，加一档裕度可消除大多数，代价 +0.8% 到约 +17%（上界）；广州板面画收到最严一档仍超限，原因是一次干冷锋而包络 RH 下限停在 15%。只改渗透率使湿热气候动态收益降 6.3–9.5 个百分点，只改 U 值和 SHGC 降 −4.2 到 +0.5，A 层方向相反。
