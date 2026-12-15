@@ -190,6 +190,8 @@ def _eval_layer_b_full(
         total_area_m2=area,
         t_out_c=forcing["t_out_c"],
         start_day_of_week=forcing["start_day_of_week"],
+        pressure_pa=float(forcing["pressure_pa"]),
+        rh_dehum_sp_percent=traj.rh_dehum_sp_percent,
     )
     v_b, _ = check_object_damage_violation(eb.t_air_c[None], eb.rh_air_percent[None], profile, thr_nom)
     ev_b["target_profile_violation_b"] = float(v_b[0])
@@ -199,18 +201,24 @@ def _eval_layer_b_full(
 
 def _compact_ev_b(ev_b: dict[str, Any], profile: str) -> dict[str, Any]:
     dmg = ev_b["damage_b"]
+    en = ev_b["energy_b"]
     out: dict[str, Any] = {
-        "eui_b_kwh_m2": float(ev_b["energy_b"]["eui_ideal_kwh_m2"]),
-        "thermal_eui_b_kwh_m2": float(ev_b["energy_b"]["thermal_eui_kwh_m2"]),
-        "peak_elec_kw": float(ev_b["energy_b"]["peak_elec_ideal_kw"]),
-        "sens_heat_kwh": float(ev_b["energy_b"]["sens_heat_kwh"]),
-        "sens_cool_kwh": float(ev_b["energy_b"]["sens_cool_kwh"]),
-        "hum_kwh": float(ev_b["energy_b"]["hum_kwh"]),
-        "dehum_kwh": float(ev_b["energy_b"]["dehum_kwh"]),
+        "eui_b_kwh_m2": float(en["eui_reheat_kwh_m2"]),
+        "eui_b_no_reheat_kwh_m2": float(en["eui_ideal_kwh_m2"]),
+        "reheat_eui_b_kwh_m2": float(en["reheat_eui_kwh_m2"]),
+        "reheat_frac_b_pct": float(en["reheat_frac_pct"]),
+        "thermal_eui_b_kwh_m2": float(en["thermal_eui_kwh_m2"]),
+        "peak_elec_kw": float(en["peak_elec_reheat_kw"]),
+        "peak_elec_no_reheat_kw": float(en["peak_elec_ideal_kw"]),
+        "sens_heat_kwh": float(en["sens_heat_kwh"]),
+        "sens_cool_kwh": float(en["sens_cool_kwh"]),
+        "hum_kwh": float(en["hum_kwh"]),
+        "dehum_kwh": float(en["dehum_kwh"]),
         "viol_b": float(ev_b["target_profile_violation_b"]),
         "atl_pct": float(ev_b["comfort_b"]["atl_90_open_compliance_frac"]) * 100.0,
         "n_supply_floor_diagnostics": int(ev_b.get("n_supply_floor_diagnostics", 0)),
         "damage_b": dmg,
+        "profile_damage_violation_b": dict(ev_b.get("profile_damage_violation_b", {})),
     }
     if profile == "paper":
         out["lm_b"] = float(dmg["paper"]["lm_eq_worst"])
@@ -424,11 +432,12 @@ def refine_f4_m3_on_layer_b(
     for step in range(max_steps):
         ev_b, eb = _eval_layer_b_full(cur_traj, tier, epw_path, forcing, profile)
         v_b = float(ev_b["target_profile_violation_b"])
-        eui_b = float(ev_b["energy_b"]["eui_ideal_kwh_m2"])
+        eui_b = float(ev_b["energy_b"]["eui_reheat_kwh_m2"])
         trace.append(
             {
                 "step": step,
                 "eui_b_kwh_m2": round(eui_b, 3),
+                "eui_b_no_reheat_kwh_m2": round(float(ev_b["energy_b"]["eui_ideal_kwh_m2"]), 3),
                 "viol_b": round(v_b, 5),
                 "action": str(cur_traj.metadata.get("last_m3_action", "init")),
             }
@@ -439,7 +448,7 @@ def refine_f4_m3_on_layer_b(
             prev_feas = float(best_ev["target_profile_violation_b"]) <= LAYER_B_VIOL_TOL
             cur_feas = v_b <= LAYER_B_VIOL_TOL
             if (cur_feas and not prev_feas) or (
-                cur_feas and prev_feas and eui_b < float(best_ev["energy_b"]["eui_ideal_kwh_m2"])
+                cur_feas and prev_feas and eui_b < float(best_ev["energy_b"]["eui_reheat_kwh_m2"])
             ) or ((not cur_feas) and (not prev_feas) and v_b < float(best_ev["target_profile_violation_b"])):
                 best_ev, best_traj = ev_b, cur_traj
 
@@ -619,8 +628,10 @@ def _worker_m2_f4_m3(job: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     f6_band = job["f6_band"]
     s41_npz = Path(job["s41_npz"])
     s41_e4_b = float(job["s41_e4_b"])
+    s41_e4_b_nr = float(job.get("s41_e4_b_no_reheat", s41_e4_b))
     s41_viol_b = float(job["s41_viol_b"])
     e6_b = float(job["e6_b"])
+    e6_b_nr = float(job.get("e6_b_no_reheat", e6_b))
     e6_a = float(job["e6_a"])
     out_traj_dir = Path(job["out_traj_dir"])
 
@@ -657,8 +668,10 @@ def _worker_m2_f4_m3(job: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         direct_s41_audit = {
             "s41_viol_b": s41_viol_b,
             "s41_eui_b": s41_e4_b,
+            "s41_eui_b_no_reheat": s41_e4_b_nr,
             "refined_viol_b": ev_dir["viol_b"],
             "refined_eui_b": ev_dir["eui_b_kwh_m2"],
+            "refined_eui_b_no_reheat": ev_dir["eui_b_no_reheat_kwh_m2"],
             "refined_max_sr_b": ev_dir["max_sr_b"],
             "resolved": bool(ev_dir["viol_b"] <= LAYER_B_VIOL_TOL),
             "n_eplus_evals": len(trace_dir),
@@ -810,6 +823,8 @@ def _worker_m2_f4_m3(job: dict[str, Any]) -> tuple[str, dict[str, Any]]:
     sav_b_raw = _pct_saving(e6_b, ev_m3_raw["eui_b_kwh_m2"])
     sav_b_final = _pct_saving(e6_b, best_feas_ev_b["eui_b_kwh_m2"])
     sav_b_s41 = _pct_saving(e6_b, s41_e4_b)
+    sav_b_final_nr = _pct_saving(e6_b_nr, best_feas_ev_b["eui_b_no_reheat_kwh_m2"])
+    sav_b_s41_nr = _pct_saving(e6_b_nr, s41_e4_b_nr)
     print(
         f"  [M2-F4M3] {key:36s}: F6_B={e6_b:5.2f} | S4.1={s41_e4_b:5.2f}({sav_b_s41:+6.2f}%,v={s41_viol_b:.3f}) | "
         f"M3_raw={ev_m3_raw['eui_b_kwh_m2']:5.2f}({sav_b_raw:+6.2f}%,v={ev_m3_raw['viol_b']:.3f},ev={len(m3_trace)}) | "
@@ -822,10 +837,13 @@ def _worker_m2_f4_m3(job: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         "tier": tier,
         "profile": profile,
         "e6_b_kwh_m2": e6_b,
+        "e6_b_no_reheat_kwh_m2": e6_b_nr,
         "e6_a_kwh_m2": e6_a,
         "s41_e4_b_kwh_m2": s41_e4_b,
+        "s41_e4_b_no_reheat_kwh_m2": s41_e4_b_nr,
         "s41_viol_b": s41_viol_b,
         "s41_vs_f6_b_pct": sav_b_s41,
+        "s41_vs_f6_b_no_reheat_pct": sav_b_s41_nr,
         "direct_s41_violation_refinement": direct_s41_audit,
         "sym_a_steps": int(rep_sym.starts[0].n_grad_steps),
         "sym_a_converged": bool(rep_sym.converged),
@@ -839,7 +857,9 @@ def _worker_m2_f4_m3(job: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         "final_a_matched": a_matched,
         "final_b": best_feas_ev_b,
         "final_vs_f6_b_pct": sav_b_final,
+        "final_vs_f6_b_no_reheat_pct": sav_b_final_nr,
         "realized_min_t_cool_sp_c": float(np.min(best_feas_traj.t_cool_sp_c)),
+        "reheat_objective_rerun": True,
     }
 
 
@@ -2146,7 +2166,7 @@ def _write_g3_md(out_path: Path, results: dict[str, Any]) -> None:
 # ---------------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Task S4.5 Layer B Verification & Gate G3 Runner.")
-    ap.add_argument("--module", choices=["all", "m1", "m2", "m3", "m5", "report"], default="all")
+    ap.add_argument("--module", choices=["all", "m1", "m2", "m3", "m5", "report", "r2"], default="all")
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--ep-workers", type=int, default=16)
     ap.add_argument("--cache-dir", type=Path, default=Path("/mnt/e/lzt/s45_cache"))
@@ -2176,6 +2196,19 @@ def main(argv: list[str] | None = None) -> int:
     cache: dict[str, Any] = json.loads(cache_file.read_text(encoding="utf-8")) if cache_file.is_file() else {}
     for sec in ("m1", "m2", "m3", "m5"):
         cache.setdefault(sec, {})
+
+    if args.module == "r2":
+        from scripts.v2.g3_round2_runner import run_round2_pipeline
+
+        return run_round2_pipeline(
+            args,
+            epw_s41=epw_s41,
+            epw_s42b=epw_s42b,
+            s41_data=s41_data,
+            s42_data=s42_data,
+            s42b_data=s42b_data,
+            r1_cache=cache,
+        )
 
     def _save_cache() -> None:
         cache_file.write_text(json.dumps(cache, indent=2), encoding="utf-8")

@@ -311,6 +311,7 @@ class ClosedLoopMuseumSimulator:
         thresholds: DamageThresholds,
         include_visitor_comfort: bool = True,
         t_cool_min_c: float = F4_COOL_MIN_C,
+        rh_outer_min_percent: float = F6_OUTER_RH_MIN_PERCENT,
         dt_hours: float = 1.0,
         ablate_day_of_year: bool = False,
         extra_exog_features: np.ndarray | None = None,
@@ -323,6 +324,7 @@ class ClosedLoopMuseumSimulator:
         self.thresholds = thresholds
         self.include_visitor_comfort = bool(include_visitor_comfort)
         self.t_cool_min_c = float(t_cool_min_c)
+        self.rh_outer_min_percent = float(rh_outer_min_percent)
         self.dt_hours = float(dt_hours)
         self.pressure_pa = float(forcing["pressure_pa"])
 
@@ -479,8 +481,8 @@ class ClosedLoopMuseumSimulator:
                 mid_o = np.maximum(self.t_cool_min_c, 0.5 * (th_c + tc_c))
                 th_c = np.where(inv_o, mid_o, th_c)
                 tc_c = np.where(inv_o, mid_o, tc_c)
-        rh_c = np.clip(rh, F6_OUTER_RH_MIN_PERCENT, F6_OUTER_RH_MAX_PERCENT)
-        rd_c = np.clip(rd, F6_OUTER_RH_MIN_PERCENT, F6_OUTER_RH_MAX_PERCENT)
+        rh_c = np.clip(rh, self.rh_outer_min_percent, F6_OUTER_RH_MAX_PERCENT)
+        rd_c = np.clip(rd, self.rh_outer_min_percent, F6_OUTER_RH_MAX_PERCENT)
         inv_r = rh_c > rd_c
         if np.any(inv_r):
             mid_r = 0.5 * (rh_c + rd_c)
@@ -678,6 +680,7 @@ def _project_setpoints_torch(
     open_mask: Any,
     include_visitor_comfort: bool,
     t_cool_min_c: float = F4_COOL_MIN_C,
+    rh_outer_min_percent: float = F6_OUTER_RH_MIN_PERCENT,
 ) -> tuple[Any, Any, Any, Any]:
     """Differentiable box + cooling-floor + ordering + opening-hour ATL projection."""
     tc_lo = max(F6_OUTER_T_MIN_C, float(t_cool_min_c))
@@ -701,8 +704,8 @@ def _project_setpoints_torch(
         th_c = torch.where(open_mask, th_o, th_c)
         tc_c = torch.where(open_mask, tc_o, tc_c)
 
-    rh_c = torch.clamp(rh, F6_OUTER_RH_MIN_PERCENT, F6_OUTER_RH_MAX_PERCENT)
-    rd_c = torch.clamp(rd, F6_OUTER_RH_MIN_PERCENT, F6_OUTER_RH_MAX_PERCENT)
+    rh_c = torch.clamp(rh, float(rh_outer_min_percent), F6_OUTER_RH_MAX_PERCENT)
+    rd_c = torch.clamp(rd, float(rh_outer_min_percent), F6_OUTER_RH_MAX_PERCENT)
     inv_r = rh_c > rd_c
     mid_r = 0.5 * (rh_c + rd_c)
     rh_c = torch.where(inv_r, mid_r, rh_c)
@@ -770,6 +773,7 @@ def evaluate_policy_closed_loop(
     thresholds_obs: DamageThresholds | None = None,
     include_visitor_comfort: bool = True,
     t_cool_min_c: float = F4_COOL_MIN_C,
+    rh_outer_min_percent: float = F6_OUTER_RH_MIN_PERCENT,
     name: str = "F5_closed_loop",
     strategy: str = "F5a_DPC",
     ablate_day_of_year: bool = False,
@@ -787,6 +791,7 @@ def evaluate_policy_closed_loop(
         thresholds=thresholds_obs if thresholds_obs is not None else thresholds_audit,
         include_visitor_comfort=include_visitor_comfort,
         t_cool_min_c=t_cool_min_c,
+        rh_outer_min_percent=rh_outer_min_percent,
         ablate_day_of_year=ablate_day_of_year,
         extra_exog_features=extra_exog_features,
     )
@@ -825,6 +830,7 @@ def evaluate_policy_closed_loop(
         thresholds=thresholds_audit,
         include_visitor_comfort=include_visitor_comfort,
         t_cool_min_c=t_cool_min_c,
+        rh_outer_min=rh_outer_min_percent,
         hourly_objective_weight=hourly_objective_weight,
         monthly_demand_spec=monthly_demand_spec,
     )
@@ -913,6 +919,7 @@ def train_f5a_dpc(
     thresholds: DamageThresholds | None = None,
     include_visitor_comfort: bool = True,
     t_cool_min_c: float = F4_COOL_MIN_C,
+    rh_outer_min_percent: float = F6_OUTER_RH_MIN_PERCENT,
     hidden_dim: int = 96,
     n_outer: int = 10,
     n_inner: int = 14,
@@ -1014,6 +1021,7 @@ def train_f5a_dpc(
             thresholds_obs=thr,
             include_visitor_comfort=include_visitor_comfort,
             t_cool_min_c=t_cool_min_c,
+            rh_outer_min_percent=rh_outer_min_percent,
             ablate_day_of_year=ablate_day_of_year,
             extra_exog_features=val_extra_exog,
             hourly_objective_weight=val_hourly_weights,
@@ -1032,6 +1040,7 @@ def train_f5a_dpc(
                 thresholds=val_nom_thr,
                 include_visitor_comfort=include_visitor_comfort,
                 t_cool_min_c=t_cool_min_c,
+                rh_outer_min=rh_outer_min_percent,
                 hourly_objective_weight=val_hourly_weights,
                 monthly_demand_spec=monthly_demand_spec,
             )
@@ -1120,6 +1129,7 @@ def train_f5a_dpc(
             open_mask=om_t,
             include_visitor_comfort=include_visitor_comfort,
             t_cool_min_c=t_cool_min_c,
+            rh_outer_min_percent=rh_outer_min_percent,
         )
 
     def _collect_pass0_states() -> torch.Tensor:
@@ -1134,6 +1144,7 @@ def train_f5a_dpc(
                 thresholds=thr,
                 include_visitor_comfort=include_visitor_comfort,
                 t_cool_min_c=t_cool_min_c,
+                rh_outer_min_percent=rh_outer_min_percent,
                 ablate_day_of_year=ablate_day_of_year,
                 extra_exog_features=train_extra_exog_list[idx_tr] if train_extra_exog_list is not None else None,
             )
