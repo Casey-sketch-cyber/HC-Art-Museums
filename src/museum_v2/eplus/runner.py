@@ -251,7 +251,7 @@ def run_energyplus_simulation(
             str(run_dir),
             str(in_epjson),
         ]
-        proc = subprocess.run(cmd, env=env, capture_output=True, text=True, check=False)
+        proc = subprocess.run(cmd, env=env, cwd=str(run_dir), capture_output=True, text=True, check=False)
         err_path = run_dir / "eplusout.err"
         warnings, severe = parse_eplus_err(err_path) if err_path.is_file() else ((), ())
         if proc.returncode != 0 or any("Fatal" in s for s in severe):
