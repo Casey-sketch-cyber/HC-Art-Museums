@@ -1,50 +1,52 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1120" height="460" viewBox="0 0 1120 460">
 <rect width="100%" height="100%" fill="#ffffff"/>
-<text x="560" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#0f172a">Gate G3 Audit: Layer A (Near-Hard ROM) vs Layer B (EnergyPlus 23.2) Saving Consistency (+/- 5 pp Tolerance Band)</text>
+<text x="560" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">Gate G3 Audit: Layer A vs Layer B Saving Consistency (Matched Reheat-Inclusive EUI, +/- 5 pp Band)</text>
 <rect x="70" y="62" width="440" height="320" fill="#f8fafc" stroke="#cbd5e1"/>
-<text x="290" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#1e293b">A. Route A Dynamic Savings vs F6_M3 (Hot-Humid)</text>
-<polygon points="70.0,324.9 431.4,62.0 510.0,62.0 510.0,119.1 148.6,382.0 70.0,382.0" fill="#dcfce7" opacity="0.75"/>
+<text x="290" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#1e293b">A. Route A Dynamic Savings vs F6_M3 (A_reheat vs B_reheat)</text>
+<polygon points="70.0,328.7 436.7,62.0 510.0,62.0 510.0,115.3 143.3,382.0 70.0,382.0" fill="#dcfce7" opacity="0.75"/>
 <line x1="70.0" y1="382.0" x2="510.0" y2="62.0" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4"/>
 <text x="70.0" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">0%</text>
 <text x="62" y="386.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">0%</text>
-<text x="148.6" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">5%</text>
-<text x="62" y="328.9" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">5%</text>
-<text x="227.1" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">10%</text>
-<text x="62" y="271.7" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">10%</text>
-<text x="305.7" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">15%</text>
-<text x="62" y="214.6" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">15%</text>
-<text x="384.3" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">20%</text>
-<text x="62" y="157.4" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">20%</text>
-<text x="462.9" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">25%</text>
-<text x="62" y="100.3" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">25%</text>
-<circle cx="304.6" cy="191.0" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="159.5" cy="273.4" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<circle cx="244.3" cy="240.2" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="101.3" cy="314.0" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<circle cx="226.5" cy="156.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="182.2" cy="199.6" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="146.3" cy="164.4" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="151.9" cy="211.9" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="387.7" cy="142.7" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="263.1" cy="230.4" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<circle cx="352.2" cy="172.3" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="250.9" cy="238.2" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<circle cx="295.4" cy="106.1" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="299.1" cy="151.4" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="205.4" cy="146.5" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="199.9" cy="192.6" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="368.2" cy="130.0" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="270.6" cy="217.6" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<circle cx="311.6" cy="171.5" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="247.7" cy="220.2" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
-<circle cx="361.5" cy="73.5" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="291.4" cy="144.3" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="284.9" cy="100.4" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<circle cx="266.2" cy="177.5" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
-<text x="290" y="416" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#334155">Layer B (EnergyPlus 23.2) Saving vs F6_M3 (%)</text>
-<text x="20" y="222" text-anchor="middle" transform="rotate(-90 20,222)" font-family="Arial,sans-serif" font-size="11" fill="#334155">Layer A (Near-Hard ROM) Saving (%)</text>
+<text x="143.3" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">5%</text>
+<text x="62" y="332.7" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">5%</text>
+<text x="216.7" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">10%</text>
+<text x="62" y="279.3" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">10%</text>
+<text x="290.0" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">15%</text>
+<text x="62" y="226.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">15%</text>
+<text x="363.3" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">20%</text>
+<text x="62" y="172.7" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">20%</text>
+<text x="436.7" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">25%</text>
+<text x="62" y="119.3" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">25%</text>
+<text x="510.0" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">30%</text>
+<text x="62" y="66.0" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">30%</text>
+<circle cx="249.4" cy="203.7" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="108.8" cy="280.7" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="176.3" cy="249.6" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="101.5" cy="318.5" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="72.6" cy="171.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="70.0" cy="211.8" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="70.0" cy="178.9" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="70.0" cy="223.3" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="356.6" cy="158.6" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="246.8" cy="240.5" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="292.8" cy="186.2" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="230.4" cy="247.8" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="279.3" cy="124.5" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="194.0" cy="166.8" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="148.6" cy="162.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="109.1" cy="205.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="336.8" cy="146.8" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="241.0" cy="228.5" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="257.5" cy="185.6" r="5.0" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="224.5" cy="231.0" r="5.0" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="270.2" cy="94.1" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="219.3" cy="160.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="207.6" cy="119.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<circle cx="166.5" cy="191.2" r="3.8" fill="#1d4ed8" stroke="#ffffff" stroke-width="1"/>
+<text x="290" y="416" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#334155">Layer B (EnergyPlus + Reheat) Saving vs F6_M3 (%)</text>
+<text x="20" y="222" text-anchor="middle" transform="rotate(-90 20,222)" font-family="Arial,sans-serif" font-size="11" fill="#334155">Layer A (Near-Hard ROM + Reheat) Saving (%)</text>
 <rect x="610" y="62" width="440" height="320" fill="#f8fafc" stroke="#cbd5e1"/>
-<text x="830" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#1e293b">B. Baselines &amp; F6 Savings vs F0 (6 Climates, Modern)</text>
+<text x="830" y="52" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="bold" fill="#1e293b">B. All Strategies Savings vs F0 (6 Climates, Modern)</text>
 <polygon points="610.0,364.2 1025.6,62.0 1050.0,62.0 1050.0,79.8 634.4,382.0 610.0,382.0" fill="#dcfce7" opacity="0.75"/>
 <line x1="610.0" y1="382.0" x2="1050.0" y2="62.0" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="5,4"/>
 <text x="610.0" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">0%</text>
@@ -57,105 +59,75 @@
 <text x="602" y="172.7" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">60%</text>
 <text x="1001.1" y="397" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">80%</text>
 <text x="602" y="101.6" text-anchor="end" font-family="Arial,sans-serif" font-size="10" fill="#475569">80%</text>
-<circle cx="798.7" cy="338.9" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="798.7" cy="275.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="789.6" cy="342.6" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="789.6" cy="250.9" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="795.4" cy="340.0" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="795.4" cy="276.9" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="610.0" cy="304.1" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="610.0" cy="382.0" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="677.1" cy="257.7" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="677.1" cy="341.3" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="631.4" cy="277.7" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="631.4" cy="362.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="610.0" cy="311.5" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="610.0" cy="382.0" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="646.2" cy="276.1" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="646.2" cy="366.5" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="610.0" cy="294.6" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="610.0" cy="382.0" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="811.6" cy="278.8" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="811.6" cy="237.3" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="840.8" cy="266.0" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="840.8" cy="204.1" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="797.1" cy="282.1" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="797.1" cy="249.3" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="707.1" cy="233.1" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="707.1" cy="304.3" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="786.3" cy="189.9" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="786.3" cy="254.4" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="755.2" cy="205.7" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="755.2" cy="269.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="663.4" cy="254.8" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="663.4" cy="344.4" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="741.6" cy="212.9" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="741.6" cy="286.5" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="713.6" cy="226.1" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="713.6" cy="302.4" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="789.3" cy="270.8" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="789.3" cy="254.2" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="830.2" cy="253.8" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="830.2" cy="207.6" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="774.4" cy="279.0" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="774.4" cy="277.3" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="691.4" cy="230.3" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="691.4" cy="311.2" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="768.7" cy="185.3" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="768.7" cy="255.9" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="743.4" cy="200.9" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="743.4" cy="272.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="658.7" cy="248.9" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="658.7" cy="345.6" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="726.3" cy="207.9" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="726.3" cy="288.6" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="708.4" cy="217.4" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="708.4" cy="299.6" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="919.6" cy="153.7" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="919.6" cy="140.4" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="970.3" cy="114.5" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="970.3" cy="108.1" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="881.8" cy="177.9" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="881.8" cy="164.6" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1028.7" cy="72.5" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1028.7" cy="77.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1028.7" cy="72.5" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1028.7" cy="77.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1028.7" cy="72.5" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1028.7" cy="77.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1028.7" cy="72.5" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1028.7" cy="77.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="890.2" cy="180.4" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="890.2" cy="167.0" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="894.2" cy="169.1" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="894.2" cy="162.9" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="856.0" cy="202.9" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="856.0" cy="192.9" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1008.2" cy="85.6" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1008.2" cy="89.2" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1008.2" cy="85.6" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1008.2" cy="89.2" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1009.0" cy="84.7" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1009.0" cy="88.9" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1009.0" cy="84.7" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1009.0" cy="88.9" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="882.4" cy="178.0" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="882.4" cy="170.6" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="881.3" cy="167.0" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="881.3" cy="167.7" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="848.4" cy="203.6" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="848.4" cy="195.1" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1015.2" cy="79.4" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1015.2" cy="80.0" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1015.2" cy="79.4" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1015.2" cy="80.0" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1017.0" cy="78.8" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1017.0" cy="79.4" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<circle cx="1017.0" cy="78.8" r="4.0" fill="#ea580c" opacity="0.80"/>
-<circle cx="1017.0" cy="79.4" r="4.0" fill="#059669" stroke="#ffffff" stroke-width="0.8"/>
-<text x="830" y="416" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#334155">Layer B (EnergyPlus 23.2 IdealLoads) Saving vs F0 (%)</text>
-<circle cx="110" cy="436" r="5" fill="#1d4ed8"/><text x="122" y="440" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">F4_final vs F6_M3 (18 combos)</text>
-<circle cx="330" cy="436" r="5" fill="#dc2626"/><text x="342" y="440" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">F5a_final vs F6_M3 (6 combos)</text>
-<circle cx="565" cy="436" r="4.5" fill="#ea580c"/><text x="577" y="440" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">A (with coil reheat) vs B IdealLoads</text>
-<circle cx="815" cy="436" r="4.5" fill="#059669"/><text x="827" y="440" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">A (matched no-reheat) vs B IdealLoads</text>
+<circle cx="717.2" cy="338.9" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="798.7" cy="275.7" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="691.3" cy="342.6" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="789.6" cy="250.9" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="711.8" cy="340.0" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="795.4" cy="276.9" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="717.6" cy="304.1" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="610.0" cy="382.0" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="764.2" cy="257.7" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="677.1" cy="341.3" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="727.6" cy="277.7" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="631.4" cy="362.7" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="762.5" cy="278.8" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="811.6" cy="237.3" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="774.4" cy="266.0" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="840.8" cy="204.1" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="757.1" cy="282.1" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="797.1" cy="249.3" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="806.6" cy="233.1" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="707.1" cy="304.3" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="863.7" cy="189.9" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="786.3" cy="254.4" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="841.8" cy="205.7" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="755.2" cy="269.7" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="767.6" cy="270.8" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="789.3" cy="254.2" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="782.4" cy="253.8" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="830.2" cy="207.6" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="766.1" cy="279.0" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="774.4" cy="277.3" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="800.9" cy="230.3" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="691.4" cy="311.2" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="855.1" cy="185.3" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="768.7" cy="255.9" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="835.6" cy="200.9" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="743.4" cy="272.7" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="887.3" cy="153.7" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="919.6" cy="140.4" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="953.8" cy="114.5" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="970.3" cy="108.1" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="855.9" cy="177.9" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="881.8" cy="164.6" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="1036.0" cy="72.5" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="1028.7" cy="77.7" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="1036.0" cy="72.5" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="1028.7" cy="77.7" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="870.2" cy="180.4" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="890.2" cy="167.0" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="886.6" cy="169.1" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="894.2" cy="162.9" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="842.0" cy="202.9" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="856.0" cy="192.9" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="1013.1" cy="85.6" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="1008.2" cy="89.2" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="1013.1" cy="85.6" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="1008.2" cy="89.2" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="869.8" cy="178.0" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="882.4" cy="170.6" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="882.5" cy="167.0" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="881.3" cy="167.7" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="835.8" cy="203.6" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="848.4" cy="195.1" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="1016.3" cy="79.4" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="1015.2" cy="80.0" r="3.4" fill="#059669" opacity="0.70"/>
+<circle cx="1016.3" cy="79.4" r="4.3" fill="#1d4ed8" stroke="#ffffff" stroke-width="0.8"/>
+<circle cx="1015.2" cy="80.0" r="3.4" fill="#059669" opacity="0.70"/>
+<text x="830" y="416" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#334155">Layer B Saving vs F0 (%)</text>
+<circle cx="110" cy="436" r="5" fill="#1d4ed8"/><text x="122" y="440" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">F4_final vs F6_M3 (18 combos, reheat)</text>
+<circle cx="355" cy="436" r="5" fill="#dc2626"/><text x="367" y="440" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">F5a_final vs F6_M3 (6 combos, reheat)</text>
+<circle cx="605" cy="436" r="4.5" fill="#1d4ed8"/><text x="617" y="440" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">A_reheat vs B_reheat (primary)</text>
+<circle cx="840" cy="436" r="4.0" fill="#059669"/><text x="852" y="440" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">A_no_reheat vs B_no_reheat (ref)</text>
 </svg>
