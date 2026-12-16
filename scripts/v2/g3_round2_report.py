@@ -1039,7 +1039,7 @@ def write_g3_md_r2(out_path: Path, results: dict[str, Any]) -> None:
         + "; ".join(wood_lines)
         + ". **This Module 2 result overturns S4.1's finding** that fast-response wood F4 underperformed `F6_M3` in hot-humid climates (e.g., S4.1 `guangzhou -7.2%`, `tampa -2.0%` under no-reheat) because S4.1 applied Layer B M3 refinement only to `F6` while keeping `F4` under the conservative Layer A `MaxSR_A <= 0.45` margin. However, Section 3.3 shows that boundary-hugging fast-wood `F4_sym_M3` carries substantial cross-year TMYx strain risk.",
         f"- **Strict Gate G3 Determination (`PLAN_ISCIENCE.md` Sec. 6)**: `strict_g3_all_pairs_pass_reheat = {g3v['strict_g3_all_pairs_pass_reheat']}`. "
-        "Even after aligning the coil-reheat boundary, remaining physical discrepancies (Layer A `tau_b = 8 h` vs Layer B `ZCM` transient moisture capacity, CTF thermal inertia, and residual hot-humid reheat/ranking gaps on `F2/F3` and `golden`) mean **Gate G3 retains the Layer B authority clause**: all manuscript main-text energy, saving, and preservation claims MUST report **EnergyPlus 23.2 Layer B (reheat-inclusive EUI, with no-reheat EUI in supplementary/adjacent columns)** authoritatively, while Layer A serves as the differentiable optimization/training surrogate.",
+        "Even after aligning the coil-reheat boundary, remaining physical discrepancies (Layer A `tau_b = 8 h` vs Layer B `ZCM` transient moisture capacity, CTF thermal inertia, and residual reheat/ranking gaps on `singapore`, `tampa`, `guangzhou` `retrofitted`/`historic`, and `amsterdam` `F2/F3`) mean **Gate G3 retains the Layer B authority clause**: all manuscript main-text energy, saving, and preservation claims MUST report **EnergyPlus 23.2 Layer B (reheat-inclusive EUI, with no-reheat EUI in supplementary/adjacent columns)** authoritatively, while Layer A serves as the differentiable optimization/training surrogate.",
         "",
         "---",
         "",
@@ -1070,16 +1070,25 @@ def write_g3_md_r2(out_path: Path, results: dict[str, Any]) -> None:
     n_conv_18 = sum(1 for r in orig_18 if r["converged"])
     n_zero_18 = sum(1 for r in orig_18 if r["e4_b_final"]["viol_b"] <= LAYER_B_VIOL_TOL)
     n_ge5_18 = sum(1 for r in orig_18 if r["f4_vs_f6_b_final_pct"] >= 5.0)
+    sg_rh_keys = [
+        "singapore__retrofitted__panel_painting__orig",
+        "singapore__retrofitted__paper__orig",
+        "singapore__historic__panel_painting__orig",
+        "singapore__historic__paper__orig",
+    ]
+    sg_rh_a_vals = [float(m1[k]["e4_a_matched"]["reheat_eui_a_kwh_m2"]) for k in sg_rh_keys if k in m1]
+    sg_rh_b_vals = [float(m1[k]["e4_b_final"]["reheat_eui_b_kwh_m2"]) for k in sg_rh_keys if k in m1]
     lines.extend(
         [
             "",
             f"- **Module 1 Summary (18 Hot-Humid Combos, Reheat-Inclusive Layer B)**: **`{n_conv_18} / 18`** triggered the `< 0.1%` stopping criterion (`patience=3`), **`{n_zero_18} / 18`** are strictly Layer B compliant (`viol_B <= 0.001`, `ATL = 100.0%`, `Min T_cool >= 13.5 C`), and **`{n_ge5_18} / 18`** achieve `>= 5.0%` Layer B dynamic savings over `F6_M3` (shift from continuing past S4.1: `{min(r['gain_increase_pp'] for r in orig_18):+.2f}` to `{max(r['gain_increase_pp'] for r in orig_18):+.2f}` pp).",
+            f"- **Mechanism Behind Negative/Near-Zero `B_rh` Gains on Singapore `retrofitted`/`historic` (`-4.41%` to `+0.18%` vs `+4.86%` to `+9.96%` without reheat)**: Layer-A-optimized `F4` exploits Layer A's finite `tau_b = 8 h` moisture buffer to sit right on the zero-reheat kink (`q_dehum_sens ≈ q_sens_cool`, yielding `reheat_A = {min(sg_rh_a_vals):.2f}–{max(sg_rh_a_vals):.2f}` kWh/m²). When replayed in EnergyPlus Layer B, instantaneous `ZCM` moisture capacity (`1.6x–2.32x` larger in `retrofitted`/`historic`) amplifies hourly desorption spikes during dynamic `RH_dehum_sp` steps while CTF thermal mass shifts hourly sensible cooling, pushing `q_dehum_sens > q_sens_cool` and triggering `reheat_B = {min(sg_rh_b_vals):.2f}–{max(sg_rh_b_vals):.2f}` kWh/m² (Section 6.1 `16.99–22.09 pp` gap). This is a genuine surrogate-to-physics transfer limitation on leaky, high-buffer historic envelopes rather than an implementation error.",
             "",
             "---",
             "",
             "## 3. Module 2 (PR #22 / #27): Symmetric M3 Layer B Refinement for F4 (Temperate & Fast-Response Wood)",
             "",
-            f"- **Reheat Objective Update Policy (`docs/TASKS.md` PR #27)**: All **6 hot-humid fast-response wood** combinations were re-run through M3 Layer B refinement selecting directly on **reheat-inclusive Layer B EUI (`eui_reheat_kwh_m2`)**. Across the **3 non-hot-humid climates** (`modern`, 4 profiles each), maximum Layer B reheat electricity fractions are: "
+            f"- **Reheat Objective Update Policy (`docs/TASKS.md` PR #27)**: `F6_M3` starts from reheat-inclusive Layer A optimization (`optimize_f6_object_band`) and only tightens violating seasonal tails when `viol_B > 1e-3` (independent of the Layer B EUI metric), and all `22 / 22` Module 1 `F4` trajectories required `0` M3 repairs. In Module 2, where M3 selects among feasible candidates by Layer B EUI, all **6 hot-humid fast-response wood** combinations and all **12 non-hot-humid `modern`** combinations were re-run selecting directly on **reheat-inclusive Layer B EUI (`eui_reheat_kwh_m2`)**; across the **3 non-hot-humid climates** (`modern`, 4 profiles each), maximum Layer B reheat electricity fractions are: "
             + ", ".join(
                 f"`{c}` max **`{m2_meta['non_hot_humid_max_reheat_frac_pct'][c]:.2f}%`** ({'re-run under reheat objective' if m2_meta['non_hot_humid_rerun'][c] else '< 1% -> recomputed only, no M3 re-run'})"
                 for c in TEMPERATE_CLIMATES
@@ -1270,18 +1279,24 @@ def write_g3_md_r2(out_path: Path, results: dict[str, Any]) -> None:
         )
 
     gz_pass_str = ">= 50% (ABOVE THRESHOLD)" if g2s["guangzhou_final_f5a_pct"] >= 50.0 else "< 50% (BELOW 50% THRESHOLD)"
+    leg_s41_mean = float(np.mean([r["legacy_f5a_vs_s41_f4"]["capture_b_pct"]["mean"] for r in m4["orig_year_rows"]]))
+    leg_conv_mean = float(np.mean([r["legacy_f5a_vs_conv_f4"]["capture_b_pct"]["mean"] for r in m4["orig_year_rows"]]))
+    rh30_seeds = results.get("module3b_gz_panel_rh30_retrain", {}).get("seeds", {})
+    n_rh30_strict_fb = sum(
+        1 for sv in rh30_seeds.values() if sv.get("selector_audit", {}).get("strict_1e6_s35", {}).get("fell_back_to_f6", False)
+    )
     lines.extend(
         [
             "",
             "### 4.4 Honest Gate G2 Re-Judgment Summary",
             "",
             f"- **Primary Reheat-Inclusive Layer B (`Final F5a no-DOY`, `relaxed_1e3_b_consistent` vs Extended `F4_final`)**:",
-            f"  - 6-case grand mean = **`{g2s['grand_6_final_f5a_vs_conv_f4_pct']:.1f}%`** (`{g2s['n_cases_ge_50_final_f5a']} / 6` cases `>= 50%`; Layer B zero-violation **`{g2s['total_zero_viol_final_f5a_orig']} / 30`**) vs S4.2 F5b **`{g2s['grand_6_s42_f5b_vs_conv_f4_pct']:.1f}%`**.",
+            f"  - 6-case grand mean = **`{g2s['grand_6_final_f5a_vs_conv_f4_pct']:.1f}%`** (`{g2s['n_cases_ge_50_final_f5a']} / 6` cases `>= 50%`; Layer B zero-violation **`{g2s['total_zero_viol_final_f5a_orig']} / 30`**) vs S4.2 F5b **`{g2s['grand_6_s42_f5b_vs_conv_f4_pct']:.1f}%`**. Pure F4 denominator update on Legacy S4.2 F5a shifts the 6-case mean only slightly (`{leg_s41_mean:.1f}% -> {leg_conv_mean:.1f}%`).",
             f"  - **Denominator sensitivity (`min(E_B(S4.1), E_B(S4.5))`, PR #27 Item #6)**: 6-case grand mean = **`{g2s['grand_6_final_f5a_vs_best_f4_pct']:.1f}%`**; Guangzhou mean = **`{g2s['guangzhou_final_f5a_best_denom_pct']:.1f}%`**.",
             f"  - **No-reheat Layer B reference**: 6-case grand mean = `{g2s['grand_6_final_f5a_no_reheat_pct']:.1f}%`, Guangzhou mean = `{g2s['guangzhou_final_f5a_no_reheat_pct']:.1f}%`, S4.2 F5b = `{g2s['grand_6_s42_f5b_no_reheat_pct']:.1f}%`.",
             f"  - **Original pre-specified strict selector (`strict_1e6_s35`, PR #27 Item #5)**: 6-case grand mean = **`{g2s['grand_6_strict_f5a_vs_conv_f4_pct']:.1f}%`** (no-reheat `{g2s['grand_6_strict_f5a_no_reheat_pct']:.1f}%`), Guangzhou mean = **`{g2s['guangzhou_strict_f5a_pct']:.1f}%`**, Guangzhou `panel_painting` = **`{g2s['guangzhou_panel_strict_f5a_pct']:.1f}%`** (no-reheat `{g2s['guangzhou_panel_strict_no_reheat_pct']:.1f}%`).",
             f"  - **Regional Breakdown (Reheat-Inclusive, Final F5a)**: `tampa` = **`{g2s['tampa_final_f5a_pct']:.1f}%`**, `guangzhou` = **`{g2s['guangzhou_final_f5a_pct']:.1f}%`** (**{gz_pass_str}**), subtropical 4-case mean = **`{g2s['subtropical_4_final_f5a_pct']:.1f}%`**, equatorial `singapore` = **`{g2s['singapore_final_f5a_pct']:.1f}%`** (honestly below `50%`).",
-            f"- **Cross-Year Guangzhou `panel_painting` Compliance (PR #27 Must-Fix #1)**: Under the legacy `rh_floor=15%` `F6_M3` base band, Guangzhou `panel_painting` cross-year F5a is **INFEASIBLE (`{g2s['gz_panel_rh15_xyear_zero_viol_seeds']}/5` zero-violation, max `viol_B = {g2s['gz_panel_rh15_xyear_viol_max']:.3f}`)** because the uncalibrated `15%` floor inherits the winter dry-cold-front strain shock. After anchoring F5a (and its matched `F4_rh30` denominator) on the old-year-calibrated **`rh_floor=30%`** `F6_M3` band, cross-year compliance becomes **`{g2s['gz_panel_rh30_xyear_zero_viol_seeds']}/5`** zero-violation (max `viol_B = {g2s['gz_panel_rh30_xyear_viol_max']:.3f}`), with old-year capture **`{m4['gz_panel_rh30_retrain']['orig_cswd']['f5a_rh30']['capture_b_pct']['mean']:.1f}%`** and zero-retrain new-year capture **`{m4['gz_panel_rh30_retrain']['new_tmyx']['f5a_rh30']['capture_b_pct']['mean']:.1f}%`** (reheat-inclusive Layer B).",
+            f"- **Cross-Year Guangzhou `panel_painting` Compliance (PR #27 Must-Fix #1)**: Under the legacy `rh_floor=15%` `F6_M3` base band, Guangzhou `panel_painting` cross-year F5a is **INFEASIBLE (`{g2s['gz_panel_rh15_xyear_zero_viol_seeds']}/5` zero-violation, max `viol_B = {g2s['gz_panel_rh15_xyear_viol_max']:.3f}`)** because the uncalibrated `15%` floor inherits the winter dry-cold-front strain shock. After anchoring F5a (and its matched `F4_rh30` denominator) on the old-year-calibrated **`rh_floor=30%`** `F6_M3` band, cross-year compliance becomes **`{g2s['gz_panel_rh30_xyear_zero_viol_seeds']}/5`** zero-violation (max `viol_B = {g2s['gz_panel_rh30_xyear_viol_max']:.3f}`), with old-year capture **`{m4['gz_panel_rh30_retrain']['orig_cswd']['f5a_rh30']['capture_b_pct']['mean']:.1f}%`** and zero-retrain new-year capture **`{m4['gz_panel_rh30_retrain']['new_tmyx']['f5a_rh30']['capture_b_pct']['mean']:.1f}%`** (reheat-inclusive Layer B), and `{n_rh30_strict_fb}/5` fallbacks even under the original `strict_1e6_s35` selector.",
             "",
             "---",
             "",
@@ -1396,14 +1411,19 @@ def write_g3_md_r2(out_path: Path, results: dict[str, Any]) -> None:
         ]
     )
     for r in m6["ranking_audit"]:
+        is_temp = r["climate"] in TEMPERATE_CLIMATES
         for prof in M1_PROFILES:
             fc = r["full_cross_group_checks"][prof]
-            fmt = lambda lst: " < ".join(_short_strat(x) for x in lst)
+
+            def _fmt_rk(lst: list[str]) -> str:
+                s = " < ".join(_short_strat(x) for x in lst)
+                return s.replace("F4_final < F6_M3", "F4_final = F6_M3") if is_temp else s
+
             flips_s = "; ".join(fc["flips_reheat"]) if fc["flips_reheat"] else "None"
             lines.append(
                 f"| `{r['climate']}` | `{prof}` | **`{'PASS' if fc['invariant_reheat'] else 'FLIP'}`** | "
-                f"`{fmt(fc['rank_a_reheat'])}` | `{fmt(fc['rank_b_reheat'])}` | "
-                f"`{fmt(fc['rank_a_no_reheat'])}` | `{fmt(fc['rank_b_no_reheat'])}` | {flips_s} |"
+                f"`{_fmt_rk(fc['rank_a_reheat'])}` | `{_fmt_rk(fc['rank_b_reheat'])}` | "
+                f"`{_fmt_rk(fc['rank_a_no_reheat'])}` | `{_fmt_rk(fc['rank_b_no_reheat'])}` | {flips_s} |"
             )
 
     lines.extend(
