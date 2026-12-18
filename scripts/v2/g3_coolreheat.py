@@ -32,24 +32,32 @@ from src.museum_v2.rom import load_building_tier
 J_TO_KWH = 1.0 / 3_600_000.0
 
 
-def build_singapore_f0_coolreheat_epjson(
+def build_singapore_coolreheat_epjson(
     *,
     tier: str = "modern",
     q_cap_w_per_m2: float = 140.0,
     rated_shr: float = 0.66,
     flow_m3_s_per_w: float = 4.1e-5,
-) -> dict[str, Any]:
-    """Build 5-zone single-zone AirLoopHVAC:UnitarySystem (CoolReheat) epJSON for F0 (21 C / 50% RH)."""
+    hourly_zone_setpoints: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] | None = None,
+) -> tuple[dict[str, Any], dict[str, str]]:
+    """Build 5-zone single-zone AirLoopHVAC:UnitarySystem (CoolReheat) epJSON for F0 or any hourly trajectory."""
     cfg = load_building_tier(tier)
-    ep = build_museum_epjson(
-        tier=tier,
-        t_heat_sp_c=21.0,
-        t_cool_sp_c=21.0,
-        rh_hum_sp_percent=50.0,
-        rh_dehum_sp_percent=50.0,
-        align_people_latent=True,
-    )
-    ep.pop("_museum_extra_files", None)
+    if hourly_zone_setpoints is not None:
+        ep = build_museum_epjson(
+            tier=tier,
+            hourly_zone_setpoints=hourly_zone_setpoints,
+            align_people_latent=True,
+        )
+    else:
+        ep = build_museum_epjson(
+            tier=tier,
+            t_heat_sp_c=21.0,
+            t_cool_sp_c=21.0,
+            rh_hum_sp_percent=50.0,
+            rh_dehum_sp_percent=50.0,
+            align_people_latent=True,
+        )
+    extra_files = dict(ep.pop("_museum_extra_files", {}) or {})
     for k in (
         "ZoneHVAC:IdealLoadsAirSystem",
         "ZoneHVAC:EquipmentList",
@@ -402,14 +410,63 @@ def build_singapore_f0_coolreheat_epjson(
         "OV8": {"key_value": "*", "variable_name": "Cooling Coil Latent Cooling Energy", "reporting_frequency": "Hourly"},
         "OV9": {"key_value": "*", "variable_name": "Air System Outdoor Air Mass Flow Rate", "reporting_frequency": "Hourly"},
     }
+    return ep, extra_files
+
+
+def build_singapore_f0_coolreheat_epjson(
+    *,
+    tier: str = "modern",
+    q_cap_w_per_m2: float = 140.0,
+    rated_shr: float = 0.66,
+    flow_m3_s_per_w: float = 4.1e-5,
+) -> dict[str, Any]:
+    """Backward-compatible wrapper returning F0 CoolReheat epJSON."""
+    ep, _ = build_singapore_coolreheat_epjson(
+        tier=tier,
+        q_cap_w_per_m2=q_cap_w_per_m2,
+        rated_shr=rated_shr,
+        flow_m3_s_per_w=flow_m3_s_per_w,
+        hourly_zone_setpoints=None,
+    )
     return ep
 
 
-def run_native_coolreheat_f0_singapore(epw_path: Path) -> dict[str, Any]:
-    """Run EnergyPlus 23.2 native CoolReheat sanity check on singapore/modern/F0."""
+def run_native_coolreheat_singapore(
+    epw_path: Path,
+    *,
+    trajectory: Any | None = None,
+    case_label: str = "F0",
+    profile: str = "panel_painting",
+    forcing: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Run EnergyPlus 23.2 native CoolReheat on singapore/modern for F0 or any SetpointTrajectory."""
+    from src.museum_v2.controllers import (
+        check_object_damage_violation,
+        kramer_adaptive_temperature_limits,
+        make_damage_thresholds,
+        opening_hours_mask,
+    )
+
     cfg = load_building_tier("modern")
     area = float(sum(z.floor_area_m2 for z in cfg.zones))
-    ep = build_singapore_f0_coolreheat_epjson(tier="modern", q_cap_w_per_m2=140.0, rated_shr=0.66, flow_m3_s_per_w=4.1e-5)
+    hmap = None
+    if trajectory is not None:
+        hmap = {
+            z: (
+                trajectory.t_heat_sp_c[:, i],
+                trajectory.t_cool_sp_c[:, i],
+                trajectory.rh_hum_sp_percent[:, i],
+                trajectory.rh_dehum_sp_percent[:, i],
+            )
+            for i, z in enumerate(CONTROLLED_ZONES)
+        }
+    ep, extra_files = build_singapore_coolreheat_epjson(
+        tier="modern",
+        q_cap_w_per_m2=140.0,
+        rated_shr=0.66,
+        flow_m3_s_per_w=4.1e-5,
+        hourly_zone_setpoints=hmap,
+    )
 
     ep_bin, extra_lib = find_energyplus_binary()
     env = dict(os.environ)
@@ -419,17 +476,20 @@ def run_native_coolreheat_f0_singapore(epw_path: Path) -> dict[str, Any]:
 
     with tempfile.TemporaryDirectory(prefix="eplus_coolreheat_") as td_str:
         td = Path(td_str)
+        for fname, content in extra_files.items():
+            (td / fname).write_text(content, encoding="utf-8")
         (td / "in.epJSON").write_text(json.dumps(ep, indent=2), encoding="utf-8")
         proc = subprocess.run(
             [str(ep_bin), "--readvars", "--weather", str(epw_path.resolve()), "--output-directory", str(td), str(td / "in.epJSON")],
             env=env,
+            cwd=str(td),
             capture_output=True,
             text=True,
             check=False,
         )
         warnings, severe = parse_eplus_err(td / "eplusout.err") if (td / "eplusout.err").is_file() else ((), ())
         if proc.returncode != 0 or any("Fatal" in s for s in severe):
-            raise RuntimeError(f"Native CoolReheat EnergyPlus failed: severe={severe}, stderr={proc.stderr[-400:]}")
+            raise RuntimeError(f"Native CoolReheat EnergyPlus failed ({case_label}): severe={severe}, stderr={proc.stderr[-400:]}")
 
         with (td / "eplusout.csv").open("r", encoding="utf-8", newline="") as f:
             reader = csv.reader(f)
@@ -450,21 +510,40 @@ def run_native_coolreheat_f0_singapore(epw_path: Path) -> dict[str, Any]:
     dx_lat_th = sum(sum(v) for k, v in cols.items() if "Cooling Coil Latent Cooling Energy" in k) * J_TO_KWH / area
     oa_mean = sum(float(np.mean(v)) for k, v in cols.items() if "Air System Outdoor Air Mass Flow Rate" in k)
 
+    t_cols, rh_cols = [], []
     t_means, rh_means, rh_maxs, t_in_band, rh_in_band = [], [], [], [], []
     for z in CONTROLLED_ZONES:
         tk = next(h for h in cols if h.startswith(f"{z}:Zone Air Temperature"))
         rk = next(h for h in cols if h.startswith(f"{z}:Zone Air Relative Humidity"))
         ta = np.asarray(cols[tk], dtype=np.float64)
         ra = np.asarray(cols[rk], dtype=np.float64)
+        t_cols.append(ta)
+        rh_cols.append(ra)
         t_means.append(float(np.mean(ta)))
         rh_means.append(float(np.mean(ra)))
         rh_maxs.append(float(np.max(ra)))
         t_in_band.append(float(np.mean((ta >= 20.0) & (ta <= 22.0))))
         rh_in_band.append(float(np.mean((ra >= 45.0) & (ra <= 55.0))))
 
+    t_air = np.column_stack(t_cols)
+    rh_air = np.column_stack(rh_cols)
+    thr_nom = make_damage_thresholds("nominal")
+    v_arr, _ = check_object_damage_violation(t_air[None], rh_air[None], profile, thr_nom)
+    viol_b = float(v_arr[0])
+
+    atl_pct = None
+    if forcing is not None:
+        n_h = t_air.shape[0]
+        open_mask = opening_hours_mask(n_h, start_day_of_week=forcing["start_day_of_week"])
+        t_lo_atl, t_hi_atl, _ = kramer_adaptive_temperature_limits(forcing["t_out_c"])
+        t_open = t_air[open_mask]
+        atl_ok = (t_open >= t_lo_atl[open_mask, None] - 0.25) & (t_open <= t_hi_atl[open_mask, None] + 0.25)
+        atl_pct = round(100.0 * float(np.mean(atl_ok)), 2)
+
     total_eui = dx_elec + prim_heat + reheat_elec + fan_elec
     return {
-        "case": "singapore/modern/F0",
+        "case": f"singapore/modern/{case_label}",
+        "strategy": case_label,
         "system_type": "5x AirLoopHVAC:UnitarySystem (CoolReheat, DX SingleSpeed 140 W/m2, SHR=0.66, COP=3.2, Fan:ConstantVolume)",
         "n_warnings": len(warnings),
         "n_severe_errors": len(severe),
@@ -474,6 +553,8 @@ def run_native_coolreheat_f0_singapore(epw_path: Path) -> dict[str, Any]:
         "rh_max_pct": round(float(max(rh_maxs)), 2),
         "t_21pm1_compliance_pct": round(100.0 * float(np.mean(t_in_band)), 2),
         "rh_50pm5_compliance_pct": round(100.0 * float(np.mean(rh_in_band)), 2),
+        "viol_b": round(viol_b, 5),
+        "atl_pct": atl_pct,
         "dx_cool_elec_kwh_m2": round(dx_elec, 2),
         "prim_heat_elec_kwh_m2": round(prim_heat, 2),
         "reheat_elec_kwh_m2": round(reheat_elec, 2),
@@ -485,3 +566,8 @@ def run_native_coolreheat_f0_singapore(epw_path: Path) -> dict[str, Any]:
         "dx_lat_thermal_kwh_m2": round(dx_lat_th, 1),
         "effective_cop": round(dx_tot_th / max(dx_elec, 1e-9), 2),
     }
+
+
+def run_native_coolreheat_f0_singapore(epw_path: Path) -> dict[str, Any]:
+    """Run EnergyPlus 23.2 native CoolReheat sanity check on singapore/modern/F0."""
+    return run_native_coolreheat_singapore(epw_path, trajectory=None, case_label="F0")

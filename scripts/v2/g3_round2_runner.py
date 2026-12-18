@@ -11,7 +11,7 @@ from typing import Any
 import numpy as np
 
 from scripts.v2.diagnose_s35_strain_gap import compute_object_strain_series
-from scripts.v2.g3_coolreheat import run_native_coolreheat_f0_singapore
+from scripts.v2.g3_coolreheat import run_native_coolreheat_f0_singapore, run_native_coolreheat_singapore
 from scripts.v2.g3_round2_report import (
     CORE_PROFILES,
     FAST_WOOD_PROFILES,
@@ -58,7 +58,217 @@ WOOD_XYEAR_TMYX_MAP: dict[str, str] = {
     "golden": "USA_CO_Denver-Centennial.AP.724666_TMYx.2009-2023.epw",
     "singapore": "SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.epw",
     "guangzhou": "CHN_GD_Guangzhou.592870_TMYx.2007-2021.epw",
+    "amsterdam": "NLD_NH_Amsterdam-Schipol.AP.062400_TMYx.2009-2023.epw",
+    "chicago": "USA_IL_Chicago.OHare.Intl.AP.725300_TMYx.2009-2023.epw",
+    "tampa": "USA_FL_Tampa.Intl.AP.722110_TMYx.2009-2023.epw",
 }
+
+
+def _worker_r3_m1_homotopy_blend(job: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """Evaluate convex homotopy blend alpha*F4 + (1-alpha)*F6_M3 on Layer B (PR #27 Round 2 Must-Fix #2)."""
+    from scripts.v2.run_g3_verify import _compact_ev_b, _eval_layer_b_full
+
+    key = job["key"]
+    tier = job["tier"]
+    profile = job["profile"]
+    alpha = float(job["alpha"])
+    epw_path = Path(job["epw_path"])
+    forcing = prepare_climate_forcing(parse_epw(str(epw_path)), ground_hourly=epjson_ground_temperatures_hourly())
+
+    f4_tr = _load_npz_traj(Path(job["f4_npz"]), key, "F4", profile)
+    f6_tr = _reconstruct_f6_trajectory(
+        job["f6_band"], forcing, object_profile=profile, seasonal=True, include_visitor_comfort=True
+    )
+
+    th = alpha * f4_tr.t_heat_sp_c + (1.0 - alpha) * f6_tr.t_heat_sp_c
+    tc = np.maximum(F4_COOL_MIN_C, alpha * f4_tr.t_cool_sp_c + (1.0 - alpha) * f6_tr.t_cool_sp_c)
+    th = np.minimum(th, tc)
+    rhh = alpha * f4_tr.rh_hum_sp_percent + (1.0 - alpha) * f6_tr.rh_hum_sp_percent
+    rhd = alpha * f4_tr.rh_dehum_sp_percent + (1.0 - alpha) * f6_tr.rh_dehum_sp_percent
+    if "rh_floor_percent" in job and job["rh_floor_percent"] is not None:
+        rfl = float(job["rh_floor_percent"])
+        rhh = np.maximum(rhh, rfl)
+        rhd = np.maximum(rhd, rfl)
+    rhh = np.minimum(rhh, rhd)
+
+    blend = SetpointTrajectory(
+        name=key,
+        strategy=f"F4_homotopy_a{alpha:.2f}",
+        envelope_class=f"object_{profile}",
+        t_heat_sp_c=th,
+        t_cool_sp_c=tc,
+        rh_hum_sp_percent=rhh,
+        rh_dehum_sp_percent=rhd,
+        metadata={"homotopy_alpha": alpha},
+    )
+    ev_b, _ = _eval_layer_b_full(blend, tier, epw_path, forcing, profile)
+    comp = _compact_ev_b(ev_b, profile)
+    comp["homotopy_alpha"] = alpha
+    comp["realized_min_t_cool_sp_c"] = float(np.min(tc))
+    return key, comp
+
+
+def _worker_r3_coolreheat_case(job: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """Run EnergyPlus native CoolReheat on singapore/modern/panel_painting for F0, F6_M3, F4, or F5a seed."""
+    key = job["key"]
+    epw_path = Path(job["epw_path"])
+    forcing = prepare_climate_forcing(parse_epw(str(epw_path)), ground_hourly=epjson_ground_temperatures_hourly())
+    kind = job["kind"]
+    if kind == "F0":
+        traj = None
+    elif kind == "f6_band":
+        traj = _reconstruct_f6_trajectory(
+            job["band"], forcing, object_profile="panel_painting", seasonal=True, include_visitor_comfort=True
+        )
+    elif kind == "npz":
+        traj = _load_npz_traj(Path(job["npz_path"]), key, job["strategy"], "panel_painting")
+    else:
+        raise ValueError(f"Unknown CoolReheat kind: {kind}")
+
+    res = run_native_coolreheat_singapore(
+        epw_path,
+        trajectory=traj,
+        case_label=job["label"],
+        profile="panel_painting",
+        forcing=forcing,
+    )
+    return key, res
+
+
+def _run_r3_reheat_self_consistency_audit(
+    epw_singapore: Path,
+    s41_data: dict[str, Any],
+    artifact_dir: Path,
+) -> dict[str, Any]:
+    """PR #27 Round-2 Must-Fix #1: apply reheat.py directly to Layer A's 8760h outputs (6 cases) + historic A vs B diagnostic."""
+    from scripts.v2.run_g3_verify import _traj_to_hmap
+    from src.museum_v2.eplus import (
+        build_museum_epjson,
+        compute_coil_reheat_from_arrays,
+        compute_eplus_reheat_electricity,
+        run_energyplus_simulation,
+    )
+
+    forcing = prepare_climate_forcing(parse_epw(str(epw_singapore)), ground_hourly=epjson_ground_temperatures_hourly())
+    n_h = len(forcing["t_out_c"])
+
+    audit_rows: list[dict[str, Any]] = []
+    kink_rows: list[dict[str, Any]] = []
+
+    for tier in ("modern", "historic"):
+        cfg = build_calibrated_rom_config(tier, pressure_pa=forcing["pressure_pa"], near_hard_beta=True)
+        rom = MuseumROM(cfg)
+        area = float(sum(z.floor_area_m2 for z in cfg.zones))
+        cp = float(cfg.constants.cp_air_j_kg_k)
+
+        f6_band = s41_data["f6_matrix"][f"singapore__{tier}__panel_painting"]["derived_band_m3"]
+        f4_npz = artifact_dir / "trajectories" / f"F4_conv_singapore__{tier}__panel_painting__orig.npz"
+        trajs = {
+            "F0": build_f0_trajectory(n_h),
+            "F6_M3": _reconstruct_f6_trajectory(
+                f6_band, forcing, object_profile="panel_painting", seasonal=True, include_visitor_comfort=True
+            ),
+            "F4_final": _load_npz_traj(f4_npz, f"F4_{tier}", "F4", "panel_painting"),
+        }
+
+        for sname, traj in trajs.items():
+            out_a = rom.forward(
+                t_out_c=forcing["t_out_c"],
+                rh_out_percent=forcing["rh_out_percent"],
+                solar_rad_w_m2=forcing["solar_rad_w_m2"],
+                occupancy_frac=forcing["occupancy_frac"],
+                lighting_frac=forcing["lighting_frac"],
+                equipment_frac=forcing["equipment_frac"],
+                t_ground_c=forcing["t_ground_c"],
+                pressure_pa=forcing["pressure_pa"],
+                t_heat_sp_c=traj.t_heat_sp_c,
+                t_cool_sp_c=traj.t_cool_sp_c,
+                rh_hum_sp_percent=traj.rh_hum_sp_percent,
+                rh_dehum_sp_percent=traj.rh_dehum_sp_percent,
+            )
+            q_oa_a = out_a["m_vent_kg_s"] * cp * (forcing["t_out_c"][:, None] - out_a["t_air_c"])
+            q_z_cool_a = np.maximum(out_a["q_sens_cool_w"] - q_oa_a, 0.0)
+            post = compute_coil_reheat_from_arrays(
+                t_air_c=out_a["t_air_c"],
+                rh_air_percent=out_a["rh_air_percent"],
+                w_air_kg_kg=out_a["w_air_kg_kg"],
+                e_sens_heat_kwh=out_a["e_sens_heat_kwh"],
+                e_sens_cool_kwh=out_a["e_sens_cool_kwh"],
+                e_zone_sens_cool_kwh=q_z_cool_a / 1000.0,
+                e_hum_kwh=out_a["e_hum_kwh"],
+                e_dehum_kwh=out_a["e_dehum_latent_kwh"],
+                m_oa_kg_s=out_a["m_vent_kg_s"],
+                m_infil_kg_s=out_a["m_infil_kg_s"],
+                t_out_c=forcing["t_out_c"],
+                rh_out_percent=forcing["rh_out_percent"],
+                rom_config=cfg,
+                pressure_pa=float(forcing["pressure_pa"]),
+                rh_dehum_sp_percent=traj.rh_dehum_sp_percent,
+                total_area_m2=area,
+            )
+            a_rh = float(np.sum(out_a["e_reheat_elec_kwh"])) / area
+            p_rh = float(post.reheat_eui_kwh_m2)
+            a_tot = float(np.sum(out_a["e_total_elec_kwh"])) / area
+            p_tot = float(post.eui_reheat_kwh_m2)
+            abs_rh_diff = abs(p_rh - a_rh)
+            rel_rh_pct = 100.0 * (p_rh - a_rh) / max(a_rh, 1e-6)
+            rel_tot_pct = 100.0 * (p_tot - a_tot) / max(a_tot, 1e-6)
+            pass_crit = bool((abs(rel_rh_pct) <= 5.0) or (abs_rh_diff < 1.0))
+            audit_rows.append(
+                {
+                    "climate": "singapore",
+                    "tier": tier,
+                    "profile": "panel_painting",
+                    "strategy": sname,
+                    "layer_a_own_reheat_kwh_m2": round(a_rh, 4),
+                    "reheat_py_on_a_kwh_m2": round(p_rh, 4),
+                    "reheat_diff_kwh_m2": round(p_rh - a_rh, 4),
+                    "reheat_rel_diff_pct": round(rel_rh_pct, 2),
+                    "layer_a_own_total_kwh_m2": round(a_tot, 4),
+                    "reheat_py_on_a_total_kwh_m2": round(p_tot, 4),
+                    "total_rel_diff_pct": round(rel_tot_pct, 3),
+                    "pass_5pct_or_1kwh": pass_crit,
+                }
+            )
+
+            if tier == "historic" and sname in ("F6_M3", "F4_final"):
+                epjson = build_museum_epjson(tier=tier, hourly_zone_setpoints=_traj_to_hmap(traj), align_people_latent=True)
+                ep = run_energyplus_simulation(epjson, epw_singapore, tier=tier)
+                rh_b = compute_eplus_reheat_electricity(
+                    ep,
+                    cfg,
+                    pressure_pa=float(forcing["pressure_pa"]),
+                    rh_dehum_sp_percent=traj.rh_dehum_sp_percent,
+                    total_area_m2=area,
+                )
+                for src_tag, q_rh, q_ds, q_sc, rh_eui, tot_eui in (
+                    ("Layer A (own rom.py)", out_a["q_reheat_w"], out_a["q_dehum_sens_w"], out_a["q_sens_cool_w"], a_rh, a_tot),
+                    ("Layer A (reheat.py check)", post.q_reheat_w, post.q_dehum_sens_w, out_a["q_sens_cool_w"], p_rh, p_tot),
+                    ("Layer B (EnergyPlus + reheat.py)", rh_b.q_reheat_w, rh_b.q_dehum_sens_w, ep.e_sens_cool_kwh * 1000.0, rh_b.reheat_eui_kwh_m2, rh_b.eui_reheat_kwh_m2),
+                ):
+                    mask_zh = q_rh > 1.0
+                    mask_bh = np.any(mask_zh, axis=1)
+                    diff_w = q_ds - q_sc
+                    mean_diff = float(np.mean(diff_w[mask_zh])) if np.any(mask_zh) else 0.0
+                    kink_rows.append(
+                        {
+                            "strategy": sname,
+                            "source": src_tag,
+                            "bldg_reheat_hours": int(np.sum(mask_bh)),
+                            "zone_reheat_hours": int(np.sum(mask_zh)),
+                            "mean_q_dehum_minus_sens_cool_w": round(mean_diff, 1),
+                            "annual_reheat_kwh_m2": round(float(rh_eui), 2),
+                            "annual_total_eui_kwh_m2": round(float(tot_eui), 2),
+                        }
+                    )
+
+    return {
+        "all_6_pass": bool(all(r["pass_5pct_or_1kwh"] for r in audit_rows)),
+        "max_abs_reheat_diff_kwh_m2": round(max(abs(r["reheat_diff_kwh_m2"]) for r in audit_rows), 4),
+        "max_abs_total_rel_diff_pct": round(max(abs(r["total_rel_diff_pct"]) for r in audit_rows), 3),
+        "layer_a_self_consistency_rows": audit_rows,
+        "singapore_historic_reheat_kink_rows": kink_rows,
+    }
 
 
 def _load_npz_traj(npz_path: Path, name: str, strategy: str, profile: str) -> SetpointTrajectory:
@@ -463,6 +673,9 @@ def run_round2_pipeline(
         "m5_b",
         "gz_rh30_f4",
         "gz_rh30_seeds",
+        "r3_m1_homotopy",
+        "r3_gz30_homotopy",
+        "r3_coolreheat_stack",
     ):
         r2.setdefault(sec, {})
 
@@ -470,6 +683,7 @@ def run_round2_pipeline(
         r2_cache_file.write_text(json.dumps(r2, indent=2), encoding="utf-8")
 
     def _run_pool(jobs: list[dict[str, Any]], fn: Any, max_workers: int, sec: str, label: str) -> None:
+        r2.setdefault(sec, {})
         todo = [j for j in jobs if j["key"] not in r2[sec]]
         if not todo:
             print(f"[R2:{label}] All {len(jobs)} jobs already cached.", flush=True)
@@ -902,20 +1116,153 @@ def run_round2_pipeline(
             flush=True,
         )
 
+    # 10. PR #27 Round-2 Must-Fix #1: Full-year Layer A self-consistency audit of reheat.py (6 cases) + historic kink diagnostic
+    if "r3_reheat_audit" not in r2:
+        print("[R3:ReheatAudit] Running 6-case Layer A 8760h self-consistency check + historic kink diagnostic...", flush=True)
+        r2["r3_reheat_audit"] = _run_r3_reheat_self_consistency_audit(epw_s41["singapore"], s41_data, args.artifact_dir)
+        _save()
+        ra = r2["r3_reheat_audit"]
+        print(
+            f"  [R3:ReheatAudit] all_6_pass={ra['all_6_pass']} | "
+            f"max_abs_reheat_diff={ra['max_abs_reheat_diff_kwh_m2']:.4f} kWh/m2 | "
+            f"max_abs_tot_rel={ra['max_abs_total_rel_diff_pct']:.3f}%",
+            flush=True,
+        )
+
+    # 11. PR #27 Round-2 Must-Fix #2: Unified Layer B candidate selection (homotopy blends + F4_s41 + F6_M3_anchor) for Module 1 (22 combos) + GZ rh30 (2)
+    m1_homo_jobs: list[dict[str, Any]] = []
+    for clim in HOT_HUMID_CLIMATES:
+        for tier in ("modern", "retrofitted", "historic"):
+            for prof in M1_PROFILES:
+                ks = f"{clim}__{tier}__{prof}"
+                band = s41_data["f6_matrix"][ks]["derived_band_m3"]
+                f4_npz = args.artifact_dir / "trajectories" / f"F4_conv_{ks}__orig.npz"
+                for alpha in (0.25, 0.50, 0.75):
+                    m1_homo_jobs.append(
+                        {
+                            "key": f"{ks}__orig__a{alpha:.2f}",
+                            "tier": tier,
+                            "profile": prof,
+                            "alpha": alpha,
+                            "epw_path": str(epw_s41[clim]),
+                            "f4_npz": str(f4_npz),
+                            "f6_band": band,
+                        }
+                    )
+    for clim, prof in S42B_CASES:
+        ks = f"{clim}__modern__{prof}"
+        band = s42b_data["denominators"][f"{clim}__{prof}"]["derived_band_m3_new"]
+        f4_npz = args.artifact_dir / "trajectories" / f"F4_conv_{ks}__tmyx.npz"
+        for alpha in (0.25, 0.50, 0.75):
+            m1_homo_jobs.append(
+                {
+                    "key": f"{ks}__tmyx__a{alpha:.2f}",
+                    "tier": "modern",
+                    "profile": prof,
+                    "alpha": alpha,
+                    "epw_path": str(epw_s42b[clim]),
+                    "f4_npz": str(f4_npz),
+                    "f6_band": band,
+                }
+            )
+    _run_pool(m1_homo_jobs, _worker_r3_m1_homotopy_blend, args.ep_workers, "r3_m1_homotopy", "R3 Must-Fix #2: M1 Homotopy Blends (66)")
+
+    gz30_homo_jobs: list[dict[str, Any]] = []
+    for ykey, epw_p in (("f4_rh30_orig", epw_s41["guangzhou"]), ("f4_rh30_new", epw_s42b["guangzhou"])):
+        f4_npz = args.artifact_dir / "trajectories_r2" / f"{ykey}.npz"
+        for alpha in (0.25, 0.50, 0.75):
+            gz30_homo_jobs.append(
+                {
+                    "key": f"{ykey}__a{alpha:.2f}",
+                    "tier": "modern",
+                    "profile": "panel_painting",
+                    "alpha": alpha,
+                    "epw_path": str(epw_p),
+                    "f4_npz": str(f4_npz),
+                    "f6_band": band_rh30,
+                    "rh_floor_percent": 30.0,
+                }
+            )
+    _run_pool(gz30_homo_jobs, _worker_r3_m1_homotopy_blend, args.ep_workers, "r3_gz30_homotopy", "R3 GZ rh30 Homotopy Blends (6)")
+
+    # 12. PR #27 Round-2 Suggested #4: Native CoolReheat 4-strategy stack on singapore/modern/panel_painting (F0, F6_M3, F4_final, F5a 5 seeds)
+    cr_stack_jobs: list[dict[str, Any]] = [
+        {
+            "key": "F0",
+            "label": "F0",
+            "kind": "F0",
+            "epw_path": str(epw_s41["singapore"]),
+        },
+        {
+            "key": "F6_M3",
+            "label": "F6_M3_panel_painting",
+            "kind": "f6_band",
+            "epw_path": str(epw_s41["singapore"]),
+            "band": s41_data["f6_matrix"]["singapore__modern__panel_painting"]["derived_band_m3"],
+        },
+        {
+            "key": "F4_final",
+            "label": "F4_final_panel_painting",
+            "kind": "npz",
+            "strategy": "F4",
+            "epw_path": str(epw_s41["singapore"]),
+            "npz_path": str(args.artifact_dir / "trajectories" / "F4_conv_singapore__modern__panel_painting__orig.npz"),
+        },
+    ]
+    for sd in S42_TRAIN_SEEDS:
+        cr_stack_jobs.append(
+            {
+                "key": f"F5a_s{sd}",
+                "label": f"F5a_final_panel_painting_s{sd}",
+                "kind": "npz",
+                "strategy": "F5a",
+                "epw_path": str(epw_s41["singapore"]),
+                "npz_path": str(args.artifact_dir / "policies" / f"F5a_final_noDOY_singapore_modern_panel_painting_seed{sd}_traj.npz"),
+            }
+        )
+    _run_pool(cr_stack_jobs, _worker_r3_coolreheat_case, min(8, args.ep_workers), "r3_coolreheat_stack", "R3 Suggested #4: Native CoolReheat Stack (8)")
+
     # ------------------------------------------------------------------
-    # Assemble Unified Round-2 Structured Results JSON + SVGs + G3.md
+    # Assemble Unified Round-2/3 Structured Results JSON + SVGs + G3.md
     # ------------------------------------------------------------------
-    # Build Module 1 dict (merging Round-1 convergence metadata + Round-2 reheat-inclusive Layer B)
+    def _select_best_layer_b_candidate(
+        cands: list[tuple[str, dict[str, Any]]],
+        anchor_b: dict[str, Any],
+    ) -> tuple[str, dict[str, Any]]:
+        """Unified Module 1/2 Layer B selection rule: lowest feasible reheat-inclusive Layer B EUI (fallback: F6_M3_anchor)."""
+        best_src = "F6_M3_anchor"
+        best_ev = anchor_b
+        best_eui = float(anchor_b["eui_b_kwh_m2"])
+        for sname, ev in cands:
+            if float(ev["viol_b"]) <= LAYER_B_VIOL_TOL and float(ev.get("atl_pct", 100.0)) >= 99.99:
+                e_val = float(ev["eui_b_kwh_m2"])
+                if e_val < best_eui - 1e-6:
+                    best_eui = e_val
+                    best_src = sname
+                    best_ev = ev
+        return best_src, best_ev
+
+    # Build Module 1 dict (preserving F4_A_replay for Gate G3 AND adding unified F4_B_selected for main-text dynamic savings!)
     m1_out: dict[str, Any] = {}
     for k, old_r in r1_m1.items():
         f6_b = r2["f6"][k]
         prev_b = r2["m1_b"][f"prev__{k}"]
         conv_b = r2["m1_b"][f"conv__{k}"]
+        h_cands = [
+            ("F4_A_replay", conv_b),
+            ("F4_s41_baseline", prev_b),
+            ("F4_homotopy_a0.75", r2["r3_m1_homotopy"][f"{k}__a0.75"]),
+            ("F4_homotopy_a0.50", r2["r3_m1_homotopy"][f"{k}__a0.50"]),
+            ("F4_homotopy_a0.25", r2["r3_m1_homotopy"][f"{k}__a0.25"]),
+        ]
+        sel_src, sel_b = _select_best_layer_b_candidate(h_cands, f6_b)
+
         e6_rh, e6_nr = float(f6_b["eui_b_kwh_m2"]), float(f6_b["eui_b_no_reheat_kwh_m2"])
         ep_rh, ep_nr = float(prev_b["eui_b_kwh_m2"]), float(prev_b["eui_b_no_reheat_kwh_m2"])
         ef_rh, ef_nr = float(conv_b["eui_b_kwh_m2"]), float(conv_b["eui_b_no_reheat_kwh_m2"])
-        sav_p_rh, sav_f_rh = _pct_saving(e6_rh, ep_rh), _pct_saving(e6_rh, ef_rh)
-        sav_p_nr, sav_f_nr = _pct_saving(e6_nr, ep_nr), _pct_saving(e6_nr, ef_nr)
+        es_rh, es_nr = float(sel_b["eui_b_kwh_m2"]), float(sel_b["eui_b_no_reheat_kwh_m2"])
+        sav_p_rh, sav_f_rh, sav_s_rh = _pct_saving(e6_rh, ep_rh), _pct_saving(e6_rh, ef_rh), _pct_saving(e6_rh, es_rh)
+        sav_p_nr, sav_f_nr, sav_s_nr = _pct_saving(e6_nr, ep_nr), _pct_saving(e6_nr, ef_nr), _pct_saving(e6_nr, es_nr)
         m1_out[k] = {
             **copy.deepcopy(old_r),
             "e6_b_kwh_m2": e6_rh,
@@ -923,12 +1270,24 @@ def run_round2_pipeline(
             "e4_b_prev_kwh_m2": ep_rh,
             "e4_b_prev_no_reheat_kwh_m2": ep_nr,
             "e4_b_final": conv_b,
+            "e4_b_selected": sel_b,
+            "f4_b_selected_source": sel_src,
             "f4_vs_f6_b_prev_pct": sav_p_rh,
             "f4_vs_f6_b_final_pct": sav_f_rh,
+            "f4_vs_f6_b_selected_pct": sav_s_rh,
             "f4_vs_f6_b_prev_no_reheat_pct": sav_p_nr,
             "f4_vs_f6_b_final_no_reheat_pct": sav_f_nr,
+            "f4_vs_f6_b_selected_no_reheat_pct": sav_s_nr,
             "gain_increase_pp": sav_f_rh - sav_p_rh,
             "gain_increase_no_reheat_pp": sav_f_nr - sav_p_nr,
+            "homotopy_candidates_b": {
+                f"a{a:.2f}": {
+                    "eui_b_kwh_m2": float(r2["r3_m1_homotopy"][f"{k}__a{a:.2f}"]["eui_b_kwh_m2"]),
+                    "eui_b_no_reheat_kwh_m2": float(r2["r3_m1_homotopy"][f"{k}__a{a:.2f}"]["eui_b_no_reheat_kwh_m2"]),
+                    "viol_b": float(r2["r3_m1_homotopy"][f"{k}__a{a:.2f}"]["viol_b"]),
+                }
+                for a in (0.25, 0.50, 0.75)
+            },
         }
 
     # Build Module 2 dict (re-run hot-humid fast-wood + recomputed or re-run non-hot-humid)
@@ -962,7 +1321,6 @@ def run_round2_pipeline(
                 da = rec["direct_s41_violation_refinement"]
                 da["s41_eui_b_no_reheat"] = s41_nr
                 da["s41_eui_b"] = s41_rh
-                # On Amsterdam (<1% reheat), refined_eui_b == refined_eui_b_no_reheat within ~0.01 kWh/m2
                 da["refined_eui_b_no_reheat"] = float(da["refined_eui_b"])
             m2_out[k] = rec
 
@@ -997,7 +1355,6 @@ def run_round2_pipeline(
         rec["test_orig"]["layer_b"] = orig_lb
         for sname, srec in rec["selector_audit"].items():
             if int(srec["selected_outer_iter"]) == 0:
-                # Iter 0 is identically F6_M3!
                 srec["test_orig"]["layer_b"] = copy.deepcopy(r2["f6"][f"{clim}__modern__{prof}__orig"])
             else:
                 srec["test_orig"]["layer_b"] = orig_lb
@@ -1005,14 +1362,30 @@ def run_round2_pipeline(
             rec["test_cross_year"]["layer_b"] = r2["m3_b"][f"xyear__{k}"]
         m3_out[k] = rec
 
-    # Build Guangzhou rh_floor=30% structured block (Must-Fix #1)
+    # Build Guangzhou rh_floor=30% structured block (with unified Layer B candidate selection on F4_rh30 too!)
+    gz30_f4_orig = copy.deepcopy(r2["gz_rh30_f4"]["f4_rh30_orig"])
+    gz30_f4_new = copy.deepcopy(r2["gz_rh30_f4"]["f4_rh30_new"])
+    for ykey, f4_dict, f6_anchor in (
+        ("f4_rh30_orig", gz30_f4_orig, r2["m5_b"]["old__M0_nom__rh30"]),
+        ("f4_rh30_new", gz30_f4_new, r2["m5_b"]["new__M0_nom__rh30"]),
+    ):
+        cands30 = [
+            ("F4_A_replay", f4_dict["e4_b_final"]),
+            ("F4_homotopy_a0.75", r2["r3_gz30_homotopy"][f"{ykey}__a0.75"]),
+            ("F4_homotopy_a0.50", r2["r3_gz30_homotopy"][f"{ykey}__a0.50"]),
+            ("F4_homotopy_a0.25", r2["r3_gz30_homotopy"][f"{ykey}__a0.25"]),
+        ]
+        s_src, s_ev = _select_best_layer_b_candidate(cands30, f6_anchor)
+        f4_dict["e4_b_selected"] = s_ev
+        f4_dict["f4_b_selected_source"] = s_src
+
     r2_gz_rh30 = {
         "rh_floor_percent": 30.0,
         "base_band_m3_old": band_rh30,
         "f6_m3_rh30_orig_b": r2["m5_b"]["old__M0_nom__rh30"],
         "f6_m3_rh30_new_b": r2["m5_b"]["new__M0_nom__rh30"],
-        "f4_rh30_orig": r2["gz_rh30_f4"]["f4_rh30_orig"],
-        "f4_rh30_new": r2["gz_rh30_f4"]["f4_rh30_new"],
+        "f4_rh30_orig": gz30_f4_orig,
+        "f4_rh30_new": gz30_f4_new,
         "seeds": r2["gz_rh30_seeds"],
     }
 
@@ -1044,6 +1417,8 @@ def run_round2_pipeline(
         s41_data,
         r2["coolreheat_check"],
         compute_layer_a_matched_ideal_eui,
+        reheat_self_audit=r2["r3_reheat_audit"],
+        coolreheat_stack=r2["r3_coolreheat_stack"],
     )
 
     epw_reg = {
@@ -1086,5 +1461,5 @@ def run_round2_pipeline(
     render_g2_rejudge_svg_r2(m4_out, args.out_dir / "s45_g2_rejudge_f5a_final.svg")
     render_g3_ab_consistency_svg_r2(m6_out, args.out_dir / "s45_g3_layer_ab_consistency.svg")
     write_g3_md_r2(args.g3_md, results)
-    print(f"[S4.5-R2] Wrote {args.g3_md}, {args.out_dir / 'g3_results.json'}, and 3 updated SVGs.", flush=True)
+    print(f"[S4.5-R3] Wrote {args.g3_md}, {args.out_dir / 'g3_results.json'}, and 3 updated SVGs.", flush=True)
     return 0

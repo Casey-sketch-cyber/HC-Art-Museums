@@ -294,3 +294,69 @@ def test_reheat_strictly_zero_when_no_dehumidification() -> None:
     assert res.total_reheat_elec_kwh == 0.0
     assert res.reheat_frac_pct == 0.0
     assert np.allclose(res.e_total_elec_kwh, res.e_ideal_no_reheat_kwh, atol=1e-12)
+
+
+def test_reheat_postprocess_matches_layer_a_rom_dynamic_historic_multi_hour() -> None:
+    """PR #27 Round 2: verify reheat.py reproduces Layer A ROM on hourly-varying dynamic setpoints on historic tier."""
+    p_pa = 101325.0
+    cfg = build_calibrated_rom_config("historic", pressure_pa=p_pa, near_hard_beta=True)
+    rom = MuseumROM(cfg)
+    cp = float(cfg.constants.cp_air_j_kg_k)
+    area = float(sum(z.floor_area_m2 for z in cfg.zones))
+
+    n_h = 48
+    t_idx = np.arange(n_h, dtype=np.float64)
+    # Tropical humid diurnal forcing with hourly-varying dynamic T_cool / RH_dehum setpoints (like F4)
+    t_out = 27.5 + 3.5 * np.sin(2.0 * np.pi * (t_idx - 8.0) / 24.0)
+    rh_out = 84.0 - 10.0 * np.sin(2.0 * np.pi * (t_idx - 8.0) / 24.0)
+    solar = np.maximum(0.0, np.sin(2.0 * np.pi * (t_idx - 6.0) / 24.0))[:, None] * np.array([250.0, 120.0, 60.0, 120.0, 0.0])
+    occ = ((t_idx % 24 >= 9) & (t_idx % 24 < 17)).astype(np.float64) * 0.6
+
+    t_heat_sp = np.full((n_h, 5), 16.0)
+    t_cool_sp = (21.0 + 3.0 * np.sin(2.0 * np.pi * t_idx / 24.0))[:, None] + np.array([0.0, 0.3, -0.2, 0.4, 0.1])[None, :]
+    rh_hum_sp = np.full((n_h, 5), 35.0)
+    rh_dehum_sp = (52.0 + 6.0 * np.cos(2.0 * np.pi * (t_idx - 3.0) / 24.0))[:, None] + np.array([0.0, -1.0, 1.0, -0.5, 0.5])[None, :]
+
+    res_a = rom.forward(
+        t_out_c=t_out,
+        rh_out_percent=rh_out,
+        solar_rad_w_m2=solar,
+        occupancy_frac=occ,
+        lighting_frac=occ,
+        equipment_frac=np.full(n_h, 0.4),
+        t_ground_c=np.full(n_h, 25.0),
+        pressure_pa=p_pa,
+        t_heat_sp_c=t_heat_sp,
+        t_cool_sp_c=t_cool_sp,
+        rh_hum_sp_percent=rh_hum_sp,
+        rh_dehum_sp_percent=rh_dehum_sp,
+    )
+    q_oa_a = res_a["m_vent_kg_s"] * cp * (t_out[:, None] - res_a["t_air_c"])
+    q_z_cool_a = np.maximum(res_a["q_sens_cool_w"] - q_oa_a, 0.0)
+
+    res_post = compute_coil_reheat_from_arrays(
+        t_air_c=res_a["t_air_c"],
+        rh_air_percent=res_a["rh_air_percent"],
+        w_air_kg_kg=res_a["w_air_kg_kg"],
+        e_sens_heat_kwh=res_a["e_sens_heat_kwh"],
+        e_sens_cool_kwh=res_a["e_sens_cool_kwh"],
+        e_zone_sens_cool_kwh=q_z_cool_a / 1000.0,
+        e_hum_kwh=res_a["e_hum_kwh"],
+        e_dehum_kwh=res_a["e_dehum_latent_kwh"],
+        m_oa_kg_s=res_a["m_vent_kg_s"],
+        m_infil_kg_s=res_a["m_infil_kg_s"],
+        t_out_c=t_out,
+        rh_out_percent=rh_out,
+        rom_config=cfg,
+        pressure_pa=p_pa,
+        rh_dehum_sp_percent=rh_dehum_sp,
+        total_area_m2=area,
+    )
+
+    rom_tot = float(np.sum(res_a["e_total_elec_kwh"]))
+    rom_rh = float(np.sum(res_a["e_reheat_elec_kwh"]))
+    assert rom_rh > 5.0, f"Dynamic historic fixture should induce non-trivial reheat, got {rom_rh}"
+    rel_err_tot = abs(res_post.total_elec_kwh - rom_tot) / rom_tot
+    rel_err_rh = abs(res_post.total_reheat_elec_kwh - rom_rh) / rom_rh
+    assert rel_err_tot < 0.01, f"Dynamic historic total elec mismatch {rel_err_tot*100:.3f}% >= 1%"
+    assert rel_err_rh < 0.05, f"Dynamic historic reheat elec mismatch {rel_err_rh*100:.3f}% >= 5%"
