@@ -928,11 +928,33 @@ def render_f4_convergence_svg_r2(m1_out: dict[str, Any], out_path: Path) -> None
 
 
 def render_g2_rejudge_svg_r2(m4_out: dict[str, Any], out_path: Path) -> None:
-    rows = m4_out["orig_year_rows"]
-    w, h = 1040, 430
-    pad_l, pad_r, pad_t, pad_b = 70, 26, 56, 92
+    rows = list(m4_out["orig_year_rows"])
+    rh30_orig = m4_out.get("gz_panel_rh30_retrain", {}).get("orig_cswd")
+    plot_items: list[dict[str, Any]] = []
+    for row in rows:
+        is_gz_panel = row["climate"] == "guangzhou" and row["profile"] == "panel_painting"
+        plot_items.append(
+            {
+                "kind": "legacy_triple",
+                "row": row,
+                "climate": row["climate"].capitalize(),
+                "profile_lbl": "panel (rh&gt;=15% leg.)" if is_gz_panel else row["profile"],
+            }
+        )
+        if is_gz_panel and rh30_orig and "f5a_rh30" in rh30_orig:
+            plot_items.append(
+                {
+                    "kind": "rh30_final",
+                    "stat": rh30_orig["f5a_rh30"]["capture_b_pct"],
+                    "climate": "Guangzhou",
+                    "profile_lbl": "panel (rh&gt;=30% FINAL)",
+                }
+            )
+
+    w, h = 1160, 440
+    pad_l, pad_r, pad_t, pad_b = 70, 26, 56, 98
     pw, ph = w - pad_l - pad_r, h - pad_t - pad_b
-    ymin, ymax = -20.0, 105.0
+    ymin, ymax = -20.0, 108.0
 
     def _y(v: float) -> float:
         return pad_t + ph * (1.0 - (max(ymin, min(ymax, v)) - ymin) / (ymax - ymin))
@@ -940,10 +962,10 @@ def render_g2_rejudge_svg_r2(m4_out: dict[str, Any], out_path: Path) -> None:
     parts = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
-        '<text x="520" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">'
+        f'<text x="{w/2:.0f}" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="14.5" font-weight="bold" fill="#0f172a">'
         'Gate G2 Re-Judgment Against Extended F4 (Layer B Reheat-Inclusive EUI, 5 Seeds +/- 95% CI)</text>',
-        '<text x="520" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#475569">'
-        'Final F5a (ablate_day_of_year=True, two-tier ES tol=1e-3) vs Legacy S4.2 F5a &amp; S4.2 F5b</text>',
+        f'<text x="{w/2:.0f}" y="42" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#475569">'
+        'Final Primary stack uses GZ panel rh&gt;=30% (cross-year feasible, grand mean 59.0%) alongside legacy rh&gt;=15% stack (55.2%)</text>',
     ]
     for yv in (0, 25, 50, 75, 100):
         yy = _y(yv)
@@ -953,35 +975,54 @@ def render_g2_rejudge_svg_r2(m4_out: dict[str, Any], out_path: Path) -> None:
         parts.append(f'<text x="{pad_l-8}" y="{yy+4:.1f}" text-anchor="end" font-family="Arial,sans-serif" font-size="10.5" fill="#475569">{yv}%</text>')
 
     y0 = _y(0.0)
-    gw = pw / max(len(rows), 1)
-    bw = min(28.0, gw * 0.24)
+    gw = pw / max(len(plot_items), 1)
+    bw = min(26.0, gw * 0.24)
     series_spec = [
         ("legacy_f5a_vs_conv_f4", "#93c5fd"),
         ("final_f5a_vs_conv_f4", "#1d4ed8"),
         ("s42_f5b_vs_conv_f4", "#f97316"),
     ]
-    for idx, row in enumerate(rows):
+    for idx, item in enumerate(plot_items):
         cx = pad_l + (idx + 0.5) * gw
-        offsets = [cx - 1.5 * bw - 3.0, cx - 0.5 * bw, cx + 0.5 * bw + 3.0]
-        for (skey, col), bx in zip(series_spec, offsets):
-            st = row[skey]["capture_b_pct"]
+        if item["kind"] == "legacy_triple":
+            row = item["row"]
+            offsets = [cx - 1.5 * bw - 3.0, cx - 0.5 * bw, cx + 0.5 * bw + 3.0]
+            for (skey, col), bx in zip(series_spec, offsets):
+                st = row[skey]["capture_b_pct"]
+                mu, hw = st["mean"], st["ci95_half"]
+                by = _y(max(mu, 0.0))
+                bh = abs(_y(mu) - y0)
+                parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{max(bh, 1.0):.1f}" fill="{col}" rx="2"/>')
+                mx = bx + bw / 2.0
+                yl, yh = _y(mu - hw), _y(mu + hw)
+                parts.append(f'<line x1="{mx:.1f}" y1="{yl:.1f}" x2="{mx:.1f}" y2="{yh:.1f}" stroke="#0f172a" stroke-width="1.3"/>')
+                parts.append(f'<line x1="{mx-3:.1f}" y1="{yl:.1f}" x2="{mx+3:.1f}" y2="{yl:.1f}" stroke="#0f172a" stroke-width="1.3"/>')
+                parts.append(f'<line x1="{mx-3:.1f}" y1="{yh:.1f}" x2="{mx+3:.1f}" y2="{yh:.1f}" stroke="#0f172a" stroke-width="1.3"/>')
+                if skey == "final_f5a_vs_conv_f4":
+                    parts.append(f'<text x="{mx:.1f}" y="{min(by, yh)-5:.1f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#1e3a8a">{mu:.1f}%</text>')
+        else:
+            st = item["stat"]
             mu, hw = st["mean"], st["ci95_half"]
+            bw_single = bw * 1.35
+            bx = cx - bw_single / 2.0
             by = _y(max(mu, 0.0))
             bh = abs(_y(mu) - y0)
-            parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw:.1f}" height="{max(bh, 1.0):.1f}" fill="{col}" rx="2"/>')
-            mx = bx + bw / 2.0
+            parts.append(f'<rect x="{bx:.1f}" y="{by:.1f}" width="{bw_single:.1f}" height="{max(bh, 1.0):.1f}" fill="#059669" rx="2"/>')
+            mx = cx
             yl, yh = _y(mu - hw), _y(mu + hw)
             parts.append(f'<line x1="{mx:.1f}" y1="{yl:.1f}" x2="{mx:.1f}" y2="{yh:.1f}" stroke="#0f172a" stroke-width="1.3"/>')
             parts.append(f'<line x1="{mx-3:.1f}" y1="{yl:.1f}" x2="{mx+3:.1f}" y2="{yl:.1f}" stroke="#0f172a" stroke-width="1.3"/>')
             parts.append(f'<line x1="{mx-3:.1f}" y1="{yh:.1f}" x2="{mx+3:.1f}" y2="{yh:.1f}" stroke="#0f172a" stroke-width="1.3"/>')
-            if skey == "final_f5a_vs_conv_f4":
-                parts.append(f'<text x="{mx:.1f}" y="{min(by, yh)-5:.1f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#1e3a8a">{mu:.1f}%</text>')
-        parts.append(f'<text x="{cx:.1f}" y="{h-pad_b+20:.1f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="#0f172a">{row["climate"].capitalize()}</text>')
-        parts.append(f'<text x="{cx:.1f}" y="{h-pad_b+35:.1f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#475569">{row["profile"]}</text>')
+            parts.append(f'<text x="{mx:.1f}" y="{min(by, yh)-5:.1f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" font-weight="bold" fill="#065f46">{mu:.1f}%</text>')
+        lbl_col = "#065f46" if item["kind"] == "rh30_final" else "#0f172a"
+        sub_col = "#047857" if item["kind"] == "rh30_final" else "#475569"
+        parts.append(f'<text x="{cx:.1f}" y="{h-pad_b+20:.1f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="bold" fill="{lbl_col}">{item["climate"]}</text>')
+        parts.append(f'<text x="{cx:.1f}" y="{h-pad_b+35:.1f}" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.5" fill="{sub_col}">{item["profile_lbl"]}</text>')
 
-    parts.append('<rect x="160" y="400" width="14" height="12" fill="#93c5fd" rx="2"/><text x="180" y="410" font-family="Arial,sans-serif" font-size="11" fill="#1e293b">Legacy S4.2 F5a (B reheat)</text>')
-    parts.append('<rect x="405" y="400" width="14" height="12" fill="#1d4ed8" rx="2"/><text x="425" y="410" font-family="Arial,sans-serif" font-size="11" fill="#1e293b">Final S4.5 F5a (no-DOY, two-tier ES, B reheat)</text>')
-    parts.append('<rect x="745" y="400" width="14" height="12" fill="#f97316" rx="2"/><text x="765" y="410" font-family="Arial,sans-serif" font-size="11" fill="#1e293b">S4.2 F5b (PPO, B reheat)</text>')
+    parts.append('<rect x="75" y="408" width="14" height="12" fill="#93c5fd" rx="2"/><text x="95" y="418" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">Legacy S4.2 F5a (rh&gt;=15%)</text>')
+    parts.append('<rect x="280" y="408" width="14" height="12" fill="#1d4ed8" rx="2"/><text x="300" y="418" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">Final S4.5 F5a (no-DOY, rh&gt;=15%)</text>')
+    parts.append('<rect x="520" y="408" width="14" height="12" fill="#059669" rx="2"/><text x="540" y="418" font-family="Arial,sans-serif" font-size="10.5" fill="#065f46">Final Primary GZ panel F5a (rh&gt;=30%, cross-year feasible)</text>')
+    parts.append('<rect x="895" y="408" width="14" height="12" fill="#f97316" rx="2"/><text x="915" y="418" font-family="Arial,sans-serif" font-size="10.5" fill="#1e293b">S4.2 F5b (PPO, rh&gt;=15%)</text>')
     parts.append("</svg>")
     out_path.write_text("\n".join(parts), encoding="utf-8")
 
