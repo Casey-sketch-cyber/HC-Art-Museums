@@ -63,10 +63,11 @@ from src.museum_v2.eplus import (  # noqa: E402
     CONTROLLED_ZONES,
     EnergyPlusResult,
     build_museum_epjson,
+    compute_eplus_reheat_electricity,
     run_energyplus_simulation,
 )
 from src.museum_v2.objects import compute_all_object_responses  # noqa: E402
-from src.museum_v2.rom import HVACConfig, MuseumROM, load_building_tier  # noqa: E402
+from src.museum_v2.rom import HVACConfig, MuseumROM, MuseumROMConfig, load_building_tier  # noqa: E402
 from src.museum_v2.weather import epjson_ground_temperatures_hourly, parse_epw  # noqa: E402
 
 G1_THRESHOLD_PERCENT: float = 5.0
@@ -79,8 +80,11 @@ def evaluate_eplus_trajectory_metrics(
     total_area_m2: float,
     t_out_c: np.ndarray,
     start_day_of_week: str = "Tuesday",
+    rom_config: MuseumROMConfig | None = None,
+    pressure_pa: float = 101325.0,
+    rh_dehum_sp_percent: np.ndarray | float | None = None,
 ) -> dict[str, Any]:
-    """Compute Layer B IdealLoads electricity, thermal loads, comfort, and S2.2/S2.3 object damage."""
+    """Compute Layer B IdealLoads + coil-reheat electricity, thermal loads, comfort, and object damage."""
     sh = np.asarray(ep_res.e_sens_heat_kwh, dtype=np.float64)
     sc = np.asarray(ep_res.e_sens_cool_kwh, dtype=np.float64)
     hu = np.asarray(ep_res.e_hum_kwh, dtype=np.float64)
@@ -95,6 +99,22 @@ def evaluate_eplus_trajectory_metrics(
     e_fan_e = float(hvac_cfg.fan_w_per_w_sensible) * (sh + sc + hu + de)
     elec_hr = np.sum(e_heat_e + e_cool_e + e_hum_e + e_fan_e, axis=1)
     elec_ideal_kwh = float(np.sum(elec_hr))
+
+    # Coil-dewpoint dehumidification + reheat post-processing (PR #27 user decision)
+    if rom_config is None:
+        base_cfg = build_calibrated_rom_config(ep_res.tier, pressure_pa=pressure_pa, near_hard_beta=True)
+        # Preserve caller-supplied hvac_cfg if customized
+        from dataclasses import replace as _dc_replace
+        reheat_cfg = _dc_replace(base_cfg, hvac=hvac_cfg)
+    else:
+        reheat_cfg = rom_config
+    rh_res = compute_eplus_reheat_electricity(
+        ep_res,
+        reheat_cfg,
+        pressure_pa=pressure_pa,
+        rh_dehum_sp_percent=rh_dehum_sp_percent,
+        total_area_m2=total_area_m2,
+    )
 
     t_air = np.asarray(ep_res.t_air_c, dtype=np.float64)
     rh_air = np.asarray(ep_res.rh_air_percent, dtype=np.float64)
@@ -156,6 +176,14 @@ def evaluate_eplus_trajectory_metrics(
         "energy_b": {
             "elec_ideal_kwh": elec_ideal_kwh,
             "eui_ideal_kwh_m2": elec_ideal_kwh / total_area_m2,
+            "elec_reheat_total_kwh": rh_res.total_elec_kwh,
+            "eui_reheat_kwh_m2": rh_res.eui_reheat_kwh_m2,
+            "reheat_elec_kwh": rh_res.total_reheat_elec_kwh,
+            "reheat_eui_kwh_m2": rh_res.reheat_eui_kwh_m2,
+            "reheat_frac_pct": rh_res.reheat_frac_pct,
+            "peak_elec_reheat_kw": rh_res.peak_elec_reheat_kw,
+            "cool_coil_elec_kwh": rh_res.total_cool_elec_kwh,
+            "fan_reheat_elec_kwh": rh_res.total_fan_elec_kwh,
             "thermal_total_kwh": thermal_total_kwh,
             "thermal_eui_kwh_m2": thermal_total_kwh / total_area_m2,
             "peak_elec_ideal_kw": float(np.max(elec_hr)),
@@ -246,6 +274,8 @@ def _run_one_eplus_case(job: dict[str, Any]) -> tuple[str, dict[str, Any]]:
         total_area_m2=total_area_m2,
         t_out_c=forcing["t_out_c"],
         start_day_of_week=forcing["start_day_of_week"],
+        pressure_pa=float(forcing["pressure_pa"]),
+        rh_dehum_sp_percent=traj.rh_dehum_sp_percent,
     )
     print(
         f"  [G1-B] {job_key:46s}: "

@@ -366,7 +366,9 @@ def _coord_and_shift_pairs(
         )
         shifts = np.arange(-radius, radius + 1e-9, float(step))
 
-    out: list[tuple[float, float]] = [(round(cur_lo, 4), round(cur_hi, 4))]
+    cur_lo_c = float(np.clip(cur_lo, bound_lo, bound_hi))
+    cur_hi_c = float(np.clip(cur_hi, cur_lo_c, bound_hi))
+    out: list[tuple[float, float]] = [(round(cur_lo_c, 4), round(cur_hi_c, 4))]
     for lv in lo_vals:
         if lv <= cur_hi + 1e-9:
             out.append((round(float(lv), 4), round(cur_hi, 4)))
@@ -494,7 +496,7 @@ def optimize_f6_object_band(
     else:
         # --- Annual Stage 1: guaranteed-feasible seeds + structured global coarse screening ---
         br_cap = round(min(rh_outer_max_percent, max(rh_outer_min_percent, thr.bronze_rh_crit_percent - 0.5)), 2)
-        seed_bands: list[tuple[float, float, float, float]] = [
+        raw_seed_bands: list[tuple[float, float, float, float]] = [
             (21.0, 21.0, 50.0, 50.0),
             (18.0, 21.0, 35.0, 40.0),
             (16.0, 20.0, 25.0, 32.0),
@@ -515,10 +517,19 @@ def optimize_f6_object_band(
         # Add coarse RH pairs at wide-T=[12, 26] and a coupled (T_hi, RH_hi) iso-LM grid for warm-humid climates
         rh_scr_vals = _make_grid_vals(rh_outer_min_percent, rh_outer_max_percent, 15.0, extra=extra_rh)
         for rl_v, rh_v in _band_pairs(rh_scr_vals, rh_scr_vals):
-            seed_bands.append((12.0, 26.0, rl_v, rh_v))
+            raw_seed_bands.append((12.0, 26.0, rl_v, rh_v))
         for th_v in (16.0, 18.5, 21.0, 24.0, 27.0):
             for rh_v in (45.0, 52.0, 58.0, 65.0, 72.0):
-                seed_bands.append((10.0, th_v, 15.0, rh_v))
+                raw_seed_bands.append((t_outer_min_c, th_v, rh_outer_min_percent, rh_v))
+        # Clamp all seeds to active outer bounds (no-op for default [10, 30] C x [15, 75]% RH)
+        seed_bands: list[tuple[float, float, float, float]] = []
+        for tl_s, th_s, rl_s, rh_s in raw_seed_bands:
+            tl_c = float(np.clip(tl_s, t_outer_min_c, t_outer_max_c))
+            th_c = float(np.clip(th_s, t_outer_min_c, t_outer_max_c))
+            rl_c = float(np.clip(rl_s, rh_outer_min_percent, rh_outer_max_percent))
+            rh_c = float(np.clip(rh_s, rh_outer_min_percent, rh_outer_max_percent))
+            if tl_c <= th_c + 1e-9 and rl_c <= rh_c + 1e-9:
+                seed_bands.append((tl_c, th_c, rl_c, rh_c))
         seed_bands = list(dict.fromkeys(seed_bands))
 
         bi, best_elec, best_viol, best_marg = _eval_annual_list(seed_bands)
@@ -687,10 +698,14 @@ def optimize_f6_object_band(
                 if all(sn in sb_dict for sn in SEASON_NAMES):
                     arr = np.zeros((4, 4), dtype=np.float64)
                     for si, sn in enumerate(SEASON_NAMES):
-                        arr[si, 0] = float(sb_dict[sn]["t_lo_c"])
-                        arr[si, 1] = float(sb_dict[sn]["t_hi_c"])
-                        arr[si, 2] = float(sb_dict[sn]["rh_lo_percent"])
-                        arr[si, 3] = float(sb_dict[sn]["rh_hi_percent"])
+                        tl_e = float(np.clip(float(sb_dict[sn]["t_lo_c"]), t_outer_min_c, t_outer_max_c))
+                        th_e = float(np.clip(float(sb_dict[sn]["t_hi_c"]), tl_e, t_outer_max_c))
+                        rl_e = float(np.clip(float(sb_dict[sn]["rh_lo_percent"]), rh_outer_min_percent, rh_outer_max_percent))
+                        rh_e = float(np.clip(float(sb_dict[sn]["rh_hi_percent"]), rl_e, rh_outer_max_percent))
+                        arr[si, 0] = tl_e
+                        arr[si, 1] = th_e
+                        arr[si, 2] = rl_e
+                        arr[si, 3] = rh_e
                     seed_arrs.append(arr)
             if seed_arrs:
                 sb_seeds = np.stack(seed_arrs, axis=0)

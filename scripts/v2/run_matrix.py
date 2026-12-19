@@ -247,6 +247,8 @@ def _eval_trajectory_layer_b(
         total_area_m2=area,
         t_out_c=forcing["t_out_c"],
         start_day_of_week=forcing["start_day_of_week"],
+        pressure_pa=float(forcing["pressure_pa"]),
+        rh_dehum_sp_percent=traj.rh_dehum_sp_percent,
     )
     ev_b["n_supply_floor_diagnostics"] = sum("InitPurchasedAir" in s for s in ep_res.severe_errors)
     return ev_b
@@ -438,7 +440,13 @@ def _refine_f6_m3_on_layer_b(
         tier_cfg = load_building_tier(tier)
         area = float(sum(z.floor_area_m2 for z in tier_cfg.zones))
         ev_b = evaluate_eplus_trajectory_metrics(
-            eb, hvac_cfg=tier_cfg.hvac, total_area_m2=area, t_out_c=forcing["t_out_c"], start_day_of_week=forcing["start_day_of_week"]
+            eb,
+            hvac_cfg=tier_cfg.hvac,
+            total_area_m2=area,
+            t_out_c=forcing["t_out_c"],
+            start_day_of_week=forcing["start_day_of_week"],
+            pressure_pa=float(forcing["pressure_pa"]),
+            rh_dehum_sp_percent=tr.rh_dehum_sp_percent,
         )
         ev_b["n_supply_floor_diagnostics"] = sum("InitPurchasedAir" in s for s in eb.severe_errors)
         n_evals += 1

@@ -78,6 +78,7 @@ from .object_band import (
     F6_OUTER_T_MAX_C,
     F6_OUTER_T_MIN_C,
     DamageThresholds,
+    make_damage_thresholds,
 )
 
 EXOG_FEATURE_DIM: int = 26
@@ -310,6 +311,7 @@ class ClosedLoopMuseumSimulator:
         thresholds: DamageThresholds,
         include_visitor_comfort: bool = True,
         t_cool_min_c: float = F4_COOL_MIN_C,
+        rh_outer_min_percent: float = F6_OUTER_RH_MIN_PERCENT,
         dt_hours: float = 1.0,
         ablate_day_of_year: bool = False,
         extra_exog_features: np.ndarray | None = None,
@@ -322,6 +324,7 @@ class ClosedLoopMuseumSimulator:
         self.thresholds = thresholds
         self.include_visitor_comfort = bool(include_visitor_comfort)
         self.t_cool_min_c = float(t_cool_min_c)
+        self.rh_outer_min_percent = float(rh_outer_min_percent)
         self.dt_hours = float(dt_hours)
         self.pressure_pa = float(forcing["pressure_pa"])
 
@@ -478,8 +481,8 @@ class ClosedLoopMuseumSimulator:
                 mid_o = np.maximum(self.t_cool_min_c, 0.5 * (th_c + tc_c))
                 th_c = np.where(inv_o, mid_o, th_c)
                 tc_c = np.where(inv_o, mid_o, tc_c)
-        rh_c = np.clip(rh, F6_OUTER_RH_MIN_PERCENT, F6_OUTER_RH_MAX_PERCENT)
-        rd_c = np.clip(rd, F6_OUTER_RH_MIN_PERCENT, F6_OUTER_RH_MAX_PERCENT)
+        rh_c = np.clip(rh, self.rh_outer_min_percent, F6_OUTER_RH_MAX_PERCENT)
+        rd_c = np.clip(rd, self.rh_outer_min_percent, F6_OUTER_RH_MAX_PERCENT)
         inv_r = rh_c > rd_c
         if np.any(inv_r):
             mid_r = 0.5 * (rh_c + rd_c)
@@ -677,6 +680,7 @@ def _project_setpoints_torch(
     open_mask: Any,
     include_visitor_comfort: bool,
     t_cool_min_c: float = F4_COOL_MIN_C,
+    rh_outer_min_percent: float = F6_OUTER_RH_MIN_PERCENT,
 ) -> tuple[Any, Any, Any, Any]:
     """Differentiable box + cooling-floor + ordering + opening-hour ATL projection."""
     tc_lo = max(F6_OUTER_T_MIN_C, float(t_cool_min_c))
@@ -700,8 +704,8 @@ def _project_setpoints_torch(
         th_c = torch.where(open_mask, th_o, th_c)
         tc_c = torch.where(open_mask, tc_o, tc_c)
 
-    rh_c = torch.clamp(rh, F6_OUTER_RH_MIN_PERCENT, F6_OUTER_RH_MAX_PERCENT)
-    rd_c = torch.clamp(rd, F6_OUTER_RH_MIN_PERCENT, F6_OUTER_RH_MAX_PERCENT)
+    rh_c = torch.clamp(rh, float(rh_outer_min_percent), F6_OUTER_RH_MAX_PERCENT)
+    rd_c = torch.clamp(rd, float(rh_outer_min_percent), F6_OUTER_RH_MAX_PERCENT)
     inv_r = rh_c > rd_c
     mid_r = 0.5 * (rh_c + rd_c)
     rh_c = torch.where(inv_r, mid_r, rh_c)
@@ -769,6 +773,7 @@ def evaluate_policy_closed_loop(
     thresholds_obs: DamageThresholds | None = None,
     include_visitor_comfort: bool = True,
     t_cool_min_c: float = F4_COOL_MIN_C,
+    rh_outer_min_percent: float = F6_OUTER_RH_MIN_PERCENT,
     name: str = "F5_closed_loop",
     strategy: str = "F5a_DPC",
     ablate_day_of_year: bool = False,
@@ -786,6 +791,7 @@ def evaluate_policy_closed_loop(
         thresholds=thresholds_obs if thresholds_obs is not None else thresholds_audit,
         include_visitor_comfort=include_visitor_comfort,
         t_cool_min_c=t_cool_min_c,
+        rh_outer_min_percent=rh_outer_min_percent,
         ablate_day_of_year=ablate_day_of_year,
         extra_exog_features=extra_exog_features,
     )
@@ -824,6 +830,7 @@ def evaluate_policy_closed_loop(
         thresholds=thresholds_audit,
         include_visitor_comfort=include_visitor_comfort,
         t_cool_min_c=t_cool_min_c,
+        rh_outer_min=rh_outer_min_percent,
         hourly_objective_weight=hourly_objective_weight,
         monthly_demand_spec=monthly_demand_spec,
     )
@@ -857,6 +864,46 @@ class F5aDPCReport:
     n_grad_steps: int
     history: list[dict[str, float]]
     policy_state_dict: dict[str, Any]
+    val_violation_tol: float = F4_VIOLATION_TOL
+    selected_outer_iter: int = 0
+    selector_mode: str = "strict"
+    alt_checkpoints: dict[str, dict[str, Any]] | None = None
+
+
+def _f5a_checkpoint_rank_key(
+    outer_iter: int,
+    val_obj: float,
+    val_viol_primary: float,
+    *,
+    val_violation_tol: float = F4_VIOLATION_TOL,
+    val_viol_fallback: float | None = None,
+) -> tuple[int, float, float]:
+    """Deterministic lexicographic checkpoint ranking for F5a early stopping.
+
+    * Legacy / single-tier (``val_viol_fallback is None``):
+      - Tier 0: ``val_viol_primary <= val_violation_tol`` (minimize ``val_obj``).
+      - Tier 1: infeasible (minimize ``val_viol_primary``, then ``val_obj``).
+    * Two-tier Layer-B-consistent (``val_viol_fallback`` provided, e.g. nominal violation):
+      - Tier 0: trained checkpoint (``outer_iter >= 1``) satisfying primary safety-margin
+        tolerance ``val_viol_primary <= val_violation_tol`` (minimize ``val_obj``).
+      - Tier 1: any checkpoint (including initial ``F6`` at ``outer_iter == 0``) satisfying
+        nominal preservation tolerance ``val_viol_fallback <= val_violation_tol`` (minimize
+        ``val_obj``). Prevents a small margin-only validation fluctuation from discarding a
+        nominal-feasible, energy-saving trained policy back to ``F6``, while still preferring
+        margin-safe trained checkpoints over under-trained iterations and safely falling back
+        to ``F6`` if nominal constraints are violated.
+      - Tier 2: infeasible under both tolerances (minimize ``val_viol_primary``, then ``val_obj``).
+    """
+    tol = float(val_violation_tol)
+    if val_viol_fallback is None:
+        if val_viol_primary <= tol:
+            return (0, float(val_obj), 0.0)
+        return (1, float(val_viol_primary), float(val_obj))
+    if outer_iter >= 1 and val_viol_primary <= tol:
+        return (0, float(val_obj), 0.0)
+    if val_viol_fallback <= tol:
+        return (1, float(val_obj), float(val_viol_primary))
+    return (2, float(val_viol_primary), float(val_obj))
 
 
 def train_f5a_dpc(
@@ -872,6 +919,7 @@ def train_f5a_dpc(
     thresholds: DamageThresholds | None = None,
     include_visitor_comfort: bool = True,
     t_cool_min_c: float = F4_COOL_MIN_C,
+    rh_outer_min_percent: float = F6_OUTER_RH_MIN_PERCENT,
     hidden_dim: int = 96,
     n_outer: int = 10,
     n_inner: int = 14,
@@ -886,6 +934,9 @@ def train_f5a_dpc(
     train_hourly_weights_list: list[np.ndarray] | None = None,
     val_hourly_weights: np.ndarray | None = None,
     monthly_demand_spec: dict[str, Any] | None = None,
+    val_violation_tol: float = F4_VIOLATION_TOL,
+    val_fallback_thresholds: DamageThresholds | None = None,
+    track_alt_selectors: bool = False,
 ) -> tuple[Any, F5aDPCReport]:
     """Train causal neural feedback policy F5a via Differentiable Predictive Control.
 
@@ -952,39 +1003,110 @@ def train_f5a_dpc(
     policy = CausalFeedbackPolicyNet(obs_dim=obs_dim_eff, hidden_dim=hidden_dim, act_dim=RESIDUAL_ACT_DIM)
 
     # Initial baseline validation audit (starts exactly at F6!)
-    _, val_init = evaluate_policy_closed_loop(
-        policy.act_numpy,
-        rom_eval,
-        val_forcing,
-        f6_traj,
-        val_forecast,
-        object_profile=object_profile,
-        thresholds_audit=thr,
-        include_visitor_comfort=include_visitor_comfort,
-        t_cool_min_c=t_cool_min_c,
-        ablate_day_of_year=ablate_day_of_year,
-        extra_exog_features=val_extra_exog,
-        hourly_objective_weight=val_hourly_weights,
-        monthly_demand_spec=monthly_demand_spec,
+    val_nom_thr = (
+        val_fallback_thresholds
+        if val_fallback_thresholds is not None
+        else (make_damage_thresholds("nominal") if track_alt_selectors else None)
     )
+
+    def _audit_val_checkpoint() -> tuple[dict[str, Any], float | None]:
+        traj_v, ev_v = evaluate_policy_closed_loop(
+            policy.act_numpy,
+            rom_eval,
+            val_forcing,
+            f6_traj,
+            val_forecast,
+            object_profile=object_profile,
+            thresholds_audit=thr,
+            thresholds_obs=thr,
+            include_visitor_comfort=include_visitor_comfort,
+            t_cool_min_c=t_cool_min_c,
+            rh_outer_min_percent=rh_outer_min_percent,
+            ablate_day_of_year=ablate_day_of_year,
+            extra_exog_features=val_extra_exog,
+            hourly_objective_weight=val_hourly_weights,
+            monthly_demand_spec=monthly_demand_spec,
+        )
+        v_nom_out: float | None = None
+        if val_nom_thr is not None:
+            _, v_nom_arr, _ = audit_f4_constraints_exact(
+                rom_eval,
+                val_forcing,
+                traj_v.t_heat_sp_c[None],
+                traj_v.t_cool_sp_c[None],
+                traj_v.rh_hum_sp_percent[None],
+                traj_v.rh_dehum_sp_percent[None],
+                object_profile=object_profile,
+                thresholds=val_nom_thr,
+                include_visitor_comfort=include_visitor_comfort,
+                t_cool_min_c=t_cool_min_c,
+                rh_outer_min=rh_outer_min_percent,
+                hourly_objective_weight=val_hourly_weights,
+                monthly_demand_spec=monthly_demand_spec,
+            )
+            v_nom_out = float(v_nom_arr[0])
+        return ev_v, v_nom_out
+
+    val_init, val_init_nom = _audit_val_checkpoint()
     e_scale = max(float(val_init["objective_value"]), 1.0)
     best_state = {k: v.detach().clone() for k, v in policy.state_dict().items()}
     best_val_obj = float(val_init["objective_value"])
     best_val_eui = float(val_init["eui_kwh_m2"])
     best_val_viol = float(val_init["violation_a"])
-    best_val_feas = bool(val_init["feasible_a"])
+    best_val_feas = bool(
+        best_val_viol <= val_violation_tol
+        or (val_fallback_thresholds is not None and val_init_nom is not None and val_init_nom <= val_violation_tol)
+    )
+    best_outer_iter = 0
+    best_rank_key = _f5a_checkpoint_rank_key(
+        0,
+        best_val_obj,
+        best_val_viol,
+        val_violation_tol=val_violation_tol,
+        val_viol_fallback=val_init_nom if val_fallback_thresholds is not None else None,
+    )
 
-    history: list[dict[str, float]] = [
-        {
-            "outer_iter": 0,
-            "grad_steps": 0,
-            "val_eui_a": best_val_eui,
-            "val_viol_a": best_val_viol,
-            "val_feas_a": float(best_val_feas),
-            "train_eui_a": best_val_eui,
-            "train_max_g": 0.0,
+    alt_trackers: dict[str, dict[str, Any]] | None = None
+    if track_alt_selectors:
+        assert val_init_nom is not None
+        alt_specs = {
+            "strict_1e6_s35": (F4_VIOLATION_TOL, False),
+            "relaxed_1e3_s35": (1e-3, False),
+            "relaxed_1e3_b_consistent": (1e-3, True),
         }
-    ]
+        alt_trackers = {}
+        for aname, (atol, use_fb) in alt_specs.items():
+            akey = _f5a_checkpoint_rank_key(
+                0,
+                best_val_obj,
+                best_val_viol,
+                val_violation_tol=atol,
+                val_viol_fallback=val_init_nom if use_fb else None,
+            )
+            alt_trackers[aname] = {
+                "tol": atol,
+                "use_fb": use_fb,
+                "rank_key": akey,
+                "outer_iter": 0,
+                "val_obj_a": best_val_obj,
+                "val_eui_a": best_val_eui,
+                "val_viol_a": best_val_viol,
+                "val_viol_nom_a": val_init_nom,
+                "state_dict": {k: v.detach().clone() for k, v in policy.state_dict().items()},
+            }
+
+    init_hist_entry: dict[str, float] = {
+        "outer_iter": 0,
+        "grad_steps": 0,
+        "val_eui_a": best_val_eui,
+        "val_viol_a": best_val_viol,
+        "val_feas_a": float(best_val_feas),
+        "train_eui_a": best_val_eui,
+        "train_max_g": 0.0,
+    }
+    if val_init_nom is not None:
+        init_hist_entry["val_viol_nom_a"] = float(val_init_nom)
+    history: list[dict[str, float]] = [init_hist_entry]
 
     lam: torch.Tensor | None = None
     rho = float(rho_init)
@@ -1007,6 +1129,7 @@ def train_f5a_dpc(
             open_mask=om_t,
             include_visitor_comfort=include_visitor_comfort,
             t_cool_min_c=t_cool_min_c,
+            rh_outer_min_percent=rh_outer_min_percent,
         )
 
     def _collect_pass0_states() -> torch.Tensor:
@@ -1021,6 +1144,7 @@ def train_f5a_dpc(
                 thresholds=thr,
                 include_visitor_comfort=include_visitor_comfort,
                 t_cool_min_c=t_cool_min_c,
+                rh_outer_min_percent=rh_outer_min_percent,
                 ablate_day_of_year=ablate_day_of_year,
                 extra_exog_features=train_extra_exog_list[idx_tr] if train_extra_exog_list is not None else None,
             )
@@ -1134,49 +1258,69 @@ def train_f5a_dpc(
                 rho = min(rho * rho_mult, rho_max)
 
         # Strict causal closed-loop validation checkpoint on held-out validation year
-        _, val_ev = evaluate_policy_closed_loop(
-            policy.act_numpy,
-            rom_eval,
-            val_forcing,
-            f6_traj,
-            val_forecast,
-            object_profile=object_profile,
-            thresholds_audit=thr,
-            include_visitor_comfort=include_visitor_comfort,
-            t_cool_min_c=t_cool_min_c,
-            ablate_day_of_year=ablate_day_of_year,
-            extra_exog_features=val_extra_exog,
-            hourly_objective_weight=val_hourly_weights,
-            monthly_demand_spec=monthly_demand_spec,
-        )
+        val_ev, v_viol_nom = _audit_val_checkpoint()
         v_obj = float(val_ev["objective_value"])
         v_eui = float(val_ev["eui_kwh_m2"])
         v_viol = float(val_ev["violation_a"])
-        v_feas = bool(val_ev["feasible_a"])
-        better = (v_feas and not best_val_feas) or (v_feas and best_val_feas and v_obj < best_val_obj) or (
-            (not v_feas) and (not best_val_feas) and v_viol < best_val_viol
+        v_feas = bool(
+            v_viol <= val_violation_tol
+            or (val_fallback_thresholds is not None and v_viol_nom is not None and v_viol_nom <= val_violation_tol)
         )
-        if better:
+        cur_rank_key = _f5a_checkpoint_rank_key(
+            o_idx + 1,
+            v_obj,
+            v_viol,
+            val_violation_tol=val_violation_tol,
+            val_viol_fallback=v_viol_nom if val_fallback_thresholds is not None else None,
+        )
+        if cur_rank_key < best_rank_key:
+            best_rank_key = cur_rank_key
             best_state = {k: v.detach().clone() for k, v in policy.state_dict().items()}
             best_val_obj = v_obj
             best_val_eui = v_eui
             best_val_viol = v_viol
             best_val_feas = v_feas
+            best_outer_iter = o_idx + 1
 
-        history.append(
-            {
-                "outer_iter": o_idx + 1,
-                "grad_steps": grad_steps,
-                "val_obj_a": v_obj,
-                "val_eui_a": v_eui,
-                "val_viol_a": v_viol,
-                "val_feas_a": float(v_feas),
-                "train_eui_a": last_eui,
-                "train_max_g": float(torch.max(last_g).item()) if last_g is not None else 0.0,
-            }
-        )
+        if alt_trackers is not None:
+            assert v_viol_nom is not None
+            for trk in alt_trackers.values():
+                ck = _f5a_checkpoint_rank_key(
+                    o_idx + 1,
+                    v_obj,
+                    v_viol,
+                    val_violation_tol=trk["tol"],
+                    val_viol_fallback=v_viol_nom if trk["use_fb"] else None,
+                )
+                if ck < trk["rank_key"]:
+                    trk["rank_key"] = ck
+                    trk["outer_iter"] = o_idx + 1
+                    trk["val_obj_a"] = v_obj
+                    trk["val_eui_a"] = v_eui
+                    trk["val_viol_a"] = v_viol
+                    trk["val_viol_nom_a"] = v_viol_nom
+                    trk["state_dict"] = {k: v.detach().clone() for k, v in policy.state_dict().items()}
+
+        hist_entry: dict[str, float] = {
+            "outer_iter": o_idx + 1,
+            "grad_steps": grad_steps,
+            "val_obj_a": v_obj,
+            "val_eui_a": v_eui,
+            "val_viol_a": v_viol,
+            "val_feas_a": float(v_feas),
+            "train_eui_a": last_eui,
+            "train_max_g": float(torch.max(last_g).item()) if last_g is not None else 0.0,
+        }
+        if v_viol_nom is not None:
+            hist_entry["val_viol_nom_a"] = float(v_viol_nom)
+        history.append(hist_entry)
 
     policy.load_state_dict(best_state)
+    sel_mode = (
+        "two_tier_b_consistent"
+        if val_fallback_thresholds is not None
+        else ("relaxed" if val_violation_tol > F4_VIOLATION_TOL else "strict")
+    )
     rep = F5aDPCReport(
         seed=int(seed),
         object_profile=object_profile,
@@ -1187,5 +1331,9 @@ def train_f5a_dpc(
         n_grad_steps=grad_steps,
         history=history,
         policy_state_dict=best_state,
+        val_violation_tol=float(val_violation_tol),
+        selected_outer_iter=int(best_outer_iter),
+        selector_mode=sel_mode,
+        alt_checkpoints=alt_trackers,
     )
     return policy, rep
