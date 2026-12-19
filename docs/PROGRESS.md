@@ -64,6 +64,19 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-18 · antigravity · `antigravity/S4.5b-coolreheat-dx-sweep`（完成任务 S4.5b：原生定风量 DX `CoolReheat` 6 组合同伦候选选择、跨年份检验、室内温湿度对照与逐时再热拆分）
+- **核心代码与单测**（代码提交 `a3f5d99`）：
+  - 在 [src/museum_v2/controllers/dpc.py](../src/museum_v2/controllers/dpc.py) 的 `evaluate_policy_closed_loop` 增加向后兼容参数 `action_blend_alpha: float = 1.0`，实现严格因果闭环混合动作 `α × F5a(obs_t) + (1 − α) × F6_M3(t)`（每小时步内混合并投影，不泄漏未来气象）。
+  - 在 [scripts/v2/g3_coolreheat.py](../scripts/v2/g3_coolreheat.py) 增加 `run_native_coolreheat_case` 与 `include_humidifier` 选项（保持全部第 6.5 节 DX / 再热 / 风量 / 风机参数不变，并增配 `Humidifier:Steam:Electric` `η=1.0` 以支撑广州/Tampa 冬季 `F0` 与 `rh_floor=30%`，已记入 `docs/DECISIONS.md`）；新增 [scripts/v2/run_s45b_coolreheat_dx.py](../scripts/v2/run_s45b_coolreheat_dx.py) 与 [tests/test_s45b_coolreheat.py](../tests/test_s45b_coolreheat.py)（4 项单测覆盖系统参数不变性、因果混合边界/严格因果性、再热分区守恒与可行性优先选优）。
+- **核心实测结论**（见 [results_summary/S4.5b/summary.md](../results_summary/S4.5b/summary.md)、[s45b_coolreheat_results.json](../results_summary/S4.5b/s45b_coolreheat_results.json) 与 [s45b_homotopy_curves.svg](../results_summary/S4.5b/s45b_homotopy_curves.svg)）：
+  - **板面画（`panel_painting`，3 / 3 气候原生系统下 `F6_M3` 严格可行）**：`F6_M3` 相对 `F0` 省 **`+42.3%`（新加坡）**、**`+48.7%`（广州 `rh>=30%`）**、**`+45.8%`（Tampa）**，旧/新年份均 `viol_B = 0.0000`、`ATL = 100%`。原样回放 `F4`（`-17.9%` 至 `-36.4%`）与 `F5a`（`-30.9%` 至 `-51.8%`）全部反转。经 `0.1` 步长同伦筛选后：**`F4`** 在新加坡与广州均选回 `F6_M3`（`+0.00%`），在 Tampa 仅微弱回补 **`+0.18%`**（`F4_homotopy_a0.10`，`129.52` vs `129.76`）；因果 **`F5a`**（旧年份 5 种子共用同一 `α*`）在全部 3 个气候上均选出 **`α* = 0.00`（`F6_M3` 本身，旧/新年份均 `+0.00%`、`5/5` 零违反）**——如实结论：**定风量 DX 系统上动态控制没有额外收益**。
+  - **纸本（`paper`，0 / 3 气候 `F6_M3` 原生系统下可行——重要原生控制发现）**：`F6_M3` 在闭馆时段采用宽温度死区（`t_heat_sp = 10.0°C`、`t_cool_sp = 18.5°C`），EnergyPlus 原生 `CoolReheat` 除湿时允许 DX 盘管先将室温过冷至 `10.0–12.2°C` 才触发再热（第 4.1 节证实 `100.0%` 的 `RH > LIM_I` 区小时均发生在死区内且 DX 运行），夜间空气相对湿度飙升至 `88–94%`。有表层湿缓冲的板面画（`τ_surf = 16 h`）滤掉了夜间尖峰（`Mould = 0.000`），而无缓冲纸本（`τ = 0`）触发严重霉变（`Mould = 1.23–3.83 > 0.10`，`viol_B = 11.3–37.3`，而 `IdealLoads` 下全为 `0.0000`）。因此严格可行域内：新加坡与 Tampa 纸本在全部 `F6/F4/F5a` 同伦候选中无可行解（`NONE_FEASIBLE`，仅 `F0` 无霉变）；广州纸本 `F6_M3` 不可行（`Mould = 3.83`），仅高再热抑制了夜间过冷的 `F4_s41_baseline`（`152.13 kWh/m²`, `Mould = 0.073`, 比 `F0` 省 `+40.4%`）与 `F4_A_replay`（`155.86`）可行，`F5a` 全部 `α` 均 `0/5` 不可行。
+  - **逐时再热拆分（第 5 节）**：全部 12 组原样回放动态控制（6 组 `F4` + 6 组 `F5a`）中，多出的再热电耗占总增耗的 **`77.3%–116.6%`**，其中 `RH_dehum_sp` 下调低于 `F6_M3` 的区小时（占全年的 `51.5%–82.4%`）解释了 **`100.2%–116.8%`** 的全部新增再热电耗。
+- **双环境全量回归测试（提交 `a3f5d99`）与清理**：
+  - WSL `.venv`：**`124 passed, 9 skipped in 249.89s`**（0 failed，含新增 `tests/test_s45b_coolreheat.py` 4/4 通过）。
+  - 单核 PyTorch 容器（`OMP_NUM_THREADS=1`，忽略依赖旧版 `gymnasium` 的 `test_mock_baselines.py`）：**`130 passed, 1 skipped in 313.81s`**（0 failed，含新增 4/4 通过）。
+  - SVG 通过 XML 校验，主机临时目录 `/mnt/e/lzt/hc_s45b` 已清理（仅保留 `/mnt/e/lzt/s45b_cache`）。现提交 PR 待审查。
+
 ### 2026-12-18 · claude · main（记录用户决定：定风量 DX 系统按选项 b 处理）
 - 用户选定 (b)：论文中动态控制的收益限定在变风量或专用除湿系统，定风量 DX 系统上的反转写进局限；补 S4.5b 小实验，在原生定风量 DX 系统上对 F4 / F5a 与 F6 做同伦候选选择（F5a 的混合系数只在旧年份上选、在新年份上检验），看能找回多少收益。不给 A 层加定风量 DX 模型重新优化。任务卡见 `docs/TASKS.md` S4.5b，决定登记在 `docs/DECISIONS.md`。
 
