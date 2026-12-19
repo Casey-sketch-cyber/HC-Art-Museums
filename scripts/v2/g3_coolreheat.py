@@ -39,8 +39,16 @@ def build_singapore_coolreheat_epjson(
     rated_shr: float = 0.66,
     flow_m3_s_per_w: float = 4.1e-5,
     hourly_zone_setpoints: dict[str, tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]] | None = None,
+    include_humidifier: bool = False,
 ) -> tuple[dict[str, Any], dict[str, str]]:
-    """Build 5-zone single-zone AirLoopHVAC:UnitarySystem (CoolReheat) epJSON for F0 or any hourly trajectory."""
+    """Build 5-zone single-zone AirLoopHVAC:UnitarySystem (CoolReheat) epJSON for F0 or any hourly trajectory.
+
+    When ``include_humidifier=True`` (used by S4.5b when extending the exact Section 6.5 DX system
+    to Guangzhou/Tampa winter dry periods), appends a downstream ``Humidifier:Steam:Electric``
+    (``eta = 1.0``, matching ``building_modern.yaml``) controlled by
+    ``SetpointManager:SingleZone:Humidity:Minimum`` without altering any DX cooling, reheat,
+    airflow, or fan parameter. On equatorial Singapore, humidification load is identically 0.00 kWh/m2.
+    """
     cfg = load_building_tier(tier)
     if hourly_zone_setpoints is not None:
         ep = build_museum_epjson(
@@ -410,6 +418,43 @@ def build_singapore_coolreheat_epjson(
         "OV8": {"key_value": "*", "variable_name": "Cooling Coil Latent Cooling Energy", "reporting_frequency": "Hourly"},
         "OV9": {"key_value": "*", "variable_name": "Air System Outdoor Air Mass Flow Rate", "reporting_frequency": "Hourly"},
     }
+    if include_humidifier:
+        ep["Humidifier:Steam:Electric"] = {}
+        ep["SetpointManager:SingleZone:Humidity:Minimum"] = {}
+        for z in cfg.zones:
+            zn = z.name
+            sup_out = f"{zn} Supply Outlet"
+            hum_in = f"{zn} Hum Inlet"
+            ep["AirLoopHVAC:UnitarySystem"][f"{zn} Unitary"]["air_outlet_node_name"] = hum_in
+            ep["Coil:Heating:Electric"][f"{zn} SuppReheat"]["air_outlet_node_name"] = hum_in
+            ep["Branch"][f"{zn} MainBranch"]["components"][1]["component_outlet_node_name"] = hum_in
+            ep["Branch"][f"{zn} MainBranch"]["components"].append(
+                {
+                    "component_object_type": "Humidifier:Steam:Electric",
+                    "component_name": f"{zn} Humidifier",
+                    "component_inlet_node_name": hum_in,
+                    "component_outlet_node_name": sup_out,
+                }
+            )
+            ep["Humidifier:Steam:Electric"][f"{zn} Humidifier"] = {
+                "availability_schedule_name": "AlwaysOn",
+                "rated_capacity": 0.0002,
+                "rated_power": "Autosize",
+                "air_inlet_node_name": hum_in,
+                "air_outlet_node_name": sup_out,
+            }
+            ep["SetpointManager:SingleZone:Humidity:Minimum"][f"{zn} HumSPM"] = {
+                "control_variable": "MinimumHumidityRatio",
+                "control_zone_name": zn,
+                "control_zone_air_node_name": f"{zn} Node",
+                "control_zone_inlet_node_name": f"{zn} Zone Inlet",
+                "setpoint_node_or_nodelist_name": sup_out,
+            }
+        ep["Output:Variable"]["OV10"] = {
+            "key_value": "*",
+            "variable_name": "Humidifier Electricity Energy",
+            "reporting_frequency": "Hourly",
+        }
     return ep, extra_files
 
 
@@ -431,15 +476,19 @@ def build_singapore_f0_coolreheat_epjson(
     return ep
 
 
-def run_native_coolreheat_singapore(
+def run_native_coolreheat_case(
     epw_path: Path,
     *,
+    climate: str = "singapore",
+    tier: str = "modern",
     trajectory: Any | None = None,
     case_label: str = "F0",
     profile: str = "panel_painting",
     forcing: dict[str, Any] | None = None,
-) -> dict[str, Any]:
-    """Run EnergyPlus 23.2 native CoolReheat on singapore/modern for F0 or any SetpointTrajectory."""
+    include_humidifier: bool = False,
+    return_hourly: bool = False,
+) -> dict[str, Any] | tuple[dict[str, Any], dict[str, np.ndarray]]:
+    """Run EnergyPlus 23.2 native CoolReheat (exact Section 6.5 DX parameters) on any climate/trajectory."""
     from src.museum_v2.controllers import (
         check_object_damage_violation,
         kramer_adaptive_temperature_limits,
@@ -447,7 +496,7 @@ def run_native_coolreheat_singapore(
         opening_hours_mask,
     )
 
-    cfg = load_building_tier("modern")
+    cfg = load_building_tier(tier)
     area = float(sum(z.floor_area_m2 for z in cfg.zones))
     hmap = None
     if trajectory is not None:
@@ -461,11 +510,12 @@ def run_native_coolreheat_singapore(
             for i, z in enumerate(CONTROLLED_ZONES)
         }
     ep, extra_files = build_singapore_coolreheat_epjson(
-        tier="modern",
+        tier=tier,
         q_cap_w_per_m2=140.0,
         rated_shr=0.66,
         flow_m3_s_per_w=4.1e-5,
         hourly_zone_setpoints=hmap,
+        include_humidifier=include_humidifier,
     )
 
     ep_bin, extra_lib = find_energyplus_binary()
@@ -501,10 +551,30 @@ def run_native_coolreheat_singapore(
                 for i in range(1, len(headers)):
                     cols[headers[i]].append(float(row[i]))
 
-    dx_elec = sum(sum(v) for k, v in cols.items() if "Cooling Coil Electricity Energy" in k) * J_TO_KWH / area
-    prim_heat = sum(sum(v) for k, v in cols.items() if "PRIMHEAT:Heating Coil Electricity Energy" in k) * J_TO_KWH / area
-    reheat_elec = sum(sum(v) for k, v in cols.items() if "SUPPREHEAT:Heating Coil Electricity Energy" in k) * J_TO_KWH / area
-    fan_elec = sum(sum(v) for k, v in cols.items() if "Fan Electricity Energy" in k) * J_TO_KWH / area
+    def _zone_hourly_kwh(substr: str, prefix: str = "") -> np.ndarray:
+        arrs = []
+        sub_u = substr.upper()
+        for z in CONTROLLED_ZONES:
+            pref_u = f"{z}{prefix}".upper()
+            matches = [h for h in cols if sub_u in h.upper() and h.upper().startswith(pref_u)]
+            if not matches:
+                n_h_ref = len(next(iter(cols.values())))
+                arrs.append(np.zeros(n_h_ref, dtype=np.float64))
+            else:
+                arrs.append(np.asarray(cols[matches[0]], dtype=np.float64) * J_TO_KWH)
+        return np.column_stack(arrs)
+
+    dx_hr = _zone_hourly_kwh("Cooling Coil Electricity Energy", " DXCOIL:")
+    ph_hr = _zone_hourly_kwh("Heating Coil Electricity Energy", " PRIMHEAT:")
+    rh_hr = _zone_hourly_kwh("Heating Coil Electricity Energy", " SUPPREHEAT:")
+    fan_hr = _zone_hourly_kwh("Fan Electricity Energy", " FAN:")
+    hum_hr = _zone_hourly_kwh("Humidifier Electricity Energy", " HUMIDIFIER:")
+
+    dx_elec = float(np.sum(dx_hr)) / area
+    prim_heat = float(np.sum(ph_hr)) / area
+    reheat_elec = float(np.sum(rh_hr)) / area
+    fan_elec = float(np.sum(fan_hr)) / area
+    hum_elec = float(np.sum(hum_hr)) / area
     dx_tot_th = sum(sum(v) for k, v in cols.items() if "Cooling Coil Total Cooling Energy" in k) * J_TO_KWH / area
     dx_sens_th = sum(sum(v) for k, v in cols.items() if "Cooling Coil Sensible Cooling Energy" in k) * J_TO_KWH / area
     dx_lat_th = sum(sum(v) for k, v in cols.items() if "Cooling Coil Latent Cooling Energy" in k) * J_TO_KWH / area
@@ -528,8 +598,14 @@ def run_native_coolreheat_singapore(
     t_air = np.column_stack(t_cols)
     rh_air = np.column_stack(rh_cols)
     thr_nom = make_damage_thresholds("nominal")
-    v_arr, _ = check_object_damage_violation(t_air[None], rh_air[None], profile, thr_nom)
+    v_arr, margins_list = check_object_damage_violation(t_air[None], rh_air[None], profile, thr_nom)
     viol_b = float(v_arr[0])
+
+    # Detailed profile damage recomputed strictly from native CoolReheat hourly T/RH (periodic 2-yr warmup)
+    m0 = margins_list[0]
+    lm_worst = float(thr_nom.lm_min + m0[f"{profile}_lm_margin"])
+    mould_max = float(thr_nom.mould_index_max - m0[f"{profile}_mould_margin"])
+    max_sr = float(thr_nom.mech_strain_ratio_max - m0[f"{profile}_sr_margin"]) if f"{profile}_sr_margin" in m0 else 0.0
 
     atl_pct = None
     if forcing is not None:
@@ -540,24 +616,50 @@ def run_native_coolreheat_singapore(
         atl_ok = (t_open >= t_lo_atl[open_mask, None] - 0.25) & (t_open <= t_hi_atl[open_mask, None] + 0.25)
         atl_pct = round(100.0 * float(np.mean(atl_ok)), 2)
 
-    total_eui = dx_elec + prim_heat + reheat_elec + fan_elec
-    return {
-        "case": f"singapore/modern/{case_label}",
+    over_rh_2_zh = None
+    under_rh_2_zh = None
+    if trajectory is not None:
+        over_rh_2_zh = int(np.sum(rh_air > trajectory.rh_dehum_sp_percent + 2.0))
+        under_rh_2_zh = int(np.sum(rh_air < trajectory.rh_hum_sp_percent - 2.0))
+    else:
+        over_rh_2_zh = int(np.sum(rh_air > 52.0))
+        under_rh_2_zh = int(np.sum(rh_air < 48.0))
+
+    total_eui = dx_elec + prim_heat + reheat_elec + hum_elec + fan_elec
+    sys_desc = (
+        "5x AirLoopHVAC:UnitarySystem (CoolReheat, DX SingleSpeed 140 W/m2, SHR=0.66, COP=3.2, Fan:ConstantVolume"
+        + (", SteamHumidifier eta=1.0)" if include_humidifier else ")")
+    )
+    summary = {
+        "case": f"{climate}/{tier}/{case_label}",
+        "climate": climate,
         "strategy": case_label,
-        "system_type": "5x AirLoopHVAC:UnitarySystem (CoolReheat, DX SingleSpeed 140 W/m2, SHR=0.66, COP=3.2, Fan:ConstantVolume)",
+        "system_type": sys_desc,
+        "include_humidifier": bool(include_humidifier),
         "n_warnings": len(warnings),
         "n_severe_errors": len(severe),
         "oa_mean_kg_s": round(oa_mean, 4),
+        "t_min_c": round(float(np.min(t_air)), 2),
         "t_mean_c": round(float(np.mean(t_means)), 2),
+        "t_max_c": round(float(np.max(t_air)), 2),
+        "rh_min_pct": round(float(np.min(rh_air)), 2),
+        "rh_p01_pct": round(float(np.percentile(rh_air, 1.0)), 2),
         "rh_mean_pct": round(float(np.mean(rh_means)), 2),
+        "rh_p99_pct": round(float(np.percentile(rh_air, 99.0)), 2),
         "rh_max_pct": round(float(max(rh_maxs)), 2),
+        "zh_rh_over_dehum_sp_2pct": over_rh_2_zh,
+        "zh_rh_under_hum_sp_2pct": under_rh_2_zh,
         "t_21pm1_compliance_pct": round(100.0 * float(np.mean(t_in_band)), 2),
         "rh_50pm5_compliance_pct": round(100.0 * float(np.mean(rh_in_band)), 2),
         "viol_b": round(viol_b, 5),
+        "lm_eq_worst": round(lm_worst, 4),
+        "max_sr_b": round(max_sr, 4),
+        "mould_max_b": round(mould_max, 4),
         "atl_pct": atl_pct,
         "dx_cool_elec_kwh_m2": round(dx_elec, 2),
         "prim_heat_elec_kwh_m2": round(prim_heat, 2),
         "reheat_elec_kwh_m2": round(reheat_elec, 2),
+        "hum_elec_kwh_m2": round(hum_elec, 2),
         "fan_elec_kwh_m2": round(fan_elec, 2),
         "total_eui_kwh_m2": round(total_eui, 2),
         "reheat_frac_pct": round(100.0 * reheat_elec / max(total_eui, 1e-9), 2),
@@ -566,6 +668,42 @@ def run_native_coolreheat_singapore(
         "dx_lat_thermal_kwh_m2": round(dx_lat_th, 1),
         "effective_cop": round(dx_tot_th / max(dx_elec, 1e-9), 2),
     }
+    if return_hourly:
+        return summary, {
+            "t_air_c": t_air,
+            "rh_air_percent": rh_air,
+            "dx_kwh_zone": dx_hr,
+            "prim_heat_kwh_zone": ph_hr,
+            "reheat_kwh_zone": rh_hr,
+            "hum_kwh_zone": hum_hr,
+            "fan_kwh_zone": fan_hr,
+            "area_m2": np.array([area], dtype=np.float64),
+        }
+    return summary
+
+
+def run_native_coolreheat_singapore(
+    epw_path: Path,
+    *,
+    trajectory: Any | None = None,
+    case_label: str = "F0",
+    profile: str = "panel_painting",
+    forcing: dict[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Run EnergyPlus 23.2 native CoolReheat on singapore/modern for F0 or any SetpointTrajectory."""
+    res = run_native_coolreheat_case(
+        epw_path,
+        climate="singapore",
+        tier="modern",
+        trajectory=trajectory,
+        case_label=case_label,
+        profile=profile,
+        forcing=forcing,
+        include_humidifier=False,
+        return_hourly=False,
+    )
+    assert isinstance(res, dict)
+    return res
 
 
 def run_native_coolreheat_f0_singapore(epw_path: Path) -> dict[str, Any]:

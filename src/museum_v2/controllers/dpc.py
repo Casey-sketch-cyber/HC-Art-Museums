@@ -780,8 +780,17 @@ def evaluate_policy_closed_loop(
     extra_exog_features: np.ndarray | None = None,
     hourly_objective_weight: np.ndarray | None = None,
     monthly_demand_spec: dict[str, Any] | None = None,
+    action_blend_alpha: float = 1.0,
 ) -> tuple[SetpointTrajectory, dict[str, Any]]:
-    """Run strict step-by-step causal closed-loop evaluation and audit on near-hard Layer A ROM."""
+    """Run strict step-by-step causal closed-loop evaluation and audit on near-hard Layer A ROM.
+
+    When ``0.0 <= action_blend_alpha < 1.0`` (S4.5b), each hour's causal setpoint action is
+    ``alpha * F5a(obs_t) + (1 - alpha) * F6(t)`` followed by single-step feasibility projection,
+    preserving strict causality while interpolating smoothly toward the static ``F6`` envelope.
+    """
+    alpha = float(action_blend_alpha)
+    if not (0.0 <= alpha <= 1.0):
+        raise ValueError(f"action_blend_alpha must be in [0.0, 1.0], got {action_blend_alpha}")
     sim = ClosedLoopMuseumSimulator(
         rom_eval,
         forcing,
@@ -804,8 +813,27 @@ def evaluate_policy_closed_loop(
 
     obs = sim.reset()
     for t in range(n_h):
-        act = act_fn(obs)
-        th, tc, rh, rd = sim.residual_action_to_setpoints(act, t)
+        if alpha <= 0.0:
+            th, tc, rh, rd = sim.project_single_step(
+                sim.f6_traj.t_heat_sp_c[t],
+                sim.f6_traj.t_cool_sp_c[t],
+                sim.f6_traj.rh_hum_sp_percent[t],
+                sim.f6_traj.rh_dehum_sp_percent[t],
+                t,
+            )
+        else:
+            act = act_fn(obs)
+            th_p, tc_p, rh_p, rd_p = sim.residual_action_to_setpoints(act, t)
+            if alpha < 1.0:
+                th, tc, rh, rd = sim.project_single_step(
+                    alpha * th_p + (1.0 - alpha) * sim.f6_traj.t_heat_sp_c[t],
+                    alpha * tc_p + (1.0 - alpha) * sim.f6_traj.t_cool_sp_c[t],
+                    alpha * rh_p + (1.0 - alpha) * sim.f6_traj.rh_hum_sp_percent[t],
+                    alpha * rd_p + (1.0 - alpha) * sim.f6_traj.rh_dehum_sp_percent[t],
+                    t,
+                )
+            else:
+                th, tc, rh, rd = th_p, tc_p, rh_p, rd_p
         th_arr[t], tc_arr[t], rh_arr[t], rd_arr[t] = th, tc, rh, rd
         obs, _ = sim.step_setpoints(th, tc, rh, rd)
 
