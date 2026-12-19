@@ -66,6 +66,25 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-19 · antigravity · `antigravity/S4.5c-paper-closed-heating-floor`（完成任务 S4.5c：原生定风量 DX 系统上纸本闭馆加热下限扫描、TMYx 零调参跨年验证与板面画交叉核对）
+- **核心代码与单测**（代码提交 `4fb4e4f`）：
+  - 新增 [scripts/v2/run_s45c_paper_heating_floor.py](../scripts/v2/run_s45c_paper_heating_floor.py)：严格沿用 S4.5b 原生定风量单速 DX 带再热与蒸汽加湿系统（`scripts/v2/g3_coolreheat.py` `run_native_coolreheat_case`，`include_humidifier=True`；不改动 SHR、风量、COP 或湿度设定，只跑 `F6_M3`），仅调整闭馆小时（与构造 `F6` 相同的 `opening_hours_mask(..., preconditioning_hours=1)`）加热设定下限 `t_heat_sp[closed] = min(max(t_heat_sp[closed], T_floor), t_cool_sp[closed])`，对湿热 3 气候（新加坡、广州、Tampa）× `modern` × `paper` 按 1 °C 步长全扫 `T_floor ∈ {10..18} °C`，仅在原始官方 EPW 上选各气候最优与 3 气候共用下限，随后零调参原样部署到新年份 TMYx 及 3 气候 `panel_painting`（广州用 `rh_floor=30%`）核对；`summary.md` 与 SVG 曲线全部由 JSON 动态格式化生成（零硬编码结果数字）。
+  - 新增 [tests/test_s45c_paper_heating_floor.py](../tests/test_s45c_paper_heating_floor.py)（3 项单测：验证下限仅作用于闭馆小时、开馆/冷却/加除湿设定字节不变且 `t_heat <= t_cool`；严格可行性优先选优与 `NONE_FEASIBLE` 边界；纸本空气通道 vs 板面画 `τ_surf = 34.4 h` 表面通道 `RH > LIM_I` 计数一致性）。
+- **核心实测结论**（见 [results_summary/S4.5c/summary.md](../results_summary/S4.5c/summary.md)、[s45c_heating_floor_results.json](../results_summary/S4.5c/s45c_heating_floor_results.json) 与 [s45c_heating_floor_curves.svg](../results_summary/S4.5c/s45c_heating_floor_curves.svg)）：
+  - **原始官方 EPW（`paper`，3 / 3 气候全部恢复严格可行，`viol_B = 0.0000`, `ATL = 100.0%`）**：
+    - `singapore`：最低可行 `15 °C`（`233.41 kWh/m²`, `+37.3%` vs `F0`, `Mould=0.027`），最低电耗 **`18 °C`**（**`219.93 kWh/m²`**, **`+40.9%`** vs `F0` `372.08`，甚至低于不可行原 `10 °C` 基线 `220.92`, `Mould=0.000`, `LM=0.801 >= 0.75`, `0` 区小时超 `LIM_I`）。
+    - `guangzhou`：最低可行 `17 °C`（`115.80 kWh/m²`, `+54.6%` vs `F0` `255.25`, `Mould=0.054`, `LM=0.871`），最低电耗 **`18 °C`**（**`115.58 kWh/m²`**, **`+54.7%`** vs `F0`, `Mould=0.010`, `LM=0.866`）；二者均比 S4.5b 唯一可行的动态候选 `F4_s41_baseline`（`152.13 kWh/m²`）再省 **`+23.9%` / `+24.0%`**。
+    - `tampa`：最低可行 `14 °C`（`119.41 kWh/m²`, `+50.1%` vs `F0` `239.50`, `Mould=0.053`），最低电耗 **`16 °C`**（**`118.79 kWh/m²`**, **`+50.4%`** vs `F0`, `Mould=0.001`, `LM=0.894`）。
+  - **单一可落地规则（3 气候共用闭馆下限 `T_floor_shared = 17 °C`，严格仅在原始 EPW 选定）**：
+    - 原始 EPW（`paper`）：3 / 3 严格零违约（`Mould <= 0.054`, `LM >= 0.835`, `ATL = 100.0%`），相对原生 `F0` 保留 **`+39.0%`（新加坡 `226.98`）、`+54.6%`（广州 `115.80`）、`+50.4%`（Tampa `118.91`）** 节能。
+    - 新年份 TMYx 零调参检验（`paper`）：各气候最优档与共用 `17 °C` 均 **3 / 3 严格通过**（`viol_B = 0.0000`, `ATL = 100.0%`）；共用 `17 °C` 下 `Mould <= 0.022`, `LM >= 0.826`，相对 TMYx 原生 `F0` 保留 **`+39.8%`（新加坡 `228.37`）、`+53.8%`（广州 `119.09`）、`+49.8%`（Tampa `120.20`）** 节能。
+    - 有湿缓冲 `panel_painting` 安全交叉核对（`T_floor = 17 °C`，广州用 `rh>=30%`）：原始年 **3 / 3**、TMYx **3 / 3** 全部零违约（`Mould = 0.000`, `LM >= 0.812`, `MaxSR <= 0.616`, `viol_B = 0.0000`），相对原 `10 °C` `F6_M3` 总电耗变化仅 **`+5.09 / +5.99`（新加坡）、`+0.47 / +0.78`（广州）、`-4.17 / -3.73` kWh/m²（Tampa，反向节能）**，相对 `F0` 仍保持 **`+40.9% ~ +48.6%`** 节能。
+  - **物理机制**：提高闭馆加热下限至 `17–18 °C` 既阻止了定风量 DX 除湿把死区空气过冷至 `10 °C` 触发的饱和发霉，又因提高饱和水汽压、减少围护蓄冷浪费与早间 `PrimHeat` 预热尖峰而使总电耗持平甚至低于原 `10 °C` 不可行基线（新加坡 `DX Cool` 降 `13.19`、`PrimHeat` 降 `3.19 kWh/m²`；广州/Tampa 直接净节能 `-2.10 / -0.92 kWh/m²`），同时化学寿命 `LM_worst` 仍保有 `+0.076` 以上安全余量。
+- **双环境全量回归测试（代码提交 `4fb4e4f`）与清理**：
+  - WSL `.venv`：**`127 passed, 9 skipped in 248.66s`**（0 failed，含新增 `tests/test_s45c_paper_heating_floor.py` 3/3 通过）。
+  - 单核 PyTorch 容器（`OMP_NUM_THREADS=1`，忽略依赖旧版 `gymnasium` 的 `test_mock_baselines.py`）：**`133 passed, 1 skipped in 314.84s`**（0 failed，含新增 3/3 通过）。
+  - SVG 通过 XML 与边界校验，算力机暂存目录 `/mnt/e/lzt/hc_s45c` 已清理（仅保留 `/mnt/e/lzt/s45c_cache`）。现提交 PR 待审查。
+
 ### 2026-12-19 · claude · main（记录用户决定：补 S4.5c）
 - 用户按审查者推荐选 (b)：在原生定风量 DX 系统上，对纸本只扫闭馆时段加热下限（12 / 14 / 16 °C，必要时到 18 °C），每个气候和 3 个气候共用的下限都只在旧年份上选，新年份 TMYx 上原样检验；共用下限再套到板面画上核对。不改 SHR、风量、COP 和湿度设定，不做 F4 / F5a。任务卡见 `docs/TASKS.md` S4.5c，决定登记在 `docs/DECISIONS.md`，分工表 6c 改为下一项。
 
