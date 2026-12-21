@@ -1,0 +1,2827 @@
+{
+  "schema_version": "s46_cmip6_v1",
+  "fetched_utc": "2026-12-21T15:59:29Z",
+  "provenance": {
+    "dataset": "World Bank Climate Change Knowledge Portal: Projected Climate Data, CMIP6 0.25-Degree (CMIP6-x0.25)",
+    "doi": "https://doi.org/10.57966/b54h-7s87",
+    "portal_url": "https://climateknowledgeportal.worldbank.org",
+    "s3_prefix": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25",
+    "license": "Creative Commons Zero (CC0) / CMIP6 Terms of Use",
+    "downscaling_reference": "Thrasher, B., Wang, W., Michaelis, A., Melton, F., Lee, T., & Nemani, R. (2022). NASA Global Daily Downscaled Projections, CMIP6. Scientific Data, 9, 262. https://doi.org/10.1038/s41597-022-01393-4",
+    "cmip6_reference": "Eyring, V., et al. (2016). Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization. Geosci. Model Dev., 9, 1937-1958. https://doi.org/10.5194/gmd-9-1937-2016",
+    "scenariomip_reference": "O'Neill, B. C., et al. (2016). The Scenario Model Intercomparison Project (ScenarioMIP) for CMIP6. Geosci. Model Dev., 9, 3461-3482. https://doi.org/10.5194/gmd-9-3461-2016",
+    "morphing_reference": "Belcher, S. E., Hacker, J. N., & Powell, D. S. (2005). Constructing design weather data for future climates. Building Services Engineering Research and Technology, 26(1), 49-61. https://doi.org/10.1191/0143624405bt112oa",
+    "ensemble": "CMIP6 multi-model ensemble-all (median; plus p10/p90 spread for tas and hurs)",
+    "spatial_resolution": "0.25 deg x 0.25 deg (~25 km)",
+    "future_horizon": "2040-2059",
+    "reference_period": "1995-2014",
+    "scenarios": {
+      "ssp245": "SSP2-4.5 (Middle of the Road / intermediate GHG emissions)",
+      "ssp585": "SSP5-8.5 (Fossil-fueled Development / very high GHG emissions)"
+    }
+  },
+  "source_files": {
+    "ssp245__hurs__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/hurs/ensemble-all-ssp245/anomaly-hurs-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_median_2040-2059.nc",
+      "variable": "anomaly-hurs-monthly-mean",
+      "units": "percent",
+      "long_name": "ensemble of anomaly of Near-Surface Relative Humidity with reference period 1995-2014",
+      "etag": "087fe088ce2527cb8b7a907d89dd8152-12",
+      "last_modified": "Wed, 10 Jun 2026 20:57:36 GMT",
+      "content_range": "bytes 0-65535/99726176",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp245__hurs__p10": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/hurs/ensemble-all-ssp245/anomaly-hurs-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_p10_2040-2059.nc",
+      "variable": "anomaly-hurs-monthly-mean",
+      "units": "percent",
+      "long_name": "ensemble of anomaly of Near-Surface Relative Humidity with reference period 1995-2014",
+      "etag": "44fbcc0ecbdb47460f32181d3c203d48-6",
+      "last_modified": "Wed, 10 Jun 2026 20:57:39 GMT",
+      "content_range": "bytes 0-65535/49888828",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp245__hurs__p90": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/hurs/ensemble-all-ssp245/anomaly-hurs-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_p90_2040-2059.nc",
+      "variable": "anomaly-hurs-monthly-mean",
+      "units": "percent",
+      "long_name": "ensemble of anomaly of Near-Surface Relative Humidity with reference period 1995-2014",
+      "etag": "1e5b0e684e4baec72e67b9ecdfb65b5a-6",
+      "last_modified": "Wed, 10 Jun 2026 20:57:41 GMT",
+      "content_range": "bytes 0-65535/49888828",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp245__rlds__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/rlds/ensemble-all-ssp245/anomaly-rlds-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_median_2040-2059.nc",
+      "variable": "anomaly-rlds-monthly-mean",
+      "units": "W m-2",
+      "long_name": "ensemble of anomaly of Surface Downwelling Longwave Radiation with reference period 1995-2014",
+      "etag": "1690334276c54d9a080c45bcea280176-12",
+      "last_modified": "Wed, 10 Jun 2026 20:59:59 GMT",
+      "content_range": "bytes 0-65535/99726952",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp245__rsds__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/rsds/ensemble-all-ssp245/anomaly-rsds-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_median_2040-2059.nc",
+      "variable": "anomaly-rsds-monthly-mean",
+      "units": "W m-2",
+      "long_name": "ensemble of anomaly of Surface Downwelling Shortwave Radiation with reference period 1995-2014",
+      "etag": "71fe83d9fc598201a3d48eb8eb786aa3-12",
+      "last_modified": "Wed, 10 Jun 2026 21:01:23 GMT",
+      "content_range": "bytes 0-65535/99725960",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp245__tas__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tas/ensemble-all-ssp245/anomaly-tas-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_median_2040-2059.nc",
+      "variable": "anomaly-tas-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Near-Surface Air Temperature with reference period 1995-2014",
+      "etag": "506ea27e969f85f27cff656653db49f8-12",
+      "last_modified": "Wed, 01 Apr 2026 03:20:23 GMT",
+      "content_range": "bytes 0-65535/99726200",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp245__tas__p10": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tas/ensemble-all-ssp245/anomaly-tas-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_p10_2040-2059.nc",
+      "variable": "anomaly-tas-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Near-Surface Air Temperature with reference period 1995-2014",
+      "etag": "f7f877345b7d1cd4cae4e24aac3a4ecd-6",
+      "last_modified": "Wed, 01 Apr 2026 03:20:33 GMT",
+      "content_range": "bytes 0-65535/49888840",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp245__tas__p90": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tas/ensemble-all-ssp245/anomaly-tas-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_p90_2040-2059.nc",
+      "variable": "anomaly-tas-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Near-Surface Air Temperature with reference period 1995-2014",
+      "etag": "6951fdcf3ff4c711c9667f15b666442c-6",
+      "last_modified": "Wed, 01 Apr 2026 03:20:36 GMT",
+      "content_range": "bytes 0-65535/49888840",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp245__tasmax__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tasmax/ensemble-all-ssp245/anomaly-tasmax-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_median_2040-2059.nc",
+      "variable": "anomaly-tasmax-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Maximum Near-Surface Air Temperature",
+      "etag": "bdc02d3c5f2157ef3eb46b116f3828c1-12",
+      "last_modified": "Wed, 01 Apr 2026 11:42:34 GMT",
+      "content_range": "bytes 0-65535/99726156",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp245__tasmin__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tasmin/ensemble-all-ssp245/anomaly-tasmin-monthly-mean_cmip6-x0.25_ensemble-all-ssp245_climatology_median_2040-2059.nc",
+      "variable": "anomaly-tasmin-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Near-Surface Minimum Air Temperature",
+      "etag": "ba26d2a360854f83aef2ef25e1307d2e-12",
+      "last_modified": "Wed, 01 Apr 2026 03:35:45 GMT",
+      "content_range": "bytes 0-65535/99726156",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__hurs__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/hurs/ensemble-all-ssp585/anomaly-hurs-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_median_2040-2059.nc",
+      "variable": "anomaly-hurs-monthly-mean",
+      "units": "percent",
+      "long_name": "ensemble of anomaly of Near-Surface Relative Humidity with reference period 1995-2014",
+      "etag": "1a34f6c46c7d87d8daaaa696fdb503fc-12",
+      "last_modified": "Wed, 10 Jun 2026 20:58:01 GMT",
+      "content_range": "bytes 0-65535/99726208",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__hurs__p10": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/hurs/ensemble-all-ssp585/anomaly-hurs-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_p10_2040-2059.nc",
+      "variable": "anomaly-hurs-monthly-mean",
+      "units": "percent",
+      "long_name": "ensemble of anomaly of Near-Surface Relative Humidity with reference period 1995-2014",
+      "etag": "d8487e1f018989128db77478608be990-6",
+      "last_modified": "Wed, 10 Jun 2026 20:58:04 GMT",
+      "content_range": "bytes 0-65535/49888844",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__hurs__p90": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/hurs/ensemble-all-ssp585/anomaly-hurs-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_p90_2040-2059.nc",
+      "variable": "anomaly-hurs-monthly-mean",
+      "units": "percent",
+      "long_name": "ensemble of anomaly of Near-Surface Relative Humidity with reference period 1995-2014",
+      "etag": "b092bd7612746113759453108c14497f-6",
+      "last_modified": "Wed, 10 Jun 2026 20:58:06 GMT",
+      "content_range": "bytes 0-65535/49888844",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__rlds__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/rlds/ensemble-all-ssp585/anomaly-rlds-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_median_2040-2059.nc",
+      "variable": "anomaly-rlds-monthly-mean",
+      "units": "W m-2",
+      "long_name": "ensemble of anomaly of Surface Downwelling Longwave Radiation with reference period 1995-2014",
+      "etag": "781abf53150af65d44ce15bbd33ee078-12",
+      "last_modified": "Wed, 10 Jun 2026 21:00:28 GMT",
+      "content_range": "bytes 0-65535/99726984",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__rsds__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/rsds/ensemble-all-ssp585/anomaly-rsds-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_median_2040-2059.nc",
+      "variable": "anomaly-rsds-monthly-mean",
+      "units": "W m-2",
+      "long_name": "ensemble of anomaly of Surface Downwelling Shortwave Radiation with reference period 1995-2014",
+      "etag": "087edea2c400d5359fd595d532d2af99-12",
+      "last_modified": "Wed, 10 Jun 2026 21:01:50 GMT",
+      "content_range": "bytes 0-65535/99725992",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__tas__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tas/ensemble-all-ssp585/anomaly-tas-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_median_2040-2059.nc",
+      "variable": "anomaly-tas-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Near-Surface Air Temperature with reference period 1995-2014",
+      "etag": "b940e3a052daf0ec74da9e3b295a5528-12",
+      "last_modified": "Wed, 01 Apr 2026 03:24:05 GMT",
+      "content_range": "bytes 0-65535/99726264",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__tas__p10": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tas/ensemble-all-ssp585/anomaly-tas-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_p10_2040-2059.nc",
+      "variable": "anomaly-tas-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Near-Surface Air Temperature with reference period 1995-2014",
+      "etag": "dfe1dc51040c94eba23d00ce406c7232-6",
+      "last_modified": "Wed, 01 Apr 2026 03:24:14 GMT",
+      "content_range": "bytes 0-65535/49888888",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__tas__p90": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tas/ensemble-all-ssp585/anomaly-tas-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_p90_2040-2059.nc",
+      "variable": "anomaly-tas-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Near-Surface Air Temperature with reference period 1995-2014",
+      "etag": "3cfa45139373d475fa6375bdd5d668de-6",
+      "last_modified": "Wed, 01 Apr 2026 03:24:17 GMT",
+      "content_range": "bytes 0-65535/49888888",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__tasmax__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tasmax/ensemble-all-ssp585/anomaly-tasmax-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_median_2040-2059.nc",
+      "variable": "anomaly-tasmax-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Maximum Near-Surface Air Temperature",
+      "etag": "02800e7c97c72b32705301b42eb348c9-12",
+      "last_modified": "Wed, 01 Apr 2026 11:46:15 GMT",
+      "content_range": "bytes 0-65535/99726188",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    },
+    "ssp585__tasmin__median": {
+      "url": "https://wbg-cckp.s3.amazonaws.com/data/cmip6-x0.25/tasmin/ensemble-all-ssp585/anomaly-tasmin-monthly-mean_cmip6-x0.25_ensemble-all-ssp585_climatology_median_2040-2059.nc",
+      "variable": "anomaly-tasmin-monthly-mean",
+      "units": "degC",
+      "long_name": "ensemble of anomaly of Daily Near-Surface Minimum Air Temperature",
+      "etag": "620c2c4828750c4a5a421ec35f84210e-12",
+      "last_modified": "Wed, 01 Apr 2026 03:39:25 GMT",
+      "content_range": "bytes 0-65535/99726188",
+      "creation_date": "2023-05-15T01:00:00Z",
+      "cmor_version": "3.4.0",
+      "nominal_resolution": "25 km"
+    }
+  },
+  "anomalies": {
+    "ssp245": {
+      "singapore": {
+        "station_lat": 1.37,
+        "station_lon": 103.98,
+        "wmo": "486980",
+        "koppen": "Af",
+        "regime": "Equatorial hot-humid",
+        "grid_lat": 1.25,
+        "grid_lon": 104.0,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.146,
+              1.03,
+              1.09,
+              1.112,
+              1.079,
+              1.053,
+              1.022,
+              1.022,
+              1.062,
+              1.083,
+              1.083,
+              1.076
+            ],
+            "annual_mean": 1.0715,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              1.152,
+              1.017,
+              1.084,
+              1.115,
+              1.091,
+              1.017,
+              1.001,
+              1.025,
+              1.066,
+              1.097,
+              1.073,
+              1.072
+            ],
+            "annual_mean": 1.0675,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              1.141,
+              1.043,
+              1.079,
+              1.106,
+              1.066,
+              1.089,
+              1.044,
+              1.045,
+              1.069,
+              1.089,
+              1.094,
+              1.079
+            ],
+            "annual_mean": 1.0787,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              0.089,
+              0.154,
+              -0.084,
+              -0.207,
+              -0.177,
+              0.058,
+              0.048,
+              -0.203,
+              -0.232,
+              -0.285,
+              -0.064,
+              0.078
+            ],
+            "annual_mean": -0.0687,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              4.191,
+              -1.01,
+              2.692,
+              1.414,
+              1.595,
+              -1.668,
+              1.075,
+              2.489,
+              2.998,
+              3.344,
+              1.767,
+              1.666
+            ],
+            "annual_mean": 1.7128,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              6.569,
+              6.292,
+              5.127,
+              5.063,
+              6.162,
+              6.28,
+              6.265,
+              6.262,
+              5.954,
+              4.946,
+              4.889,
+              5.716
+            ],
+            "annual_mean": 5.7938,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              0.689,
+              0.667,
+              0.647,
+              0.519,
+              0.685,
+              0.65,
+              0.732,
+              0.671,
+              0.665,
+              0.761,
+              0.655,
+              0.698
+            ],
+            "annual_mean": 0.6699
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -1.389,
+              -1.153,
+              -1.005,
+              -1.076,
+              -0.794,
+              -0.94,
+              -0.996,
+              -0.953,
+              -1.473,
+              -0.746,
+              -0.808,
+              -0.529
+            ],
+            "annual_mean": -0.9885
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.448,
+              1.57,
+              1.464,
+              1.648,
+              1.634,
+              1.484,
+              1.501,
+              1.652,
+              1.715,
+              1.612,
+              1.533,
+              1.441
+            ],
+            "annual_mean": 1.5585
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              1.034,
+              0.768,
+              0.619,
+              0.752,
+              0.569,
+              0.594,
+              0.675,
+              0.847,
+              0.695,
+              0.719,
+              0.424,
+              0.486
+            ],
+            "annual_mean": 0.6818
+          }
+        }
+      },
+      "guangzhou": {
+        "station_lat": 23.17,
+        "station_lon": 113.33,
+        "wmo": "592870",
+        "koppen": "Cwa",
+        "regime": "Monsoon subtropical hot-humid",
+        "grid_lat": 23.25,
+        "grid_lon": 113.25,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.842,
+              1.528,
+              1.478,
+              1.313,
+              1.312,
+              1.113,
+              1.019,
+              1.084,
+              1.424,
+              1.607,
+              1.79,
+              1.62
+            ],
+            "annual_mean": 1.4275,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              1.724,
+              1.549,
+              1.609,
+              1.35,
+              1.407,
+              0.994,
+              1.002,
+              1.094,
+              1.305,
+              1.599,
+              1.945,
+              1.597
+            ],
+            "annual_mean": 1.4312,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              1.917,
+              1.624,
+              1.414,
+              1.296,
+              1.294,
+              1.179,
+              1.084,
+              1.171,
+              1.445,
+              1.533,
+              1.75,
+              1.514
+            ],
+            "annual_mean": 1.4351,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -0.52,
+              -0.524,
+              -0.652,
+              -1.118,
+              -1.04,
+              0.267,
+              -0.113,
+              -0.019,
+              -0.437,
+              -0.875,
+              -0.674,
+              -0.737
+            ],
+            "annual_mean": -0.5368,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              9.849,
+              9.019,
+              9.82,
+              12.341,
+              11.258,
+              3.999,
+              3.26,
+              5.337,
+              5.387,
+              8.19,
+              7.726,
+              8.654
+            ],
+            "annual_mean": 7.9033,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              9.554,
+              6.634,
+              7.35,
+              6.905,
+              7.238,
+              6.136,
+              5.993,
+              6.061,
+              7.646,
+              7.814,
+              9.195,
+              6.588
+            ],
+            "annual_mean": 7.2595,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              0.949,
+              0.487,
+              0.699,
+              0.689,
+              0.804,
+              0.61,
+              0.54,
+              0.666,
+              0.655,
+              0.838,
+              1.103,
+              0.988
+            ],
+            "annual_mean": 0.7523
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -2.814,
+              -3.709,
+              -3.005,
+              -2.996,
+              -2.102,
+              -1.525,
+              -1.611,
+              -1.488,
+              -1.602,
+              -4.13,
+              -6.586,
+              -3.134
+            ],
+            "annual_mean": -2.8918
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.832,
+              2.339,
+              2.47,
+              2.064,
+              2.004,
+              1.541,
+              1.757,
+              1.609,
+              1.908,
+              2.07,
+              2.228,
+              2.429
+            ],
+            "annual_mean": 2.1042
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              2.375,
+              1.648,
+              1.542,
+              0.404,
+              0.535,
+              1.431,
+              1.519,
+              0.847,
+              2.62,
+              2.727,
+              2.853,
+              3.045
+            ],
+            "annual_mean": 1.7955
+          }
+        }
+      },
+      "tampa": {
+        "station_lat": 27.97,
+        "station_lon": -82.53,
+        "wmo": "722110",
+        "koppen": "Cfa",
+        "regime": "Humid subtropical hot-humid",
+        "grid_lat": 28.0,
+        "grid_lon": -82.5,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.29,
+              1.214,
+              1.145,
+              1.324,
+              1.348,
+              1.246,
+              1.384,
+              1.425,
+              1.458,
+              1.424,
+              1.33,
+              1.355
+            ],
+            "annual_mean": 1.3286,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              1.08,
+              1.179,
+              1.267,
+              1.34,
+              1.383,
+              1.167,
+              1.456,
+              1.394,
+              1.459,
+              1.32,
+              1.28,
+              1.323
+            ],
+            "annual_mean": 1.304,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              1.249,
+              1.213,
+              1.08,
+              1.3,
+              1.488,
+              1.286,
+              1.372,
+              1.496,
+              1.457,
+              1.654,
+              1.396,
+              1.349
+            ],
+            "annual_mean": 1.3617,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -0.223,
+              0.313,
+              -0.244,
+              0.177,
+              0.148,
+              0.03,
+              -0.348,
+              -0.269,
+              0.114,
+              0.971,
+              0.236,
+              0.143
+            ],
+            "annual_mean": 0.0873,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              1.512,
+              2.119,
+              2.344,
+              1.15,
+              2.586,
+              1.03,
+              2.701,
+              1.098,
+              0.715,
+              -3.164,
+              1.016,
+              1.064
+            ],
+            "annual_mean": 1.1809,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              5.417,
+              6.771,
+              7.703,
+              9.705,
+              10.238,
+              8.996,
+              7.541,
+              7.911,
+              9.468,
+              12.269,
+              9.509,
+              7.201
+            ],
+            "annual_mean": 8.5608,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              0.569,
+              0.513,
+              0.71,
+              0.795,
+              0.715,
+              0.727,
+              0.67,
+              0.601,
+              0.704,
+              0.892,
+              0.915,
+              0.454
+            ],
+            "annual_mean": 0.6888
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -1.63,
+              -1.459,
+              -1.405,
+              -1.17,
+              -1.167,
+              -1.823,
+              -1.59,
+              -1.572,
+              -1.454,
+              -1.08,
+              -0.876,
+              -1.155
+            ],
+            "annual_mean": -1.3651
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.991,
+              1.615,
+              1.989,
+              1.89,
+              1.91,
+              2.016,
+              1.882,
+              2.011,
+              2.011,
+              1.975,
+              2.349,
+              2.053
+            ],
+            "annual_mean": 1.9743
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              1.389,
+              1.851,
+              1.642,
+              2.102,
+              1.824,
+              1.15,
+              0.357,
+              1.017,
+              1.095,
+              4.079,
+              1.816,
+              1.954
+            ],
+            "annual_mean": 1.6897
+          }
+        }
+      },
+      "amsterdam": {
+        "station_lat": 52.3,
+        "station_lon": 4.77,
+        "wmo": "062400",
+        "koppen": "Cfb",
+        "regime": "Temperate oceanic",
+        "grid_lat": 52.25,
+        "grid_lon": 4.75,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.123,
+              0.709,
+              0.851,
+              0.868,
+              0.9,
+              1.202,
+              1.279,
+              1.517,
+              1.293,
+              1.324,
+              1.174,
+              0.841
+            ],
+            "annual_mean": 1.0901,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              1.073,
+              0.748,
+              0.917,
+              0.902,
+              0.932,
+              1.325,
+              1.408,
+              1.502,
+              1.31,
+              1.301,
+              1.135,
+              0.843
+            ],
+            "annual_mean": 1.1163,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              1.174,
+              0.754,
+              0.801,
+              0.834,
+              0.894,
+              1.067,
+              1.246,
+              1.392,
+              1.237,
+              1.384,
+              1.122,
+              0.829
+            ],
+            "annual_mean": 1.0612,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              0.159,
+              -0.075,
+              0.118,
+              -0.04,
+              -0.094,
+              -0.247,
+              -0.246,
+              -0.428,
+              -0.416,
+              -0.139,
+              0.036,
+              -0.063
+            ],
+            "annual_mean": -0.1196,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              0.496,
+              0.164,
+              2.841,
+              4.605,
+              3.971,
+              5.28,
+              6.939,
+              7.487,
+              3.748,
+              2.426,
+              1.302,
+              0.349
+            ],
+            "annual_mean": 3.3007,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              7.043,
+              3.905,
+              3.59,
+              3.494,
+              4.426,
+              4.945,
+              6.559,
+              6.985,
+              5.337,
+              6.595,
+              5.998,
+              4.541
+            ],
+            "annual_mean": 5.2848,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              -0.051,
+              -0.067,
+              0.01,
+              0.102,
+              0.196,
+              0.41,
+              0.947,
+              0.708,
+              0.542,
+              0.358,
+              0.287,
+              -0.061
+            ],
+            "annual_mean": 0.2818
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -0.704,
+              -1.351,
+              -1.166,
+              -1.688,
+              -2.195,
+              -1.805,
+              -2.62,
+              -1.866,
+              -1.496,
+              -0.803,
+              -0.751,
+              -1.041
+            ],
+            "annual_mean": -1.4572
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.008,
+              1.581,
+              1.604,
+              1.688,
+              1.706,
+              1.894,
+              1.886,
+              2.245,
+              2.505,
+              2.298,
+              1.967,
+              2.425
+            ],
+            "annual_mean": 1.9839
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              0.817,
+              1.818,
+              1.049,
+              1.032,
+              1.444,
+              1.206,
+              0.684,
+              1.031,
+              0.589,
+              0.908,
+              0.87,
+              1.004
+            ],
+            "annual_mean": 1.0377
+          }
+        }
+      },
+      "chicago": {
+        "station_lat": 41.98,
+        "station_lon": -87.92,
+        "wmo": "725300",
+        "koppen": "Dfa",
+        "regime": "Cold continental",
+        "grid_lat": 42.0,
+        "grid_lon": -88.0,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.753,
+              2.629,
+              1.938,
+              1.711,
+              1.726,
+              1.871,
+              2.192,
+              2.318,
+              2.018,
+              2.086,
+              1.819,
+              2.13
+            ],
+            "annual_mean": 2.0992,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              2.391,
+              2.432,
+              2.023,
+              1.71,
+              1.944,
+              1.981,
+              2.358,
+              2.428,
+              2.116,
+              2.034,
+              1.989,
+              2.013
+            ],
+            "annual_mean": 2.1182,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              2.912,
+              2.726,
+              2.014,
+              1.481,
+              1.712,
+              1.731,
+              2.025,
+              2.347,
+              2.062,
+              1.882,
+              1.66,
+              2.18
+            ],
+            "annual_mean": 2.061,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -1.194,
+              -1.29,
+              -1.762,
+              -0.663,
+              -0.69,
+              -0.544,
+              -1.802,
+              -1.681,
+              -1.491,
+              -1.135,
+              -0.069,
+              0.116
+            ],
+            "annual_mean": -1.0171,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              -0.786,
+              -2.942,
+              0.834,
+              2.323,
+              6.255,
+              6.629,
+              6.318,
+              6.358,
+              5.035,
+              3.728,
+              1.651,
+              -0.771
+            ],
+            "annual_mean": 2.886,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              11.051,
+              9.789,
+              7.507,
+              7.967,
+              9.755,
+              10.606,
+              12.45,
+              13.32,
+              11.287,
+              8.896,
+              8.478,
+              10.012
+            ],
+            "annual_mean": 10.0932,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.232,
+              0.931,
+              1.193,
+              0.784,
+              1.085,
+              1.152,
+              0.889,
+              1.196,
+              1.274,
+              1.114,
+              0.757,
+              0.541
+            ],
+            "annual_mean": 1.0123
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -5.808,
+              -5.141,
+              -4.081,
+              -2.253,
+              -2.101,
+              -5.224,
+              -5.264,
+              -4.236,
+              -5.412,
+              -4.272,
+              -1.694,
+              -3.324
+            ],
+            "annual_mean": -4.0675
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              4.597,
+              3.446,
+              2.804,
+              2.549,
+              2.856,
+              2.715,
+              3.644,
+              3.77,
+              3.878,
+              3.314,
+              2.647,
+              3.346
+            ],
+            "annual_mean": 3.2972
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              0.684,
+              0.505,
+              0.957,
+              1.585,
+              2.045,
+              0.696,
+              0.397,
+              0.021,
+              0.65,
+              1.448,
+              1.109,
+              1.738
+            ],
+            "annual_mean": 0.9863
+          }
+        }
+      },
+      "golden": {
+        "station_lat": 39.74,
+        "station_lon": -105.18,
+        "wmo": "724666",
+        "koppen": "BSk",
+        "regime": "Semi-arid highland",
+        "grid_lat": 39.75,
+        "grid_lon": -105.25,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.627,
+              1.592,
+              1.411,
+              1.546,
+              1.868,
+              1.905,
+              1.963,
+              2.045,
+              2.276,
+              2.15,
+              2.018,
+              1.761
+            ],
+            "annual_mean": 1.8468,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              1.415,
+              1.554,
+              1.488,
+              1.54,
+              2.143,
+              2.338,
+              2.04,
+              2.154,
+              2.422,
+              2.305,
+              2.158,
+              1.671
+            ],
+            "annual_mean": 1.9357,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              1.63,
+              1.577,
+              1.164,
+              1.536,
+              1.593,
+              1.744,
+              2.06,
+              1.989,
+              2.159,
+              1.967,
+              1.76,
+              1.942
+            ],
+            "annual_mean": 1.7601,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -0.67,
+              -0.623,
+              -0.653,
+              -0.32,
+              -0.698,
+              -1.13,
+              -0.749,
+              -1.553,
+              -0.916,
+              -1.486,
+              -0.819,
+              -0.437
+            ],
+            "annual_mean": -0.8378,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              -1.286,
+              -2.301,
+              -1.709,
+              -1.66,
+              2.094,
+              3.194,
+              0.771,
+              1.883,
+              1.649,
+              1.655,
+              -1.103,
+              -1.208
+            ],
+            "annual_mean": 0.1649,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              6.327,
+              6.264,
+              5.174,
+              8.026,
+              6.988,
+              8.144,
+              10.143,
+              9.543,
+              10.361,
+              7.325,
+              6.962,
+              7.504
+            ],
+            "annual_mean": 7.7301,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              0.714,
+              0.692,
+              0.739,
+              0.823,
+              0.93,
+              1.183,
+              1.388,
+              1.443,
+              1.303,
+              1.011,
+              0.823,
+              0.361
+            ],
+            "annual_mean": 0.9508
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -4.313,
+              -2.405,
+              -2.241,
+              -2.616,
+              -3.693,
+              -5.486,
+              -3.319,
+              -3.959,
+              -3.027,
+              -3.389,
+              -4.888,
+              -4.752
+            ],
+            "annual_mean": -3.674
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.668,
+              2.726,
+              2.174,
+              2.674,
+              2.627,
+              3.337,
+              2.843,
+              2.951,
+              3.169,
+              3.135,
+              2.904,
+              3.374
+            ],
+            "annual_mean": 2.8818
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              2.511,
+              1.12,
+              3.341,
+              3.011,
+              1.609,
+              0.956,
+              1.818,
+              1.66,
+              3.801,
+              2.066,
+              3.263,
+              3.457
+            ],
+            "annual_mean": 2.3844
+          }
+        }
+      }
+    },
+    "ssp585": {
+      "singapore": {
+        "station_lat": 1.37,
+        "station_lon": 103.98,
+        "wmo": "486980",
+        "koppen": "Af",
+        "regime": "Equatorial hot-humid",
+        "grid_lat": 1.25,
+        "grid_lon": 104.0,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.42,
+              1.458,
+              1.415,
+              1.404,
+              1.469,
+              1.461,
+              1.48,
+              1.486,
+              1.446,
+              1.511,
+              1.433,
+              1.353
+            ],
+            "annual_mean": 1.4447,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              1.424,
+              1.467,
+              1.461,
+              1.428,
+              1.435,
+              1.451,
+              1.482,
+              1.443,
+              1.43,
+              1.526,
+              1.432,
+              1.333
+            ],
+            "annual_mean": 1.4427,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              1.416,
+              1.45,
+              1.423,
+              1.419,
+              1.448,
+              1.471,
+              1.478,
+              1.485,
+              1.481,
+              1.496,
+              1.434,
+              1.373
+            ],
+            "annual_mean": 1.4478,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              0.279,
+              0.047,
+              -0.134,
+              -0.129,
+              -0.054,
+              0.082,
+              -0.052,
+              -0.168,
+              -0.289,
+              -0.173,
+              -0.16,
+              0.199
+            ],
+            "annual_mean": -0.046,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              1.807,
+              -0.241,
+              0.298,
+              -0.972,
+              -0.752,
+              -0.153,
+              0.45,
+              0.3,
+              0.624,
+              0.279,
+              -0.076,
+              -1.116
+            ],
+            "annual_mean": 0.0373,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              8.58,
+              7.706,
+              7.283,
+              6.345,
+              7.429,
+              7.607,
+              7.492,
+              7.617,
+              6.815,
+              6.135,
+              6.252,
+              7.406
+            ],
+            "annual_mean": 7.2222,
+            "grid_lat": 1.25,
+            "grid_lon": 104.0,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              0.933,
+              0.897,
+              0.971,
+              0.746,
+              0.92,
+              0.864,
+              0.872,
+              0.925,
+              1.027,
+              0.969,
+              0.922,
+              0.944
+            ],
+            "annual_mean": 0.9158
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -0.773,
+              -1.425,
+              -1.336,
+              -1.162,
+              -0.73,
+              -0.939,
+              -1.045,
+              -1.155,
+              -1.54,
+              -1.163,
+              -0.835,
+              -0.682
+            ],
+            "annual_mean": -1.0654
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.912,
+              1.897,
+              2.098,
+              2.072,
+              1.985,
+              1.957,
+              2.045,
+              2.182,
+              2.373,
+              2.184,
+              1.965,
+              1.88
+            ],
+            "annual_mean": 2.0458
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              1.266,
+              0.865,
+              0.8,
+              0.647,
+              0.501,
+              0.783,
+              0.724,
+              0.659,
+              0.756,
+              0.436,
+              0.427,
+              0.859
+            ],
+            "annual_mean": 0.7269
+          }
+        }
+      },
+      "guangzhou": {
+        "station_lat": 23.17,
+        "station_lon": 113.33,
+        "wmo": "592870",
+        "koppen": "Cwa",
+        "regime": "Monsoon subtropical hot-humid",
+        "grid_lat": 23.25,
+        "grid_lon": 113.25,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.149,
+              2.1,
+              2.042,
+              1.9,
+              1.825,
+              1.519,
+              1.55,
+              1.568,
+              1.887,
+              2.126,
+              2.221,
+              2.197
+            ],
+            "annual_mean": 1.9237,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              2.074,
+              2.085,
+              2.089,
+              2.038,
+              1.791,
+              1.496,
+              1.522,
+              1.499,
+              1.85,
+              2.075,
+              2.263,
+              2.242
+            ],
+            "annual_mean": 1.9187,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              2.275,
+              2.03,
+              1.926,
+              1.926,
+              1.767,
+              1.608,
+              1.513,
+              1.569,
+              2.078,
+              2.158,
+              2.159,
+              2.162
+            ],
+            "annual_mean": 1.9309,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -0.544,
+              -0.385,
+              -0.903,
+              -1.451,
+              -1.439,
+              -0.221,
+              -0.523,
+              -0.507,
+              -0.45,
+              -1.474,
+              -2.236,
+              -1.122
+            ],
+            "annual_mean": -0.9379,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              8.03,
+              10.34,
+              12.419,
+              14.14,
+              13.675,
+              4.382,
+              4.366,
+              5.957,
+              5.08,
+              10.14,
+              11.525,
+              7.635
+            ],
+            "annual_mean": 8.9741,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              13.281,
+              10.172,
+              9.063,
+              10.026,
+              8.131,
+              6.986,
+              8.008,
+              7.509,
+              10.793,
+              11.742,
+              10.287,
+              11.302
+            ],
+            "annual_mean": 9.775,
+            "grid_lat": 23.25,
+            "grid_lon": 113.25,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.513,
+              0.981,
+              1.301,
+              0.997,
+              1.023,
+              0.876,
+              1.048,
+              1.028,
+              1.006,
+              1.572,
+              1.477,
+              1.458
+            ],
+            "annual_mean": 1.19
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -2.59,
+              -3.633,
+              -3.597,
+              -2.99,
+              -2.748,
+              -1.392,
+              -2.165,
+              -1.779,
+              -2.187,
+              -4.988,
+              -5.528,
+              -4.274
+            ],
+            "annual_mean": -3.1559
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.942,
+              3.244,
+              2.682,
+              2.864,
+              2.458,
+              2.122,
+              2.03,
+              2.09,
+              2.658,
+              3.03,
+              2.829,
+              3.066
+            ],
+            "annual_mean": 2.6679
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              2.618,
+              1.637,
+              0.001,
+              0.235,
+              0.41,
+              0.549,
+              0.586,
+              0.889,
+              2.531,
+              1.818,
+              1.945,
+              1.472
+            ],
+            "annual_mean": 1.2242
+          }
+        }
+      },
+      "tampa": {
+        "station_lat": 27.97,
+        "station_lon": -82.53,
+        "wmo": "722110",
+        "koppen": "Cfa",
+        "regime": "Humid subtropical hot-humid",
+        "grid_lat": 28.0,
+        "grid_lon": -82.5,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.582,
+              1.606,
+              1.684,
+              1.729,
+              1.739,
+              1.747,
+              1.855,
+              1.863,
+              1.882,
+              1.998,
+              1.621,
+              1.71
+            ],
+            "annual_mean": 1.7513,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              1.598,
+              1.54,
+              1.631,
+              1.701,
+              1.822,
+              1.704,
+              1.856,
+              1.78,
+              1.802,
+              1.702,
+              1.608,
+              1.58
+            ],
+            "annual_mean": 1.6937,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              1.687,
+              1.705,
+              1.582,
+              1.749,
+              1.756,
+              1.755,
+              1.814,
+              1.847,
+              1.859,
+              2.133,
+              1.733,
+              1.832
+            ],
+            "annual_mean": 1.7877,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -0.154,
+              -0.489,
+              -0.236,
+              -0.391,
+              -0.196,
+              -0.478,
+              -0.769,
+              -0.915,
+              -0.85,
+              0.537,
+              0.119,
+              0.31
+            ],
+            "annual_mean": -0.2927,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              1.488,
+              2.082,
+              1.468,
+              2.593,
+              2.31,
+              0.402,
+              2.568,
+              1.704,
+              0.9,
+              -3.369,
+              0.022,
+              0.89
+            ],
+            "annual_mean": 1.0882,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              8.676,
+              8.607,
+              8.592,
+              11.117,
+              13.268,
+              11.395,
+              10.527,
+              10.163,
+              12.092,
+              15.658,
+              14.097,
+              9.82
+            ],
+            "annual_mean": 11.1677,
+            "grid_lat": 28.0,
+            "grid_lon": -82.5,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              0.576,
+              0.815,
+              0.634,
+              0.994,
+              1.049,
+              0.902,
+              1.071,
+              1.155,
+              1.071,
+              1.3,
+              1.239,
+              0.489
+            ],
+            "annual_mean": 0.9412
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -1.348,
+              -2.412,
+              -2.448,
+              -2.794,
+              -2.08,
+              -1.456,
+              -2.012,
+              -3.653,
+              -2.287,
+              -0.255,
+              -0.827,
+              -2.132
+            ],
+            "annual_mean": -1.9753
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.744,
+              2.292,
+              2.284,
+              2.187,
+              2.267,
+              2.323,
+              2.513,
+              2.55,
+              2.716,
+              2.633,
+              3.178,
+              2.431
+            ],
+            "annual_mean": 2.5098
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              0.799,
+              1.228,
+              1.245,
+              0.961,
+              1.0,
+              0.328,
+              0.1,
+              0.141,
+              1.315,
+              2.711,
+              1.288,
+              1.108
+            ],
+            "annual_mean": 1.0187
+          }
+        }
+      },
+      "amsterdam": {
+        "station_lat": 52.3,
+        "station_lon": 4.77,
+        "wmo": "062400",
+        "koppen": "Cfb",
+        "regime": "Temperate oceanic",
+        "grid_lat": 52.25,
+        "grid_lon": 4.75,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.35,
+              1.192,
+              1.193,
+              1.164,
+              1.223,
+              1.505,
+              1.701,
+              1.758,
+              1.788,
+              1.572,
+              1.484,
+              1.125
+            ],
+            "annual_mean": 1.4213,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              1.329,
+              1.207,
+              1.335,
+              1.183,
+              1.208,
+              1.658,
+              1.819,
+              1.885,
+              1.871,
+              1.565,
+              1.451,
+              1.13
+            ],
+            "annual_mean": 1.4701,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              1.432,
+              1.274,
+              1.146,
+              1.186,
+              1.151,
+              1.304,
+              1.498,
+              1.715,
+              1.698,
+              1.579,
+              1.517,
+              1.126
+            ],
+            "annual_mean": 1.3855,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              0.382,
+              0.068,
+              0.256,
+              0.018,
+              -0.275,
+              -0.261,
+              -0.503,
+              -1.047,
+              -0.46,
+              -0.366,
+              0.082,
+              -0.004
+            ],
+            "annual_mean": -0.1758,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              0.392,
+              0.879,
+              0.789,
+              3.095,
+              2.79,
+              7.013,
+              7.787,
+              5.953,
+              4.305,
+              1.8,
+              0.786,
+              0.442
+            ],
+            "annual_mean": 3.0026,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              7.942,
+              5.815,
+              5.839,
+              5.967,
+              5.559,
+              6.569,
+              7.892,
+              9.568,
+              8.041,
+              8.36,
+              6.888,
+              6.217
+            ],
+            "annual_mean": 7.0548,
+            "grid_lat": 52.25,
+            "grid_lon": 4.75,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              0.677,
+              0.321,
+              0.199,
+              0.233,
+              0.013,
+              0.379,
+              0.87,
+              1.111,
+              0.988,
+              0.805,
+              0.581,
+              0.544
+            ],
+            "annual_mean": 0.5601
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -0.725,
+              -1.225,
+              -1.515,
+              -1.31,
+              -1.744,
+              -2.218,
+              -2.348,
+              -3.139,
+              -2.282,
+              -1.654,
+              -0.589,
+              -1.208
+            ],
+            "annual_mean": -1.6631
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.43,
+              1.872,
+              1.835,
+              2.216,
+              1.931,
+              2.423,
+              2.936,
+              2.993,
+              3.249,
+              3.309,
+              2.477,
+              2.749
+            ],
+            "annual_mean": 2.535
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              1.054,
+              0.826,
+              1.147,
+              1.668,
+              1.167,
+              1.013,
+              0.502,
+              0.668,
+              0.468,
+              0.801,
+              0.727,
+              0.784
+            ],
+            "annual_mean": 0.9021
+          }
+        }
+      },
+      "chicago": {
+        "station_lat": 41.98,
+        "station_lon": -87.92,
+        "wmo": "725300",
+        "koppen": "Dfa",
+        "regime": "Cold continental",
+        "grid_lat": 42.0,
+        "grid_lon": -88.0,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.852,
+              3.393,
+              2.166,
+              2.092,
+              2.258,
+              2.364,
+              3.038,
+              3.172,
+              2.648,
+              2.278,
+              2.25,
+              2.601
+            ],
+            "annual_mean": 2.5927,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              2.621,
+              2.953,
+              2.165,
+              2.107,
+              2.342,
+              2.45,
+              2.9,
+              3.249,
+              2.771,
+              2.613,
+              2.211,
+              2.377
+            ],
+            "annual_mean": 2.5633,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              3.152,
+              3.515,
+              2.175,
+              2.042,
+              2.114,
+              2.314,
+              3.045,
+              3.131,
+              2.628,
+              2.161,
+              2.029,
+              2.812
+            ],
+            "annual_mean": 2.5932,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -1.455,
+              -1.639,
+              -1.446,
+              -0.215,
+              -0.506,
+              -1.755,
+              -1.761,
+              -2.056,
+              -1.736,
+              -0.901,
+              0.091,
+              -0.307
+            ],
+            "annual_mean": -1.1405,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              -5.117,
+              -4.357,
+              -2.118,
+              0.804,
+              5.797,
+              5.801,
+              4.257,
+              6.107,
+              5.123,
+              4.031,
+              2.064,
+              -2.575
+            ],
+            "annual_mean": 1.6514,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              12.91,
+              14.344,
+              10.942,
+              10.764,
+              12.722,
+              13.615,
+              17.473,
+              17.585,
+              14.737,
+              11.807,
+              11.574,
+              13.327
+            ],
+            "annual_mean": 13.4833,
+            "grid_lat": 42.0,
+            "grid_lon": -88.0,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              2.114,
+              1.528,
+              1.426,
+              1.005,
+              1.4,
+              1.647,
+              1.62,
+              1.646,
+              1.456,
+              1.347,
+              1.299,
+              1.848
+            ],
+            "annual_mean": 1.528
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -4.626,
+              -4.546,
+              -3.855,
+              -2.427,
+              -4.876,
+              -5.826,
+              -4.482,
+              -4.716,
+              -5.131,
+              -4.296,
+              -2.183,
+              -2.822
+            ],
+            "annual_mean": -4.1488
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              5.063,
+              4.583,
+              4.379,
+              3.571,
+              3.349,
+              3.749,
+              4.029,
+              4.909,
+              4.96,
+              4.934,
+              3.444,
+              4.122
+            ],
+            "annual_mean": 4.2577
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              0.885,
+              1.249,
+              0.694,
+              1.612,
+              1.977,
+              0.393,
+              0.15,
+              -0.132,
+              0.817,
+              0.583,
+              1.584,
+              1.629
+            ],
+            "annual_mean": 0.9534
+          }
+        }
+      },
+      "golden": {
+        "station_lat": 39.74,
+        "station_lon": -105.18,
+        "wmo": "724666",
+        "koppen": "BSk",
+        "regime": "Semi-arid highland",
+        "grid_lat": 39.75,
+        "grid_lon": -105.25,
+        "median": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              1.986,
+              1.821,
+              2.03,
+              1.941,
+              2.228,
+              2.487,
+              2.698,
+              2.758,
+              2.729,
+              2.745,
+              2.257,
+              2.046
+            ],
+            "annual_mean": 2.3105,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "tasmax": {
+            "units": "degC",
+            "monthly": [
+              1.596,
+              1.668,
+              1.986,
+              2.184,
+              2.42,
+              2.579,
+              2.846,
+              2.797,
+              2.796,
+              2.844,
+              2.299,
+              1.85
+            ],
+            "annual_mean": 2.3221,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "tasmin": {
+            "units": "degC",
+            "monthly": [
+              2.256,
+              2.27,
+              1.863,
+              1.707,
+              2.154,
+              2.436,
+              2.496,
+              2.72,
+              2.631,
+              2.464,
+              2.061,
+              2.069
+            ],
+            "annual_mean": 2.2606,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -0.512,
+              -0.443,
+              -0.438,
+              -1.323,
+              -0.884,
+              -2.022,
+              -1.957,
+              -2.276,
+              -1.216,
+              -1.572,
+              -1.128,
+              -0.975
+            ],
+            "annual_mean": -1.2288,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "rsds": {
+            "units": "W m-2",
+            "monthly": [
+              -1.878,
+              -3.885,
+              -3.192,
+              -2.335,
+              1.695,
+              1.675,
+              -0.337,
+              0.885,
+              -0.081,
+              1.413,
+              -1.454,
+              -1.806
+            ],
+            "annual_mean": -0.775,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          },
+          "rlds": {
+            "units": "W m-2",
+            "monthly": [
+              8.757,
+              9.292,
+              9.051,
+              8.883,
+              9.959,
+              11.869,
+              12.306,
+              13.808,
+              13.449,
+              9.9,
+              9.566,
+              9.092
+            ],
+            "annual_mean": 10.4943,
+            "grid_lat": 39.75,
+            "grid_lon": -105.25,
+            "nearest_cell_used": true
+          }
+        },
+        "p10": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              0.752,
+              1.187,
+              1.122,
+              1.126,
+              1.244,
+              1.904,
+              1.67,
+              1.806,
+              1.749,
+              1.725,
+              1.208,
+              1.13
+            ],
+            "annual_mean": 1.3852
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              -4.611,
+              -3.006,
+              -3.239,
+              -3.91,
+              -4.2,
+              -4.606,
+              -4.309,
+              -6.527,
+              -4.015,
+              -5.515,
+              -4.236,
+              -4.88
+            ],
+            "annual_mean": -4.4212
+          }
+        },
+        "p90": {
+          "tas": {
+            "units": "degC",
+            "monthly": [
+              3.37,
+              3.365,
+              2.974,
+              3.336,
+              3.492,
+              3.921,
+              3.392,
+              3.714,
+              3.757,
+              4.328,
+              3.621,
+              3.718
+            ],
+            "annual_mean": 3.5823
+          },
+          "hurs": {
+            "units": "percent",
+            "monthly": [
+              1.631,
+              2.221,
+              2.313,
+              1.41,
+              0.61,
+              0.747,
+              1.756,
+              0.951,
+              1.651,
+              1.873,
+              1.346,
+              2.411
+            ],
+            "annual_mean": 1.5767
+          }
+        }
+      }
+    }
+  }
+}
