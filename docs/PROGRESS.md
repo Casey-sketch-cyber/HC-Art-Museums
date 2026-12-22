@@ -66,6 +66,19 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-22 · antigravity · `antigravity/S5.3-manuscript-draft`（完成任务 S5.3：iScience 完整初稿、补充材料、故事提纲与结论溯源表，提交 PR #31）
+- **写作规范与前置核验**：严格按 `https://github.com/Casey-sketch-cyber/paperwrite` 的 `SKILL.md`、`PAPER_STORY_TEMPLATE.md` 和 `readability_report.py` 流程撰写；通读并逐条落实 `docs/code_reviews/PR10_S2.3.md` 至 `PR30_S4.6.md` 全部 21 份审查记录里“留到 S5.3”的表述与局限要求；按 PR #18 要求在 [docs/DAMAGE_MODELS.md](../docs/DAMAGE_MODELS.md) 补齐霉变阈值（`G <= 0.10`）与青铜容许超限小时（`<= 5%`）为本研究操作容差的 provenance 说明；核验并新增 13 条一手参考文献至 [paper/iscience/references.bib](../paper/iscience/references.bib)（总计 `104` 条，全部登记于 [paper/refcheck/verification_log.md](../paper/refcheck/verification_log.md)，其中 2 条候选错误 DOI 已在入库前拦截修正）。
+- **核心产出文件**：
+  - [docs/PAPER_STORY.md](../docs/PAPER_STORY.md)：按 `PAPER_STORY_TEMPLATE.md` 完成 5 句核心故事、关键内容对照表、标题/Summary/Highlights、iScience 章节提纲、主图 1–7 与主表 1–4 规划、统一术语表、PR #10–#30 边界表述核对表及证据映射。
+  - [paper/iscience/main.tex](../paper/iscience/main.tex) 与 [paper/iscience/highlights.txt](../paper/iscience/highlights.txt)：严格遵循 `docs/ISCIENCE_REQUIREMENTS.md` 章节顺序（Key Resources Table 置于 STAR Methods 首部）；标题 113 字符（$\le 145$）、Summary 单段 138 词（$\le 150$，无引用、无内部代码）、4 条无缩写 Highlights（79/82/80/83 字符，均 $\le 85$）、7 节论断式 Results、Discussion、Resource Availability（含三段必写句）、6 段 Limitations of the Study（完整覆盖 `PLAN_ISCIENCE.md` 第 8 节与全部实验局限）、AI 使用声明、7 张主图图注、4 张 JSON 逐格核对主表、STAR Methods（全部 7 个小标题 $\le 41$ 字符且无引用）。
+  - [paper/iscience/supplement.tex](../paper/iscience/supplement.tex)：配套补充材料，Tables S1–S7 全部由 `results_summary/` 原始 JSON 程序化生成（零手工抄数），含 Figures S1–S6 图注。
+  - [docs/CLAIMS.md](../docs/CLAIMS.md)：逐节逐条登记正文与补充材料全部定量结论与数字，映射至 `results_summary/` / `configs/` 路径、精确 JSON 键、结果提交号与代码提交号。
+  - 更新 [paper/iscience/README.md](../paper/iscience/README.md) 与 [docs/TASKS.md](../docs/TASKS.md)（S5.3 标为待审查）。
+- **自动化验证与可读性自查结果**：
+  - **`paperwrite` 可读性报告（`readability_report.py`，纯英文正文不含表/图注/公式/引用）**：全文平均句长 `21.3` 词（目标 $\le 25$）、长句（$>35$ 词）占比 `1%`（目标 $\le 15\%$、力争 $<5\%$）、最长句 `39` 词（目标 $\le 40$–$50$）、Results/Discussion 内部术语标签密度 `0.1 / 0.0` 每百词（目标 $\le 2.0$）、Results 数字密度 `12.0` 每百词（目标 $\le 12$）；正文 + STAR Methods（不含表格与文献表）约 `7,510` 词（符合 iScience $< 8,000$ 词建议）。
+  - **完整性与语法核对**：`main.tex` 与 `supplement.tex` 均为 0 Markdown 反引号、0 行内未转义 `%`、0 非数学未转义 `_`、花括号与环境完全配平、全部 `\ref` 有效、70 条正文 `\cite` 100% 匹配 `references.bib` 与 `verification_log.md`、0 命中 `PLAN_ISCIENCE.md` 第 10 节及各轮审查禁用表述；`docs/CLAIMS.md` 全部文件路径与 Git 提交号通过脚本核验；`tests/test_references_bib.py` 全部 3 项测试通过（`104` 条文献）。
+  - **本机环境如实说明**：本机 Windows 宿主未安装 `pdflatex`/`bibtex` 与 `pytest`/PyTorch，且非交互 SSH 无法免密登录计算主机，故本次未在本地编译 PDF 或运行 PyTorch/EnergyPlus 单测（本次仅改动 `paper/` 与 `docs/`，未修改 `src/`、`scripts/` 或任何实验结果文件）；LaTeX PDF 编译验证留待审查环境复核。
+
 ### 2026-12-21 · claude · main（审查 PR #30 S4.6，第 1 轮通过并合并）
 - 合并提交 `c514d56`，审查记录见 `docs/code_reviews/PR30_S4.6.md`。审查者对两个 CMIP6 源文件核对了 ETag，并下载 SSP5-8.5 气温变化量原始文件，独立读出新加坡、芝加哥、广州的 12 个月数值，与登记值逐位一致。
 - 结果：现状 F6 原样用到 2050 年 16 / 24 超限，重新标定后全部可行；不重训的 F5a 29 / 30 可行；2050 年 F4 比 F6 省 5.3%–17.2%。另发现：在定风量 DX 系统上，按 IdealLoads 口径重新标定的包络比现状包络多耗 2.5–33.5 kWh/m²（除湿设定压低后再热增加），写进局限。

@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplemental Information: Controlling for the object, not the air: damage-aware climate control and the museum conservation--energy frontier}
+\author{Author List (companion supplemental tables and figure legends to \texttt{paper/iscience/main.tex})}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent All numerical cells in Tables~S1--S7 were generated programmatically from the versioned JSON summaries under \texttt{results\_summary/} with zero manual transcription. Full source-to-commit traceability is recorded in \texttt{docs/CLAIMS.md}.
+
+\section*{Supplemental Tables}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Full Gate~G2 comparison of causal DPC (F5a) and model-free Lagrangian PPO (F5b) across hot-humid modern shells (EnergyPlus Layer~B with coil reheat).} Five training seeds (1001--1005), mean $\pm$ 95\% $t$-CI ($df = 4$). Compares final two-tier early-stopping selection, pre-specified strict early stopping, unified F4\_B\_selected denominator capture, zero-retrain cross-year TMYx capture, and legacy 15\%~RH vs final 30\%~RH Guangzhou panel stacks. Source: \texttt{results\_summary/S4.5/g3\_results.json} (\texttt{module4\_g2\_rejudge}, result commit \texttt{d5b9bfa}).}
+\label{tab:s1_g2}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+Climate & Profile & F5a EUI & F5a Orig Cap & Strict Cap & B\_sel Denom & TMYx Cap (0-Viol) & F5b Orig Cap \\
+ &  & (kWh/m$^2$) & (\%) & (\%) & (\%) & (\%) & (PPO-Lag, \%) \\
+\midrule
+Tampa & Panel painting & 77.26 $\pm$ 1.52 & 64.1 $\pm$ 9.5 & 63.6 & 62.7 & 70.1 $\pm$ 6.6 (5/5) & $-$1.1 $\pm$ 1.2 \\
+Tampa & Paper & 83.20 $\pm$ 2.06 & 82.4 $\pm$ 17.4 & 82.4 & 81.0 & 80.6 $\pm$ 27.1 (5/5) & $-$0.6 $\pm$ 1.6 \\
+Guangzhou & Panel (RH $\ge$ 30\%, final) & 71.25 $\pm$ 1.33 & 84.2 $\pm$ 11.1 & 84.2 & 75.5 & 76.5 $\pm$ 12.1 (5/5) & --- \\
+Guangzhou & Panel (RH $\ge$ 15\%, legacy) & 71.79 $\pm$ 0.89 & 61.7 $\pm$ 5.6 & 49.3 & 61.7 & Infeas. (0/5, max viol 0.290) & $-$4.2 $\pm$ 4.9 \\
+Guangzhou & Paper & 79.49 $\pm$ 1.90 & 72.0 $\pm$ 14.0 & 72.0 & 70.0 & 61.6 $\pm$ 20.8 (5/5) & 0.2 $\pm$ 1.8 \\
+Singapore & Panel painting & 131.28 $\pm$ 2.15 & 21.6 $\pm$ 13.0 & 21.6 & 21.6 & --- & $-$15.3 $\pm$ 4.3 \\
+Singapore & Paper & 135.38 $\pm$ 2.55 & 29.7 $\pm$ 25.4 & 29.7 & 27.3 & --- & $-$10.5 $\pm$ 8.4 \\
+\midrule
+\multicolumn{2}{l}{\textbf{6-case mean (final 30\% RH stack)}} & --- & \textbf{59.0} & 58.9 & 56.4 & 72.2 (20/20) & --- \\
+\multicolumn{2}{l}{6-case mean (legacy 15\% RH stack)} & --- & 55.2 & 53.1 & 54.1 & --- (15/20) & $-$5.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Mid-century 2050 CMIP6 projections across six climates (modern tier, EnergyPlus Layer~B with reheat).} Part~A shows annual mean warming ($\Delta T$, 2040--2059 minus 1995--2014 median), F0 electricity shift, 2050 Bizot paper chemical lifetime, and present vs frozen vs adapted static F6\_M3 panel-painting EUI. Part~B shows 2050 hot-humid adapted foresight F4\_2050, frozen zero-retrain F5a (5-seed mean, zero-violation count, mean LM), and native constant-volume DX 17~$^\circ$C adapted checks. Source: \texttt{results\_summary/S4.6/s46\_future\_climate\_results.json} (result commit \texttt{097fb13}).}
+\label{tab:s2_2050}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+\multicolumn{8}{l}{\textit{Part A. Six-city warming, F0 shift, air-guideline paper aging, and frozen vs adapted panel-painting F6\_M3}} \\
+Climate & Pathway & $\Delta T$ ($^\circ$C) & F0 (Pres $\to$ 2050) & Bizot Paper LM & Pres F6 & Frozen F6 (Status) & Adapted F6 (vs F0) \\
+\midrule
+Singapore & SSP2-4.5 & +1.07 & 172.9 $\to$ 179.9 & 0.42 & 134.8 & 144.2 (Pass) & 143.6 (+20.2\%) \\
+ & SSP5-8.5 & +1.44 & 172.9 $\to$ 182.3 & 0.42 & 134.8 & 147.5 (Pass) & 146.9 (+19.4\%) \\
+Guangzhou & SSP2-4.5 & +1.43 & 136.5 $\to$ 140.7 & 0.51 & 81.3 & 90.0 (Fail (0.019)) & 92.4 (+34.3\%) \\
+ & SSP5-8.5 & +1.92 & 136.5 $\to$ 142.6 & 0.50 & 81.3 & 93.2 (Fail (0.028)) & 95.9 (+32.7\%) \\
+Tampa & SSP2-4.5 & +1.33 & 143.5 $\to$ 149.2 & 0.51 & 87.5 & 96.4 (Fail (0.013)) & 97.5 (+34.6\%) \\
+ & SSP5-8.5 & +1.75 & 143.5 $\to$ 150.7 & 0.50 & 87.5 & 99.0 (Fail (0.019)) & 100.6 (+33.2\%) \\
+Amsterdam & SSP2-4.5 & +1.09 & 129.4 $\to$ 126.7 & 0.89 & 16.6 & 17.8 (Pass) & 17.8 (+86.0\%) \\
+ & SSP5-8.5 & +1.42 & 129.4 $\to$ 125.4 & 0.88 & 16.6 & 18.0 (Pass) & 18.0 (+85.7\%) \\
+Chicago & SSP2-4.5 & +2.10 & 169.6 $\to$ 160.3 & 0.83 & 29.8 & 31.0 (Fail (0.092)) & 31.1 (+80.6\%) \\
+ & SSP5-8.5 & +2.59 & 169.6 $\to$ 159.3 & 0.81 & 29.8 & 31.8 (Fail (0.097)) & 31.8 (+80.0\%) \\
+Golden & SSP2-4.5 & +1.85 & 155.3 $\to$ 146.7 & 0.99 & 26.2 & 26.7 (Fail (0.044)) & 27.1 (+81.6\%) \\
+ & SSP5-8.5 & +2.31 & 155.3 $\to$ 144.9 & 0.97 & 26.2 & 26.8 (Fail (0.070)) & 27.1 (+81.3\%) \\
+\midrule
+\multicolumn{8}{l}{\textit{Part B. Hot-humid adapted F4\_2050, zero-retrain frozen F5a, and native DX 17~$^\circ$C adapted resilience}} \\
+Climate & Pathway & Profile & Adapted F6 & Adapted F4 (vs F6) & Frozen F5a (vs F6, 0-Viol) & F5a Mean LM & DX 17~$^\circ$C (Mould) \\
+\midrule
+Singapore & SSP2-4.5 & Panel & 143.6 & 130.1 (+9.5\%) & 140.1 (+2.5\%, 5/5) & 0.782 & 257.5 (M=0.000) \\
+Singapore & SSP2-4.5 & Paper & 148.8 & 138.7 (+6.8\%) & 145.2 (+2.5\%, 5/5) & 0.769 & 254.9 (M=0.000) \\
+Singapore & SSP5-8.5 & Panel & 146.9 & 130.5 (+11.2\%) & 143.1 (+2.6\%, 5/5) & 0.781 & 283.5 (M=0.000) \\
+Singapore & SSP5-8.5 & Paper & 152.2 & 144.2 (+5.3\%) & 148.5 (+2.4\%, 5/5) & 0.766 & 259.3 (M=0.000) \\
+Guangzhou & SSP2-4.5 & Panel & 92.4 & 78.3 (+15.3\%) & 80.4 (+13.0\%, 4/5) & 0.759 & 156.0 (M=0.000) \\
+Guangzhou & SSP2-4.5 & Paper & 95.9 & 84.9 (+11.5\%) & 89.5 (+6.7\%, 5/5) & 0.774 & 157.2 (M=0.000) \\
+Guangzhou & SSP5-8.5 & Panel & 95.9 & 81.8 (+14.7\%) & 83.7 (+12.7\%, 4/5) & 0.754 & 166.7 (M=0.000) \\
+Guangzhou & SSP5-8.5 & Paper & 100.1 & 88.8 (+11.3\%) & 93.0 (+7.1\%, 5/5) & 0.768 & 168.4 (M=0.000) \\
+Tampa & SSP2-4.5 & Panel & 97.5 & 80.8 (+17.2\%) & 86.9 (+10.9\%, 5/5) & 0.771 & 143.8 (M=0.000) \\
+Tampa & SSP2-4.5 & Paper & 100.7 & 90.0 (+10.6\%) & 93.0 (+7.6\%, 5/5) & 0.775 & 144.2 (M=0.000) \\
+Tampa & SSP5-8.5 & Panel & 100.6 & 83.7 (+16.8\%) & 89.7 (+10.9\%, 5/5) & 0.768 & 148.2 (M=0.000) \\
+Tampa & SSP5-8.5 & Paper & 103.9 & 93.1 (+10.3\%) & 95.8 (+7.8\%, 5/5) & 0.772 & 151.4 (M=0.000) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Fast-responding wooden sculpture ($\tau_{\text{surf}} = 3.33$~h) symmetric EnergyPlus refinement and out-of-sample TMYx strain audit.} Although original-year symmetric refinement yields +4.85\% to +31.31\% nominal savings, replaying boundary-tuned dynamic schedules verbatim on recent-decade TMYx files violates mechanical strain ($\mathrm{MaxSR} > 0.80$) in 5 of 6 cities (passing only in low-swing Singapore). Source: \texttt{results\_summary/S4.5/g3\_results.json} (\texttt{module2\_f4\_m3\_refinement} and \texttt{module2\_meta}, result commit \texttt{d5b9bfa}).}
+\label{tab:s3_fastwood}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrlrrr}
+\toprule
+Climate & F6\_M3 EUI & F4 Sel EUI & Sav vs F6 & Selected Source & Orig MaxSR & TMYx MaxSR (Verdict) & TMYx ATL \\
+ & (kWh/m$^2$) & (kWh/m$^2$) & (\%) &  & ($\le 0.80$) & ($\le 0.80$) &  \\
+\midrule
+Singapore & 134.85 & 118.60 & +12.05\% & F4\_sym\_M3 & 0.780 & 0.738 (Strain Pass) & 97.5\% \\
+Guangzhou & 81.47 & 75.94 & +6.80\% & F4\_homotopy\_a0.75 & 0.764 & 0.826 (Strain Fail) & 89.8\% \\
+Tampa & 88.57 & 84.28 & +4.85\% & F4\_sym\_M3 & 0.788 & 1.464 (Strain Fail) & 87.6\% \\
+Amsterdam & 27.73 & 19.05 & +31.31\% & F4\_sym\_M3 & 0.792 & 1.075 (Strain Fail) & 86.5\% \\
+Chicago & 51.05 & 45.75 & +10.39\% & F4\_sym\_M3 & 0.801 & 0.841 (Strain Fail) & 78.4\% \\
+Golden & 36.44 & 30.87 & +15.30\% & F4\_sym\_M3 & 0.800 & 1.402 (Strain Fail) & 73.3\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Surrogate-to-EnergyPlus blind validation (S1.3) and coil-reheat post-processor self-consistency audit (S4.5).} Part~A summarizes all 27 unseen blind-validation runs across Tampa, Chicago, and Golden (3 tiers $\times$ 3 climates $\times$ 3 test sequences; thresholds CV-RMSE $\le 30\%$, $|\mathrm{NMBE}| \le 10\%$, RH RMSE $\le 5\%$). Part~B verifies that applying \texttt{eplus/reheat.py} to Layer~A hourly outputs reproduces Layer~A internal reheat within $\le 0.28$~kWh/m$^2$ (total EUI within 0.33\%). Sources: \texttt{results\_summary/S1.3/validation\_metrics.json} (\texttt{b8071c1}) and \texttt{results\_summary/S4.5/g3\_results.json} (\texttt{d5b9bfa}).}
+\label{tab:s4_val}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+\multicolumn{6}{l}{\textit{Part A. Layer~A vs Layer~B unseen blind validation (27/27 pass; Tampa, Chicago, Golden)}} \\
+Envelope Tier & Pass Count & Hourly Load CV-RMSE & NMBE Range & Max RH RMSE & Note \\
+\midrule
+Historic & 9/9 & 11.5--23.0\% & $-$3.2 to 3.7\% & $\le$ 3.22\% RH & --- \\
+Retrofitted & 9/9 & 11.8--29.9\% & $-$5.6 to 4.6\% & $\le$ 3.51\% RH & --- \\
+Modern & 9/9 & 9.4--26.2\% & $-$9.1 to 1.2\% & $\le$ 3.95\% RH & --- \\
+\midrule
+\multicolumn{6}{l}{\textit{Part B. Layer~A internal reheat vs \texttt{reheat.py} applied to Layer~A outputs (6/6 pass)}} \\
+Climate (Tier) & Strategy & Layer~A Own Reheat & \texttt{reheat.py} on A & $\Delta$ Reheat & Total EUI Diff \\
+ &  & (kWh/m$^2$) & (kWh/m$^2$) & (kWh/m$^2$) & (\%) \\
+\midrule
+Singapore (modern) & F0 & 34.65 & 34.51 & $-$0.14 & $-$0.11\% \\
+Singapore (modern) & F6\_M3 & 4.86 & 4.94 & +0.08 & +0.08\% \\
+Singapore (modern) & F4\_final & 0.08 & 0.36 & +0.28 & +0.33\% \\
+Singapore (historic) & F0 & 69.98 & 69.98 & +0.00 & +0.00\% \\
+Singapore (historic) & F6\_M3 & 32.84 & 32.83 & $-$0.00 & $-$0.00\% \\
+Singapore (historic) & F4\_final & 1.44 & 1.55 & +0.11 & +0.06\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{One-at-a-time physical parameter sensitivity, ZCM vs EMPD verification, and airtightness vs U-value decomposition (S4.4).} Evaluated on EnergyPlus Layer~B IdealLoads electricity (fast two-start F4 solver, $\sim$0.5~pp repeat-run noise). Part~B decomposes S4.1 modern-to-historic dynamic-saving shifts into infiltration alone (0.22 to 1.00~ACH), actual EnergyPlus wall/roof/window U-value plus SHGC alone, and unseparated historic residual (mass, buffer, mixing, COP). Source: \texttt{results\_summary/S4.4/sensitivity\_results.json} (result commit \texttt{259271c}).}
+\label{tab:s5_sens}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrr}
+\toprule
+\multicolumn{6}{l}{\textit{Part A. One-at-a-time parameter perturbations and EnergyPlus EMPD moisture-buffer check}} \\
+Case & Perturbation & F6\_M3 EUI & F4 EUI & F4 vs F6 & Target Viol \\
+ &  & (kWh/m$^2$) & (kWh/m$^2$) & (\%) & (Layer~B) \\
+\midrule
+Tampa Panel & Time constant $\tau \times 0.5$ & 87.23 & 69.52 & +20.3\% & 0.0000 \\
+Tampa Panel & Time constant $\tau \times 1.0$ (nom.) & 87.72 & 69.78 & +20.4\% & 0.0000 \\
+Tampa Panel & Time constant $\tau \times 2.0$ & 86.79 & 69.78 & +19.6\% & 0.0000 \\
+Tampa Panel & Thresholds $-20\%$ (LM $\ge 0.90$) & 106.29 & 89.38 & +15.9\% & 0.0000 \\
+Tampa Panel & Thresholds $+20\%$ (LM $\ge 0.60$) & 66.04 & 53.59 & +18.8\% & 0.0000 \\
+Tampa Paper & Thresholds $-20\%$ (LM $\ge 0.90$) & 108.53 & 94.12 & +13.3\% & 0.0000 \\
+Tampa Paper & Thresholds $+20\%$ (LM $\ge 0.60$) & 74.36 & 61.47 & +17.3\% & 0.0000 \\
+Tampa Panel & Internal loads $\times 0.5$ (Layer~A) & 75.51 & 56.15 & +25.6\% & 0.0000 \\
+Tampa Panel & Internal loads $\times 2.0$ (Layer~A) & 118.89 & 99.25 & +16.5\% & 0.0000 \\
+Tampa Panel & EnergyPlus EMPD (vs ZCM) & 86.21 & 71.67 & +16.9\% (ZCM +19.4\%) & 0.0000 \\
+Tampa Paper & EnergyPlus EMPD (vs ZCM) & 93.01 & 80.12 & +13.9\% (ZCM +15.6\%) & 0.0197 \\
+Amsterdam Paper & EnergyPlus EMPD (vs ZCM) & 16.86 & 17.41 & $-$3.3\% (ZCM $-$3.1\%) & 0.0000 \\
+\midrule
+\multicolumn{6}{l}{\textit{Part B. Single-factor modern-to-historic dynamic-saving shift decomposition (percentage points)}} \\
+Climate & Profile & S4.1 Full Shift & $\Delta$ Infiltration & $\Delta$ U-value+SHGC & Unseparated Residual \\
+\midrule
+Tampa & panel\_painting & $-$5.12 & $-$9.51 & $-$4.19 & +8.59 \\
+Tampa & paper & $-$3.38 & $-$6.35 & $-$1.07 & +4.05 \\
+Guangzhou & panel\_painting & $-$11.43 & $-$9.15 & $-$3.17 & +0.89 \\
+Guangzhou & paper & $-$9.94 & $-$6.92 & +0.54 & $-$3.56 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Six-climate modern-tier static object-envelope overview across six collection profiles (S4.1, EnergyPlus IdealLoads electricity without reheat post-processing).} Illustrates the material hierarchy from slow-buffering panel paintings and coated furniture through fast-responding wooden sculptures (which govern \texttt{mixed\_organic}) to whole-room chloride-contaminated bronze ($<42\%$~RH), which raises IdealLoads energy by 21\%--39\% above F0 in hot-humid cities while saving 82.4\% in dry Golden. Source: \texttt{results\_summary/S4.1/matrix\_results.json} (result commit \texttt{026ce61}).}
+\label{tab:s6_profiles}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Climate & F0 (Ideal) & Panel & Paper & Wood Sculpt. & Wood Furn. & Mixed Org. & Bronze ($<$42\%) \\
+ & (kWh/m$^2$) & (kWh/m$^2$) & (kWh/m$^2$) & (kWh/m$^2$) & (kWh/m$^2$) & (kWh/m$^2$) & (kWh/m$^2$) \\
+\midrule
+Singapore & 130.6 & 132.5 & 136.1 & 132.5 & 132.5 & 136.1 & 181.4 \\
+Guangzhou & 100.2 & 80.3 & 89.2 & 76.9 & 80.4 & 81.6 & 121.3 \\
+Tampa & 103.2 & 86.0 & 92.9 & 84.7 & 85.1 & 83.6 & 126.8 \\
+Amsterdam & 115.5 & 16.6 & 16.6 & 18.0 & 16.6 & 18.0 & 23.8 \\
+Chicago & 155.1 & 28.8 & 28.5 & 34.7 & 31.6 & 34.7 & 54.1 \\
+Golden & 153.3 & 26.2 & 25.7 & 34.8 & 26.9 & 34.8 & 27.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textbf{Native EnergyPlus constant-volume single-speed DX (\texttt{CoolReheat}) component breakdowns, reheat attribution, and paper closed-hour heating-floor sweep (S4.5b, S4.5c).} Part~A decomposes annual electricity (kWh/m$^2$) on buffered panel paintings and reports hourly reheat attribution across 43,800 zone-hours. Part~B reports selected floors from the 10--18~$^\circ$C paper closed-hour heating-floor sweep on original EPWs. Sources: \texttt{results\_summary/S4.5b/s45b\_coolreheat\_results.json} (\texttt{ec71f29}) and \texttt{results\_summary/S4.5c/s45c\_heating\_floor\_results.json} (\texttt{937abb0}).}
+\label{tab:s7_dx}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+\multicolumn{8}{l}{\textit{Part A. Buffered panel paintings: annual electricity components and reheat-regime attribution (orig EPWs)}} \\
+Climate & Strategy & DX Cool & Reheat & Prim Heat & Humidifier & Fan & Total EUI \\
+\midrule
+Singapore & Native F0 & 176.1 & 170.5 & 0.0 & 2.3 & 23.2 & 372.08 \\
+ & F6\_M3 (static) & 153.4 & 31.9 & 6.1 & 0.0 & 23.2 & 214.68 \\
+ & F4 verbatim & 161.7 & 98.1 & 2.7 & 0.0 & 23.2 & 285.69 \\
+\multicolumn{8}{l}{\scriptsize \quad Reheat attribution (F4 vs F6): reheat share of $\Delta$EUI = 93.2\%; RH-lowered hours = 70.9\% explaining 105.4\% of $\Delta$reheat.} \\
+Guangzhou & Native F0 & 113.2 & 98.6 & 5.7 & 14.6 & 23.2 & 255.25 \\
+ & F6\_M3 (static) & 91.5 & 12.4 & 3.7 & 0.2 & 23.2 & 130.99 \\
+ & F4 verbatim & 94.7 & 57.6 & 2.4 & 0.7 & 23.2 & 178.63 \\
+\multicolumn{8}{l}{\scriptsize \quad Reheat attribution (F4 vs F6): reheat share of $\Delta$EUI = 94.8\%; RH-lowered hours = 54.5\% explaining 103.3\% of $\Delta$reheat.} \\
+Tampa & Native F0 & 112.2 & 79.8 & 6.0 & 18.3 & 23.2 & 239.50 \\
+ & F6\_M3 (static) & 94.6 & 8.6 & 3.3 & 0.0 & 23.2 & 129.76 \\
+ & F4 verbatim & 91.7 & 35.7 & 2.3 & 0.0 & 23.2 & 152.98 \\
+\multicolumn{8}{l}{\scriptsize \quad Reheat attribution (F4 vs F6): reheat share of $\Delta$EUI = 116.6\%; RH-lowered hours = 55.8\% explaining 103.4\% of $\Delta$reheat.} \\
+\midrule
+\multicolumn{8}{l}{\textit{Part B. Unbuffered paper: closed-hour heating-floor sweep ($T_{\text{floor}} = 10$--18~$^\circ$C, orig EPWs)}} \\
+Climate & $T_{\text{floor}}$ & DX Cool & Prim Heat & Reheat & Total EUI & Mould ($\le 0.10$) & Paper LM ($\ge 0.75$) \\
+\midrule
+Singapore & 10~$^\circ$C & 156.8 & 6.9 & 34.0 & 220.92 & 1.376 & 0.971 \\
+ & 13~$^\circ$C & 157.8 & 7.1 & 47.8 & 235.88 & 0.558 & 0.933 \\
+ & 15~$^\circ$C & 152.4 & 5.2 & 52.5 & 233.41 & 0.027 & 0.876 \\
+ & 16~$^\circ$C & 147.9 & 4.5 & 51.9 & 227.55 & 0.001 & 0.851 \\
+ & 17~$^\circ$C & 146.9 & 4.3 & 52.5 & 226.98 & 0.000 & 0.835 \\
+ & 18~$^\circ$C & 143.7 & 3.7 & 49.4 & 219.93 & 0.000 & 0.801 \\
+Guangzhou & 10~$^\circ$C & 88.7 & 3.7 & 2.3 & 117.90 & 3.828 & 0.914 \\
+ & 13~$^\circ$C & 88.1 & 3.6 & 2.9 & 117.83 & 1.041 & 0.897 \\
+ & 15~$^\circ$C & 87.6 & 3.6 & 3.1 & 117.49 & 0.365 & 0.882 \\
+ & 16~$^\circ$C & 86.9 & 3.5 & 2.6 & 116.12 & 0.149 & 0.873 \\
+ & 17~$^\circ$C & 86.8 & 3.6 & 2.3 & 115.80 & 0.054 & 0.871 \\
+ & 18~$^\circ$C & 86.5 & 4.0 & 1.9 & 115.58 & 0.010 & 0.866 \\
+Tampa & 10~$^\circ$C & 92.1 & 3.2 & 1.2 & 119.83 & 1.232 & 0.916 \\
+ & 13~$^\circ$C & 91.8 & 3.1 & 1.4 & 119.46 & 0.150 & 0.907 \\
+ & 15~$^\circ$C & 91.5 & 3.1 & 1.3 & 119.10 & 0.011 & 0.898 \\
+ & 16~$^\circ$C & 91.3 & 3.2 & 1.1 & 118.79 & 0.001 & 0.894 \\
+ & 17~$^\circ$C & 91.2 & 3.5 & 1.0 & 118.91 & 0.000 & 0.893 \\
+ & 18~$^\circ$C & 91.2 & 4.3 & 0.7 & 119.32 & 0.000 & 0.891 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section*{Supplemental Figure Legends}
+
+\noindent\textbf{Figure S1. Layer~A vs Layer~B unseen hourly temperature, relative humidity, and HVAC load validation.}
+Representative winter and summer validation weeks across historic, retrofitted, and modern museum shells in Tampa, Chicago, and Golden verifying hourly thermal and moisture dynamics. Source: \texttt{results\_summary/S1.3/validation\_metrics.json}.
+
+\medskip
+\noindent\textbf{Figure S2. Fast-responding wooden sculpture kinetics attribution and surrogate margin diagnostics.}
+Comparison of wooden sculpture ($\tau_{\text{surf}} = 3.33$~h) vs panel painting ($\tau_{\text{surf}} = 34.4$~h) hourly RH tracking under Layer~A 8~h moisture buffering versus EnergyPlus instantaneous capacitance, explaining why conservative surrogate strain margins are required for fast-responding wood. Source: \texttt{results\_summary/S3.5/s35\_diagnosis.json}.
+
+\medskip
+\noindent\textbf{Figure S3. Multi-start foresight optimization spreads and convergence trajectories.}
+Stage-1 and Stage-2 Rockafellar--Wets augmented Lagrangian convergence curves across multi-start initializations confirming termination within $<0.1\%$ relative change over three outer iterations. Sources: \texttt{results\_summary/S3.3/f4\_results.json}, \texttt{results\_summary/S4.1/matrix\_results.json}, and \texttt{results\_summary/S4.5/g3\_results.json}.
+
+\medskip
+\noindent\textbf{Figure S4. Causal DPC (F5a) vs model-free Lagrangian PPO (F5b) training dynamics.}
+Validation electricity and damage violation trajectories across five random seeds comparing physics-differentiable backpropagation (F5a) against 200-building-year model-free Lagrangian PPO (F5b). Source: \texttt{results\_summary/S4.2/f5\_results.json}.
+
+\medskip
+\noindent\textbf{Figure S5. Day-of-year feature ablation and zero-retrain cross-year generalization.}
+Comparison of causal DPC capture ratios with and without calendar day-of-year inputs on original EPWs versus disjoint recent-decade TMYx files across Tampa and Guangzhou. Sources: \texttt{results\_summary/S4.2b/cross\_year\_results.json} and \texttt{results\_summary/S4.5/g3\_results.json}.
+
+\medskip
+\noindent\textbf{Figure S6. Mid-century 2050 hot-humid dynamic savings and frozen causal DPC seed distributions.}
+Seed-level Layer~B electricity and chemical lifetime distributions for zero-retrain present-day causal DPC policies evaluated under CMIP6 SSP2-4.5 and SSP5-8.5 2050 weather files across Singapore, Guangzhou, and Tampa. Source: \texttt{results\_summary/S4.6/s46\_future\_climate\_results.json}.
+
+\end{document}
