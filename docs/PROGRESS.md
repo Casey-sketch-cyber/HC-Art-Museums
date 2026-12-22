@@ -66,6 +66,27 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-21 · antigravity · `antigravity/S4.6-future-climate`（完成任务 S4.6：2050 未来气候 CMIP6 `SSP2-4.5` & `SSP5-8.5` 保护—能耗前沿移动全 6 城复算）
+- **核心代码、数据与单测**（代码提交 `fac83e5`）：
+  - 新增 [scripts/v2/fetch_cmip6_anomalies.py](../scripts/v2/fetch_cmip6_anomalies.py) 与 [configs/cmip6_2050_anomalies.json](../configs/cmip6_2050_anomalies.json)：通过公开 HTTP 字节范围从 World Bank CCKP `CMIP6-x0.25`（NASA NEX-GDDP-CMIP6，DOI `10.57966/b54h-7s87`，CC0 许可）提取全部 **6 个研究城市**（`singapore`、`guangzhou`、`tampa`、`amsterdam`、`chicago`、`golden`，为任务卡最低 3 城要求的 2 倍）精确 `0.25°` 陆地网格点在 **`SSP2-4.5`** 与 **`SSP5-8.5`** 下 **`2040–2059`**（相对 `1995–2014`）的逐月集合中位数变化量（`tas`/`tasmax`/`tasmin`/`hurs`/`rsds`/`rlds` 及 `tas`/`hurs` 的 `p10–p90` 区间），登记完整 S3 URL 与 ETag。
+  - 新增 [src/museum_v2/future_weather.py](../src/museum_v2/future_weather.py) 与 [tests/test_future_weather_morphing.py](../tests/test_future_weather_morphing.py)：实现 Belcher et al. (2005) 逐月 shift+stretch 干球温、相对湿度平移与精确 Magnus 露点反算、短波辐射比例缩放与长波红外平移、EPW 读写；4 项单测覆盖逐月均值/日较差/辐射守恒、湿空气露点自洽、零异常恒等与 EPW 往返、CMIP6 登记完整性及严格可行性优先选优。
+  - 新增 [scripts/v2/run_s46_future_climate.py](../scripts/v2/run_s46_future_climate.py)：生成 12 份 2050 变形 EPW（存主机 `/mnt/e/lzt/weather_s46_2050/`，SHA-256 全部登记），以 S4.5 权威 B 层含再热口径（`eplus/reheat.py`）评估 6 城空气基线、冻结现状 `F6_M3`（24 组 × 2 情景）与零重训因果 `F5a`（3 湿热城 × 2 藏品 × 5 种子 × 2 情景 = 60 组）、2050 重标定 `F6_M3_2050`（48 组，S4.1 同口径网格 + B 层 M3）与 `F4_2050`（12 组 + 同伦选优），并交叉检验 S4.5c 原生定风量 DX `17 °C` 规则在 2050 的表现；`summary.md` 与 2 张 SVG 均由 JSON 动态生成（零硬编码结果数字）。
+- **核心实测结论**（见 [results_summary/S4.6/summary.md](../results_summary/S4.6/summary.md)、[s46_future_climate_results.json](../results_summary/S4.6/s46_future_climate_results.json)、[s46_frontier_shift_2050.svg](../results_summary/S4.6/s46_frontier_shift_2050.svg) 与 [s46_hot_humid_dynamic_2050.svg](../results_summary/S4.6/s46_hot_humid_dynamic_2050.svg)；6/6 现状 `F6_M3` 复算与 S4.5 `g3_results.json` 差均为 `0.0000 kWh/m²`）：
+  - **区域分化的前沿移动（`modern`，B 层含再热）**：
+    - **湿热 3 城（新加坡、广州、Tampa）**：升温 `+1.07 ~ +1.92 °C` 伴随含湿量增 `+6.7% ~ +11.1%`，推高 `F0` **`+4.2 ~ +7.0`**（SSP2-4.5）与 **`+6.0 ~ +9.4 kWh/m²`**（SSP5-8.5）；为守住化学寿命 `LM ≥ 0.75`，重标定 `F6_M3_2050`（板面画）增耗 **`+12.1 ~ +14.6 kWh/m²`**（SSP5-8.5），相对 `F0` 节能微幅收窄至 `+19.4% ~ +33.2%`。空气指南（`F2_A1`/`F2_Bizot`/`F3_A1`）在新加坡 SSP5-8.5 的纸本 `LM` 进一步恶化至 `0.342–0.418`。
+    - **温带/寒冷/半干旱 3 城（阿姆斯特丹、芝加哥、Golden）**：暖冬降低采暖与冬季加湿负荷，使 `F0` 下降 **`-4.0 ~ -10.3 kWh/m²`**（SSP5-8.5），而重标定 `F6_M3_2050`（板面画/纸本）仅增 `+0.6 ~ +2.0 kWh/m²`，仍保持 **`+80.0% ~ +86.0%`** 相对 `F0` 节能。
+  - **冻结现状策略压力测试（零重标定/零重训）**：
+    - 冻结现状静态 `F6_M3` 在 SSP2-4.5 与 SSP5-8.5 下均有 **`16 / 24`** 组合违约（广州、Tampa 全部 `8/8` 化学 `LM` 跌破 `0.75` 至 `0.729–0.745`；温寒带 3 城木雕与芝加哥/Golden 板面画机械应变超 `0.80` 至 `0.81–0.88`）。
+    - **关键亮点**：零重训的冻结因果 `F5a`（沿用 S4.5 `ablate_day_of_year=True` 权重，广州板面画用 `rh30`）在 SSP2-4.5 与 SSP5-8.5 下均达到 **`29 / 30` 种子严格零违约**（仅广州板面画种子 `1004` 化学 `LM = 0.738 / 0.734` 轻微超限 `v = 0.016 / 0.021`），且不重训即比 2050 重标定静态 `F6_M3_2050` 再省 `+2.4% ~ +13.0%`。
+  - **2050 重标定前沿与动态收益（`F6_M3_2050` & `F4_2050`）**：
+    - 重标定 `F6_M3_2050` 恢复 **`24 / 24`**（SSP2-4.5）与 **`24 / 24`**（SSP5-8.5）严格可行（`viol_B = 0.0000`, `ATL = 100%`）。
+    - 湿热 3 城 × 板面画/纸本共 **`12 / 12`** 组 `F4_B_selected` 全部严格零违约，相对 `F6_M3_2050` 保留 **`+6.8% ~ +17.2%`**（SSP2-4.5）与 **`+5.3% ~ +16.8%`**（SSP5-8.5）动态节能（较现状收窄约 1–3 pp，但全部稳居 5% 关口以上）。
+  - **原生定风量 DX `17 °C` 规则（S4.5c 衔接）**：套用 2050 重标定 `F6_M3_2050 + 17 °C` 在 3 湿热城 × 2 情景下纸本 **`6 / 6`**、板面画 **`6 / 6`** 全部零违约（相对 2050 原生 `F0` 省 `+32.4% ~ +45.8%`）；而冻结现状 `F6_pres + 17 °C` 在广州纸本因原有霉变余量较窄（`0.054`）在 2050 突破 `0.10` 限值（`Mould = 0.127 / 0.170`，印证了 PR #29 审查注记），说明 2050 气候下需配合更新静态包络。
+- **双环境全量回归测试（代码提交 `fac83e5`）与清理**：
+  - WSL `.venv`：**`131 passed, 9 skipped in 242.66s`**（0 failed，含新增 `tests/test_future_weather_morphing.py` 4/4 通过）。
+  - 单核 PyTorch 容器（`OMP_NUM_THREADS=1`，忽略依赖旧版 `gymnasium` 的 `test_mock_baselines.py`）：**`137 passed, 1 skipped in 311.03s`**（0 failed，含新增 4/4 通过）。
+  - 2 张 SVG 均通过 XML 与文字边界检查（`oob=0`），主机暂存目录 `/mnt/e/lzt/hc_s46` 已清理（保留 `/mnt/e/lzt/s46_cache` 与 `/mnt/e/lzt/weather_s46_2050`）。现提交 PR 待审查。
+
 ### 2026-12-19 · claude · main（审查 PR #29 S4.5c，第 1 轮通过并合并）
 - 合并提交 `1c4fe19`，审查记录见 `docs/code_reviews/PR29_S4.5c.md`。下限只改闭馆小时的加热设定，判定闭馆小时的方式与构造 F6 时相同；选档只用旧年份；10 °C 档与 S4.5b 逐个气候一致；纸本仿真缓存是在 amend 前的代码上跑的，审查者对比两版代码，确认仿真部分没有改。
 - 结果：共用下限 17 °C 让纸本在新加坡、广州、Tampa 的新旧两个年份上都不超限，相对原生 F0 省 39.0% / 54.6% / 50.4%（新年份 39.8% / 53.8% / 49.8%）；广州比 S4.5b 唯一可行的动态候选再省 24%；板面画套用后也无违反。
