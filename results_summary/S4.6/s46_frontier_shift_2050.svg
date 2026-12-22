@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="670" viewBox="0 0 1180 670">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="590" y="26" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#0f172a">S4.6: 2050 Future Climate Shift of the Museum Conservation-Energy Frontier (Layer B With Reheat, Modern Tier)</text>
+<text x="590" y="46" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" fill="#475569">CMIP6-x0.25 Multi-Model Ensemble Median (2040-2059 vs 1995-2014) | Present vs SSP2-4.5 vs SSP5-8.5</text>
+<rect x="72" y="88" width="320" height="225" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="232.0" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Singapore (SSP2-4.5 +1.1°C | SSP5-8.5 +1.4°C)</text>
+<line x1="72" y1="313.0" x2="392" y2="313.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="316.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">0</text>
+<line x1="72" y1="256.8" x2="392" y2="256.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="260.2" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">56</text>
+<line x1="72" y1="200.5" x2="392" y2="200.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="204.0" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">112</text>
+<line x1="72" y1="144.2" x2="392" y2="144.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="147.8" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">169</text>
+<line x1="72" y1="88.0" x2="392" y2="88.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="91.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">225</text>
+<rect x="80.8" y="140.1" width="14.0" height="172.9" fill="#64748b" opacity="0.9"/>
+<rect x="96.2" y="133.1" width="14.0" height="179.9" fill="#2563eb" opacity="0.9"/>
+<rect x="111.8" y="130.7" width="14.0" height="182.3" fill="#dc2626" opacity="0.9"/>
+<text x="104.0" y="126.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+9.4</text>
+<text x="104.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F0</text>
+<rect x="144.8" y="178.2" width="14.0" height="134.8" fill="#64748b" opacity="0.9"/>
+<rect x="160.2" y="169.4" width="14.0" height="143.6" fill="#2563eb" opacity="0.9"/>
+<rect x="175.8" y="166.1" width="14.0" height="146.9" fill="#dc2626" opacity="0.9"/>
+<text x="168.0" y="162.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+12.1</text>
+<text x="168.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Panel</text>
+<rect x="208.8" y="174.6" width="14.0" height="138.4" fill="#64748b" opacity="0.9"/>
+<rect x="224.2" y="164.2" width="14.0" height="148.8" fill="#2563eb" opacity="0.9"/>
+<rect x="239.8" y="160.8" width="14.0" height="152.2" fill="#dc2626" opacity="0.9"/>
+<text x="232.0" y="156.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+13.8</text>
+<text x="232.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Paper</text>
+<rect x="272.8" y="194.6" width="14.0" height="118.4" fill="#64748b" opacity="0.9"/>
+<rect x="288.2" y="182.9" width="14.0" height="130.1" fill="#2563eb" opacity="0.9"/>
+<rect x="303.8" y="182.5" width="14.0" height="130.5" fill="#dc2626" opacity="0.9"/>
+<text x="296.0" y="178.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+12.1</text>
+<text x="296.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F4 Panel</text>
+<rect x="336.8" y="185.5" width="14.0" height="127.5" fill="#64748b" opacity="0.9"/>
+<rect x="352.2" y="174.3" width="14.0" height="138.7" fill="#2563eb" opacity="0.9"/>
+<rect x="367.8" y="168.8" width="14.0" height="144.2" fill="#dc2626" opacity="0.9"/>
+<text x="360.0" y="164.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+16.7</text>
+<text x="360.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F4 Paper</text>
+<text x="28" y="200.5" text-anchor="middle" transform="rotate(-90 28,200.5)" font-family="Arial,sans-serif" font-size="10" fill="#1e293b">Layer B EUI w/ Reheat (kWh/m²)</text>
+<rect x="442" y="88" width="320" height="225" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="602.0" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Guangzhou (SSP2-4.5 +1.4°C | SSP5-8.5 +1.9°C)</text>
+<line x1="442" y1="313.0" x2="762" y2="313.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="316.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">0</text>
+<line x1="442" y1="256.8" x2="762" y2="256.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="260.2" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">44</text>
+<line x1="442" y1="200.5" x2="762" y2="200.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="204.0" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">88</text>
+<line x1="442" y1="144.2" x2="762" y2="144.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="147.8" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">131</text>
+<line x1="442" y1="88.0" x2="762" y2="88.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="91.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">175</text>
+<rect x="450.8" y="137.5" width="14.0" height="175.5" fill="#64748b" opacity="0.9"/>
+<rect x="466.2" y="132.1" width="14.0" height="180.9" fill="#2563eb" opacity="0.9"/>
+<rect x="481.8" y="129.7" width="14.0" height="183.3" fill="#dc2626" opacity="0.9"/>
+<text x="474.0" y="125.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+6.0</text>
+<text x="474.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F0</text>
+<rect x="514.8" y="208.5" width="14.0" height="104.5" fill="#64748b" opacity="0.9"/>
+<rect x="530.2" y="194.2" width="14.0" height="118.8" fill="#2563eb" opacity="0.9"/>
+<rect x="545.8" y="189.7" width="14.0" height="123.3" fill="#dc2626" opacity="0.9"/>
+<text x="538.0" y="185.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+14.6</text>
+<text x="538.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Panel</text>
+<rect x="578.8" y="198.2" width="14.0" height="114.8" fill="#64748b" opacity="0.9"/>
+<rect x="594.2" y="189.6" width="14.0" height="123.4" fill="#2563eb" opacity="0.9"/>
+<rect x="609.8" y="184.3" width="14.0" height="128.7" fill="#dc2626" opacity="0.9"/>
+<text x="602.0" y="180.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+10.9</text>
+<text x="602.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Paper</text>
+<rect x="642.8" y="225.6" width="14.0" height="87.4" fill="#64748b" opacity="0.9"/>
+<rect x="658.2" y="212.3" width="14.0" height="100.7" fill="#2563eb" opacity="0.9"/>
+<rect x="673.8" y="207.8" width="14.0" height="105.2" fill="#dc2626" opacity="0.9"/>
+<text x="666.0" y="203.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+13.8</text>
+<text x="666.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F4 Panel</text>
+<rect x="706.8" y="216.2" width="14.0" height="96.8" fill="#64748b" opacity="0.9"/>
+<rect x="722.2" y="203.9" width="14.0" height="109.1" fill="#2563eb" opacity="0.9"/>
+<rect x="737.8" y="198.8" width="14.0" height="114.2" fill="#dc2626" opacity="0.9"/>
+<text x="730.0" y="194.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+13.5</text>
+<text x="730.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F4 Paper</text>
+<rect x="812" y="88" width="320" height="225" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="972.0" y="78" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Tampa (SSP2-4.5 +1.3°C | SSP5-8.5 +1.8°C)</text>
+<line x1="812" y1="313.0" x2="1132" y2="313.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="316.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">0</text>
+<line x1="812" y1="256.8" x2="1132" y2="256.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="260.2" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">50</text>
+<line x1="812" y1="200.5" x2="1132" y2="200.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="204.0" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">100</text>
+<line x1="812" y1="144.2" x2="1132" y2="144.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="147.8" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">150</text>
+<line x1="812" y1="88.0" x2="1132" y2="88.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="91.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">200</text>
+<rect x="820.8" y="151.6" width="14.0" height="161.4" fill="#64748b" opacity="0.9"/>
+<rect x="836.2" y="145.2" width="14.0" height="167.8" fill="#2563eb" opacity="0.9"/>
+<rect x="851.8" y="143.5" width="14.0" height="169.5" fill="#dc2626" opacity="0.9"/>
+<text x="844.0" y="139.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+7.2</text>
+<text x="844.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F0</text>
+<rect x="884.8" y="214.6" width="14.0" height="98.4" fill="#64748b" opacity="0.9"/>
+<rect x="900.2" y="203.3" width="14.0" height="109.7" fill="#2563eb" opacity="0.9"/>
+<rect x="915.8" y="199.8" width="14.0" height="113.2" fill="#dc2626" opacity="0.9"/>
+<text x="908.0" y="195.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+13.2</text>
+<text x="908.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Panel</text>
+<rect x="948.8" y="208.4" width="14.0" height="104.6" fill="#64748b" opacity="0.9"/>
+<rect x="964.2" y="199.7" width="14.0" height="113.3" fill="#2563eb" opacity="0.9"/>
+<rect x="979.8" y="196.1" width="14.0" height="116.9" fill="#dc2626" opacity="0.9"/>
+<text x="972.0" y="192.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+10.9</text>
+<text x="972.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Paper</text>
+<rect x="1012.8" y="232.9" width="14.0" height="80.1" fill="#64748b" opacity="0.9"/>
+<rect x="1028.2" y="222.1" width="14.0" height="90.9" fill="#2563eb" opacity="0.9"/>
+<rect x="1043.8" y="218.8" width="14.0" height="94.2" fill="#dc2626" opacity="0.9"/>
+<text x="1036.0" y="214.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+12.5</text>
+<text x="1036.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F4 Panel</text>
+<rect x="1076.8" y="222.0" width="14.0" height="91.0" fill="#64748b" opacity="0.9"/>
+<rect x="1092.2" y="211.7" width="14.0" height="101.3" fill="#2563eb" opacity="0.9"/>
+<rect x="1107.8" y="208.2" width="14.0" height="104.8" fill="#dc2626" opacity="0.9"/>
+<text x="1100.0" y="204.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+12.2</text>
+<text x="1100.0" y="327" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F4 Paper</text>
+<rect x="72" y="376" width="320" height="225" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="232.0" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Amsterdam (SSP2-4.5 +1.1°C | SSP5-8.5 +1.4°C)</text>
+<line x1="72" y1="601.0" x2="392" y2="601.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="604.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">0</text>
+<line x1="72" y1="544.8" x2="392" y2="544.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="548.2" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">44</text>
+<line x1="72" y1="488.5" x2="392" y2="488.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="492.0" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">88</text>
+<line x1="72" y1="432.2" x2="392" y2="432.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="435.8" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">131</text>
+<line x1="72" y1="376.0" x2="392" y2="376.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="66" y="379.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">175</text>
+<rect x="80.8" y="434.6" width="14.0" height="166.4" fill="#64748b" opacity="0.9"/>
+<rect x="96.2" y="438.1" width="14.0" height="162.9" fill="#2563eb" opacity="0.9"/>
+<rect x="111.8" y="439.8" width="14.0" height="161.2" fill="#dc2626" opacity="0.9"/>
+<text x="104.0" y="430.6" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">-4.0</text>
+<text x="104.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F0</text>
+<rect x="144.8" y="579.6" width="14.0" height="21.4" fill="#64748b" opacity="0.9"/>
+<rect x="160.2" y="578.2" width="14.0" height="22.8" fill="#2563eb" opacity="0.9"/>
+<rect x="175.8" y="577.9" width="14.0" height="23.1" fill="#dc2626" opacity="0.9"/>
+<text x="168.0" y="573.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+1.3</text>
+<text x="168.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Panel</text>
+<rect x="208.8" y="579.6" width="14.0" height="21.4" fill="#64748b" opacity="0.9"/>
+<rect x="224.2" y="578.2" width="14.0" height="22.8" fill="#2563eb" opacity="0.9"/>
+<rect x="239.8" y="577.9" width="14.0" height="23.1" fill="#dc2626" opacity="0.9"/>
+<text x="232.0" y="573.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+1.3</text>
+<text x="232.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Paper</text>
+<rect x="272.8" y="565.3" width="14.0" height="35.7" fill="#64748b" opacity="0.9"/>
+<rect x="288.2" y="558.2" width="14.0" height="42.8" fill="#2563eb" opacity="0.9"/>
+<rect x="303.8" y="564.1" width="14.0" height="36.9" fill="#dc2626" opacity="0.9"/>
+<text x="296.0" y="554.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+1.0</text>
+<text x="296.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Sculp</text>
+<rect x="336.8" y="551.6" width="14.0" height="49.4" fill="#64748b" opacity="0.9"/>
+<rect x="352.2" y="549.9" width="14.0" height="51.1" fill="#2563eb" opacity="0.9"/>
+<rect x="367.8" y="550.0" width="14.0" height="51.0" fill="#dc2626" opacity="0.9"/>
+<text x="360.0" y="545.9" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+1.3</text>
+<text x="360.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F2 Bizot</text>
+<text x="28" y="488.5" text-anchor="middle" transform="rotate(-90 28,488.5)" font-family="Arial,sans-serif" font-size="10" fill="#1e293b">Layer B EUI w/ Reheat (kWh/m²)</text>
+<rect x="442" y="376" width="320" height="225" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="602.0" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Chicago (SSP2-4.5 +2.1°C | SSP5-8.5 +2.6°C)</text>
+<line x1="442" y1="601.0" x2="762" y2="601.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="604.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">0</text>
+<line x1="442" y1="544.8" x2="762" y2="544.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="548.2" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">56</text>
+<line x1="442" y1="488.5" x2="762" y2="488.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="492.0" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">112</text>
+<line x1="442" y1="432.2" x2="762" y2="432.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="435.8" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">169</text>
+<line x1="442" y1="376.0" x2="762" y2="376.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="436" y="379.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">225</text>
+<rect x="450.8" y="431.4" width="14.0" height="169.6" fill="#64748b" opacity="0.9"/>
+<rect x="466.2" y="440.7" width="14.0" height="160.3" fill="#2563eb" opacity="0.9"/>
+<rect x="481.8" y="441.7" width="14.0" height="159.3" fill="#dc2626" opacity="0.9"/>
+<text x="474.0" y="427.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">-10.3</text>
+<text x="474.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F0</text>
+<rect x="514.8" y="571.2" width="14.0" height="29.8" fill="#64748b" opacity="0.9"/>
+<rect x="530.2" y="569.9" width="14.0" height="31.1" fill="#2563eb" opacity="0.9"/>
+<rect x="545.8" y="569.2" width="14.0" height="31.8" fill="#dc2626" opacity="0.9"/>
+<text x="538.0" y="565.2" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+2.0</text>
+<text x="538.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Panel</text>
+<rect x="578.8" y="571.7" width="14.0" height="29.3" fill="#64748b" opacity="0.9"/>
+<rect x="594.2" y="570.5" width="14.0" height="30.5" fill="#2563eb" opacity="0.9"/>
+<rect x="609.8" y="569.8" width="14.0" height="31.2" fill="#dc2626" opacity="0.9"/>
+<text x="602.0" y="565.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+2.0</text>
+<text x="602.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Paper</text>
+<rect x="642.8" y="549.9" width="14.0" height="51.1" fill="#64748b" opacity="0.9"/>
+<rect x="658.2" y="550.4" width="14.0" height="50.6" fill="#2563eb" opacity="0.9"/>
+<rect x="673.8" y="547.1" width="14.0" height="53.9" fill="#dc2626" opacity="0.9"/>
+<text x="666.0" y="543.1" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+2.8</text>
+<text x="666.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Sculp</text>
+<rect x="706.8" y="527.4" width="14.0" height="73.6" fill="#64748b" opacity="0.9"/>
+<rect x="722.2" y="529.9" width="14.0" height="71.1" fill="#2563eb" opacity="0.9"/>
+<rect x="737.8" y="529.7" width="14.0" height="71.3" fill="#dc2626" opacity="0.9"/>
+<text x="730.0" y="523.4" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">-2.3</text>
+<text x="730.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F2 Bizot</text>
+<rect x="812" y="376" width="320" height="225" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="972.0" y="366" text-anchor="middle" font-family="Arial,sans-serif" font-size="11.5" font-weight="bold" fill="#0f172a">Golden (SSP2-4.5 +1.9°C | SSP5-8.5 +2.3°C)</text>
+<line x1="812" y1="601.0" x2="1132" y2="601.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="604.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">0</text>
+<line x1="812" y1="544.8" x2="1132" y2="544.8" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="548.2" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">50</text>
+<line x1="812" y1="488.5" x2="1132" y2="488.5" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="492.0" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">100</text>
+<line x1="812" y1="432.2" x2="1132" y2="432.2" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="435.8" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">150</text>
+<line x1="812" y1="376.0" x2="1132" y2="376.0" stroke="#e2e8f0" stroke-width="0.8"/>
+<text x="806" y="379.5" text-anchor="end" font-family="Arial,sans-serif" font-size="9" fill="#475569">200</text>
+<rect x="820.8" y="426.3" width="14.0" height="174.7" fill="#64748b" opacity="0.9"/>
+<rect x="836.2" y="436.0" width="14.0" height="165.0" fill="#2563eb" opacity="0.9"/>
+<rect x="851.8" y="438.0" width="14.0" height="163.0" fill="#dc2626" opacity="0.9"/>
+<text x="844.0" y="422.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">-10.3</text>
+<text x="844.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F0</text>
+<rect x="884.8" y="571.5" width="14.0" height="29.5" fill="#64748b" opacity="0.9"/>
+<rect x="900.2" y="570.6" width="14.0" height="30.4" fill="#2563eb" opacity="0.9"/>
+<rect x="915.8" y="570.5" width="14.0" height="30.5" fill="#dc2626" opacity="0.9"/>
+<text x="908.0" y="566.5" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+0.9</text>
+<text x="908.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Panel</text>
+<rect x="948.8" y="572.1" width="14.0" height="28.9" fill="#64748b" opacity="0.9"/>
+<rect x="964.2" y="571.5" width="14.0" height="29.5" fill="#2563eb" opacity="0.9"/>
+<rect x="979.8" y="571.3" width="14.0" height="29.7" fill="#dc2626" opacity="0.9"/>
+<text x="972.0" y="567.3" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+0.7</text>
+<text x="972.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Paper</text>
+<rect x="1012.8" y="560.0" width="14.0" height="41.0" fill="#64748b" opacity="0.9"/>
+<rect x="1028.2" y="561.0" width="14.0" height="40.0" fill="#2563eb" opacity="0.9"/>
+<rect x="1043.8" y="559.8" width="14.0" height="41.2" fill="#dc2626" opacity="0.9"/>
+<text x="1036.0" y="555.8" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">+0.2</text>
+<text x="1036.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F6 Sculp</text>
+<rect x="1076.8" y="523.7" width="14.0" height="77.3" fill="#64748b" opacity="0.9"/>
+<rect x="1092.2" y="527.9" width="14.0" height="73.1" fill="#2563eb" opacity="0.9"/>
+<rect x="1107.8" y="528.7" width="14.0" height="72.3" fill="#dc2626" opacity="0.9"/>
+<text x="1100.0" y="519.7" text-anchor="middle" font-family="Arial,sans-serif" font-size="8.2" font-weight="bold" fill="#334155">-4.5</text>
+<text x="1100.0" y="615" text-anchor="middle" font-family="Arial,sans-serif" font-size="9.2" fill="#1e293b">F2 Bizot</text>
+<rect x="250" y="637" width="12" height="10" fill="#64748b"/><text x="268" y="646" font-family="Arial,sans-serif" font-size="10.5" fill="#0f172a">Present Baseline EPW</text>
+<rect x="440" y="637" width="12" height="10" fill="#2563eb"/><text x="458" y="646" font-family="Arial,sans-serif" font-size="10.5" fill="#0f172a">2050 SSP2-4.5 (2040-2059)</text>
+<rect x="665" y="637" width="12" height="10" fill="#dc2626"/><text x="683" y="646" font-family="Arial,sans-serif" font-size="10.5" fill="#0f172a">2050 SSP5-8.5 (2040-2059)</text>
+<text x="890" y="646" font-family="Arial,sans-serif" font-size="10" fill="#475569">Bar-top: ΔEUI (SSP5-8.5 − Present)</text>
+</svg>
