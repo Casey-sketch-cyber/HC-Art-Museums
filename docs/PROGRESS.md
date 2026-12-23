@@ -70,6 +70,29 @@ antigravity 按下面的顺序做：
 
 ## 工作记录
 
+### 2026-12-22 · antigravity · `antigravity/S4.7-static-baseline-audit`（完成任务 S4.7：湿热 18 组原年份 + 4 组新年份 TMYx 静态基线复核及 F4 / G2 / S4.3 全量重算）
+- **核心代码与单测**（代码提交 `ee67f12`、精确平局保留原 ID 与扩展报告提交 `1cd7e83`）：
+  - 新增 [scripts/v2/run_s47_static_baseline_audit.py](../scripts/v2/run_s47_static_baseline_audit.py) 与 [tests/test_s47_static_baseline_audit.py](../tests/test_s47_static_baseline_audit.py)（5 项单测严格覆盖：`viol_B > 1e-3` 与 `ATL < 100%` 剔除、优先最小化**含再热** B 层电耗而非不含再热电耗、全不可行抛出异常、`1e-6` 精确平局保留原基线 ID、广州板面画全档位 `RH_lo >= 30%` 不可变约束、F4 节能降低/转负如实计算）。
+  - 候选池覆盖同气候同档位 5 类有机藏品 S4.1 包络（`historic`/`retrofitted` 家具无 M3 时取 `derived_band_a`）、S4.4 模块 4 全部 4 组 `ach_0.22_mod`（确定性复现与 `sensitivity_results.json` 误差均为 **`0.0000 kWh/m²`**）、S4.5 广州板面画 `rh30`/`rh35`、S4.2b 新年份包络、原年份 S4.7 优胜包络，以及每组从 Step 2 最省可行候选出发的 A 层精细坐标+平移+等 LM 脊线补充搜索（`0.5 °C / 1% RH`）+ B 层 M3 与全局精细种子搜索 + B 层 M3；广州板面画全档位与全年份候选一律强制 `RH_lo >= 30%`。
+- **核心实测结果**（见 [results_summary/S4.7/summary.md](../results_summary/S4.7/summary.md) 与 [s47_static_baseline_audit.json](../results_summary/S4.7/s47_static_baseline_audit.json)）：
+  - **静态基线更新（全部 11 个 `(climate, tier, year)` 单元在含再热口径下恢复严格物理序 `panel_painting < paper < mixed_organic`）**：
+    - 原年份 **7 / 18** 组找到更省可行静态基线（`> 0.01 kWh/m²`）：广州 `modern/paper` `89.25 -> 84.69`（`-4.57`）、Tampa `modern/paper` `92.99 -> 88.86`（`-4.14`，来自 S4.4 `panel_painting ach_0.22_mod`）、广州 `modern/panel_painting`（`RH >= 30%`）`81.29 -> 78.95`（`-2.34`）、广州 `retrofitted/paper` `105.17 -> 104.16`（`-1.01`）、Tampa `modern/panel_painting` `87.45 -> 86.55`（`-0.91`）、新加坡 `modern/panel_painting` `134.85 -> 134.36`（`-0.49`）、Tampa `retrofitted/panel_painting` `102.54 -> 102.18`（`-0.35`）。广州 `historic`/`retrofitted` 板面画因强制施加 `RH_lo >= 30%` 相对原 `RH >= 15%` 仅微增 `+0.31` / `+0.13 kWh/m²`；其余 9 组维持原 S4.1 基线（`0.00`）。
+    - 新年份 TMYx **2 / 4** 组更省：广州 `modern/paper` `91.41 -> 88.11`（`-3.30`，由原年份新纸本基线 `84.69` 零违约直接迁移胜出）、广州 `modern/panel_painting` `84.88 -> 84.44`（`-0.45`）；Tampa 2 组维持原 S4.2b 基线。另查明原年份广州 `modern/panel_painting` 的紧贴 `78.95` CSWD 包络原样回放到 2007–2021 TMYx 时出现 `viol_B = 0.0989`（`LM=0.747, MaxSR=0.879`），印证 S4.4 单年紧贴静态包络缺跨年余量。
+    - 机理发现：S4.1 在不含再热口径下 `historic`/`retrofitted` 的多数跨藏品“更省”候选（如 `tampa/historic/mixed_organic` 不含再热 `152.96` 低于 `paper 173.26`）在计入再热后暴涨至 `201.54 kWh/m²`（`+32.84 kWh/m²` 再热），在权威含再热口径下自然淘汰。
+  - **F4 相对新静态基线节能（不重新优化 F4）**：
+    - `F4_B_selected`：`>= 5%` 组数保持 **15 / 18**（`18 / 18` 全正），18 组范围 `+2.33%` 至 **`+17.75%`**，6 组 `modern` 范围 **`+7.87%` 至 `+17.75%`**（广州纸本 `15.61% -> 11.06%`、Tampa 纸本 `13.01% -> 8.96%`、广州板面画 `16.36% -> 13.87%`、Tampa 板面画 `18.60% -> 17.75%`）。
+    - `F4_A_replay`：`>= 5%` 组数保持 **13 / 18**（`15 / 18` 正），18 组范围 `-4.41%` 至 **`+17.33%`**。
+  - **Gate G2 因果 `F5a` 捕获率（不重训 F5a，为保守下界）**：
+    - 原年份 6 例均值（`F4_A_replay` 分母）：`59.0%` -> **`53.6%`**（严格选择器 `58.9% -> 53.6%`，`F5b` `-5.9% -> -29.4%`；其中广州纸本 `72.0% -> 57.7%`、Tampa 纸本 `82.4% -> 73.0%`、广州板面画 `84.2% -> 80.3%`、Tampa 板面画 `64.1% -> 61.9%`、新加坡 `25.6% -> 24.4%`）。
+    - 原年份 6 例均值（`F4_B_selected` 分母）：`56.4%` -> **`50.6%`**（仍高于 `50%` 关口；严格选择器 `56.3% -> 50.5%`）。
+    - 新年份 TMYx 4 例均值：`F4_A_replay` 分母 `72.2%` -> **`68.5%`**；`F4_B_selected` 分母 `64.2%` -> **`60.4%`**（`20 / 20` 种子零违约；广州纸本降至 `48.0% / 47.8%`）。
+  - **S4.3 负荷灵活性重算（不含再热口径，与 S4.3 一致）**：
+    - 广州 `modern/paper` 静态基线由 `89.23` 降至 **`82.81 kWh/m²`**（TOU 电费 `108.94 -> 102.71`、高峰用电 `38.61 -> 37.09 kWh/m²`、月均高峰功率 `26.02 -> 24.96 W/m²`）；`F4_cost_gd` 与 `F5a_cost_gd` 仍较新基线降电费 **`20.3%` / `18.4%`**（原 `24.8%` / `23.0%`）、降高峰用电 **`45.9%` / `44.0%`**（原 `48.0%` / `46.2%`）、降月高峰功率 **`17.1%` / `19.5%`**（原 `20.5%` / `22.7%`），代价为总电耗微增 `+3.4%` / `+5.0%`。同时已完整重算其余 3 组 S4.3 组合（含 Tampa GST / GSDT / OGE 碳排，其中 Tampa `paper` `F5a_cost_gst` 降电费由 `10.5%` 降至 `5.3%`、降高峰用电由 `32.2%` 降至 `28.9%`）。
+- **双环境全量回归测试（代码提交 `1cd7e83`）与清理**：
+  - WSL `.venv`：**`136 passed, 9 skipped in 252.47s`**（0 failed，含新增 `tests/test_s47_static_baseline_audit.py` 5/5 通过）。
+  - 单核 PyTorch `guangxi` 容器（`OMP_NUM_THREADS=1`，忽略依赖旧版 `gymnasium` 的 `test_mock_baselines.py`）：**`142 passed, 1 skipped in 320.29s`**（0 failed，含新增 5/5 通过）。
+  - 算力机暂存目录 `/mnt/e/lzt/hc_s47` 与 `/mnt/e/lzt/guangxi/results/_s47_test` 已清理（保留 `/mnt/e/lzt/s47_cache/s47_cache.json`）。现提交 PR 待审查。
+
 ### 2026-12-22 · claude · main（审查 PR #31 S5.3，第 1 轮退回）
 - 审查对象 `9df8c51`，审查记录见 `docs/code_reviews/PR31_S5.3.md`。主表数字、新增文献和 STAR Methods 参数大部分核对无误。
 - 退回原因：① 广州现代档纸本的 F6_M3（含再热 89.25 kWh/m²）不是最省的可行静态包络，同组混合有机物的包络是 86.36，对纸本也无违反；换基线后 F4 节能 15.6% → 12.8%，F5a 捕获率六例平均 59.0% → 约 57.7%。湿热气候 18 组里按不含再热的口径有 11 组存在更省的可行包络。这个问题从 S4.1 就有，之前各轮审查没有发现。② 摘要和 Highlights 的头条数字口径不对（59% 是原年份平均，不是跨年份）。③ 部分说法比证据强，例如把按假设时间常数算出的藏品响应写成实测证实。④ 四张主表右侧都有列超出页面，编译后看不到。
