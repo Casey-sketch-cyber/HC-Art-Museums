@@ -191,12 +191,15 @@ def select_best_static_baseline(
     *,
     viol_tol: float = LAYER_B_VIOL_TOL,
     atl_min_pct: float = ATL_REQUIRED_MIN_PCT,
+    prefer_candidate_id: str | None = None,
 ) -> dict[str, Any]:
     """Pre-specified S4.7 baseline selection rule.
 
     Among strictly feasible candidates (``viol_b <= viol_tol`` and ``atl_pct == 100%``),
     select the candidate with the lowest **reheat-inclusive** Layer B EUI (``eui_b_kwh_m2``).
-    Deterministic tie-breaking uses ``(eui_b_kwh_m2, viol_b, eui_b_no_reheat_kwh_m2, candidate_id)``.
+    Exact ties within ``1e-6 kWh/m^2`` prefer ``prefer_candidate_id`` (if given) so unchanged
+    baselines retain their original identifier instead of switching to identical-band aliases;
+    remaining ties break deterministically on ``(viol_b, eui_b_no_reheat_kwh_m2, candidate_id)``.
     """
     feasible = [c for c in candidates if is_candidate_feasible(c, viol_tol=viol_tol, atl_min_pct=atl_min_pct)]
     if not feasible:
@@ -206,9 +209,10 @@ def select_best_static_baseline(
     return min(
         feasible,
         key=lambda c: (
-            float(c["eui_b_kwh_m2"]),
-            float(c["viol_b"]),
-            float(c.get("eui_b_no_reheat_kwh_m2", float("inf"))),
+            round(float(c["eui_b_kwh_m2"]), 6),
+            0 if (prefer_candidate_id is not None and str(c.get("candidate_id", "")) == prefer_candidate_id) else 1,
+            round(float(c["viol_b"]), 9),
+            round(float(c.get("eui_b_no_reheat_kwh_m2", float("inf"))), 6),
             str(c.get("candidate_id", "")),
         ),
     )
@@ -1277,6 +1281,26 @@ def write_summary_md(data: dict[str, Any], out_path: Path) -> None:
     lines.extend(
         [
             "",
+            "### 4.3 Tampa `modern` GSDT Demand Cost & OGE Carbon Recomputation (Old vs New Baselines)",
+            "",
+            "| Case | Strategy | GST Cost Sav Old→New | GSDT Cost Sav Old→New | OGE CO2e Sav Old→New | On-Peak kWh Sav Old→New |",
+            "|---|---|---:|---:|---:|---:|",
+        ]
+    )
+    for ckey in ("tampa__panel_painting", "tampa__paper"):
+        cr = data["s43_recomputed"][ckey]
+        for sr in cr["strategies"]:
+            lines.append(
+                f"| `{ckey}` | `{sr['strategy']}` "
+                f"| {sr['cost_saving_vs_old_pct']:+.1f}%→**{sr['cost_saving_vs_new_pct']:+.1f}%** "
+                f"| {sr.get('gsdt_saving_vs_old_pct', 0.0):+.1f}%→**{sr.get('gsdt_saving_vs_new_pct', 0.0):+.1f}%** "
+                f"| {sr.get('co2e_saving_vs_old_pct', 0.0):+.1f}%→**{sr.get('co2e_saving_vs_new_pct', 0.0):+.1f}%** "
+                f"| {sr['on_peak_saving_vs_old_pct']:+.1f}%→**{sr['on_peak_saving_vs_new_pct']:+.1f}%** |"
+            )
+
+    lines.extend(
+        [
+            "",
             "## 5. S4.4 `ach_0.22_mod` Deterministic Reproduction Verification",
             "",
             "| Case | S4.4 Recorded A EUI | Reproduced A EUI | S4.4 Recorded B (No-RH) | Reproduced B (No-RH) | Reproduced B (Reheat) | Abs Diff B (No-RH) |",
@@ -1308,11 +1332,37 @@ def write_summary_md(data: dict[str, Any], out_path: Path) -> None:
         )
         step2_feas = [c for c in feas if not str(c["candidate_id"]).startswith("supp_")]
         step3_feas = [c for c in feas if str(c["candidate_id"]).startswith("supp_")]
+        win_c = g["new_baseline"]
+        others = [c for c in feas if c["candidate_id"] != win_c["candidate_id"]]
         b2 = f"`{step2_feas[0]['candidate_id']}` ({step2_feas[0]['eui_b_kwh_m2']:.2f})" if step2_feas else "none"
         b3 = f"`{step3_feas[0]['candidate_id']}` ({step3_feas[0]['eui_b_kwh_m2']:.2f})" if step3_feas else "none"
-        win = f"**`{feas[0]['candidate_id']}` ({feas[0]['eui_b_kwh_m2']:.2f})**"
-        rup = f"`{feas[1]['candidate_id']}` ({feas[1]['eui_b_kwh_m2']:.2f})" if len(feas) > 1 else "—"
+        win = f"**`{win_c['candidate_id']}` ({win_c['eui_b_kwh_m2']:.2f})**"
+        rup = f"`{others[0]['candidate_id']}` ({others[0]['eui_b_kwh_m2']:.2f})" if others else "—"
         lines.append(f"| `{gkey}` | {len(cands)} | {len(feas)} | {b2} | {b3} | {win} | {rup} |")
+
+    # Diagnostic summary of why no-reheat historic/retrofitted candidates often lose once reheat is included,
+    # plus cross-year replay check of Guangzhou modern panel_painting's tight 78.95 CSWD winner.
+    gz_pan_tmyx = data["groups"]["guangzhou__modern__panel_painting__tmyx"]
+    gz_orig_on_tmyx = next(
+        (c for c in gz_pan_tmyx["candidates"] if str(c["candidate_id"]).startswith("s47_orig_winner_")),
+        None,
+    )
+    lines.extend(
+        [
+            "",
+            "### 6.1 Key Audit Findings on Reheat Mechanism & Cross-Year Robustness",
+            "",
+            "- **Why most `historic`/`retrofitted` no-reheat discrepancies disappear under reheat-inclusive EUI**: "
+            "In leaky `historic` and `retrofitted` envelopes, `wooden_sculpture` and `mixed_organic` bands enforce higher winter/shoulder `RH_lo` (29%–36%) and narrower `RH_hi` ceilings to curb wood strain, triggering heavy low-sensible-load dehumidification reheat (`+8.5` to `+32.8 kWh/m²`). For example, `tampa/historic/mixed_organic` (`152.96 kWh/m²` no-reheat) rises to `201.54 kWh/m²` with reheat (well above `panel_painting` `164.19` and `paper` `174.35`). Across all 11 `(climate, tier, year)` cells after S4.7, reheat-inclusive baselines satisfy strict physical ordering (`panel_painting < paper < mixed_organic`).",
+            "- **Guangzhou `historic`/`retrofitted` `panel_painting` (`+0.31` / `+0.13 kWh/m²`)**: "
+            "Applying the mandatory `RH_lo >= 30%` floor to all Guangzhou `panel_painting` candidates raises `historic` (`158.34 -> 158.65`) and `retrofitted` (`99.02 -> 99.14`) slightly relative to their legacy `RH >= 15%` S4.1 bands, confirming minimal winter humidification cost.",
+        ]
+    )
+    if gz_orig_on_tmyx is not None:
+        lines.append(
+            f"- **Cross-year check of Guangzhou `modern/panel_painting` CSWD winner (`{data['groups']['guangzhou__modern__panel_painting__orig']['new_baseline']['eui_b_kwh_m2']:.2f} kWh/m²`)**: "
+            f"When replayed verbatim on 2007–2021 TMYx, this tight single-year CSWD band yields `{gz_orig_on_tmyx['eui_b_kwh_m2']:.2f} kWh/m²` with `viol_B = {gz_orig_on_tmyx['viol_b']:.4f}` (`LM_B = {gz_orig_on_tmyx['lm_b']:.3f}`, `MaxSR_B = {gz_orig_on_tmyx['max_sr_b']:.3f}`), whereas the `s45_gz_panel_rh30` band (`81.29` CSWD -> `84.88` TMYx) remains `viol_B = 0.0000`. By contrast, the new `guangzhou/modern/paper` CSWD winner (`{data['groups']['guangzhou__modern__paper__orig']['new_baseline']['eui_b_kwh_m2']:.2f} kWh/m²`) transfers to TMYx with `viol_B = 0.0000` (`{data['groups']['guangzhou__modern__paper__tmyx']['new_baseline']['eui_b_kwh_m2']:.2f} kWh/m²`) and wins the TMYx paper audit."
+        )
 
     lines.extend(
         [
@@ -1735,8 +1785,8 @@ def main() -> None:
             for prof in S47_PROFILES:
                 gkey = f"{clim}__{tier}__{prof}__orig"
                 all_c = list(orig_step2_map[gkey]) + list(cache["supp_searches"][gkey].values())
-                win = select_best_static_baseline(all_c)
                 orig_b, f4_info = _get_orig_and_f4(clim, tier, prof, "orig")
+                win = select_best_static_baseline(all_c, prefer_candidate_id=orig_b["source_id"])
                 f4_rec = recompute_group_f4_metrics(
                     e6_old_rh=orig_b["eui_b_kwh_m2"],
                     e6_old_nr=orig_b["eui_b_no_reheat_kwh_m2"],
@@ -1767,8 +1817,8 @@ def main() -> None:
     for clim, prof in S42B_CASES:
         gkey = f"{clim}__modern__{prof}__tmyx"
         all_c = list(tmyx_step2_map[gkey]) + list(cache["supp_searches"][gkey].values())
-        win = select_best_static_baseline(all_c)
         orig_b, f4_info = _get_orig_and_f4(clim, "modern", prof, "tmyx")
+        win = select_best_static_baseline(all_c, prefer_candidate_id=orig_b["source_id"])
         f4_rec = recompute_group_f4_metrics(
             e6_old_rh=orig_b["eui_b_kwh_m2"],
             e6_old_nr=orig_b["eui_b_no_reheat_kwh_m2"],

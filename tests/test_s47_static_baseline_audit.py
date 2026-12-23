@@ -57,7 +57,7 @@ def test_select_best_static_baseline_raises_when_no_feasible_candidate() -> None
 
 
 def test_select_best_static_baseline_tolerance_boundary_and_deterministic_tiebreak() -> None:
-    """Boundary viol_b == 1e-3 is feasible; ties in reheat EUI break deterministically on viol_b then no-reheat EUI."""
+    """Boundary viol_b == 1e-3 is feasible; exact EUI ties prefer original baseline ID then lower viol_b."""
     cands = [
         _cand("at_boundary_higher_viol", eui_reheat=85.0, eui_no_reheat=82.0, viol_b=1e-3, atl_pct=100.0),
         _cand("at_boundary_zero_viol", eui_reheat=85.0, eui_no_reheat=83.0, viol_b=0.0, atl_pct=100.0),
@@ -65,6 +65,16 @@ def test_select_best_static_baseline_tolerance_boundary_and_deterministic_tiebre
     ]
     winner = select_best_static_baseline(cands)
     assert winner["candidate_id"] == "at_boundary_zero_viol"
+
+    # Exact EUI tie (within 1e-6) preserves prefer_candidate_id instead of switching to an identical-band alias
+    tied = [
+        _cand("s41_mixed_organic_m3", eui_reheat=138.3588395, eui_no_reheat=136.07, viol_b=0.0, atl_pct=100.0),
+        _cand("s41_paper_m3", eui_reheat=138.3588395, eui_no_reheat=136.07, viol_b=0.0, atl_pct=100.0),
+    ]
+    assert select_best_static_baseline(tied, prefer_candidate_id="s41_paper_m3")["candidate_id"] == "s41_paper_m3"
+    # A strictly cheaper candidate still beats prefer_candidate_id
+    cheaper = tied + [_cand("supp_coord", eui_reheat=138.30, eui_no_reheat=136.01, viol_b=0.0, atl_pct=100.0)]
+    assert select_best_static_baseline(cheaper, prefer_candidate_id="s41_paper_m3")["candidate_id"] == "supp_coord"
 
 
 def test_apply_rh_floor_to_band_enforces_guangzhou_panel_30pct_without_mutating_input() -> None:
