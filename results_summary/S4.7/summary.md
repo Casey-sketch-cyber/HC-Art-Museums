@@ -1,13 +1,13 @@
 # Task S4.7: Static Baseline Audit (Hot-Humid 18 Original-Year + 4 Cross-Year TMYx Groups)
 
-- **Git commit**: `8ac6bab`
-- **Selection rule (pre-specified)**: `viol_B <= 0.001` and `ATL = 100%`, minimizing **reheat-inclusive** Layer B EUI (`eui_b_kwh_m2`).
+- **Git commit**: `f219110`
+- **Selection rule (pre-specified)**: Among feasible candidates (`viol_B <= 0.001` and `ATL = 100%`), reheat-inclusive comparisons use the lowest **reheat-inclusive** Layer B EUI (`eui_b_kwh_m2`), whereas no-reheat comparisons (S4.3's 4 cases and Gate G2's no-reheat reference) use the lowest **no-reheat** Layer B EUI (`eui_b_no_reheat_kwh_m2`) from the identical candidate pool, feasibility rule, and RH floor (PR #32 Round-2 review Item 1).
 - **Guangzhou `panel_painting` RH floor**: `RH_lo >= 30%` is enforced **only** for `guangzhou/modern/panel_painting` (original year & TMYx, matching S4.5 Module 3b's retrained F4/F5a stack). Comparisons whose dynamic controllers have no 30% floor (`guangzhou/historic/panel_painting`, `guangzhou/retrofitted/panel_painting`, and S4.3 `guangzhou/modern/panel_painting`) use the standard `15%` RH floor (PR #32 review Item 1).
 - **Scope**: 18 original-year hot-humid groups (`singapore, guangzhou, tampa` × `historic, retrofitted, modern` × `panel_painting, paper`) + 4 cross-year TMYx `modern` groups (`tampa, guangzhou` × `panel_painting, paper`), plus the dedicated `RH >= 15%` audit for S4.3 `guangzhou/modern/panel_painting`. F4 and F5a trajectories are **NOT** re-optimized or retrained.
 
 ## 1. Executive Summary (Old vs New Static Baselines)
 
-- **Groups where a strictly cheaper feasible static baseline was found**: **8 / 18** original-year groups (strictly lower reheat-inclusive Layer B EUI by > `0.01 kWh/m²`; `8 / 18` changed winning candidate ID) and **2 / 4** cross-year TMYx groups.
+- **Groups where a strictly cheaper feasible static baseline was found (reheat-inclusive primary)**: **8 / 18** original-year groups (strictly lower reheat-inclusive Layer B EUI by > `0.01 kWh/m²`; `8 / 18` changed winning candidate ID) and **2 / 4** cross-year TMYx groups.
 - **`F4_B_selected` vs static baseline (18 original-year groups, reheat-inclusive)**:
   - `>= 5%` count: **15 / 18** (old) -> **15 / 18** (new); `> 0%` count: **18 / 18** -> **18 / 18**.
   - 18-group range: `+2.33%` to `+18.60%` (old) -> **`+2.33%` to `+17.75%`** (new).
@@ -18,13 +18,14 @@
 - **Gate G2 causal `F5a` capture ratio (primary cross-year-feasible stack; F5a was trained as a residual policy around the original F6 baseline and was not retrained around the S4.7 baselines — capture after retraining was not tested)**:
   - Original-year 6-case mean (`F4_A_replay` denominator, reheat-inclusive): `59.0%` (old) -> **`53.6%`** (new) [strict selector: `58.9%` -> `53.6%`; `F5b`: `-5.9%` -> `-29.4%`].
   - Original-year 6-case mean (`F4_B_selected` denominator, reheat-inclusive): `56.4%` (old) -> **`50.6%`** (new) [strict selector: `56.3%` -> `50.5%`; `F5b`: `-5.7%` -> `-27.9%`].
-  - Original-year 6-case mean (**no-reheat** Layer B reference, `F4_A_replay` denominator): `56.0%` (old) -> **`47.7%`** (new — **below the 50% threshold**; combined with `guangzhou/paper` TMYx at `48.0%`, Gate G2 should not be described as passing robustly across all accounting conventions).
-  - Cross-year TMYx 4-case mean (`F4_A_replay` denominator, reheat-inclusive): `72.2%` (old) -> **`68.5%`** (new) [no-reheat ref: `68.6%` -> `64.3%`].
+  - Original-year 6-case mean (**no-reheat** Layer B reference using lowest no-reheat feasible baselines, `F4_A_replay` denominator): `56.0%` (old) -> **`39.6%`** (new — **below the 50% threshold**; combined with `guangzhou/paper` TMYx at `48.0%`, Gate G2 should not be described as passing robustly across all accounting conventions).
+  - Cross-year TMYx 4-case mean (`F4_A_replay` denominator, reheat-inclusive): `72.2%` (old) -> **`68.5%`** (new) [no-reheat ref using lowest no-reheat feasible baselines: `68.6%` -> **`61.6%`**].
   - Cross-year TMYx 4-case mean (`F4_B_selected` denominator, reheat-inclusive): `64.2%` (old) -> **`60.4%`** (new).
-- **S4.3 Guangzhou `modern/paper` load flexibility (no-reheat protocol matching S4.3)**:
-  - Static baseline shifts from `89.23` to **`82.81 kWh/m²`** (`supp_coord_from_best_m3`), flat-eq TOU cost `108.94` -> **`102.71`**, on-peak electricity `38.61` -> **`37.09 kWh/m²`**, mean monthly on-peak peak power `26.02` -> **`24.96 W/m²`**.
-- **S4.3 Guangzhou `modern/panel_painting` (`RH >= 15%` matched to S4.3 controllers)**:
-  - Static baseline shifts from `80.28` (`81.63` reheat) to **`76.93 kWh/m²`** (`78.76` reheat, `supp_global_fine_seeded_m3`).
+- **S4.3 Load flexibility (no-reheat protocol matching S4.3, using lowest no-reheat feasible static baseline per group)**:
+  - **Guangzhou `modern/paper`**: static baseline shifts from `89.23` to **`81.57 kWh/m²`** (`s41_mixed_organic_m3`; reheat-opt ref `82.81`), flat-eq TOU cost `108.94` -> **`101.59`**, on-peak electricity `38.61` -> **`36.84 kWh/m²`**, mean monthly on-peak peak power `26.02` -> **`24.36 W/m²`**.
+  - **Guangzhou `modern/panel_painting` (`RH >= 15%`)**: static baseline shifts from `80.28` to **`76.91 kWh/m²`** (`s41_wooden_sculpture_m3`; reheat-opt ref `76.93`).
+  - **Tampa `modern/paper`**: static baseline shifts from `92.93` to **`83.56 kWh/m²`** (`s41_mixed_organic_m3`; reheat-opt ref `87.72`), reducing `F5a_cost_gst` GST cost saving from `+10.5%` to **`+0.7%`** (on-peak kWh saving `+32.2%` -> **`+25.6%`**) and `F5a_cost_gsdt` GSDT cost / OGE CO2e saving to **`+13.3%`** / **`-7.0%`**.
+  - **Tampa `modern/panel_painting`**: static baseline shifts from `86.03` to **`83.56 kWh/m²`** (`s41_mixed_organic_m3`; reheat-opt ref `85.09`).
 
 ## 2. All 18 Original-Year + 4 New-Year TMYx Static Baselines (Old vs New)
 
@@ -61,76 +62,89 @@
 
 | Climate | Profile | E6 Old→New | F4_A (F4_Sel) | F5a EUI | F5a Sav Old→New | Cap vs F4_A Old→New | Cap vs F4_Sel Old→New | No-RH Cap (F4_A) Old→New | Strict Cap (F4_A) Old→New | F5b Cap (F4_A) Old→New |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| tampa | panel_painting | 87.45→86.55 | 71.54 (71.19) | 77.26±1.52 | +11.7%→+10.7% | 64.1%→**61.9%** (±10.1) | 62.7%→**60.5%** (±9.9) | 67.3%→65.3% | 63.6%→61.4% | -1.1%→-7.2% |
-| tampa | paper | 92.99→88.86 | 81.11 (80.90) | 83.20±2.06 | +10.5%→+6.4% | 82.4%→**73.0%** (±26.6) | 81.0%→**71.1%** (±25.9) | 73.5%→58.3% | 82.4%→73.0% | -0.6%→-54.3% |
-| guangzhou | panel_painting | 81.29→78.95 | 69.37 (67.99) | 71.25±1.33 | +12.4%→+9.7% | 84.2%→**80.3%** (±13.9) | 75.5%→**70.3%** (±12.1) | 75.0%→69.4% | 84.2%→80.3% | -8.4%→-34.9% |
-| guangzhou | paper | 89.25→84.69 | 75.69 (75.32) | 79.49±1.90 | +10.9%→+6.1% | 72.0%→**57.7%** (±21.1) | 70.0%→**55.4%** (±20.3) | 64.1%→40.1% | 72.0%→57.7% | 0.2%→-50.4% |
+| tampa | panel_painting | 87.45→86.55 | 71.54 (71.19) | 77.26±1.52 | +11.7%→+10.7% | 64.1%→**61.9%** (±10.1) | 62.7%→**60.5%** (±9.9) | 67.3%→61.5% | 63.6%→61.4% | -1.1%→-7.2% |
+| tampa | paper | 92.99→88.86 | 81.11 (80.90) | 83.20±2.06 | +10.5%→+6.4% | 82.4%→**73.0%** (±26.6) | 81.0%→**71.1%** (±25.9) | 73.5%→23.2% | 82.4%→73.0% | -0.6%→-54.3% |
+| guangzhou | panel_painting | 81.29→78.95 | 69.37 (67.99) | 71.25±1.33 | +12.4%→+9.7% | 84.2%→**80.3%** (±13.9) | 75.5%→**70.3%** (±12.1) | 75.0%→68.8% | 84.2%→80.3% | -8.4%→-34.9% |
+| guangzhou | paper | 89.25→84.69 | 75.69 (75.32) | 79.49±1.90 | +10.9%→+6.1% | 72.0%→**57.7%** (±21.1) | 70.0%→**55.4%** (±20.3) | 64.1%→31.3% | 72.0%→57.7% | 0.2%→-50.4% |
 | singapore | panel_painting | 134.85→134.36 | 118.36 (118.36) | 131.28±2.15 | +2.6%→+2.3% | 21.6%→**19.2%** (±13.4) | 21.6%→**19.2%** (±13.4) | 38.2%→35.2% | 21.6%→19.2% | -15.3%→-18.8% |
 | singapore | paper | 138.36→138.36 | 128.33 (127.47) | 135.38±2.55 | +2.1%→+2.1% | 29.7%→**29.7%** (±25.4) | 27.3%→**27.3%** (±23.4) | 17.9%→17.9% | 29.7%→29.7% | -10.5%→-10.5% |
-| **6-case mean** | **all** | — | — | — | — | **59.0%→53.6%** | **56.4%→50.6%** | **56.0%→47.7%** | 58.9%→53.6% | -5.9%→-29.4% |
+| **6-case mean** | **all** | — | — | — | — | **59.0%→53.6%** | **56.4%→50.6%** | **56.0%→39.6%** | 58.9%→53.6% | -5.9%→-29.4% |
 
 ### 3.2 Cross-Year TMYx 4 Cases (`modern`, Zero-Retrain F5a, Reheat-Inclusive Primary + No-Reheat Reference)
 
 | Climate | Profile | E6_new Old→New | F4_A (F4_Sel) | F5a EUI | F5a Sav Old→New | Cap vs F4_A Old→New | Cap vs F4_Sel Old→New | No-RH Cap (F4_A) Old→New | Zero-Viol Seeds |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| tampa | panel_painting | 87.48→87.48 | 72.88 (71.89) | 77.24±0.96 | +11.7%→+11.7% | 70.1%→**70.1%** (±6.6) | 65.7%→**65.7%** (±6.2) | 70.5%→70.5% | 5 / 5 |
+| tampa | panel_painting | 87.48→87.48 | 72.88 (71.89) | 77.24±0.96 | +11.7%→+11.7% | 70.1%→**70.1%** (±6.6) | 65.7%→**65.7%** (±6.2) | 70.5%→67.4% | 5 / 5 |
 | tampa | paper | 90.68→90.68 | 82.73 (81.03) | 84.28±2.16 | +7.1%→+7.1% | 80.6%→**80.6%** (±27.1) | 66.4%→**66.4%** (±22.3) | 59.4%→59.4% | 5 / 5 |
-| guangzhou | panel_painting | 84.88→84.44 | 74.76 (72.63) | 77.14±1.23 | +9.1%→+8.6% | 76.5%→**75.4%** (±12.7) | 63.2%→**61.8%** (±10.4) | 85.2%→84.2% | 5 / 5 |
-| guangzhou | paper | 91.41→88.11 | 78.85 (78.82) | 83.67±2.61 | +8.5%→+5.0% | 61.6%→**48.0%** (±28.2) | 61.5%→**47.8%** (±28.1) | 59.3%→43.2% | 5 / 5 |
-| **4-case mean** | **subtropical TMYx** | — | — | — | — | **72.2%→68.5%** | **64.2%→60.4%** | 68.6%→64.3% | **20 / 20** |
+| guangzhou | panel_painting | 84.88→84.44 | 74.76 (72.63) | 77.14±1.23 | +9.1%→+8.6% | 76.5%→**75.4%** (±12.7) | 63.2%→**61.8%** (±10.4) | 85.2%→81.4% | 5 / 5 |
+| guangzhou | paper | 91.41→88.11 | 78.85 (78.82) | 83.67±2.61 | +8.5%→+5.0% | 61.6%→**48.0%** (±28.2) | 61.5%→**47.8%** (±28.1) | 59.3%→38.2% | 5 / 5 |
+| **4-case mean** | **subtropical TMYx** | — | — | — | — | **72.2%→68.5%** | **64.2%→60.4%** | 68.6%→**61.6%** | **20 / 20** |
 
-## 4. S4.3 Load Flexibility Recomputation (No-Reheat Layer B Protocol Matching S4.3)
+> **Section 3 no-reheat note**: The `No-RH Cap (F4_A)` columns use each group's lowest **no-reheat** Layer B feasible static baseline (`eui_b_no_reheat_kwh_m2`, identical pool & RH floor) so both numerator and denominator follow the no-reheat convention.
+
+## 4. S4.3 Load Flexibility Recomputation (No-Reheat Layer B Protocol; Lowest No-Reheat Feasible Baselines)
 
 ### 4.1 Guangzhou `modern/paper` (Required by S4.7 Task Card)
 
 | Strategy | EUI (No-RH) | TOU Cost (flat-eq/m²) | Cost Sav Old→New | On-Peak kWh/m² | On-Peak Sav Old→New | Mean Mo On-Peak W/m² | Mo Peak W Sav Old→New |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `F6_M3` (old S4.1/S4.3) | 89.23 | 108.94 | 0.0% | 38.61 | 0.0% | 26.02 | 0.0% |
-| `F6_S4.7` (`supp_coord_from_best_m3`) | **82.81** | **102.71** | — | **37.09** | — | **24.96** | — |
-| `F4_energy` | 73.12 (-11.7% vs new) | 91.31 | +16.2%→**+11.1%** | 33.37 | +13.6%→**+10.1%** | 36.48 | -40.2%→**-46.1%** |
-| `F4_cost_gd` | 85.61 (+3.4% vs new) | 81.90 | +24.8%→**+20.3%** | 20.08 | +48.0%→**+45.9%** | 20.68 | +20.5%→**+17.1%** |
-| `F5a_energy` | 80.33 (-3.0% vs new) | 97.42 | +10.6%→**+5.2%** | 34.08 | +11.7%→**+8.1%** | 30.61 | -17.6%→**-22.6%** |
-| `F5a_cost_gd` | 86.91 (+5.0% vs new) | 83.84 | +23.0%→**+18.4%** | 20.78 | +46.2%→**+44.0%** | 20.10 | +22.7%→**+19.5%** |
+| `F6_S4.7` reheat-opt ref (`supp_coord_from_best_m3`) | 82.81 | 102.71 | — | 37.09 | — | 24.96 | — |
+| **`F6_S4.7` no-reheat-opt (`s41_mixed_organic_m3`)** | **81.57** | **101.59** | — | **36.84** | — | **24.36** | — |
+| `F4_energy` | 73.12 (-10.4% vs new) | 91.31 | +16.2%→**+10.1%** | 33.37 | +13.6%→**+9.4%** | 36.48 | -40.2%→**-49.8%** |
+| `F4_cost_gd` | 85.61 (+4.9% vs new) | 81.90 | +24.8%→**+19.4%** | 20.08 | +48.0%→**+45.5%** | 20.68 | +20.5%→**+15.1%** |
+| `F5a_energy` | 80.33 (-1.5% vs new) | 97.42 | +10.6%→**+4.1%** | 34.08 | +11.7%→**+7.5%** | 30.61 | -17.6%→**-25.7%** |
+| `F5a_cost_gd` | 86.91 (+6.5% vs new) | 83.84 | +23.0%→**+17.5%** | 20.78 | +46.2%→**+43.6%** | 20.10 | +22.7%→**+17.5%** |
 
-### 4.2 Other Three S4.3 Cases (Full Consistency Audit; Guangzhou `panel_painting` Matched at `RH >= 15%`)
+### 4.2 Other Three S4.3 Cases (Full Consistency Audit; Lowest No-Reheat Feasible Baselines; Guangzhou `panel_painting` at `RH >= 15%`)
 
-| Case | RH Floor | New Winner | EUI Old→New | Cost Old→New | On-Peak kWh/m² Old→New | Mean Mo On-Peak W/m² Old→New | Key Flex Strategy Cost/Peak Sav (Old→New) |
+| Case | RH Floor | No-RH Winner (Reheat-Opt Ref) | EUI Old→New (Ref) | Cost Old→New (Ref) | On-Peak kWh/m² Old→New | Mean Mo On-Peak W/m² Old→New | Key Flex Strategy Cost/Peak Sav (Old→New) |
 |---|---:|---|---:|---:|---:|---:|---|
-| `guangzhou__panel_painting` | ≥15% | `supp_global_fine_seeded_m3` | 80.28→76.93 | 100.38→95.40 | 36.49→34.27 | 24.15→23.56 | `F5a_cost_gd` cost +22.5%→+18.4%, on-peak +35.9%→+31.8% |
-| `tampa__panel_painting` | ≥15% | `s41_wooden_furniture_m3` | 86.03→85.09 | 12.09→11.96 | 26.53→26.29 | 28.18→27.95 | `F5a_cost_gst` cost +16.2%→+15.3%, on-peak +42.2%→+41.7% |
-| `tampa__paper` | ≥15% | `s44_panel_painting_ach022` | 92.93→87.72 | 13.03→12.32 | 28.27→26.98 | 29.15→28.15 | `F5a_cost_gst` cost +10.5%→+5.3%, on-peak +32.2%→+28.9% |
+| `guangzhou__panel_painting` | ≥15% | `s41_wooden_sculpture_m3` (`supp_global_fine_seeded_m3`) | 80.28→**76.91** (76.93) | 100.38→**95.53** (95.40) | 36.49→**34.39** | 24.15→**24.21** | `F5a_cost_gd` cost +22.5%→**+18.5%**, on-peak +35.9%→**+32.0%** |
+| `tampa__panel_painting` | ≥15% | `s41_mixed_organic_m3` (`s41_wooden_furniture_m3`) | 86.03→**83.56** (85.09) | 12.09→**11.74** (11.96) | 26.53→**25.78** | 28.18→**30.00** | `F5a_cost_gst` cost +16.2%→**+13.8%**, on-peak +42.2%→**+40.5%** |
+| `tampa__paper` | ≥15% | `s41_mixed_organic_m3` (`s44_panel_painting_ach022`) | 92.93→**83.56** (87.72) | 13.03→**11.74** (12.32) | 28.27→**25.78** | 29.15→**30.00** | `F5a_cost_gst` cost +10.5%→**+0.7%**, on-peak +32.2%→**+25.6%** |
 
-> **S4.3 Guangzhou `panel_painting` (`RH >= 15%` audit detail)**: Because S4.3 dynamic controllers were optimized/trained with `RH >= 15%` (prior to S4.5), a dedicated `RH >= 15%` audit (`guangzhou__modern__panel_painting__orig_rh15`) was run with the identical candidate pool + supplementary search + selection rule: original S4.1 baseline `81.63` reheat (`80.28` no-reheat) -> new winner `supp_global_fine_seeded_m3` at **`78.76` reheat (`76.93` no-reheat)**, `viol_B = 0.0000`, `ATL = 100.0%`.
+> **S4.3 Guangzhou `panel_painting` (`RH >= 15%` audit detail)**: Because S4.3 dynamic controllers were optimized/trained with `RH >= 15%` (prior to S4.5), a dedicated `RH >= 15%` audit (`guangzhou__modern__panel_painting__orig__rh15`) was run over the identical candidate pool + supplementary search: original S4.1 baseline `81.63` reheat (`80.28` no-reheat) -> reheat-optimal `supp_global_fine_seeded_m3` at `78.76` reheat (`76.93` no-reheat); no-reheat-optimal `s41_wooden_sculpture_m3` at **`76.91` no-reheat** (`81.47` reheat, `viol_B = 0.0000`, `ATL = 100.0%`).
 
 | Guangzhou `panel_painting` (`RH >= 15%`) Strategy | EUI (No-RH) | TOU Cost (flat-eq/m²) | Cost Sav Old→New | On-Peak kWh/m² | On-Peak Sav Old→New | Mean Mo On-Peak W/m² | Mo Peak W Sav Old→New |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | `F6_M3` (old S4.1/S4.3, `RH>=15%`) | 80.28 | 100.38 | 0.0% | 36.49 | 0.0% | 24.15 | 0.0% |
-| `F6_S4.7` (`supp_global_fine_seeded_m3`, `RH>=15%`) | **76.93** | **95.40** | — | **34.27** | — | **23.56** | — |
-| `F4_energy` | 64.10 (-16.7% vs new) | 79.59 | +20.7%→**+16.6%** | 29.02 | +20.5%→**+15.3%** | 31.43 | -30.1%→**-33.4%** |
-| `F4_cost_gd` | 72.83 (-5.3% vs new) | 70.27 | +30.0%→**+26.4%** | 19.09 | +47.7%→**+44.3%** | 19.95 | +17.4%→**+15.3%** |
-| `F5a_energy` | 72.70 (-5.5% vs new) | 90.06 | +10.3%→**+5.6%** | 32.30 | +11.5%→**+5.8%** | 23.89 | +1.1%→**-1.4%** |
-| `F5a_cost_gd` | 77.12 (+0.2% vs new) | 77.82 | +22.5%→**+18.4%** | 23.38 | +35.9%→**+31.8%** | 21.23 | +12.1%→**+9.9%** |
+| `F6_S4.7` reheat-opt ref (`supp_global_fine_seeded_m3`, `RH>=15%`) | 76.93 | 95.40 | — | 34.27 | — | 23.56 | — |
+| **`F6_S4.7` no-reheat-opt (`s41_wooden_sculpture_m3`, `RH>=15%`)** | **76.91** | **95.53** | — | **34.39** | — | **24.21** | — |
+| `F4_energy` | 64.10 (-16.7% vs new) | 79.59 | +20.7%→**+16.7%** | 29.02 | +20.5%→**+15.6%** | 31.43 | -30.1%→**-29.8%** |
+| `F4_cost_gd` | 72.83 (-5.3% vs new) | 70.27 | +30.0%→**+26.4%** | 19.09 | +47.7%→**+44.5%** | 19.95 | +17.4%→**+17.6%** |
+| `F5a_energy` | 72.70 (-5.5% vs new) | 90.06 | +10.3%→**+5.7%** | 32.30 | +11.5%→**+6.1%** | 23.89 | +1.1%→**+1.3%** |
+| `F5a_cost_gd` | 77.12 (+0.3% vs new) | 77.82 | +22.5%→**+18.5%** | 23.38 | +35.9%→**+32.0%** | 21.23 | +12.1%→**+12.3%** |
 
-### 4.3 Tampa `modern` GSDT Demand Cost & OGE Carbon Recomputation (Old vs New Baselines)
+### 4.3 Tampa `modern` GSDT Demand Cost & OGE Carbon Recomputation (Old vs New No-Reheat Baselines)
+
+| Case | Baseline | EUI (No-RH) | GST Cost ($/m²) | GSDT Cost ($/m²) | OGE CO2e (kg/m²) | On-Peak kWh/m² | Mean Mo On-Peak W/m² |
+|---|---|---:|---:|---:|---:|---:|---:|
+| `tampa__panel_painting` | `F6_M3` (old) | 86.03 | 12.09 | 12.22 | 33.24 | 26.53 | 28.18 |
+| `tampa__panel_painting` | reheat-opt ref (`s41_wooden_furniture_m3`) | 85.09 | 11.96 | 12.10 | 32.84 | 26.29 | 27.95 |
+| `tampa__panel_painting` | **no-reheat-opt (`s41_mixed_organic_m3`)** | **83.56** | **11.74** | **13.27** | **32.21** | **25.78** | **30.00** |
+| `tampa__paper` | `F6_M3` (old) | 92.93 | 13.03 | 12.82 | 36.06 | 28.27 | 29.15 |
+| `tampa__paper` | reheat-opt ref (`s44_panel_painting_ach022`) | 87.72 | 12.32 | 12.29 | 33.93 | 26.98 | 28.15 |
+| `tampa__paper` | **no-reheat-opt (`s41_mixed_organic_m3`)** | **83.56** | **11.74** | **13.27** | **32.21** | **25.78** | **30.00** |
 
 | Case | Strategy | GST Cost Sav Old→New | GSDT Cost Sav Old→New | OGE CO2e Sav Old→New | On-Peak kWh Sav Old→New |
 |---|---|---:|---:|---:|---:|
-| `tampa__panel_painting` | `F4_energy` | +19.5%→**+18.6%** | -6.5%→**-7.6%** | +19.2%→**+18.2%** | +20.0%→**+19.3%** |
-| `tampa__panel_painting` | `F4_cost_gst` | +19.6%→**+18.7%** | -2.1%→**-3.1%** | +15.3%→**+14.3%** | +39.1%→**+38.6%** |
-| `tampa__panel_painting` | `F4_cost_gsdt` | +16.2%→**+15.3%** | +13.8%→**+12.9%** | +12.4%→**+11.3%** | +31.4%→**+30.8%** |
-| `tampa__panel_painting` | `F4_carbon_oge` | +18.6%→**+17.7%** | -5.7%→**-6.7%** | +18.1%→**+17.1%** | +21.0%→**+20.3%** |
-| `tampa__panel_painting` | `F5a_energy` | +13.9%→**+13.0%** | +7.0%→**+6.1%** | +13.6%→**+12.6%** | +16.7%→**+15.9%** |
-| `tampa__panel_painting` | `F5a_cost_gst` | +16.2%→**+15.3%** | +1.6%→**+0.7%** | +10.9%→**+9.9%** | +42.2%→**+41.7%** |
-| `tampa__panel_painting` | `F5a_cost_gsdt` | +12.4%→**+11.5%** | +9.4%→**+8.5%** | +7.8%→**+6.6%** | +31.5%→**+30.9%** |
-| `tampa__panel_painting` | `F5a_carbon_oge` | +14.2%→**+13.3%** | +0.3%→**-0.7%** | +14.5%→**+13.5%** | +17.9%→**+17.2%** |
-| `tampa__paper` | `F4_energy` | +15.2%→**+10.3%** | -7.7%→**-12.3%** | +15.3%→**+10.0%** | +12.9%→**+8.8%** |
-| `tampa__paper` | `F4_cost_gst` | +16.5%→**+11.7%** | -2.6%→**-7.0%** | +12.8%→**+7.3%** | +34.0%→**+30.9%** |
-| `tampa__paper` | `F4_cost_gsdt` | +12.5%→**+7.5%** | +15.0%→**+11.3%** | +9.5%→**+3.8%** | +22.8%→**+19.2%** |
-| `tampa__paper` | `F4_carbon_oge` | +15.3%→**+10.4%** | -7.7%→**-12.3%** | +15.7%→**+10.3%** | +13.7%→**+9.6%** |
-| `tampa__paper` | `F5a_energy` | +9.8%→**+4.6%** | -1.7%→**-6.1%** | +9.7%→**+4.0%** | +9.1%→**+4.8%** |
-| `tampa__paper` | `F5a_cost_gst` | +10.5%→**+5.3%** | +2.0%→**-2.2%** | +6.0%→**+0.1%** | +32.2%→**+28.9%** |
-| `tampa__paper` | `F5a_cost_gsdt` | +7.3%→**+2.0%** | +10.3%→**+6.4%** | +4.4%→**-1.6%** | +18.3%→**+14.3%** |
-| `tampa__paper` | `F5a_carbon_oge` | +10.7%→**+5.6%** | -3.8%→**-8.3%** | +11.2%→**+5.6%** | +11.1%→**+6.8%** |
+| `tampa__panel_painting` | `F4_energy` | +19.5%→**+17.1%** | -6.5%→**+1.9%** | +19.2%→**+16.6%** | +20.0%→**+17.7%** |
+| `tampa__panel_painting` | `F4_cost_gst` | +19.6%→**+17.2%** | -2.1%→**+6.0%** | +15.3%→**+12.6%** | +39.1%→**+37.4%** |
+| `tampa__panel_painting` | `F4_cost_gsdt` | +16.2%→**+13.8%** | +13.8%→**+20.6%** | +12.4%→**+9.6%** | +31.4%→**+29.4%** |
+| `tampa__panel_painting` | `F4_carbon_oge` | +18.6%→**+16.2%** | -5.7%→**+2.7%** | +18.1%→**+15.5%** | +21.0%→**+18.7%** |
+| `tampa__panel_painting` | `F5a_energy` | +13.9%→**+11.4%** | +7.0%→**+14.4%** | +13.6%→**+10.9%** | +16.7%→**+14.3%** |
+| `tampa__panel_painting` | `F5a_cost_gst` | +16.2%→**+13.8%** | +1.6%→**+9.4%** | +10.9%→**+8.1%** | +42.2%→**+40.5%** |
+| `tampa__panel_painting` | `F5a_cost_gsdt` | +12.4%→**+9.9%** | +9.4%→**+16.6%** | +7.8%→**+4.8%** | +31.5%→**+29.6%** |
+| `tampa__panel_painting` | `F5a_carbon_oge` | +14.2%→**+11.7%** | +0.3%→**+8.2%** | +14.5%→**+11.8%** | +17.9%→**+15.6%** |
+| `tampa__paper` | `F4_energy` | +15.2%→**+5.9%** | -7.7%→**-4.0%** | +15.3%→**+5.2%** | +12.9%→**+4.5%** |
+| `tampa__paper` | `F4_cost_gst` | +16.5%→**+7.4%** | -2.6%→**+0.9%** | +12.8%→**+2.3%** | +34.0%→**+27.6%** |
+| `tampa__paper` | `F4_cost_gsdt` | +12.5%→**+2.9%** | +15.0%→**+17.9%** | +9.5%→**-1.3%** | +22.8%→**+15.4%** |
+| `tampa__paper` | `F4_carbon_oge` | +15.3%→**+6.0%** | -7.7%→**-4.0%** | +15.7%→**+5.6%** | +13.7%→**+5.4%** |
+| `tampa__paper` | `F5a_energy` | +9.8%→**-0.1%** | -1.7%→**+1.7%** | +9.7%→**-1.1%** | +9.1%→**+0.4%** |
+| `tampa__paper` | `F5a_cost_gst` | +10.5%→**+0.7%** | +2.0%→**+5.3%** | +6.0%→**-5.2%** | +32.2%→**+25.6%** |
+| `tampa__paper` | `F5a_cost_gsdt` | +7.3%→**-2.8%** | +10.3%→**+13.3%** | +4.4%→**-7.0%** | +18.3%→**+10.4%** |
+| `tampa__paper` | `F5a_carbon_oge` | +10.7%→**+0.9%** | -3.8%→**-0.3%** | +11.2%→**+0.6%** | +11.1%→**+2.5%** |
 
 ## 5. S4.4 `ach_0.22_mod` Deterministic Reproduction Verification
 

@@ -1,5 +1,5 @@
 {
-  "git_commit": "8ac6bab",
+  "git_commit": "f219110",
   "script": "scripts/v2/run_s47_static_baseline_audit.py",
   "configs": [
     "configs/building_historic.yaml",
@@ -21,6 +21,7 @@
     "viol_tol": 0.001,
     "atl_min_pct": 100.0,
     "primary_objective": "min(eui_b_kwh_m2) [reheat-inclusive Layer B EUI]",
+    "no_reheat_objective": "min(eui_b_no_reheat_kwh_m2) [no-reheat Layer B EUI, used for S4.3 and G2 no-reheat reference]",
     "guangzhou_modern_panel_rh_floor_percent": 30.0,
     "other_cases_rh_floor_percent": 15.0
   },
@@ -131,6 +132,49 @@
         "atl_pct": 100.0
       },
       "new_baseline": {
+        "candidate_id": "s41_panel_painting_m3",
+        "source_desc": "S4.1 panel_painting F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.5
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 56.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 56.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 56.0
+          }
+        },
+        "eui_b_kwh_m2": 286.3282526506548,
+        "eui_b_no_reheat_kwh_m2": 262.03385145975204,
+        "reheat_eui_b_kwh_m2": 16.421964199341453,
+        "reheat_frac_b_pct": 5.735362838740774,
+        "thermal_eui_b_kwh_m2": 585.9159880249626,
+        "peak_elec_kw": 36.08879782315222,
+        "peak_elec_no_reheat_kw": 36.08879782315222,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7557320694480103,
+        "mould_b": 4.85612192996951e-16,
+        "max_sr_b": 0.07619199582210617,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
         "candidate_id": "s41_panel_painting_m3",
         "source_desc": "S4.1 panel_painting F6_M3",
         "derived_band": {
@@ -625,6 +669,49 @@
         "max_sr_b": 0.0,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_paper_m3",
+        "source_desc": "S4.1 paper F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 18.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.5
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.25
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 56.5
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 18.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.5
+          }
+        },
+        "eui_b_kwh_m2": 295.39963635852155,
+        "eui_b_no_reheat_kwh_m2": 285.9735232668005,
+        "reheat_eui_b_kwh_m2": 6.371644664744867,
+        "reheat_frac_b_pct": 2.1569575180558824,
+        "thermal_eui_b_kwh_m2": 637.5430285658131,
+        "peak_elec_kw": 44.77854084520143,
+        "peak_elec_no_reheat_kw": 44.77854084520143,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7598528548604104,
+        "mould_b": 8.209120536113943e-14,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 0.0,
       "improved_reheat_pct": 0.0,
       "changed_id": false,
@@ -1077,6 +1164,49 @@
         "max_sr_b": 0.08492522961053714,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_panel_painting_m3",
+        "source_desc": "S4.1 panel_painting F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 59.25
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 56.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 57.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 57.0
+          }
+        },
+        "eui_b_kwh_m2": 170.58374508229758,
+        "eui_b_no_reheat_kwh_m2": 165.23283545593597,
+        "reheat_eui_b_kwh_m2": 3.7264391519256215,
+        "reheat_frac_b_pct": 2.1845218312728525,
+        "thermal_eui_b_kwh_m2": 413.53534408629946,
+        "peak_elec_kw": 17.449572550245563,
+        "peak_elec_no_reheat_kw": 17.449572550245563,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7588955517912311,
+        "mould_b": 1.2267442624447134e-15,
+        "max_sr_b": 0.08492522961053714,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 0.0,
       "improved_reheat_pct": 0.0,
       "changed_id": false,
@@ -1487,6 +1617,49 @@
         "atl_pct": 100.0
       },
       "new_baseline": {
+        "candidate_id": "s41_paper_m3",
+        "source_desc": "S4.1 paper F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 57.25
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 56.5
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 56.5
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 56.5
+          }
+        },
+        "eui_b_kwh_m2": 176.56620846700557,
+        "eui_b_no_reheat_kwh_m2": 171.60328316034807,
+        "reheat_eui_b_kwh_m2": 3.4562421087619866,
+        "reheat_frac_b_pct": 1.9574765402564813,
+        "thermal_eui_b_kwh_m2": 428.69209483334686,
+        "peak_elec_kw": 24.092196209404502,
+        "peak_elec_no_reheat_kw": 24.092196209404502,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7620037786218979,
+        "mould_b": 1.2504855847462916e-16,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
         "candidate_id": "s41_paper_m3",
         "source_desc": "S4.1 paper F6_M3",
         "derived_band": {
@@ -2016,6 +2189,84 @@
         "max_sr_b": 0.08254077564041754,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "supp_coord_from_best_m3",
+        "source_desc": "Supplementary A-layer coord search from s41_panel_painting_m3 + B-layer M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.25
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.5
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.5
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.25
+          }
+        },
+        "derived_band_a": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.25
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.5
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.5
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.25
+          }
+        },
+        "m3_eplus_evals": 1,
+        "layer_a_meta": {
+          "init_eui_a_kwh_m2": 141.59,
+          "init_viol_a": 0.0,
+          "best_eui_a_kwh_m2": 141.2542,
+          "best_viol_a": 0.0,
+          "n_rom_evaluations": 929,
+          "source_desc": "Supplementary A-layer coord search from s41_panel_painting_m3 + B-layer M3"
+        },
+        "eui_b_kwh_m2": 134.3596040234387,
+        "eui_b_no_reheat_kwh_m2": 131.60101594685463,
+        "reheat_eui_b_kwh_m2": 1.9810327300424122,
+        "reheat_frac_b_pct": 1.4744258472932281,
+        "thermal_eui_b_kwh_m2": 365.54600692876613,
+        "peak_elec_kw": 16.31700040655058,
+        "peak_elec_no_reheat_kw": 16.317000406550576,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7602649170797249,
+        "mould_b": 2.6034458244585133e-14,
+        "max_sr_b": 0.08254077564041754,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 0.4866,
       "improved_reheat_pct": 0.3608,
       "changed_id": true,
@@ -2426,6 +2677,49 @@
         "atl_pct": 100.0
       },
       "new_baseline": {
+        "candidate_id": "s41_paper_m3",
+        "source_desc": "S4.1 paper F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 18.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 59.25
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.25
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 18.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.0
+          }
+        },
+        "eui_b_kwh_m2": 138.35883951704906,
+        "eui_b_no_reheat_kwh_m2": 136.07163221677726,
+        "reheat_eui_b_kwh_m2": 1.6425187075560443,
+        "reheat_frac_b_pct": 1.1871440330732517,
+        "thermal_eui_b_kwh_m2": 377.07533573462956,
+        "peak_elec_kw": 17.655207783593177,
+        "peak_elec_no_reheat_kw": 17.655207783593177,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7678306436142285,
+        "mould_b": 5.0847652307468085e-14,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
         "candidate_id": "s41_paper_m3",
         "source_desc": "S4.1 paper F6_M3",
         "derived_band": {
@@ -2955,6 +3249,49 @@
         "max_sr_b": 0.6987567142612902,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_wooden_sculpture_m3",
+        "source_desc": "S4.1 wooden_sculpture F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 30.0,
+            "rh_lo_percent": 29.0,
+            "rh_hi_percent": 60.5
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 64.75
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.5
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 23.0,
+            "rh_lo_percent": 32.0,
+            "rh_hi_percent": 53.5
+          }
+        },
+        "eui_b_kwh_m2": 172.34703428661922,
+        "eui_b_no_reheat_kwh_m2": 142.67137958894887,
+        "reheat_eui_b_kwh_m2": 20.059458770263852,
+        "reheat_frac_b_pct": 11.638992717974052,
+        "thermal_eui_b_kwh_m2": 310.79340968935907,
+        "peak_elec_kw": 42.78491514054694,
+        "peak_elec_no_reheat_kw": 42.784915140546936,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7603207394877229,
+        "mould_b": 2.2378331729739002e-11,
+        "max_sr_b": 0.43354140412876513,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 0.2021,
       "improved_reheat_pct": 0.1276,
       "changed_id": true,
@@ -3404,6 +3741,49 @@
         "atl_pct": 100.0,
         "lm_b": 0.7627969879456152,
         "mould_b": 2.654884831980623e-05,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_mixed_organic_m3",
+        "source_desc": "S4.1 mixed_organic F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 32.0,
+            "rh_hi_percent": 63.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 64.75
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.25
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 34.0,
+            "rh_hi_percent": 59.0
+          }
+        },
+        "eui_b_kwh_m2": 171.2339515944223,
+        "eui_b_no_reheat_kwh_m2": 158.7316122439148,
+        "reheat_eui_b_kwh_m2": 8.451040534348897,
+        "reheat_frac_b_pct": 4.935376691163259,
+        "thermal_eui_b_kwh_m2": 345.0993050711681,
+        "peak_elec_kw": 42.78491514071199,
+        "peak_elec_no_reheat_kw": 42.78491514071199,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7627619762034623,
+        "mould_b": 1.2103661309399546e-10,
         "max_sr_b": 0.0,
         "n_supply_floor_diagnostics": 0
       },
@@ -3859,6 +4239,49 @@
         "max_sr_b": 0.6258413118243618,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_panel_painting_m3",
+        "source_desc": "S4.1 panel_painting F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 22.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 62.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 59.5
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.0
+          }
+        },
+        "eui_b_kwh_m2": 99.01734168503792,
+        "eui_b_no_reheat_kwh_m2": 92.09705296008521,
+        "reheat_eui_b_kwh_m2": 4.81937402198811,
+        "reheat_frac_b_pct": 4.867201987019556,
+        "thermal_eui_b_kwh_m2": 228.92528636428543,
+        "peak_elec_kw": 17.157046865383588,
+        "peak_elec_no_reheat_kw": 17.157046865383588,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7579592225289296,
+        "mould_b": 1.9634700560994116e-13,
+        "max_sr_b": 0.6258413118243618,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 0.0,
       "improved_reheat_pct": 0.0,
       "changed_id": false,
@@ -4269,6 +4692,84 @@
         "atl_pct": 100.0
       },
       "new_baseline": {
+        "candidate_id": "supp_coord_from_best_m3",
+        "source_desc": "Supplementary A-layer coord search from s41_mixed_organic_m3 + B-layer M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 65.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 62.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.0
+          }
+        },
+        "derived_band_a": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 65.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 62.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 58.0
+          }
+        },
+        "m3_eplus_evals": 1,
+        "layer_a_meta": {
+          "init_eui_a_kwh_m2": 115.5056,
+          "init_viol_a": 0.0,
+          "best_eui_a_kwh_m2": 114.8832,
+          "best_viol_a": 0.0,
+          "n_rom_evaluations": 989,
+          "source_desc": "Supplementary A-layer coord search from s41_mixed_organic_m3 + B-layer M3"
+        },
+        "eui_b_kwh_m2": 104.16389223832898,
+        "eui_b_no_reheat_kwh_m2": 99.00215563754514,
+        "reheat_eui_b_kwh_m2": 3.5946967346124374,
+        "reheat_frac_b_pct": 3.4510007809497965,
+        "thermal_eui_b_kwh_m2": 245.3578324457155,
+        "peak_elec_kw": 18.518249059656945,
+        "peak_elec_no_reheat_kw": 18.51824905965694,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7601594992626395,
+        "mould_b": 4.96162000135266e-11,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
         "candidate_id": "supp_coord_from_best_m3",
         "source_desc": "Supplementary A-layer coord search from s41_mixed_organic_m3 + B-layer M3",
         "derived_band": {
@@ -4832,6 +5333,49 @@
         "lm_b": 0.754418094302636,
         "mould_b": 4.797937362205235e-12,
         "max_sr_b": 0.7114419799826581,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_wooden_sculpture_m3",
+        "source_desc": "S4.1 wooden_sculpture F6_M3 [clamped RH>=30%]",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 30.0,
+            "rh_lo_percent": 34.0,
+            "rh_hi_percent": 61.5
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 62.75
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 61.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 35.0,
+            "rh_hi_percent": 61.0
+          }
+        },
+        "eui_b_kwh_m2": 81.47457010920215,
+        "eui_b_no_reheat_kwh_m2": 76.91291393883408,
+        "reheat_eui_b_kwh_m2": 3.275875167230185,
+        "reheat_frac_b_pct": 4.020733294866678,
+        "thermal_eui_b_kwh_m2": 210.492911640813,
+        "peak_elec_kw": 18.368660665117524,
+        "peak_elec_no_reheat_kw": 18.368660665117524,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7573204836116854,
+        "mould_b": 3.670025277773689e-13,
+        "max_sr_b": 0.4536116198173728,
         "n_supply_floor_diagnostics": 0
       },
       "improved_reheat_kwh_m2": 2.3448,
@@ -5493,6 +6037,49 @@
         "max_sr_b": 0.0,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_mixed_organic_m3",
+        "source_desc": "S4.1 mixed_organic F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 36.0,
+            "rh_hi_percent": 63.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 65.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 57.0
+          }
+        },
+        "eui_b_kwh_m2": 86.3555856680781,
+        "eui_b_no_reheat_kwh_m2": 81.57440339339041,
+        "reheat_eui_b_kwh_m2": 3.4335240751796716,
+        "reheat_frac_b_pct": 3.976030095351314,
+        "thermal_eui_b_kwh_m2": 223.78333412605843,
+        "peak_elec_kw": 19.1777691045785,
+        "peak_elec_no_reheat_kw": 19.1777691045785,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7595699267749142,
+        "mould_b": 1.7811539655578108e-10,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 4.5674,
       "improved_reheat_pct": 5.1173,
       "changed_id": true,
@@ -6031,6 +6618,49 @@
         "max_sr_b": 0.5953410835011244,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_mixed_organic_m3",
+        "source_desc": "S4.1 mixed_organic F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 54.5
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 54.5
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 62.5
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 54.5
+          }
+        },
+        "eui_b_kwh_m2": 201.54427400823906,
+        "eui_b_no_reheat_kwh_m2": 152.96444650372476,
+        "reheat_eui_b_kwh_m2": 32.83786176989839,
+        "reheat_frac_b_pct": 16.293125632810582,
+        "thermal_eui_b_kwh_m2": 336.90599445827877,
+        "peak_elec_kw": 61.41843961447647,
+        "peak_elec_no_reheat_kw": 61.41843961447647,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7970232609767336,
+        "mould_b": 7.674612923962495e-13,
+        "max_sr_b": 0.3436063039673757,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 0.0,
       "improved_reheat_pct": 0.0,
       "changed_id": false,
@@ -6480,6 +7110,49 @@
         "atl_pct": 100.0,
         "lm_b": 0.7697796588842735,
         "mould_b": 1.3200298662314996e-05,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_mixed_organic_m3",
+        "source_desc": "S4.1 mixed_organic F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 54.5
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 54.5
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 62.5
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 54.5
+          }
+        },
+        "eui_b_kwh_m2": 201.54427400823906,
+        "eui_b_no_reheat_kwh_m2": 152.96444650372476,
+        "reheat_eui_b_kwh_m2": 32.83786176989839,
+        "reheat_frac_b_pct": 16.293125632810582,
+        "thermal_eui_b_kwh_m2": 336.90599445827877,
+        "peak_elec_kw": 61.41843961447647,
+        "peak_elec_no_reheat_kw": 61.41843961447647,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7552731203648709,
+        "mould_b": 2.332744119620748e-12,
         "max_sr_b": 0.0,
         "n_supply_floor_diagnostics": 0
       },
@@ -6935,6 +7608,49 @@
         "max_sr_b": 0.5445592855340616,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_wooden_sculpture_m3",
+        "source_desc": "S4.1 wooden_sculpture F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.0,
+            "rh_lo_percent": 32.0,
+            "rh_hi_percent": 60.25
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.0,
+            "rh_lo_percent": 33.0,
+            "rh_hi_percent": 58.5
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.25
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 33.0,
+            "rh_hi_percent": 59.5
+          }
+        },
+        "eui_b_kwh_m2": 104.70086183280614,
+        "eui_b_no_reheat_kwh_m2": 97.41806637200696,
+        "reheat_eui_b_kwh_m2": 5.071828162988712,
+        "reheat_frac_b_pct": 4.844113099171784,
+        "thermal_eui_b_kwh_m2": 242.4069770166872,
+        "peak_elec_kw": 32.2406391077393,
+        "peak_elec_no_reheat_kw": 32.24063910773929,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7575136179701444,
+        "mould_b": 1.7468001708425606e-14,
+        "max_sr_b": 0.4118723606850713,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 0.3509,
       "improved_reheat_pct": 0.3422,
       "changed_id": true,
@@ -7384,6 +8100,49 @@
         "atl_pct": 100.0,
         "lm_b": 0.7617091619266273,
         "mould_b": 3.1151484893655367e-12,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_mixed_organic_m3",
+        "source_desc": "S4.1 mixed_organic F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 56.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.0,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 54.5
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.25
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 21.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 53.5
+          }
+        },
+        "eui_b_kwh_m2": 119.61779114917485,
+        "eui_b_no_reheat_kwh_m2": 98.53597482587385,
+        "reheat_eui_b_kwh_m2": 14.681635689345583,
+        "reheat_frac_b_pct": 12.273789332087045,
+        "thermal_eui_b_kwh_m2": 245.70163598256678,
+        "peak_elec_kw": 29.80894682767484,
+        "peak_elec_no_reheat_kw": 29.80894682767484,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7545554220287005,
+        "mould_b": 2.936889616853698e-14,
         "max_sr_b": 0.0,
         "n_supply_floor_diagnostics": 0
       },
@@ -7837,6 +8596,49 @@
         "lm_b": 0.7524541405451753,
         "mould_b": 1.2037288473322807e-09,
         "max_sr_b": 0.5985484045400143,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_mixed_organic_m3",
+        "source_desc": "S4.1 mixed_organic F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 58.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 57.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 57.0
+          }
+        },
+        "eui_b_kwh_m2": 96.1367903951402,
+        "eui_b_no_reheat_kwh_m2": 83.56272083650315,
+        "reheat_eui_b_kwh_m2": 9.029852465807577,
+        "reheat_frac_b_pct": 9.39271264278035,
+        "thermal_eui_b_kwh_m2": 231.0916904952701,
+        "peak_elec_kw": 31.510026984122,
+        "peak_elec_no_reheat_kw": 31.510026984122,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.793217446972899,
+        "mould_b": 2.0859432949739173e-14,
+        "max_sr_b": 0.3872562318092299,
         "n_supply_floor_diagnostics": 0
       },
       "improved_reheat_kwh_m2": 0.9074,
@@ -8377,6 +9179,49 @@
         "max_sr_b": 0.0,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_mixed_organic_m3",
+        "source_desc": "S4.1 mixed_organic F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 58.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 57.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 57.0
+          }
+        },
+        "eui_b_kwh_m2": 96.1367903951402,
+        "eui_b_no_reheat_kwh_m2": 83.56272083650315,
+        "reheat_eui_b_kwh_m2": 9.029852465807577,
+        "reheat_frac_b_pct": 9.39271264278035,
+        "thermal_eui_b_kwh_m2": 231.0916904952701,
+        "peak_elec_kw": 31.510026984122,
+        "peak_elec_no_reheat_kw": 31.510026984122,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7608375475731233,
+        "mould_b": 8.6463740567853e-14,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 4.138,
       "improved_reheat_pct": 4.4498,
       "changed_id": true,
@@ -8913,6 +9758,49 @@
         "lm_b": 0.7574883775177673,
         "mould_b": 3.647142267511096e-11,
         "max_sr_b": 0.5145552806039484,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_mixed_organic_m3",
+        "source_desc": "S4.1 mixed_organic F6_M3 (orig-year band)",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 58.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 57.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 57.0
+          }
+        },
+        "eui_b_kwh_m2": 92.97660318616501,
+        "eui_b_no_reheat_kwh_m2": 83.81438349074074,
+        "reheat_eui_b_kwh_m2": 6.579690984146686,
+        "reheat_frac_b_pct": 7.0767168929287685,
+        "thermal_eui_b_kwh_m2": 232.89781906902832,
+        "peak_elec_kw": 18.888532252421417,
+        "peak_elec_no_reheat_kw": 18.888532252421417,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7804151420474001,
+        "mould_b": 1.949010464482031e-14,
+        "max_sr_b": 0.38301425514179566,
         "n_supply_floor_diagnostics": 0
       },
       "improved_reheat_kwh_m2": 0.0,
@@ -9540,6 +10428,49 @@
         "atl_pct": 100.0
       },
       "new_baseline": {
+        "candidate_id": "s42b_new_paper_m3",
+        "source_desc": "S4.2b new-year paper F6_M3",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 65.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 61.0
+          }
+        },
+        "eui_b_kwh_m2": 90.68485899653042,
+        "eui_b_no_reheat_kwh_m2": 89.21599903271947,
+        "reheat_eui_b_kwh_m2": 1.0548365987870267,
+        "reheat_frac_b_pct": 1.163189324501662,
+        "thermal_eui_b_kwh_m2": 246.65169812137492,
+        "peak_elec_kw": 16.31281049642753,
+        "peak_elec_no_reheat_kw": 16.31281049642753,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7622472232974297,
+        "mould_b": 6.603969716392424e-11,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
         "candidate_id": "s42b_new_paper_m3",
         "source_desc": "S4.2b new-year paper F6_M3",
         "derived_band": {
@@ -10283,6 +11214,49 @@
         "lm_b": 0.7549121842850496,
         "mould_b": 1.587107546040481e-09,
         "max_sr_b": 0.7316649577061174,
+        "n_supply_floor_diagnostics": 0
+      },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_wooden_sculpture_m3",
+        "source_desc": "S4.1 wooden_sculpture F6_M3 (orig-year band) [clamped RH>=30%]",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 30.0,
+            "rh_lo_percent": 34.0,
+            "rh_hi_percent": 61.5
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 19.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 62.75
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 30.0,
+            "rh_hi_percent": 61.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.5,
+            "rh_lo_percent": 35.0,
+            "rh_hi_percent": 61.0
+          }
+        },
+        "eui_b_kwh_m2": 85.51078927962138,
+        "eui_b_no_reheat_kwh_m2": 80.939230144062,
+        "reheat_eui_b_kwh_m2": 3.2829868118918335,
+        "reheat_frac_b_pct": 3.8392661786297224,
+        "thermal_eui_b_kwh_m2": 220.92493019615674,
+        "peak_elec_kw": 22.226634497748137,
+        "peak_elec_no_reheat_kw": 22.226634497748137,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7509675145912218,
+        "mould_b": 3.494234522485664e-13,
+        "max_sr_b": 0.43865063019108114,
         "n_supply_floor_diagnostics": 0
       },
       "improved_reheat_kwh_m2": 0.445,
@@ -11038,6 +12012,49 @@
         "max_sr_b": 0.0,
         "n_supply_floor_diagnostics": 0
       },
+      "new_baseline_no_reheat": {
+        "candidate_id": "s41_mixed_organic_m3",
+        "source_desc": "S4.1 mixed_organic F6_M3 (orig-year band)",
+        "derived_band": {
+          "winter_DJF": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 36.0,
+            "rh_hi_percent": 63.0
+          },
+          "spring_MAM": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 65.0
+          },
+          "summer_JJA": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 15.0,
+            "rh_hi_percent": 60.0
+          },
+          "autumn_SON": {
+            "t_lo_c": 10.0,
+            "t_hi_c": 20.0,
+            "rh_lo_percent": 31.0,
+            "rh_hi_percent": 57.0
+          }
+        },
+        "eui_b_kwh_m2": 89.82555734093971,
+        "eui_b_no_reheat_kwh_m2": 85.70923379968409,
+        "reheat_eui_b_kwh_m2": 2.9560671750489154,
+        "reheat_frac_b_pct": 3.2908976716158165,
+        "thermal_eui_b_kwh_m2": 235.24186821395332,
+        "peak_elec_kw": 23.997617545349215,
+        "peak_elec_no_reheat_kw": 23.997617545349215,
+        "viol_b": 0.0,
+        "atl_pct": 100.0,
+        "lm_b": 0.7552809749238015,
+        "mould_b": 1.7389595918512306e-10,
+        "max_sr_b": 0.0,
+        "n_supply_floor_diagnostics": 0
+      },
       "improved_reheat_kwh_m2": 3.2974,
       "improved_reheat_pct": 3.6072,
       "changed_id": true,
@@ -11658,7 +12675,10 @@
       "eui_b_kwh_m2": 81.62777026877261,
       "eui_b_no_reheat_kwh_m2": 80.28113207146824,
       "viol_b": 0.0,
-      "atl_pct": 100.0
+      "atl_pct": 100.0,
+      "lm_b": 0.7550665556417534,
+      "mould_b": 2.2284974256738572e-11,
+      "max_sr_b": 0.6652384746398815
     },
     "new_baseline": {
       "candidate_id": "supp_global_fine_seeded_m3",
@@ -11736,7 +12756,52 @@
       "max_sr_b": 0.7173976892201397,
       "n_supply_floor_diagnostics": 0
     },
+    "new_baseline_no_reheat": {
+      "candidate_id": "s41_wooden_sculpture_m3",
+      "source_desc": "S4.1 wooden_sculpture F6_M3",
+      "derived_band": {
+        "winter_DJF": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 30.0,
+          "rh_lo_percent": 34.0,
+          "rh_hi_percent": 61.5
+        },
+        "spring_MAM": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 19.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 62.75
+        },
+        "summer_JJA": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 20.5,
+          "rh_lo_percent": 15.0,
+          "rh_hi_percent": 61.0
+        },
+        "autumn_SON": {
+          "t_lo_c": 10.0,
+          "t_hi_c": 20.5,
+          "rh_lo_percent": 35.0,
+          "rh_hi_percent": 61.0
+        }
+      },
+      "eui_b_kwh_m2": 81.47457010920215,
+      "eui_b_no_reheat_kwh_m2": 76.91291393883408,
+      "reheat_eui_b_kwh_m2": 3.275875167230185,
+      "reheat_frac_b_pct": 4.020733294866678,
+      "thermal_eui_b_kwh_m2": 210.492911640813,
+      "peak_elec_kw": 18.368660665117524,
+      "peak_elec_no_reheat_kw": 18.368660665117524,
+      "viol_b": 0.0,
+      "atl_pct": 100.0,
+      "lm_b": 0.7573204836116854,
+      "mould_b": 3.670025277773689e-13,
+      "max_sr_b": 0.4536116198173728,
+      "n_supply_floor_diagnostics": 0
+    },
+    "retired_f4_b_selected_vs_old_pct": 19.5393,
     "improved_reheat_kwh_m2": 2.8693,
+    "improved_no_reheat_kwh_m2": 3.3682,
     "candidates": [
       {
         "candidate_id": "s41_panel_painting_m3",
@@ -12377,6 +13442,9 @@
         "e6_old_kwh_m2": 87.45442794347848,
         "e6_new_kwh_m2": 86.54697821662653,
         "e6_new_winner_id": "s41_wooden_furniture_m3",
+        "e6_old_no_reheat_kwh_m2": 86.02676587855586,
+        "e6_new_no_reheat_kwh_m2": 83.56272083650315,
+        "e6_new_no_reheat_winner_id": "s41_mixed_organic_m3",
         "e4_a_replay_kwh_m2": 71.54497879456841,
         "e4_b_selected_kwh_m2": 71.18610052975676,
         "f4_a_vs_old_pct": 18.1917,
@@ -12476,13 +13544,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 65.2856655292148,
-            "std": 9.867679610041414,
-            "ci95_half": 12.250378285951522,
-            "ci95_lo": 53.03528724326328,
-            "ci95_hi": 77.53604381516632,
-            "min": 56.95828876108527,
-            "max": 82.30377501729429
+            "mean": 61.45292040460423,
+            "std": 10.957151768824522,
+            "ci95_half": 13.602919775393874,
+            "ci95_lo": 47.850000629210356,
+            "ci95_hi": 75.0558401799981,
+            "min": 52.20613345058438,
+            "max": 80.34996771951771
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -12581,13 +13649,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 63.6771387354265,
-            "std": 6.470910321593463,
-            "ci95_half": 8.033408301311422,
-            "ci95_lo": 55.643730434115085,
-            "ci95_hi": 71.71054703673792,
-            "min": 56.95828876108527,
-            "max": 74.26114104835284
+            "mean": 59.66679915824517,
+            "std": 7.18535149884696,
+            "ci95_half": 8.92036197535548,
+            "ci95_lo": 50.74643718288969,
+            "ci95_hi": 68.58716113360065,
+            "min": 52.20613345058438,
+            "max": 71.41936148772244
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -12624,6 +13692,9 @@
         "e6_old_kwh_m2": 92.99419609296757,
         "e6_new_kwh_m2": 88.85616641125814,
         "e6_new_winner_id": "s44_panel_painting_ach022",
+        "e6_old_no_reheat_kwh_m2": 92.92869874710456,
+        "e6_new_no_reheat_kwh_m2": 83.56272083650315,
+        "e6_new_no_reheat_winner_id": "s41_mixed_organic_m3",
         "e4_a_replay_kwh_m2": 81.10872922795888,
         "e4_b_selected_kwh_m2": 80.89765963457262,
         "f4_a_vs_old_pct": 12.7809,
@@ -12723,13 +13794,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 58.34689439683414,
-            "std": 16.112251956622416,
-            "ci95_half": 20.00279592644362,
-            "ci95_lo": 38.34409847039052,
-            "ci95_hi": 78.34969032327776,
-            "min": 31.5998208518246,
-            "max": 69.78704818742136
+            "mean": 23.19472486377581,
+            "std": 29.709812189814105,
+            "ci95_half": 36.88369024055384,
+            "ci95_lo": -13.688965376778029,
+            "ci95_hi": 60.07841510432965,
+            "min": -26.124919205144298,
+            "max": 44.28953032337127
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -12828,13 +13899,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 58.34689439683414,
-            "std": 16.112251956622416,
-            "ci95_half": 20.00279592644362,
-            "ci95_lo": 38.34409847039052,
-            "ci95_hi": 78.34969032327776,
-            "min": 31.5998208518246,
-            "max": 69.78704818742136
+            "mean": 23.19472486377581,
+            "std": 29.709812189814105,
+            "ci95_half": 36.88369024055384,
+            "ci95_lo": -13.688965376778029,
+            "ci95_hi": 60.07841510432965,
+            "min": -26.124919205144298,
+            "max": 44.28953032337127
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -12871,6 +13942,9 @@
         "e6_old_kwh_m2": 81.29228283173983,
         "e6_new_kwh_m2": 78.947465476074,
         "e6_new_winner_id": "supp_global_fine_seeded_m3",
+        "e6_old_no_reheat_kwh_m2": 79.52226858163904,
+        "e6_new_no_reheat_kwh_m2": 76.91291393883408,
+        "e6_new_no_reheat_winner_id": "s41_wooden_sculpture_m3",
         "e4_a_replay_kwh_m2": 69.36958741943498,
         "e4_b_selected_kwh_m2": 67.99439869636146,
         "f4_a_vs_old_pct": 14.6665,
@@ -12970,13 +14044,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 69.3633486904545,
-            "std": 14.234709785766857,
-            "ci95_half": 17.671893145874858,
-            "ci95_lo": 51.69145554457964,
-            "ci95_hi": 87.03524183632936,
-            "min": 52.41726331227884,
-            "max": 89.58719876962834
+            "mean": 68.76229518020287,
+            "std": 14.513977327042909,
+            "ci95_half": 18.018594007558477,
+            "ci95_lo": 50.74370117264439,
+            "ci95_hi": 86.78088918776135,
+            "min": 51.48374839824438,
+            "max": 89.38291238506785
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -13075,13 +14149,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 69.3633486904545,
-            "std": 14.234709785766857,
-            "ci95_half": 17.671893145874858,
-            "ci95_lo": 51.69145554457964,
-            "ci95_hi": 87.03524183632936,
-            "min": 52.41726331227884,
-            "max": 89.58719876962834
+            "mean": 68.76229518020287,
+            "std": 14.513977327042909,
+            "ci95_half": 18.018594007558477,
+            "ci95_lo": 50.74370117264439,
+            "ci95_hi": 86.78088918776135,
+            "min": 51.48374839824438,
+            "max": 89.38291238506785
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -13118,6 +14192,9 @@
         "e6_old_kwh_m2": 89.25469699241575,
         "e6_new_kwh_m2": 84.68725273807513,
         "e6_new_winner_id": "supp_coord_from_best_m3",
+        "e6_old_no_reheat_kwh_m2": 89.23208455243258,
+        "e6_new_no_reheat_kwh_m2": 81.57440339339041,
+        "e6_new_no_reheat_winner_id": "s41_mixed_organic_m3",
         "e4_a_replay_kwh_m2": 75.69362845360321,
         "e4_b_selected_kwh_m2": 75.3184910965293,
         "f4_a_vs_old_pct": 15.1937,
@@ -13217,13 +14294,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 40.12464206229704,
-            "std": 15.566948078008894,
-            "ci95_half": 19.325820278894785,
-            "ci95_lo": 20.798821783402257,
-            "ci95_hi": 59.45046234119182,
-            "min": 24.808182812073287,
-            "max": 60.24555061073977
+            "mean": 31.270366845190857,
+            "std": 17.868964254956047,
+            "ci95_half": 22.183692656437877,
+            "ci95_lo": 9.08667418875298,
+            "ci95_hi": 53.454059501628734,
+            "min": 13.688933318000373,
+            "max": 54.36672419331339
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -13322,13 +14399,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 40.12464206229704,
-            "std": 15.566948078008894,
-            "ci95_half": 19.325820278894785,
-            "ci95_lo": 20.798821783402257,
-            "ci95_hi": 59.45046234119182,
-            "min": 24.808182812073287,
-            "max": 60.24555061073977
+            "mean": 31.270366845190857,
+            "std": 17.868964254956047,
+            "ci95_half": 22.183692656437877,
+            "ci95_lo": 9.08667418875298,
+            "ci95_hi": 53.454059501628734,
+            "min": 13.688933318000373,
+            "max": 54.36672419331339
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -13365,6 +14442,9 @@
         "e6_old_kwh_m2": 134.84615962253972,
         "e6_new_kwh_m2": 134.3596040234387,
         "e6_new_winner_id": "supp_coord_from_best_m3",
+        "e6_old_no_reheat_kwh_m2": 132.48892903692627,
+        "e6_new_no_reheat_kwh_m2": 131.60101594685463,
+        "e6_new_no_reheat_winner_id": "supp_coord_from_best_m3",
         "e4_a_replay_kwh_m2": 118.35612088620059,
         "e4_b_selected_kwh_m2": 118.35612088620059,
         "f4_a_vs_old_pct": 12.2288,
@@ -13612,6 +14692,9 @@
         "e6_old_kwh_m2": 138.35883951704906,
         "e6_new_kwh_m2": 138.35883951704906,
         "e6_new_winner_id": "s41_paper_m3",
+        "e6_old_no_reheat_kwh_m2": 136.07163221677726,
+        "e6_new_no_reheat_kwh_m2": 136.07163221677726,
+        "e6_new_no_reheat_winner_id": "s41_paper_m3",
         "e4_a_replay_kwh_m2": 128.33074640283678,
         "e4_b_selected_kwh_m2": 127.47156433923371,
         "f4_a_vs_old_pct": 7.2479,
@@ -13861,6 +14944,9 @@
         "e6_old_kwh_m2": 87.48061896082079,
         "e6_new_kwh_m2": 87.48061896082079,
         "e6_new_winner_id": "s42b_new_panel_painting_m3",
+        "e6_old_no_reheat_kwh_m2": 85.32164914122941,
+        "e6_new_no_reheat_kwh_m2": 83.81438349074074,
+        "e6_new_no_reheat_winner_id": "s41_mixed_organic_m3",
         "e4_a_replay_kwh_m2": 72.88269048992773,
         "e4_b_selected_kwh_m2": 71.88968757051084,
         "f4_a_vs_old_pct": 16.687,
@@ -13960,13 +15046,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 70.51008252703534,
-            "std": 8.909452725931514,
-            "ci95_half": 11.060773203702036,
-            "ci95_lo": 59.4493093233333,
-            "ci95_hi": 81.57085573073738,
-            "min": 64.4829312894939,
-            "max": 85.94445083405157
+            "mean": 67.38196123311627,
+            "std": 9.854516367248975,
+            "ci95_half": 12.234036581513418,
+            "ci95_lo": 55.14792465160285,
+            "ci95_hi": 79.6159978146297,
+            "min": 60.71548436351406,
+            "max": 84.45351879994067
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -13980,6 +15066,9 @@
         "e6_old_kwh_m2": 90.68485899653042,
         "e6_new_kwh_m2": 90.68485899653042,
         "e6_new_winner_id": "s42b_new_paper_m3",
+        "e6_old_no_reheat_kwh_m2": 89.21599903271947,
+        "e6_new_no_reheat_kwh_m2": 89.21599903271947,
+        "e6_new_no_reheat_winner_id": "s42b_new_paper_m3",
         "e4_a_replay_kwh_m2": 82.73314054888542,
         "e4_b_selected_kwh_m2": 81.03117746466893,
         "f4_a_vs_old_pct": 8.7685,
@@ -14099,6 +15188,9 @@
         "e6_old_kwh_m2": 84.88345431706752,
         "e6_new_kwh_m2": 84.43842935439396,
         "e6_new_winner_id": "supp_global_fine_seeded_m3",
+        "e6_old_no_reheat_kwh_m2": 83.48477120026368,
+        "e6_new_no_reheat_kwh_m2": 80.939230144062,
+        "e6_new_no_reheat_winner_id": "s41_wooden_sculpture_m3",
         "e4_a_replay_kwh_m2": 74.76019315790192,
         "e4_b_selected_kwh_m2": 72.62592105510664,
         "f4_a_vs_old_pct": 11.9261,
@@ -14198,13 +15290,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 84.18647385099035,
-            "std": 12.438306341402585,
-            "ci95_half": 15.44172124961117,
-            "ci95_lo": 68.74475260137919,
-            "ci95_hi": 99.62819510060152,
-            "min": 69.65127976519824,
-            "max": 100.5150846693026
+            "mean": 81.41699028608363,
+            "std": 14.61667469917375,
+            "ci95_half": 18.146089194602823,
+            "ci95_lo": 63.27090109148081,
+            "ci95_hi": 99.56307948068645,
+            "min": 64.33619183893586,
+            "max": 100.60529342557409
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -14218,6 +15310,9 @@
         "e6_old_kwh_m2": 91.41039347879325,
         "e6_new_kwh_m2": 88.11300924172902,
         "e6_new_winner_id": "s47_orig_winner_supp_coord_from_best_m3",
+        "e6_old_no_reheat_kwh_m2": 90.88602977925625,
+        "e6_new_no_reheat_kwh_m2": 85.70923379968409,
+        "e6_new_no_reheat_winner_id": "s41_mixed_organic_m3",
         "e4_a_replay_kwh_m2": 78.85150942046147,
         "e4_b_selected_kwh_m2": 78.82061089281065,
         "f4_a_vs_old_pct": 13.739,
@@ -14317,13 +15412,13 @@
           },
           "capture_no_reheat_vs_f4_a_new_pct": {
             "n": 5,
-            "mean": 43.248849456654554,
-            "std": 14.496343055090385,
-            "ci95_half": 17.996701677167454,
-            "ci95_lo": 25.2521477794871,
-            "ci95_hi": 61.245551133822005,
-            "min": 30.849647530295556,
-            "max": 59.16075621425691
+            "mean": 38.165154694600844,
+            "std": 15.794906741509568,
+            "ci95_half": 19.608822967652678,
+            "ci95_lo": 18.556331726948166,
+            "ci95_hi": 57.77397766225352,
+            "min": 24.655248275325288,
+            "max": 55.5024295066557
           },
           "zero_viol_seeds": 5,
           "viol_b_max": 0.0,
@@ -14361,9 +15456,9 @@
       "xyear_4_f5a_vs_f4_sel_old_pct": 64.17,
       "xyear_4_f5a_vs_f4_sel_new_pct": 60.41,
       "orig_6_no_reheat_f5a_vs_f4_a_old_pct": 56.0,
-      "orig_6_no_reheat_f5a_vs_f4_a_new_pct": 47.72,
+      "orig_6_no_reheat_f5a_vs_f4_a_new_pct": 39.64,
       "xyear_4_no_reheat_f5a_vs_f4_a_old_pct": 68.61,
-      "xyear_4_no_reheat_f5a_vs_f4_a_new_pct": 64.35
+      "xyear_4_no_reheat_f5a_vs_f4_a_new_pct": 61.6
     }
   },
   "s43_recomputed": {
@@ -14372,7 +15467,18 @@
       "profile": "panel_painting",
       "currency": "USD",
       "tariff_name": "TECO_GST_2026",
-      "new_baseline_winner_id": "s41_wooden_furniture_m3",
+      "new_baseline_winner_id": "s41_mixed_organic_m3",
+      "baseline_selection_objective": "min(eui_b_no_reheat_kwh_m2)",
+      "reheat_opt_f6_flex_ref": {
+        "winner_id": "s41_wooden_furniture_m3",
+        "eui_no_reheat_kwh_m2": 85.09,
+        "eui_reheat_kwh_m2": 86.55,
+        "var_cost_per_m2": 11.958,
+        "on_peak_kwh_m2": 26.29,
+        "mean_monthly_on_peak_w_m2": 27.949,
+        "gsdt_var_plus_dem_per_m2": 12.1,
+        "co2e_kg_per_m2": 32.843
+      },
       "old_f6_flex": {
         "eui_no_reheat_kwh_m2": 86.03,
         "var_cost_per_m2": 12.085,
@@ -14383,16 +15489,16 @@
         "co2e_kg_per_m2": 33.236
       },
       "new_f6_flex": {
-        "eui_no_reheat_kwh_m2": 85.09,
-        "eui_reheat_kwh_m2": 86.55,
+        "eui_no_reheat_kwh_m2": 83.56,
+        "eui_reheat_kwh_m2": 96.14,
         "viol_b": 0.0,
         "atl_pct": 100.0,
-        "var_cost_per_m2": 11.958,
-        "on_peak_kwh_m2": 26.29,
-        "mean_monthly_on_peak_w_m2": 27.949,
-        "annual_peak_w_m2": 46.323,
-        "gsdt_var_plus_dem_per_m2": 12.1,
-        "co2e_kg_per_m2": 32.843
+        "var_cost_per_m2": 11.74,
+        "on_peak_kwh_m2": 25.781,
+        "mean_monthly_on_peak_w_m2": 29.998,
+        "annual_peak_w_m2": 67.97,
+        "gsdt_var_plus_dem_per_m2": 13.272,
+        "co2e_kg_per_m2": 32.214
       },
       "strategies": [
         {
@@ -14403,19 +15509,19 @@
           "mean_monthly_on_peak_w_m2": 32.948,
           "annual_peak_w_m2": 42.269,
           "eui_change_vs_old_pct": -19.41,
-          "eui_change_vs_new_pct": -18.52,
+          "eui_change_vs_new_pct": -17.03,
           "cost_saving_vs_old_pct": 19.5,
-          "cost_saving_vs_new_pct": 18.64,
+          "cost_saving_vs_new_pct": 17.14,
           "on_peak_saving_vs_old_pct": 20.04,
-          "on_peak_saving_vs_new_pct": 19.32,
+          "on_peak_saving_vs_new_pct": 17.73,
           "mo_on_peak_w_saving_vs_old_pct": -16.91,
-          "mo_on_peak_w_saving_vs_new_pct": -17.89,
+          "mo_on_peak_w_saving_vs_new_pct": -9.84,
           "gsdt_var_plus_dem_per_m2": 13.016,
           "gsdt_saving_vs_old_pct": -6.5,
-          "gsdt_saving_vs_new_pct": -7.57,
+          "gsdt_saving_vs_new_pct": 1.93,
           "co2e_kg_per_m2": 26.861,
           "co2e_saving_vs_old_pct": 19.18,
-          "co2e_saving_vs_new_pct": 18.21
+          "co2e_saving_vs_new_pct": 16.62
         },
         {
           "strategy": "F4_cost_gst",
@@ -14425,19 +15531,19 @@
           "mean_monthly_on_peak_w_m2": 25.952,
           "annual_peak_w_m2": 51.798,
           "eui_change_vs_old_pct": -16.01,
-          "eui_change_vs_new_pct": -15.09,
+          "eui_change_vs_new_pct": -13.54,
           "cost_saving_vs_old_pct": 19.58,
-          "cost_saving_vs_new_pct": 18.73,
+          "cost_saving_vs_new_pct": 17.22,
           "on_peak_saving_vs_old_pct": 39.12,
-          "on_peak_saving_vs_new_pct": 38.57,
+          "on_peak_saving_vs_new_pct": 37.36,
           "mo_on_peak_w_saving_vs_old_pct": 7.92,
-          "mo_on_peak_w_saving_vs_new_pct": 7.15,
+          "mo_on_peak_w_saving_vs_new_pct": 13.49,
           "gsdt_var_plus_dem_per_m2": 12.48,
           "gsdt_saving_vs_old_pct": -2.12,
-          "gsdt_saving_vs_new_pct": -3.14,
+          "gsdt_saving_vs_new_pct": 5.96,
           "co2e_kg_per_m2": 28.156,
           "co2e_saving_vs_old_pct": 15.29,
-          "co2e_saving_vs_new_pct": 14.27
+          "co2e_saving_vs_new_pct": 12.6
         },
         {
           "strategy": "F4_cost_gsdt",
@@ -14447,19 +15553,19 @@
           "mean_monthly_on_peak_w_m2": 21.699,
           "annual_peak_w_m2": 37.461,
           "eui_change_vs_old_pct": -13.46,
-          "eui_change_vs_new_pct": -12.51,
+          "eui_change_vs_new_pct": -10.9,
           "cost_saving_vs_old_pct": 16.23,
-          "cost_saving_vs_new_pct": 15.33,
+          "cost_saving_vs_new_pct": 13.77,
           "on_peak_saving_vs_old_pct": 31.39,
-          "on_peak_saving_vs_new_pct": 30.77,
+          "on_peak_saving_vs_new_pct": 29.4,
           "mo_on_peak_w_saving_vs_old_pct": 23.01,
-          "mo_on_peak_w_saving_vs_new_pct": 22.36,
+          "mo_on_peak_w_saving_vs_new_pct": 27.66,
           "gsdt_var_plus_dem_per_m2": 10.535,
           "gsdt_saving_vs_old_pct": 13.8,
-          "gsdt_saving_vs_new_pct": 12.93,
+          "gsdt_saving_vs_new_pct": 20.62,
           "co2e_kg_per_m2": 29.127,
           "co2e_saving_vs_old_pct": 12.36,
-          "co2e_saving_vs_new_pct": 11.31
+          "co2e_saving_vs_new_pct": 9.58
         },
         {
           "strategy": "F4_carbon_oge",
@@ -14469,19 +15575,19 @@
           "mean_monthly_on_peak_w_m2": 32.367,
           "annual_peak_w_m2": 41.849,
           "eui_change_vs_old_pct": -18.13,
-          "eui_change_vs_new_pct": -17.24,
+          "eui_change_vs_new_pct": -15.72,
           "cost_saving_vs_old_pct": 18.58,
-          "cost_saving_vs_new_pct": 17.71,
+          "cost_saving_vs_new_pct": 16.18,
           "on_peak_saving_vs_old_pct": 20.99,
-          "on_peak_saving_vs_new_pct": 20.28,
+          "on_peak_saving_vs_new_pct": 18.7,
           "mo_on_peak_w_saving_vs_old_pct": -14.84,
-          "mo_on_peak_w_saving_vs_new_pct": -15.81,
+          "mo_on_peak_w_saving_vs_new_pct": -7.9,
           "gsdt_var_plus_dem_per_m2": 12.914,
           "gsdt_saving_vs_old_pct": -5.67,
-          "gsdt_saving_vs_new_pct": -6.73,
+          "gsdt_saving_vs_new_pct": 2.69,
           "co2e_kg_per_m2": 27.234,
           "co2e_saving_vs_old_pct": 18.06,
-          "co2e_saving_vs_new_pct": 17.08
+          "co2e_saving_vs_new_pct": 15.46
         },
         {
           "strategy": "F5a_energy",
@@ -14491,19 +15597,19 @@
           "mean_monthly_on_peak_w_m2": 26.688,
           "annual_peak_w_m2": 42.159,
           "eui_change_vs_old_pct": -13.44,
-          "eui_change_vs_new_pct": -12.49,
+          "eui_change_vs_new_pct": -10.88,
           "cost_saving_vs_old_pct": 13.94,
-          "cost_saving_vs_new_pct": 13.02,
+          "cost_saving_vs_new_pct": 11.41,
           "on_peak_saving_vs_old_pct": 16.69,
-          "on_peak_saving_vs_new_pct": 15.94,
+          "on_peak_saving_vs_new_pct": 14.28,
           "mo_on_peak_w_saving_vs_old_pct": 5.31,
-          "mo_on_peak_w_saving_vs_new_pct": 4.51,
+          "mo_on_peak_w_saving_vs_new_pct": 11.03,
           "gsdt_var_plus_dem_per_m2": 11.362,
           "gsdt_saving_vs_old_pct": 7.03,
-          "gsdt_saving_vs_new_pct": 6.1,
+          "gsdt_saving_vs_new_pct": 14.39,
           "co2e_kg_per_m2": 28.715,
           "co2e_saving_vs_old_pct": 13.6,
-          "co2e_saving_vs_new_pct": 12.57
+          "co2e_saving_vs_new_pct": 10.86
         },
         {
           "strategy": "F5a_cost_gst",
@@ -14513,19 +15619,19 @@
           "mean_monthly_on_peak_w_m2": 25.076,
           "annual_peak_w_m2": 44.729,
           "eui_change_vs_old_pct": -11.48,
-          "eui_change_vs_new_pct": -10.51,
+          "eui_change_vs_new_pct": -8.87,
           "cost_saving_vs_old_pct": 16.23,
-          "cost_saving_vs_new_pct": 15.34,
+          "cost_saving_vs_new_pct": 13.77,
           "on_peak_saving_vs_old_pct": 42.22,
-          "on_peak_saving_vs_new_pct": 41.7,
+          "on_peak_saving_vs_new_pct": 40.55,
           "mo_on_peak_w_saving_vs_old_pct": 11.03,
-          "mo_on_peak_w_saving_vs_new_pct": 10.28,
+          "mo_on_peak_w_saving_vs_new_pct": 16.41,
           "gsdt_var_plus_dem_per_m2": 12.022,
           "gsdt_saving_vs_old_pct": 1.64,
-          "gsdt_saving_vs_new_pct": 0.65,
+          "gsdt_saving_vs_new_pct": 9.42,
           "co2e_kg_per_m2": 29.605,
           "co2e_saving_vs_old_pct": 10.92,
-          "co2e_saving_vs_new_pct": 9.86
+          "co2e_saving_vs_new_pct": 8.1
         },
         {
           "strategy": "F5a_cost_gsdt",
@@ -14535,19 +15641,19 @@
           "mean_monthly_on_peak_w_m2": 25.161,
           "annual_peak_w_m2": 42.782,
           "eui_change_vs_old_pct": -8.96,
-          "eui_change_vs_new_pct": -7.96,
+          "eui_change_vs_new_pct": -6.27,
           "cost_saving_vs_old_pct": 12.45,
-          "cost_saving_vs_new_pct": 11.52,
+          "cost_saving_vs_new_pct": 9.88,
           "on_peak_saving_vs_old_pct": 31.54,
-          "on_peak_saving_vs_new_pct": 30.93,
+          "on_peak_saving_vs_new_pct": 29.56,
           "mo_on_peak_w_saving_vs_old_pct": 10.72,
-          "mo_on_peak_w_saving_vs_new_pct": 9.97,
+          "mo_on_peak_w_saving_vs_new_pct": 16.12,
           "gsdt_var_plus_dem_per_m2": 11.07,
           "gsdt_saving_vs_old_pct": 9.42,
-          "gsdt_saving_vs_new_pct": 8.51,
+          "gsdt_saving_vs_new_pct": 16.59,
           "co2e_kg_per_m2": 30.662,
           "co2e_saving_vs_old_pct": 7.75,
-          "co2e_saving_vs_new_pct": 6.64
+          "co2e_saving_vs_new_pct": 4.82
         },
         {
           "strategy": "F5a_carbon_oge",
@@ -14557,19 +15663,19 @@
           "mean_monthly_on_peak_w_m2": 29.179,
           "annual_peak_w_m2": 43.491,
           "eui_change_vs_old_pct": -13.57,
-          "eui_change_vs_new_pct": -12.62,
+          "eui_change_vs_new_pct": -11.02,
           "cost_saving_vs_old_pct": 14.25,
-          "cost_saving_vs_new_pct": 13.33,
+          "cost_saving_vs_new_pct": 11.73,
           "on_peak_saving_vs_old_pct": 17.93,
-          "on_peak_saving_vs_new_pct": 17.19,
+          "on_peak_saving_vs_new_pct": 15.56,
           "mo_on_peak_w_saving_vs_old_pct": -3.53,
-          "mo_on_peak_w_saving_vs_new_pct": -4.4,
+          "mo_on_peak_w_saving_vs_new_pct": 2.73,
           "gsdt_var_plus_dem_per_m2": 12.187,
           "gsdt_saving_vs_old_pct": 0.28,
-          "gsdt_saving_vs_new_pct": -0.72,
+          "gsdt_saving_vs_new_pct": 8.17,
           "co2e_kg_per_m2": 28.412,
           "co2e_saving_vs_old_pct": 14.51,
-          "co2e_saving_vs_new_pct": 13.49
+          "co2e_saving_vs_new_pct": 11.8
         }
       ],
       "rh_floor_percent": 15.0
@@ -14579,7 +15685,18 @@
       "profile": "paper",
       "currency": "USD",
       "tariff_name": "TECO_GST_2026",
-      "new_baseline_winner_id": "s44_panel_painting_ach022",
+      "new_baseline_winner_id": "s41_mixed_organic_m3",
+      "baseline_selection_objective": "min(eui_b_no_reheat_kwh_m2)",
+      "reheat_opt_f6_flex_ref": {
+        "winner_id": "s44_panel_painting_ach022",
+        "eui_no_reheat_kwh_m2": 87.72,
+        "eui_reheat_kwh_m2": 88.86,
+        "var_cost_per_m2": 12.318,
+        "on_peak_kwh_m2": 26.979,
+        "mean_monthly_on_peak_w_m2": 28.149,
+        "gsdt_var_plus_dem_per_m2": 12.292,
+        "co2e_kg_per_m2": 33.928
+      },
       "old_f6_flex": {
         "eui_no_reheat_kwh_m2": 92.93,
         "var_cost_per_m2": 13.028,
@@ -14590,16 +15707,16 @@
         "co2e_kg_per_m2": 36.063
       },
       "new_f6_flex": {
-        "eui_no_reheat_kwh_m2": 87.72,
-        "eui_reheat_kwh_m2": 88.86,
+        "eui_no_reheat_kwh_m2": 83.56,
+        "eui_reheat_kwh_m2": 96.14,
         "viol_b": 0.0,
         "atl_pct": 100.0,
-        "var_cost_per_m2": 12.318,
-        "on_peak_kwh_m2": 26.979,
-        "mean_monthly_on_peak_w_m2": 28.149,
-        "annual_peak_w_m2": 46.361,
-        "gsdt_var_plus_dem_per_m2": 12.292,
-        "co2e_kg_per_m2": 33.928
+        "var_cost_per_m2": 11.74,
+        "on_peak_kwh_m2": 25.781,
+        "mean_monthly_on_peak_w_m2": 29.998,
+        "annual_peak_w_m2": 67.97,
+        "gsdt_var_plus_dem_per_m2": 13.272,
+        "co2e_kg_per_m2": 32.214
       },
       "strategies": [
         {
@@ -14610,19 +15727,19 @@
           "mean_monthly_on_peak_w_m2": 33.821,
           "annual_peak_w_m2": 44.303,
           "eui_change_vs_old_pct": -15.57,
-          "eui_change_vs_new_pct": -10.56,
+          "eui_change_vs_new_pct": -6.11,
           "cost_saving_vs_old_pct": 15.17,
-          "cost_saving_vs_new_pct": 10.28,
+          "cost_saving_vs_new_pct": 5.86,
           "on_peak_saving_vs_old_pct": 12.91,
-          "on_peak_saving_vs_new_pct": 8.75,
+          "on_peak_saving_vs_new_pct": 4.51,
           "mo_on_peak_w_saving_vs_old_pct": -16.03,
-          "mo_on_peak_w_saving_vs_new_pct": -20.15,
+          "mo_on_peak_w_saving_vs_new_pct": -12.75,
           "gsdt_var_plus_dem_per_m2": 13.803,
           "gsdt_saving_vs_old_pct": -7.65,
-          "gsdt_saving_vs_new_pct": -12.29,
+          "gsdt_saving_vs_new_pct": -4.0,
           "co2e_kg_per_m2": 30.527,
           "co2e_saving_vs_old_pct": 15.35,
-          "co2e_saving_vs_new_pct": 10.03
+          "co2e_saving_vs_new_pct": 5.24
         },
         {
           "strategy": "F4_cost_gst",
@@ -14632,19 +15749,19 @@
           "mean_monthly_on_peak_w_m2": 27.031,
           "annual_peak_w_m2": 58.072,
           "eui_change_vs_old_pct": -13.38,
-          "eui_change_vs_new_pct": -8.23,
+          "eui_change_vs_new_pct": -3.67,
           "cost_saving_vs_old_pct": 16.53,
-          "cost_saving_vs_new_pct": 11.72,
+          "cost_saving_vs_new_pct": 7.38,
           "on_peak_saving_vs_old_pct": 34.0,
-          "on_peak_saving_vs_new_pct": 30.85,
+          "on_peak_saving_vs_new_pct": 27.64,
           "mo_on_peak_w_saving_vs_old_pct": 7.26,
-          "mo_on_peak_w_saving_vs_new_pct": 3.97,
+          "mo_on_peak_w_saving_vs_new_pct": 9.89,
           "gsdt_var_plus_dem_per_m2": 13.157,
           "gsdt_saving_vs_old_pct": -2.62,
-          "gsdt_saving_vs_new_pct": -7.04,
+          "gsdt_saving_vs_new_pct": 0.86,
           "co2e_kg_per_m2": 31.46,
           "co2e_saving_vs_old_pct": 12.76,
-          "co2e_saving_vs_new_pct": 7.28
+          "co2e_saving_vs_new_pct": 2.34
         },
         {
           "strategy": "F4_cost_gsdt",
@@ -14654,19 +15771,19 @@
           "mean_monthly_on_peak_w_m2": 22.029,
           "annual_peak_w_m2": 35.451,
           "eui_change_vs_old_pct": -10.63,
-          "eui_change_vs_new_pct": -5.32,
+          "eui_change_vs_new_pct": -0.61,
           "cost_saving_vs_old_pct": 12.5,
-          "cost_saving_vs_new_pct": 7.45,
+          "cost_saving_vs_new_pct": 2.9,
           "on_peak_saving_vs_old_pct": 22.84,
-          "on_peak_saving_vs_new_pct": 19.16,
+          "on_peak_saving_vs_new_pct": 15.4,
           "mo_on_peak_w_saving_vs_old_pct": 24.42,
-          "mo_on_peak_w_saving_vs_new_pct": 21.74,
+          "mo_on_peak_w_saving_vs_new_pct": 26.56,
           "gsdt_var_plus_dem_per_m2": 10.9,
           "gsdt_saving_vs_old_pct": 14.99,
-          "gsdt_saving_vs_new_pct": 11.32,
+          "gsdt_saving_vs_new_pct": 17.87,
           "co2e_kg_per_m2": 32.633,
           "co2e_saving_vs_old_pct": 9.51,
-          "co2e_saving_vs_new_pct": 3.82
+          "co2e_saving_vs_new_pct": -1.3
         },
         {
           "strategy": "F4_carbon_oge",
@@ -14676,19 +15793,19 @@
           "mean_monthly_on_peak_w_m2": 34.384,
           "annual_peak_w_m2": 47.209,
           "eui_change_vs_old_pct": -15.57,
-          "eui_change_vs_new_pct": -10.55,
+          "eui_change_vs_new_pct": -6.11,
           "cost_saving_vs_old_pct": 15.28,
-          "cost_saving_vs_new_pct": 10.4,
+          "cost_saving_vs_new_pct": 5.99,
           "on_peak_saving_vs_old_pct": 13.69,
-          "on_peak_saving_vs_new_pct": 9.56,
+          "on_peak_saving_vs_new_pct": 5.36,
           "mo_on_peak_w_saving_vs_old_pct": -17.96,
-          "mo_on_peak_w_saving_vs_new_pct": -22.15,
+          "mo_on_peak_w_saving_vs_new_pct": -14.62,
           "gsdt_var_plus_dem_per_m2": 13.806,
           "gsdt_saving_vs_old_pct": -7.67,
-          "gsdt_saving_vs_new_pct": -12.32,
+          "gsdt_saving_vs_new_pct": -4.02,
           "co2e_kg_per_m2": 30.421,
           "co2e_saving_vs_old_pct": 15.65,
-          "co2e_saving_vs_new_pct": 10.34
+          "co2e_saving_vs_new_pct": 5.57
         },
         {
           "strategy": "F5a_energy",
@@ -14698,19 +15815,19 @@
           "mean_monthly_on_peak_w_m2": 31.113,
           "annual_peak_w_m2": 43.198,
           "eui_change_vs_old_pct": -9.89,
-          "eui_change_vs_new_pct": -4.54,
+          "eui_change_vs_new_pct": 0.21,
           "cost_saving_vs_old_pct": 9.77,
-          "cost_saving_vs_new_pct": 4.57,
+          "cost_saving_vs_new_pct": -0.12,
           "on_peak_saving_vs_old_pct": 9.12,
-          "on_peak_saving_vs_new_pct": 4.78,
+          "on_peak_saving_vs_new_pct": 0.36,
           "mo_on_peak_w_saving_vs_old_pct": -6.74,
-          "mo_on_peak_w_saving_vs_new_pct": -10.53,
+          "mo_on_peak_w_saving_vs_new_pct": -3.72,
           "gsdt_var_plus_dem_per_m2": 13.045,
           "gsdt_saving_vs_old_pct": -1.74,
-          "gsdt_saving_vs_new_pct": -6.13,
+          "gsdt_saving_vs_new_pct": 1.71,
           "co2e_kg_per_m2": 32.566,
           "co2e_saving_vs_old_pct": 9.7,
-          "co2e_saving_vs_new_pct": 4.02
+          "co2e_saving_vs_new_pct": -1.09
         },
         {
           "strategy": "F5a_cost_gst",
@@ -14720,19 +15837,19 @@
           "mean_monthly_on_peak_w_m2": 25.97,
           "annual_peak_w_m2": 42.626,
           "eui_change_vs_old_pct": -6.6,
-          "eui_change_vs_new_pct": -1.05,
+          "eui_change_vs_new_pct": 3.87,
           "cost_saving_vs_old_pct": 10.51,
-          "cost_saving_vs_new_pct": 5.35,
+          "cost_saving_vs_new_pct": 0.69,
           "on_peak_saving_vs_old_pct": 32.18,
-          "on_peak_saving_vs_new_pct": 28.94,
+          "on_peak_saving_vs_new_pct": 25.63,
           "mo_on_peak_w_saving_vs_old_pct": 10.9,
-          "mo_on_peak_w_saving_vs_new_pct": 7.74,
+          "mo_on_peak_w_saving_vs_new_pct": 13.43,
           "gsdt_var_plus_dem_per_m2": 12.564,
           "gsdt_saving_vs_old_pct": 2.01,
-          "gsdt_saving_vs_new_pct": -2.22,
+          "gsdt_saving_vs_new_pct": 5.33,
           "co2e_kg_per_m2": 33.892,
           "co2e_saving_vs_old_pct": 6.02,
-          "co2e_saving_vs_new_pct": 0.11
+          "co2e_saving_vs_new_pct": -5.21
         },
         {
           "strategy": "F5a_cost_gsdt",
@@ -14742,19 +15859,19 @@
           "mean_monthly_on_peak_w_m2": 25.331,
           "annual_peak_w_m2": 42.115,
           "eui_change_vs_old_pct": -5.36,
-          "eui_change_vs_new_pct": 0.26,
+          "eui_change_vs_new_pct": 5.24,
           "cost_saving_vs_old_pct": 7.33,
-          "cost_saving_vs_new_pct": 2.0,
+          "cost_saving_vs_new_pct": -2.83,
           "on_peak_saving_vs_old_pct": 18.26,
-          "on_peak_saving_vs_new_pct": 14.35,
+          "on_peak_saving_vs_new_pct": 10.37,
           "mo_on_peak_w_saving_vs_old_pct": 13.1,
-          "mo_on_peak_w_saving_vs_new_pct": 10.01,
+          "mo_on_peak_w_saving_vs_new_pct": 15.56,
           "gsdt_var_plus_dem_per_m2": 11.505,
           "gsdt_saving_vs_old_pct": 10.27,
-          "gsdt_saving_vs_new_pct": 6.4,
+          "gsdt_saving_vs_new_pct": 13.31,
           "co2e_kg_per_m2": 34.477,
           "co2e_saving_vs_old_pct": 4.4,
-          "co2e_saving_vs_new_pct": -1.62
+          "co2e_saving_vs_new_pct": -7.03
         },
         {
           "strategy": "F5a_carbon_oge",
@@ -14764,19 +15881,19 @@
           "mean_monthly_on_peak_w_m2": 32.118,
           "annual_peak_w_m2": 43.031,
           "eui_change_vs_old_pct": -10.65,
-          "eui_change_vs_new_pct": -5.35,
+          "eui_change_vs_new_pct": -0.64,
           "cost_saving_vs_old_pct": 10.72,
-          "cost_saving_vs_new_pct": 5.57,
+          "cost_saving_vs_new_pct": 0.93,
           "on_peak_saving_vs_old_pct": 11.07,
-          "on_peak_saving_vs_new_pct": 6.83,
+          "on_peak_saving_vs_new_pct": 2.5,
           "mo_on_peak_w_saving_vs_old_pct": -10.19,
-          "mo_on_peak_w_saving_vs_new_pct": -14.1,
+          "mo_on_peak_w_saving_vs_new_pct": -7.07,
           "gsdt_var_plus_dem_per_m2": 13.31,
           "gsdt_saving_vs_old_pct": -3.81,
-          "gsdt_saving_vs_new_pct": -8.28,
+          "gsdt_saving_vs_new_pct": -0.29,
           "co2e_kg_per_m2": 32.021,
           "co2e_saving_vs_old_pct": 11.21,
-          "co2e_saving_vs_new_pct": 5.62
+          "co2e_saving_vs_new_pct": 0.6
         }
       ],
       "rh_floor_percent": 15.0
@@ -14786,7 +15903,16 @@
       "profile": "panel_painting",
       "currency": "flat_eq_kWh",
       "tariff_name": "Guangdong_DRC_2021_331_TOU",
-      "new_baseline_winner_id": "supp_global_fine_seeded_m3",
+      "new_baseline_winner_id": "s41_wooden_sculpture_m3",
+      "baseline_selection_objective": "min(eui_b_no_reheat_kwh_m2)",
+      "reheat_opt_f6_flex_ref": {
+        "winner_id": "supp_global_fine_seeded_m3",
+        "eui_no_reheat_kwh_m2": 76.93,
+        "eui_reheat_kwh_m2": 78.76,
+        "var_cost_per_m2": 95.401,
+        "on_peak_kwh_m2": 34.265,
+        "mean_monthly_on_peak_w_m2": 23.562
+      },
       "old_f6_flex": {
         "eui_no_reheat_kwh_m2": 80.28,
         "var_cost_per_m2": 100.383,
@@ -14795,14 +15921,14 @@
         "annual_peak_w_m2": 34.028
       },
       "new_f6_flex": {
-        "eui_no_reheat_kwh_m2": 76.93,
-        "eui_reheat_kwh_m2": 78.76,
+        "eui_no_reheat_kwh_m2": 76.91,
+        "eui_reheat_kwh_m2": 81.47,
         "viol_b": 0.0,
         "atl_pct": 100.0,
-        "var_cost_per_m2": 95.401,
-        "on_peak_kwh_m2": 34.265,
-        "mean_monthly_on_peak_w_m2": 23.562,
-        "annual_peak_w_m2": 31.738
+        "var_cost_per_m2": 95.535,
+        "on_peak_kwh_m2": 34.392,
+        "mean_monthly_on_peak_w_m2": 24.21,
+        "annual_peak_w_m2": 39.623
       },
       "strategies": [
         {
@@ -14813,13 +15939,13 @@
           "mean_monthly_on_peak_w_m2": 31.432,
           "annual_peak_w_m2": 42.386,
           "eui_change_vs_old_pct": -20.15,
-          "eui_change_vs_new_pct": -16.67,
+          "eui_change_vs_new_pct": -16.66,
           "cost_saving_vs_old_pct": 20.71,
-          "cost_saving_vs_new_pct": 16.57,
+          "cost_saving_vs_new_pct": 16.69,
           "on_peak_saving_vs_old_pct": 20.49,
-          "on_peak_saving_vs_new_pct": 15.31,
+          "on_peak_saving_vs_new_pct": 15.63,
           "mo_on_peak_w_saving_vs_old_pct": -30.15,
-          "mo_on_peak_w_saving_vs_new_pct": -33.4
+          "mo_on_peak_w_saving_vs_new_pct": -29.83
         },
         {
           "strategy": "F4_cost_gd",
@@ -14829,13 +15955,13 @@
           "mean_monthly_on_peak_w_m2": 19.95,
           "annual_peak_w_m2": 63.055,
           "eui_change_vs_old_pct": -9.29,
-          "eui_change_vs_new_pct": -5.33,
+          "eui_change_vs_new_pct": -5.31,
           "cost_saving_vs_old_pct": 30.0,
-          "cost_saving_vs_new_pct": 26.35,
+          "cost_saving_vs_new_pct": 26.45,
           "on_peak_saving_vs_old_pct": 47.68,
-          "on_peak_saving_vs_new_pct": 44.27,
+          "on_peak_saving_vs_new_pct": 44.48,
           "mo_on_peak_w_saving_vs_old_pct": 17.39,
-          "mo_on_peak_w_saving_vs_new_pct": 15.33
+          "mo_on_peak_w_saving_vs_new_pct": 17.6
         },
         {
           "strategy": "F5a_energy",
@@ -14845,13 +15971,13 @@
           "mean_monthly_on_peak_w_m2": 23.893,
           "annual_peak_w_m2": 33.662,
           "eui_change_vs_old_pct": -9.44,
-          "eui_change_vs_new_pct": -5.49,
+          "eui_change_vs_new_pct": -5.47,
           "cost_saving_vs_old_pct": 10.28,
-          "cost_saving_vs_new_pct": 5.6,
+          "cost_saving_vs_new_pct": 5.73,
           "on_peak_saving_vs_old_pct": 11.5,
-          "on_peak_saving_vs_new_pct": 5.75,
+          "on_peak_saving_vs_new_pct": 6.09,
           "mo_on_peak_w_saving_vs_old_pct": 1.06,
-          "mo_on_peak_w_saving_vs_new_pct": -1.4
+          "mo_on_peak_w_saving_vs_new_pct": 1.31
         },
         {
           "strategy": "F5a_cost_gd",
@@ -14861,13 +15987,13 @@
           "mean_monthly_on_peak_w_m2": 21.229,
           "annual_peak_w_m2": 47.31,
           "eui_change_vs_old_pct": -3.94,
-          "eui_change_vs_new_pct": 0.25,
+          "eui_change_vs_new_pct": 0.27,
           "cost_saving_vs_old_pct": 22.47,
-          "cost_saving_vs_new_pct": 18.43,
+          "cost_saving_vs_new_pct": 18.54,
           "on_peak_saving_vs_old_pct": 35.94,
-          "on_peak_saving_vs_new_pct": 31.77,
+          "on_peak_saving_vs_new_pct": 32.02,
           "mo_on_peak_w_saving_vs_old_pct": 12.1,
-          "mo_on_peak_w_saving_vs_new_pct": 9.9
+          "mo_on_peak_w_saving_vs_new_pct": 12.31
         }
       ],
       "rh_floor_percent": 15.0
@@ -14877,7 +16003,16 @@
       "profile": "paper",
       "currency": "flat_eq_kWh",
       "tariff_name": "Guangdong_DRC_2021_331_TOU",
-      "new_baseline_winner_id": "supp_coord_from_best_m3",
+      "new_baseline_winner_id": "s41_mixed_organic_m3",
+      "baseline_selection_objective": "min(eui_b_no_reheat_kwh_m2)",
+      "reheat_opt_f6_flex_ref": {
+        "winner_id": "supp_coord_from_best_m3",
+        "eui_no_reheat_kwh_m2": 82.81,
+        "eui_reheat_kwh_m2": 84.69,
+        "var_cost_per_m2": 102.708,
+        "on_peak_kwh_m2": 37.095,
+        "mean_monthly_on_peak_w_m2": 24.962
+      },
       "old_f6_flex": {
         "eui_no_reheat_kwh_m2": 89.23,
         "var_cost_per_m2": 108.942,
@@ -14886,14 +16021,14 @@
         "annual_peak_w_m2": 34.439
       },
       "new_f6_flex": {
-        "eui_no_reheat_kwh_m2": 82.81,
-        "eui_reheat_kwh_m2": 84.69,
+        "eui_no_reheat_kwh_m2": 81.57,
+        "eui_reheat_kwh_m2": 86.36,
         "viol_b": 0.0,
         "atl_pct": 100.0,
-        "var_cost_per_m2": 102.708,
-        "on_peak_kwh_m2": 37.095,
-        "mean_monthly_on_peak_w_m2": 24.962,
-        "annual_peak_w_m2": 34.028
+        "var_cost_per_m2": 101.594,
+        "on_peak_kwh_m2": 36.837,
+        "mean_monthly_on_peak_w_m2": 24.358,
+        "annual_peak_w_m2": 41.368
       },
       "strategies": [
         {
@@ -14904,13 +16039,13 @@
           "mean_monthly_on_peak_w_m2": 36.48,
           "annual_peak_w_m2": 45.467,
           "eui_change_vs_old_pct": -18.06,
-          "eui_change_vs_new_pct": -11.7,
+          "eui_change_vs_new_pct": -10.36,
           "cost_saving_vs_old_pct": 16.19,
-          "cost_saving_vs_new_pct": 11.1,
+          "cost_saving_vs_new_pct": 10.12,
           "on_peak_saving_vs_old_pct": 13.57,
-          "on_peak_saving_vs_new_pct": 10.05,
+          "on_peak_saving_vs_new_pct": 9.42,
           "mo_on_peak_w_saving_vs_old_pct": -40.19,
-          "mo_on_peak_w_saving_vs_new_pct": -46.14
+          "mo_on_peak_w_saving_vs_new_pct": -49.77
         },
         {
           "strategy": "F4_cost_gd",
@@ -14920,13 +16055,13 @@
           "mean_monthly_on_peak_w_m2": 20.681,
           "annual_peak_w_m2": 81.015,
           "eui_change_vs_old_pct": -4.06,
-          "eui_change_vs_new_pct": 3.37,
+          "eui_change_vs_new_pct": 4.94,
           "cost_saving_vs_old_pct": 24.82,
-          "cost_saving_vs_new_pct": 20.26,
+          "cost_saving_vs_new_pct": 19.38,
           "on_peak_saving_vs_old_pct": 47.99,
-          "on_peak_saving_vs_new_pct": 45.87,
+          "on_peak_saving_vs_new_pct": 45.49,
           "mo_on_peak_w_saving_vs_old_pct": 20.52,
-          "mo_on_peak_w_saving_vs_new_pct": 17.15
+          "mo_on_peak_w_saving_vs_new_pct": 15.1
         },
         {
           "strategy": "F5a_energy",
@@ -14936,13 +16071,13 @@
           "mean_monthly_on_peak_w_m2": 30.613,
           "annual_peak_w_m2": 42.963,
           "eui_change_vs_old_pct": -9.97,
-          "eui_change_vs_new_pct": -2.99,
+          "eui_change_vs_new_pct": -1.52,
           "cost_saving_vs_old_pct": 10.58,
-          "cost_saving_vs_new_pct": 5.15,
+          "cost_saving_vs_new_pct": 4.11,
           "on_peak_saving_vs_old_pct": 11.73,
-          "on_peak_saving_vs_new_pct": 8.13,
+          "on_peak_saving_vs_new_pct": 7.49,
           "mo_on_peak_w_saving_vs_old_pct": -17.65,
-          "mo_on_peak_w_saving_vs_new_pct": -22.64
+          "mo_on_peak_w_saving_vs_new_pct": -25.68
         },
         {
           "strategy": "F5a_cost_gd",
@@ -14952,13 +16087,13 @@
           "mean_monthly_on_peak_w_m2": 20.103,
           "annual_peak_w_m2": 48.902,
           "eui_change_vs_old_pct": -2.6,
-          "eui_change_vs_new_pct": 4.95,
+          "eui_change_vs_new_pct": 6.54,
           "cost_saving_vs_old_pct": 23.04,
-          "cost_saving_vs_new_pct": 18.37,
+          "cost_saving_vs_new_pct": 17.48,
           "on_peak_saving_vs_old_pct": 46.17,
-          "on_peak_saving_vs_new_pct": 43.98,
+          "on_peak_saving_vs_new_pct": 43.58,
           "mo_on_peak_w_saving_vs_old_pct": 22.74,
-          "mo_on_peak_w_saving_vs_new_pct": 19.47
+          "mo_on_peak_w_saving_vs_new_pct": 17.47
         }
       ],
       "rh_floor_percent": 15.0
