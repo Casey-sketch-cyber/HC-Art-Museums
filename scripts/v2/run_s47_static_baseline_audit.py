@@ -30,8 +30,11 @@ Implements ``docs/TASKS.md`` S4.7 (added by PR #31 review, ``docs/code_reviews/P
          (b) full global ``optimize_f6_object_band`` (fine grid ``0.5 C / 1% RH``, seeded with all
              feasible Step-2 bands) + Layer B M3.
       4. Pre-specified baseline selection rule:
-         among candidates with ``viol_b <= 1e-3`` and ``atl_pct == 100%``, select minimum
-         **reheat-inclusive** Layer B EUI (``eui_b_kwh_m2``).
+         among candidates with ``viol_b <= 1e-3`` and ``atl_pct == 100%``, reheat-inclusive
+         comparisons select minimum **reheat-inclusive** Layer B EUI (``eui_b_kwh_m2``), while
+         no-reheat comparisons (S4.3's 4 cases and G2's no-reheat reference) select minimum
+         **no-reheat** Layer B EUI (``eui_b_no_reheat_kwh_m2``) over the identical candidate
+         pool, feasibility rule, and RH floor (PR #32 Round-2 review Item 1).
       5. Recompute downstream metrics WITHOUT re-optimizing F4 or retraining F5a:
          - ``F4_A_replay`` and ``F4_B_selected`` savings & ``>= 5%`` counts across all 18 + 4 groups.
          - Gate G2 capture ratios (original-year 6 cases & new-year 4 cases; both ``F4_A_replay`` and
@@ -207,15 +210,21 @@ def select_best_static_baseline(
     viol_tol: float = LAYER_B_VIOL_TOL,
     atl_min_pct: float = ATL_REQUIRED_MIN_PCT,
     prefer_candidate_id: str | None = None,
+    eui_key: str = "eui_b_kwh_m2",
 ) -> dict[str, Any]:
     """Pre-specified S4.7 baseline selection rule.
 
     Among strictly feasible candidates (``viol_b <= viol_tol`` and ``atl_pct == 100%``),
-    select the candidate with the lowest **reheat-inclusive** Layer B EUI (``eui_b_kwh_m2``).
+    select the candidate with the lowest Layer B EUI under ``eui_key``:
+      - ``"eui_b_kwh_m2"`` (default): reheat-inclusive primary comparisons.
+      - ``"eui_b_no_reheat_kwh_m2"``: no-reheat comparisons (S4.3 and G2 no-reheat reference).
     Exact ties within ``1e-6 kWh/m^2`` prefer ``prefer_candidate_id`` (if given) so unchanged
     baselines retain their original identifier instead of switching to identical-band aliases;
-    remaining ties break deterministically on ``(viol_b, eui_b_no_reheat_kwh_m2, candidate_id)``.
+    remaining ties break deterministically on ``(viol_b, secondary_eui, candidate_id)``.
     """
+    if eui_key not in ("eui_b_kwh_m2", "eui_b_no_reheat_kwh_m2"):
+        raise ValueError(f"Unsupported eui_key={eui_key!r}; expected 'eui_b_kwh_m2' or 'eui_b_no_reheat_kwh_m2'.")
+    secondary_key = "eui_b_no_reheat_kwh_m2" if eui_key == "eui_b_kwh_m2" else "eui_b_kwh_m2"
     feasible = [c for c in candidates if is_candidate_feasible(c, viol_tol=viol_tol, atl_min_pct=atl_min_pct)]
     if not feasible:
         raise ValueError(
@@ -224,10 +233,10 @@ def select_best_static_baseline(
     return min(
         feasible,
         key=lambda c: (
-            round(float(c["eui_b_kwh_m2"]), 6),
+            round(float(c[eui_key]), 6),
             0 if (prefer_candidate_id is not None and str(c.get("candidate_id", "")) == prefer_candidate_id) else 1,
             round(float(c["viol_b"]), 9),
-            round(float(c.get("eui_b_no_reheat_kwh_m2", float("inf"))), 6),
+            round(float(c.get(secondary_key, float("inf"))), 6),
             str(c.get("candidate_id", "")),
         ),
     )
@@ -792,7 +801,8 @@ def _recompute_g2_tables(
         e6_old_rh = float(g["orig_baseline"]["eui_b_kwh_m2"])
         e6_old_nr = float(g["orig_baseline"]["eui_b_no_reheat_kwh_m2"])
         e6_new_rh = float(g["new_baseline"]["eui_b_kwh_m2"])
-        e6_new_nr = float(g["new_baseline"]["eui_b_no_reheat_kwh_m2"])
+        # No-reheat reference uses the lowest no-reheat feasible baseline in the same pool (PR #32 R2 Item 1)
+        e6_new_nr = float(g["new_baseline_no_reheat"]["eui_b_no_reheat_kwh_m2"])
         e4_a_rh = float(g["f4"]["e4_a_replay_kwh_m2"])
         e4_a_nr = float(g["f4"]["e4_a_replay_no_reheat_kwh_m2"])
         e4_sel_rh = float(g["f4"]["e4_b_selected_kwh_m2"])
@@ -862,6 +872,9 @@ def _recompute_g2_tables(
                 "e6_old_kwh_m2": e6_old_rh,
                 "e6_new_kwh_m2": e6_new_rh,
                 "e6_new_winner_id": g["new_baseline"]["candidate_id"],
+                "e6_old_no_reheat_kwh_m2": e6_old_nr,
+                "e6_new_no_reheat_kwh_m2": e6_new_nr,
+                "e6_new_no_reheat_winner_id": g["new_baseline_no_reheat"]["candidate_id"],
                 "e4_a_replay_kwh_m2": e4_a_rh,
                 "e4_b_selected_kwh_m2": e4_sel_rh,
                 "f4_a_vs_old_pct": g["f4_recomputed"]["f4_a_replay_vs_old_pct"],
@@ -882,7 +895,8 @@ def _recompute_g2_tables(
         e6_old_rh = float(g["orig_baseline"]["eui_b_kwh_m2"])
         e6_old_nr = float(g["orig_baseline"]["eui_b_no_reheat_kwh_m2"])
         e6_new_rh = float(g["new_baseline"]["eui_b_kwh_m2"])
-        e6_new_nr = float(g["new_baseline"]["eui_b_no_reheat_kwh_m2"])
+        # No-reheat reference uses the lowest no-reheat feasible baseline in the same pool (PR #32 R2 Item 1)
+        e6_new_nr = float(g["new_baseline_no_reheat"]["eui_b_no_reheat_kwh_m2"])
         e4_a_rh = float(g["f4"]["e4_a_replay_kwh_m2"])
         e4_a_nr = float(g["f4"]["e4_a_replay_no_reheat_kwh_m2"])
         e4_sel_rh = float(g["f4"]["e4_b_selected_kwh_m2"])
@@ -907,6 +921,9 @@ def _recompute_g2_tables(
                 "e6_old_kwh_m2": e6_old_rh,
                 "e6_new_kwh_m2": e6_new_rh,
                 "e6_new_winner_id": g["new_baseline"]["candidate_id"],
+                "e6_old_no_reheat_kwh_m2": e6_old_nr,
+                "e6_new_no_reheat_kwh_m2": e6_new_nr,
+                "e6_new_no_reheat_winner_id": g["new_baseline_no_reheat"]["candidate_id"],
                 "e4_a_replay_kwh_m2": e4_a_rh,
                 "e4_b_selected_kwh_m2": e4_sel_rh,
                 "f4_a_vs_old_pct": g["f4_recomputed"]["f4_a_replay_vs_old_pct"],
@@ -975,8 +992,9 @@ def _recompute_g2_tables(
 def _recompute_s43_tables(
     s43_data: dict[str, Any],
     s43_new_evals: dict[str, dict[str, Any]],
+    s43_reheat_ref_evals: dict[str, dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Recompute S4.3 no-reheat cost, on-peak electricity, monthly on-peak power, and carbon vs S4.7 baselines."""
+    """Recompute S4.3 no-reheat cost, on-peak electricity, monthly on-peak power, and carbon vs S4.7 no-reheat baselines."""
     out: dict[str, Any] = {}
     for clim, prof in S43_CASES:
         ckey = f"{clim}__{prof}"
@@ -984,6 +1002,8 @@ def _recompute_s43_tables(
         old_f6 = orig_case["deterministic"]["F6_M3"]["layer_b"]["flex"]
         new_rec = s43_new_evals[ckey]
         new_f6 = new_rec["flex"]
+        ref_rec = s43_reheat_ref_evals[ckey] if s43_reheat_ref_evals and ckey in s43_reheat_ref_evals else None
+        ref_f6 = ref_rec["flex"] if ref_rec is not None else None
 
         def _rel(ref: float, val: float) -> float:
             # Negative = reduction vs baseline, positive = increase (matches PR #31 Suggested #1 sign clarity)
@@ -1075,6 +1095,31 @@ def _recompute_s43_tables(
             "currency": old_f6["currency"],
             "tariff_name": old_f6["tariff_name"],
             "new_baseline_winner_id": new_rec["winner_id"],
+            "baseline_selection_objective": "min(eui_b_no_reheat_kwh_m2)",
+            **(
+                {
+                    "reheat_opt_f6_flex_ref": {
+                        "winner_id": ref_rec["winner_id"],
+                        "eui_no_reheat_kwh_m2": round(float(ref_f6["eui_kwh_m2"]), 2),
+                        "eui_reheat_kwh_m2": round(float(ref_rec["eui_b_reheat_kwh_m2"]), 2),
+                        "var_cost_per_m2": round(float(ref_f6["var_plus_dem_cost_per_m2"]), 3),
+                        "on_peak_kwh_m2": round(float(ref_f6["on_peak_kwh_m2"]), 3),
+                        "mean_monthly_on_peak_w_m2": round(float(ref_f6["mean_monthly_on_peak_w_m2"]), 3),
+                        **(
+                            {"gsdt_var_plus_dem_per_m2": round(float(ref_f6["secondary_tariff"]["var_plus_dem_cost_per_m2"]), 3)}
+                            if "secondary_tariff" in ref_f6
+                            else {}
+                        ),
+                        **(
+                            {"co2e_kg_per_m2": round(float(ref_f6["carbon"]["co2e_kg_per_m2"]), 3)}
+                            if "carbon" in ref_f6
+                            else {}
+                        ),
+                    }
+                }
+                if ref_rec is not None and ref_f6 is not None
+                else {}
+            ),
             "old_f6_flex": {
                 "eui_no_reheat_kwh_m2": round(float(old_f6["eui_kwh_m2"]), 2),
                 "var_cost_per_m2": round(float(old_f6["var_plus_dem_cost_per_m2"]), 3),
@@ -1228,38 +1273,64 @@ def write_summary_md(data: dict[str, Any], out_path: Path) -> None:
     g2s = data["g2_recomputed"]["summary"]
     gz_p = data["s43_recomputed"]["guangzhou__paper"]
     gz_pan_s43 = data["s43_recomputed"]["guangzhou__panel_painting"]
+    tpa_p_s43 = data["s43_recomputed"]["tampa__paper"]
+    tpa_pan_s43 = data["s43_recomputed"]["tampa__panel_painting"]
     gz_pan_rh15 = data["s43_gz_panel_rh15_audit"]
+    gz_mod_pan_g = data["groups"]["guangzhou__modern__panel_painting__orig"]
     mig = data["cross_year_migration_4groups"]
     diag = data["reheat_and_ordering_diagnostics"]
+
+    gz_mod_pan_old_eui = float(gz_mod_pan_g["orig_baseline"]["eui_b_kwh_m2"])
+    gz_mod_pan_old_f4_sel = float(gz_mod_pan_g["f4_recomputed"]["f4_b_selected_vs_old_pct"])
+    gz_rh15_old_eui = float(gz_pan_rh15["orig_baseline"]["eui_b_kwh_m2"])
+    gz_rh15_old_f4_sel = float(gz_pan_rh15["retired_f4_b_selected_vs_old_pct"])
+
+    gz_paper_xyear_row = next(
+        r for r in data["g2_recomputed"]["cross_year_rows"] if r["climate"] == "guangzhou" and r["profile"] == "paper"
+    )
+    gz_paper_xyear_cap = float(gz_paper_xyear_row["f5a_xyear"]["capture_vs_f4_a_new_pct"]["mean"])
+    nr_g2_orig_val = float(g2s["orig_6_no_reheat_f5a_vs_f4_a_new_pct"])
+    nr_g2_thresh_note = (
+        "**below the 50% threshold**" if nr_g2_orig_val < 50.0 else "at or above the 50% threshold"
+    )
+    xyear_zero_viol_total = sum(
+        int(r["f5a_xyear"]["zero_viol_seeds"]) for r in data["g2_recomputed"]["cross_year_rows"]
+    )
+    xyear_seeds_total = len(data["g2_recomputed"]["cross_year_rows"]) * len(
+        data["random_seeds"]["f5a_train_seeds_reused_from_s45"]
+    )
+    tpa_p_f5a_gst = next(s for s in tpa_p_s43["strategies"] if s["strategy"] == "F5a_cost_gst")
+    tpa_p_f5a_gsdt = next(s for s in tpa_p_s43["strategies"] if s["strategy"] == "F5a_cost_gsdt")
 
     lines: list[str] = [
         "# Task S4.7: Static Baseline Audit (Hot-Humid 18 Original-Year + 4 Cross-Year TMYx Groups)",
         "",
         f"- **Git commit**: `{data['git_commit']}`",
-        f"- **Selection rule (pre-specified)**: `viol_B <= {data['selection_rule']['viol_tol']}` and `ATL = 100%`, minimizing **reheat-inclusive** Layer B EUI (`eui_b_kwh_m2`).",
+        f"- **Selection rule (pre-specified)**: Among feasible candidates (`viol_B <= {data['selection_rule']['viol_tol']}` and `ATL = 100%`), reheat-inclusive comparisons use the lowest **reheat-inclusive** Layer B EUI (`eui_b_kwh_m2`), whereas no-reheat comparisons (S4.3's 4 cases and Gate G2's no-reheat reference) use the lowest **no-reheat** Layer B EUI (`eui_b_no_reheat_kwh_m2`) from the identical candidate pool, feasibility rule, and RH floor (PR #32 Round-2 review Item 1).",
         f"- **Guangzhou `panel_painting` RH floor**: `RH_lo >= {data['selection_rule']['guangzhou_modern_panel_rh_floor_percent']:.0f}%` is enforced **only** for `guangzhou/modern/panel_painting` (original year & TMYx, matching S4.5 Module 3b's retrained F4/F5a stack). Comparisons whose dynamic controllers have no 30% floor (`guangzhou/historic/panel_painting`, `guangzhou/retrofitted/panel_painting`, and S4.3 `guangzhou/modern/panel_painting`) use the standard `15%` RH floor (PR #32 review Item 1).",
         "- **Scope**: 18 original-year hot-humid groups (`singapore, guangzhou, tampa` × `historic, retrofitted, modern` × `panel_painting, paper`) + 4 cross-year TMYx `modern` groups (`tampa, guangzhou` × `panel_painting, paper`), plus the dedicated `RH >= 15%` audit for S4.3 `guangzhou/modern/panel_painting`. F4 and F5a trajectories are **NOT** re-optimized or retrained.",
         "",
         "## 1. Executive Summary (Old vs New Static Baselines)",
         "",
-        f"- **Groups where a strictly cheaper feasible static baseline was found**: **{agg['n_improved_reheat']} / 18** original-year groups (strictly lower reheat-inclusive Layer B EUI by > `0.01 kWh/m²`; `{agg['n_changed_id']} / 18` changed winning candidate ID) and **{data['aggregate_4_tmyx']['n_improved_reheat']} / 4** cross-year TMYx groups.",
+        f"- **Groups where a strictly cheaper feasible static baseline was found (reheat-inclusive primary)**: **{agg['n_improved_reheat']} / 18** original-year groups (strictly lower reheat-inclusive Layer B EUI by > `0.01 kWh/m²`; `{agg['n_changed_id']} / 18` changed winning candidate ID) and **{data['aggregate_4_tmyx']['n_improved_reheat']} / 4** cross-year TMYx groups.",
         f"- **`F4_B_selected` vs static baseline (18 original-year groups, reheat-inclusive)**:",
         f"  - `>= 5%` count: **{agg['f4_sel_ge_5pct_old']} / 18** (old) -> **{agg['f4_sel_ge_5pct_new']} / 18** (new); `> 0%` count: **{agg['f4_sel_pos_old']} / 18** -> **{agg['f4_sel_pos_new']} / 18**.",
         f"  - 18-group range: `{agg['f4_sel_min_old_pct']:+.2f}%` to `{agg['f4_sel_max_old_pct']:+.2f}%` (old) -> **`{agg['f4_sel_min_new_pct']:+.2f}%` to `{agg['f4_sel_max_new_pct']:+.2f}%`** (new).",
-        f"  - 6 `modern` groups range: `{agg['f4_sel_modern_min_old_pct']:+.2f}%` to `{agg['f4_sel_modern_max_old_pct']:+.2f}%` (old) -> **`{agg['f4_sel_modern_min_new_pct']:+.2f}%` to `{agg['f4_sel_modern_max_new_pct']:+.2f}%`** (new). *(Note: the \"old\" column uses S4.5 Module 3b's `RH >= 30%` stack for `guangzhou/modern/panel_painting` [`81.29 kWh/m²`, `F4_B_selected` `+16.36%`], not the retired `RH >= 15%` stack [`81.63 kWh/m²`, `+19.54%`] reported in S4.5 Table 1 / PR #31 Table 2.)*",
+        f"  - 6 `modern` groups range: `{agg['f4_sel_modern_min_old_pct']:+.2f}%` to `{agg['f4_sel_modern_max_old_pct']:+.2f}%` (old) -> **`{agg['f4_sel_modern_min_new_pct']:+.2f}%` to `{agg['f4_sel_modern_max_new_pct']:+.2f}%`** (new). *(Note: the \"old\" column uses S4.5 Module 3b's `RH >= 30%` stack for `guangzhou/modern/panel_painting` [`{gz_mod_pan_old_eui:.2f} kWh/m²`, `F4_B_selected` `{gz_mod_pan_old_f4_sel:+.2f}%`], not the retired `RH >= 15%` stack [`{gz_rh15_old_eui:.2f} kWh/m²`, `{gz_rh15_old_f4_sel:+.2f}%`] reported in S4.5 Table 1 / PR #31 Table 2.)*",
         f"- **`F4_A_replay` vs static baseline (18 original-year groups, reheat-inclusive)**:",
         f"  - `>= 5%` count: **{agg['f4_a_ge_5pct_old']} / 18** (old) -> **{agg['f4_a_ge_5pct_new']} / 18** (new); `> 0%` count: **{agg['f4_a_pos_old']} / 18** -> **{agg['f4_a_pos_new']} / 18**.",
         f"  - 18-group range: `{agg['f4_a_min_old_pct']:+.2f}%` to `{agg['f4_a_max_old_pct']:+.2f}%` (old) -> **`{agg['f4_a_min_new_pct']:+.2f}%` to `{agg['f4_a_max_new_pct']:+.2f}%`** (new).",
         f"- **Gate G2 causal `F5a` capture ratio (primary cross-year-feasible stack; F5a was trained as a residual policy around the original F6 baseline and was not retrained around the S4.7 baselines — capture after retraining was not tested)**:",
         f"  - Original-year 6-case mean (`F4_A_replay` denominator, reheat-inclusive): `{g2s['orig_6_f5a_vs_f4_a_old_pct']:.1f}%` (old) -> **`{g2s['orig_6_f5a_vs_f4_a_new_pct']:.1f}%`** (new) [strict selector: `{g2s['orig_6_f5a_strict_vs_f4_a_old_pct']:.1f}%` -> `{g2s['orig_6_f5a_strict_vs_f4_a_new_pct']:.1f}%`; `F5b`: `{g2s['orig_6_f5b_vs_f4_a_old_pct']:.1f}%` -> `{g2s['orig_6_f5b_vs_f4_a_new_pct']:.1f}%`].",
         f"  - Original-year 6-case mean (`F4_B_selected` denominator, reheat-inclusive): `{g2s['orig_6_f5a_vs_f4_sel_old_pct']:.1f}%` (old) -> **`{g2s['orig_6_f5a_vs_f4_sel_new_pct']:.1f}%`** (new) [strict selector: `{g2s['orig_6_f5a_strict_vs_f4_sel_old_pct']:.1f}%` -> `{g2s['orig_6_f5a_strict_vs_f4_sel_new_pct']:.1f}%`; `F5b`: `{g2s['orig_6_f5b_vs_f4_sel_old_pct']:.1f}%` -> `{g2s['orig_6_f5b_vs_f4_sel_new_pct']:.1f}%`].",
-        f"  - Original-year 6-case mean (**no-reheat** Layer B reference, `F4_A_replay` denominator): `{g2s['orig_6_no_reheat_f5a_vs_f4_a_old_pct']:.1f}%` (old) -> **`{g2s['orig_6_no_reheat_f5a_vs_f4_a_new_pct']:.1f}%`** (new — **below the 50% threshold**; combined with `guangzhou/paper` TMYx at `48.0%`, Gate G2 should not be described as passing robustly across all accounting conventions).",
-        f"  - Cross-year TMYx 4-case mean (`F4_A_replay` denominator, reheat-inclusive): `{g2s['xyear_4_f5a_vs_f4_a_old_pct']:.1f}%` (old) -> **`{g2s['xyear_4_f5a_vs_f4_a_new_pct']:.1f}%`** (new) [no-reheat ref: `{g2s['xyear_4_no_reheat_f5a_vs_f4_a_old_pct']:.1f}%` -> `{g2s['xyear_4_no_reheat_f5a_vs_f4_a_new_pct']:.1f}%`].",
+        f"  - Original-year 6-case mean (**no-reheat** Layer B reference using lowest no-reheat feasible baselines, `F4_A_replay` denominator): `{g2s['orig_6_no_reheat_f5a_vs_f4_a_old_pct']:.1f}%` (old) -> **`{nr_g2_orig_val:.1f}%`** (new — {nr_g2_thresh_note}; combined with `guangzhou/paper` TMYx at `{gz_paper_xyear_cap:.1f}%`, Gate G2 should not be described as passing robustly across all accounting conventions).",
+        f"  - Cross-year TMYx 4-case mean (`F4_A_replay` denominator, reheat-inclusive): `{g2s['xyear_4_f5a_vs_f4_a_old_pct']:.1f}%` (old) -> **`{g2s['xyear_4_f5a_vs_f4_a_new_pct']:.1f}%`** (new) [no-reheat ref using lowest no-reheat feasible baselines: `{g2s['xyear_4_no_reheat_f5a_vs_f4_a_old_pct']:.1f}%` -> **`{g2s['xyear_4_no_reheat_f5a_vs_f4_a_new_pct']:.1f}%`**].",
         f"  - Cross-year TMYx 4-case mean (`F4_B_selected` denominator, reheat-inclusive): `{g2s['xyear_4_f5a_vs_f4_sel_old_pct']:.1f}%` (old) -> **`{g2s['xyear_4_f5a_vs_f4_sel_new_pct']:.1f}%`** (new).",
-        f"- **S4.3 Guangzhou `modern/paper` load flexibility (no-reheat protocol matching S4.3)**:",
-        f"  - Static baseline shifts from `{gz_p['old_f6_flex']['eui_no_reheat_kwh_m2']:.2f}` to **`{gz_p['new_f6_flex']['eui_no_reheat_kwh_m2']:.2f} kWh/m²`** (`{gz_p['new_baseline_winner_id']}`), flat-eq TOU cost `{gz_p['old_f6_flex']['var_cost_per_m2']:.2f}` -> **`{gz_p['new_f6_flex']['var_cost_per_m2']:.2f}`**, on-peak electricity `{gz_p['old_f6_flex']['on_peak_kwh_m2']:.2f}` -> **`{gz_p['new_f6_flex']['on_peak_kwh_m2']:.2f} kWh/m²`**, mean monthly on-peak peak power `{gz_p['old_f6_flex']['mean_monthly_on_peak_w_m2']:.2f}` -> **`{gz_p['new_f6_flex']['mean_monthly_on_peak_w_m2']:.2f} W/m²`**.",
-        f"- **S4.3 Guangzhou `modern/panel_painting` (`RH >= 15%` matched to S4.3 controllers)**:",
-        f"  - Static baseline shifts from `{gz_pan_s43['old_f6_flex']['eui_no_reheat_kwh_m2']:.2f}` (`{gz_pan_rh15['orig_baseline']['eui_b_kwh_m2']:.2f}` reheat) to **`{gz_pan_s43['new_f6_flex']['eui_no_reheat_kwh_m2']:.2f} kWh/m²`** (`{gz_pan_rh15['new_baseline']['eui_b_kwh_m2']:.2f}` reheat, `{gz_pan_s43['new_baseline_winner_id']}`).",
+        f"- **S4.3 Load flexibility (no-reheat protocol matching S4.3, using lowest no-reheat feasible static baseline per group)**:",
+        f"  - **Guangzhou `modern/paper`**: static baseline shifts from `{gz_p['old_f6_flex']['eui_no_reheat_kwh_m2']:.2f}` to **`{gz_p['new_f6_flex']['eui_no_reheat_kwh_m2']:.2f} kWh/m²`** (`{gz_p['new_baseline_winner_id']}`; reheat-opt ref `{gz_p['reheat_opt_f6_flex_ref']['eui_no_reheat_kwh_m2']:.2f}`), flat-eq TOU cost `{gz_p['old_f6_flex']['var_cost_per_m2']:.2f}` -> **`{gz_p['new_f6_flex']['var_cost_per_m2']:.2f}`**, on-peak electricity `{gz_p['old_f6_flex']['on_peak_kwh_m2']:.2f}` -> **`{gz_p['new_f6_flex']['on_peak_kwh_m2']:.2f} kWh/m²`**, mean monthly on-peak peak power `{gz_p['old_f6_flex']['mean_monthly_on_peak_w_m2']:.2f}` -> **`{gz_p['new_f6_flex']['mean_monthly_on_peak_w_m2']:.2f} W/m²`**.",
+        f"  - **Guangzhou `modern/panel_painting` (`RH >= 15%`)**: static baseline shifts from `{gz_pan_s43['old_f6_flex']['eui_no_reheat_kwh_m2']:.2f}` to **`{gz_pan_s43['new_f6_flex']['eui_no_reheat_kwh_m2']:.2f} kWh/m²`** (`{gz_pan_s43['new_baseline_winner_id']}`; reheat-opt ref `{gz_pan_s43['reheat_opt_f6_flex_ref']['eui_no_reheat_kwh_m2']:.2f}`).",
+        f"  - **Tampa `modern/paper`**: static baseline shifts from `{tpa_p_s43['old_f6_flex']['eui_no_reheat_kwh_m2']:.2f}` to **`{tpa_p_s43['new_f6_flex']['eui_no_reheat_kwh_m2']:.2f} kWh/m²`** (`{tpa_p_s43['new_baseline_winner_id']}`; reheat-opt ref `{tpa_p_s43['reheat_opt_f6_flex_ref']['eui_no_reheat_kwh_m2']:.2f}`), reducing `F5a_cost_gst` GST cost saving from `{tpa_p_f5a_gst['cost_saving_vs_old_pct']:+.1f}%` to **`{tpa_p_f5a_gst['cost_saving_vs_new_pct']:+.1f}%`** (on-peak kWh saving `{tpa_p_f5a_gst['on_peak_saving_vs_old_pct']:+.1f}%` -> **`{tpa_p_f5a_gst['on_peak_saving_vs_new_pct']:+.1f}%`**) and `F5a_cost_gsdt` GSDT cost / OGE CO2e saving to **`{tpa_p_f5a_gsdt['gsdt_saving_vs_new_pct']:+.1f}%`** / **`{tpa_p_f5a_gsdt['co2e_saving_vs_new_pct']:+.1f}%`**.",
+        f"  - **Tampa `modern/panel_painting`**: static baseline shifts from `{tpa_pan_s43['old_f6_flex']['eui_no_reheat_kwh_m2']:.2f}` to **`{tpa_pan_s43['new_f6_flex']['eui_no_reheat_kwh_m2']:.2f} kWh/m²`** (`{tpa_pan_s43['new_baseline_winner_id']}`; reheat-opt ref `{tpa_pan_s43['reheat_opt_f6_flex_ref']['eui_no_reheat_kwh_m2']:.2f}`).",
         "",
         "## 2. All 18 Original-Year + 4 New-Year TMYx Static Baselines (Old vs New)",
         "",
@@ -1294,7 +1365,7 @@ def write_summary_md(data: dict[str, Any], out_path: Path) -> None:
     lines.extend(
         [
             "",
-            "> **Table 2 notes**: (1) `†` marks a candidate taken from S4.1's Layer A band (`derived_band_a`, without S4.1 Layer B M3) that passed verbatim on EnergyPlus Layer B (`viol_B = 0.0000`, `ATL = 100.0%`). (2) For `guangzhou/modern/panel_painting` (orig & TMYx), both static candidates and the compared F4/F5a controllers enforce `RH_lo >= 30%` (S4.5 Module 3b; old orig baseline `81.29 kWh/m²`, `F4_B_selected` `+16.36%`, rather than the retired `RH >= 15%` S4.5 Table 1 value `81.63 kWh/m²` / `+19.54%`). For `guangzhou/historic/panel_painting` and `guangzhou/retrofitted/panel_painting`, both static candidates and the compared F4 trajectories use `RH_lo >= 15%`.",
+            f"> **Table 2 notes**: (1) `†` marks a candidate taken from S4.1's Layer A band (`derived_band_a`, without S4.1 Layer B M3) that passed verbatim on EnergyPlus Layer B (`viol_B = 0.0000`, `ATL = 100.0%`). (2) For `guangzhou/modern/panel_painting` (orig & TMYx), both static candidates and the compared F4/F5a controllers enforce `RH_lo >= 30%` (S4.5 Module 3b; old orig baseline `{gz_mod_pan_old_eui:.2f} kWh/m²`, `F4_B_selected` `{gz_mod_pan_old_f4_sel:+.2f}%`, rather than the retired `RH >= 15%` S4.5 Table 1 value `{gz_rh15_old_eui:.2f} kWh/m²` / `{gz_rh15_old_f4_sel:+.2f}%`). For `guangzhou/historic/panel_painting` and `guangzhou/retrofitted/panel_painting`, both static candidates and the compared F4 trajectories use `RH_lo >= 15%`.",
             "",
             "## 3. Gate G2 Capture Ratios: Original-Year 6 Cases & New-Year 4 Cases (Old vs New Baselines)",
             "",
@@ -1355,13 +1426,15 @@ def write_summary_md(data: dict[str, Any], out_path: Path) -> None:
         f"| **4-case mean** | **subtropical TMYx** | — | — | — | — "
         f"| **{g2s['xyear_4_f5a_vs_f4_a_old_pct']:.1f}%→{g2s['xyear_4_f5a_vs_f4_a_new_pct']:.1f}%** "
         f"| **{g2s['xyear_4_f5a_vs_f4_sel_old_pct']:.1f}%→{g2s['xyear_4_f5a_vs_f4_sel_new_pct']:.1f}%** "
-        f"| {g2s['xyear_4_no_reheat_f5a_vs_f4_a_old_pct']:.1f}%→{g2s['xyear_4_no_reheat_f5a_vs_f4_a_new_pct']:.1f}% | **20 / 20** |"
+        f"| {g2s['xyear_4_no_reheat_f5a_vs_f4_a_old_pct']:.1f}%→**{g2s['xyear_4_no_reheat_f5a_vs_f4_a_new_pct']:.1f}%** | **{xyear_zero_viol_total} / {xyear_seeds_total}** |"
     )
 
     lines.extend(
         [
             "",
-            "## 4. S4.3 Load Flexibility Recomputation (No-Reheat Layer B Protocol Matching S4.3)",
+            "> **Section 3 no-reheat note**: The `No-RH Cap (F4_A)` columns use each group's lowest **no-reheat** Layer B feasible static baseline (`eui_b_no_reheat_kwh_m2`, identical pool & RH floor) so both numerator and denominator follow the no-reheat convention.",
+            "",
+            "## 4. S4.3 Load Flexibility Recomputation (No-Reheat Layer B Protocol; Lowest No-Reheat Feasible Baselines)",
             "",
             "### 4.1 Guangzhou `modern/paper` (Required by S4.7 Task Card)",
             "",
@@ -1371,11 +1444,16 @@ def write_summary_md(data: dict[str, Any], out_path: Path) -> None:
     )
     of = gz_p["old_f6_flex"]
     nf = gz_p["new_f6_flex"]
+    rf = gz_p.get("reheat_opt_f6_flex_ref")
     lines.append(
         f"| `F6_M3` (old S4.1/S4.3) | {of['eui_no_reheat_kwh_m2']:.2f} | {of['var_cost_per_m2']:.2f} | 0.0% | {of['on_peak_kwh_m2']:.2f} | 0.0% | {of['mean_monthly_on_peak_w_m2']:.2f} | 0.0% |"
     )
+    if rf is not None:
+        lines.append(
+            f"| `F6_S4.7` reheat-opt ref (`{rf['winner_id']}`) | {rf['eui_no_reheat_kwh_m2']:.2f} | {rf['var_cost_per_m2']:.2f} | — | {rf['on_peak_kwh_m2']:.2f} | — | {rf['mean_monthly_on_peak_w_m2']:.2f} | — |"
+        )
     lines.append(
-        f"| `F6_S4.7` (`{gz_p['new_baseline_winner_id']}`) | **{nf['eui_no_reheat_kwh_m2']:.2f}** | **{nf['var_cost_per_m2']:.2f}** | — | **{nf['on_peak_kwh_m2']:.2f}** | — | **{nf['mean_monthly_on_peak_w_m2']:.2f}** | — |"
+        f"| **`F6_S4.7` no-reheat-opt (`{gz_p['new_baseline_winner_id']}`)** | **{nf['eui_no_reheat_kwh_m2']:.2f}** | **{nf['var_cost_per_m2']:.2f}** | — | **{nf['on_peak_kwh_m2']:.2f}** | — | **{nf['mean_monthly_on_peak_w_m2']:.2f}** | — |"
     )
     for sr in gz_p["strategies"]:
         lines.append(
@@ -1388,33 +1466,38 @@ def write_summary_md(data: dict[str, Any], out_path: Path) -> None:
     lines.extend(
         [
             "",
-            "### 4.2 Other Three S4.3 Cases (Full Consistency Audit; Guangzhou `panel_painting` Matched at `RH >= 15%`)",
+            "### 4.2 Other Three S4.3 Cases (Full Consistency Audit; Lowest No-Reheat Feasible Baselines; Guangzhou `panel_painting` at `RH >= 15%`)",
             "",
-            "| Case | RH Floor | New Winner | EUI Old→New | Cost Old→New | On-Peak kWh/m² Old→New | Mean Mo On-Peak W/m² Old→New | Key Flex Strategy Cost/Peak Sav (Old→New) |",
+            "| Case | RH Floor | No-RH Winner (Reheat-Opt Ref) | EUI Old→New (Ref) | Cost Old→New (Ref) | On-Peak kWh/m² Old→New | Mean Mo On-Peak W/m² Old→New | Key Flex Strategy Cost/Peak Sav (Old→New) |",
             "|---|---:|---|---:|---:|---:|---:|---|",
         ]
     )
     for ckey in ("guangzhou__panel_painting", "tampa__panel_painting", "tampa__paper"):
         cr = data["s43_recomputed"][ckey]
         o2, n2 = cr["old_f6_flex"], cr["new_f6_flex"]
+        r2 = cr.get("reheat_opt_f6_flex_ref")
+        ref_id = f" (`{r2['winner_id']}`)" if r2 is not None else ""
+        ref_eui = f" ({r2['eui_no_reheat_kwh_m2']:.2f})" if r2 is not None else ""
+        ref_cost = f" ({r2['var_cost_per_m2']:.2f})" if r2 is not None else ""
         key_strat = next(
             (s for s in cr["strategies"] if s["strategy"] in ("F5a_cost_gd", "F5a_cost_gst")),
             cr["strategies"][0],
         )
         lines.append(
-            f"| `{ckey}` | ≥{cr['rh_floor_percent']:.0f}% | `{cr['new_baseline_winner_id']}` "
-            f"| {o2['eui_no_reheat_kwh_m2']:.2f}→{n2['eui_no_reheat_kwh_m2']:.2f} "
-            f"| {o2['var_cost_per_m2']:.2f}→{n2['var_cost_per_m2']:.2f} "
-            f"| {o2['on_peak_kwh_m2']:.2f}→{n2['on_peak_kwh_m2']:.2f} "
-            f"| {o2['mean_monthly_on_peak_w_m2']:.2f}→{n2['mean_monthly_on_peak_w_m2']:.2f} "
-            f"| `{key_strat['strategy']}` cost {key_strat['cost_saving_vs_old_pct']:+.1f}%→{key_strat['cost_saving_vs_new_pct']:+.1f}%, "
-            f"on-peak {key_strat['on_peak_saving_vs_old_pct']:+.1f}%→{key_strat['on_peak_saving_vs_new_pct']:+.1f}% |"
+            f"| `{ckey}` | ≥{cr['rh_floor_percent']:.0f}% | `{cr['new_baseline_winner_id']}`{ref_id} "
+            f"| {o2['eui_no_reheat_kwh_m2']:.2f}→**{n2['eui_no_reheat_kwh_m2']:.2f}**{ref_eui} "
+            f"| {o2['var_cost_per_m2']:.2f}→**{n2['var_cost_per_m2']:.2f}**{ref_cost} "
+            f"| {o2['on_peak_kwh_m2']:.2f}→**{n2['on_peak_kwh_m2']:.2f}** "
+            f"| {o2['mean_monthly_on_peak_w_m2']:.2f}→**{n2['mean_monthly_on_peak_w_m2']:.2f}** "
+            f"| `{key_strat['strategy']}` cost {key_strat['cost_saving_vs_old_pct']:+.1f}%→**{key_strat['cost_saving_vs_new_pct']:+.1f}%**, "
+            f"on-peak {key_strat['on_peak_saving_vs_old_pct']:+.1f}%→**{key_strat['on_peak_saving_vs_new_pct']:+.1f}%** |"
         )
 
+    gz_rh15_nr_win = gz_pan_rh15["new_baseline_no_reheat"]
     lines.extend(
         [
             "",
-            f"> **S4.3 Guangzhou `panel_painting` (`RH >= 15%` audit detail)**: Because S4.3 dynamic controllers were optimized/trained with `RH >= 15%` (prior to S4.5), a dedicated `RH >= 15%` audit (`guangzhou__modern__panel_painting__orig_rh15`) was run with the identical candidate pool + supplementary search + selection rule: original S4.1 baseline `{gz_pan_rh15['orig_baseline']['eui_b_kwh_m2']:.2f}` reheat (`{gz_pan_rh15['orig_baseline']['eui_b_no_reheat_kwh_m2']:.2f}` no-reheat) -> new winner `{gz_pan_rh15['new_baseline']['candidate_id']}` at **`{gz_pan_rh15['new_baseline']['eui_b_kwh_m2']:.2f}` reheat (`{gz_pan_rh15['new_baseline']['eui_b_no_reheat_kwh_m2']:.2f}` no-reheat)**, `viol_B = {gz_pan_rh15['new_baseline']['viol_b']:.4f}`, `ATL = {gz_pan_rh15['new_baseline']['atl_pct']:.1f}%`.",
+            f"> **S4.3 Guangzhou `panel_painting` (`RH >= 15%` audit detail)**: Because S4.3 dynamic controllers were optimized/trained with `RH >= 15%` (prior to S4.5), a dedicated `RH >= 15%` audit (`{gz_pan_rh15['group_key']}`) was run over the identical candidate pool + supplementary search: original S4.1 baseline `{gz_pan_rh15['orig_baseline']['eui_b_kwh_m2']:.2f}` reheat (`{gz_pan_rh15['orig_baseline']['eui_b_no_reheat_kwh_m2']:.2f}` no-reheat) -> reheat-optimal `{gz_pan_rh15['new_baseline']['candidate_id']}` at `{gz_pan_rh15['new_baseline']['eui_b_kwh_m2']:.2f}` reheat (`{gz_pan_rh15['new_baseline']['eui_b_no_reheat_kwh_m2']:.2f}` no-reheat); no-reheat-optimal `{gz_rh15_nr_win['candidate_id']}` at **`{gz_rh15_nr_win['eui_b_no_reheat_kwh_m2']:.2f}` no-reheat** (`{gz_rh15_nr_win['eui_b_kwh_m2']:.2f}` reheat, `viol_B = {gz_rh15_nr_win['viol_b']:.4f}`, `ATL = {gz_rh15_nr_win['atl_pct']:.1f}%`).",
             "",
             "| Guangzhou `panel_painting` (`RH >= 15%`) Strategy | EUI (No-RH) | TOU Cost (flat-eq/m²) | Cost Sav Old→New | On-Peak kWh/m² | On-Peak Sav Old→New | Mean Mo On-Peak W/m² | Mo Peak W Sav Old→New |",
             "|---|---:|---:|---:|---:|---:|---:|---:|",
@@ -1422,11 +1505,16 @@ def write_summary_md(data: dict[str, Any], out_path: Path) -> None:
     )
     op = gz_pan_s43["old_f6_flex"]
     np_f = gz_pan_s43["new_f6_flex"]
+    rp_f = gz_pan_s43.get("reheat_opt_f6_flex_ref")
     lines.append(
         f"| `F6_M3` (old S4.1/S4.3, `RH>=15%`) | {op['eui_no_reheat_kwh_m2']:.2f} | {op['var_cost_per_m2']:.2f} | 0.0% | {op['on_peak_kwh_m2']:.2f} | 0.0% | {op['mean_monthly_on_peak_w_m2']:.2f} | 0.0% |"
     )
+    if rp_f is not None:
+        lines.append(
+            f"| `F6_S4.7` reheat-opt ref (`{rp_f['winner_id']}`, `RH>=15%`) | {rp_f['eui_no_reheat_kwh_m2']:.2f} | {rp_f['var_cost_per_m2']:.2f} | — | {rp_f['on_peak_kwh_m2']:.2f} | — | {rp_f['mean_monthly_on_peak_w_m2']:.2f} | — |"
+        )
     lines.append(
-        f"| `F6_S4.7` (`{gz_pan_s43['new_baseline_winner_id']}`, `RH>=15%`) | **{np_f['eui_no_reheat_kwh_m2']:.2f}** | **{np_f['var_cost_per_m2']:.2f}** | — | **{np_f['on_peak_kwh_m2']:.2f}** | — | **{np_f['mean_monthly_on_peak_w_m2']:.2f}** | — |"
+        f"| **`F6_S4.7` no-reheat-opt (`{gz_pan_s43['new_baseline_winner_id']}`, `RH>=15%`)** | **{np_f['eui_no_reheat_kwh_m2']:.2f}** | **{np_f['var_cost_per_m2']:.2f}** | — | **{np_f['on_peak_kwh_m2']:.2f}** | — | **{np_f['mean_monthly_on_peak_w_m2']:.2f}** | — |"
     )
     for sr in gz_pan_s43["strategies"]:
         lines.append(
@@ -1439,7 +1527,33 @@ def write_summary_md(data: dict[str, Any], out_path: Path) -> None:
     lines.extend(
         [
             "",
-            "### 4.3 Tampa `modern` GSDT Demand Cost & OGE Carbon Recomputation (Old vs New Baselines)",
+            "### 4.3 Tampa `modern` GSDT Demand Cost & OGE Carbon Recomputation (Old vs New No-Reheat Baselines)",
+            "",
+            "| Case | Baseline | EUI (No-RH) | GST Cost ($/m²) | GSDT Cost ($/m²) | OGE CO2e (kg/m²) | On-Peak kWh/m² | Mean Mo On-Peak W/m² |",
+            "|---|---|---:|---:|---:|---:|---:|---:|",
+        ]
+    )
+    for ckey in ("tampa__panel_painting", "tampa__paper"):
+        cr = data["s43_recomputed"][ckey]
+        ob, nb, rb = cr["old_f6_flex"], cr["new_f6_flex"], cr.get("reheat_opt_f6_flex_ref")
+        lines.append(
+            f"| `{ckey}` | `F6_M3` (old) | {ob['eui_no_reheat_kwh_m2']:.2f} | {ob['var_cost_per_m2']:.2f} "
+            f"| {ob.get('gsdt_var_plus_dem_per_m2', 0.0):.2f} | {ob.get('co2e_kg_per_m2', 0.0):.2f} "
+            f"| {ob['on_peak_kwh_m2']:.2f} | {ob['mean_monthly_on_peak_w_m2']:.2f} |"
+        )
+        if rb is not None:
+            lines.append(
+                f"| `{ckey}` | reheat-opt ref (`{rb['winner_id']}`) | {rb['eui_no_reheat_kwh_m2']:.2f} | {rb['var_cost_per_m2']:.2f} "
+                f"| {rb.get('gsdt_var_plus_dem_per_m2', 0.0):.2f} | {rb.get('co2e_kg_per_m2', 0.0):.2f} "
+                f"| {rb['on_peak_kwh_m2']:.2f} | {rb['mean_monthly_on_peak_w_m2']:.2f} |"
+            )
+        lines.append(
+            f"| `{ckey}` | **no-reheat-opt (`{cr['new_baseline_winner_id']}`)** | **{nb['eui_no_reheat_kwh_m2']:.2f}** "
+            f"| **{nb['var_cost_per_m2']:.2f}** | **{nb.get('gsdt_var_plus_dem_per_m2', 0.0):.2f}** "
+            f"| **{nb.get('co2e_kg_per_m2', 0.0):.2f}** | **{nb['on_peak_kwh_m2']:.2f}** | **{nb['mean_monthly_on_peak_w_m2']:.2f}** |"
+        )
+    lines.extend(
+        [
             "",
             "| Case | Strategy | GST Cost Sav Old→New | GSDT Cost Sav Old→New | OGE CO2e Sav Old→New | On-Peak kWh Sav Old→New |",
             "|---|---|---:|---:|---:|---:|",
@@ -1992,7 +2106,10 @@ def main() -> None:
                 sck = _supp_cache_key(clim, tier, prof, "orig", rh_fl)
                 all_c = list(orig_step2_map[gkey]) + list(cache["supp_searches"][sck].values())
                 orig_b, f4_info = _get_orig_and_f4(clim, tier, prof, "orig")
-                win = select_best_static_baseline(all_c, prefer_candidate_id=orig_b["source_id"])
+                win = select_best_static_baseline(all_c, prefer_candidate_id=orig_b["source_id"], eui_key="eui_b_kwh_m2")
+                win_nr = select_best_static_baseline(
+                    all_c, prefer_candidate_id=orig_b["source_id"], eui_key="eui_b_no_reheat_kwh_m2"
+                )
                 f4_rec = recompute_group_f4_metrics(
                     e6_old_rh=orig_b["eui_b_kwh_m2"],
                     e6_old_nr=orig_b["eui_b_no_reheat_kwh_m2"],
@@ -2012,6 +2129,7 @@ def main() -> None:
                     "rh_floor_percent": rh_fl,
                     "orig_baseline": orig_b,
                     "new_baseline": win,
+                    "new_baseline_no_reheat": win_nr,
                     "improved_reheat_kwh_m2": round(orig_b["eui_b_kwh_m2"] - win["eui_b_kwh_m2"], 4),
                     "improved_reheat_pct": round(_pct_saving(orig_b["eui_b_kwh_m2"], win["eui_b_kwh_m2"]), 4),
                     "changed_id": bool(win["candidate_id"] != orig_b["source_id"]),
@@ -2023,22 +2141,38 @@ def main() -> None:
     # Assemble dedicated S4.3 Guangzhou modern panel_painting RH>=15% audit record
     gz_rh15_all_c = list(gz_mod_rh15_step2) + list(cache["supp_searches"][gz_mod_rh15_key].values())
     m1_gz15 = m1["guangzhou__modern__panel_painting__orig"]
+    gz_rh15_orig_cand = next(c for c in gz_rh15_all_c if c["candidate_id"] == "s41_panel_painting_m3")
     gz_rh15_orig_b = {
         "source_id": "s41_panel_painting_m3",
         "rh_floor_percent": 15.0,
         "eui_b_kwh_m2": float(m1_gz15["e6_b_kwh_m2"]),
         "eui_b_no_reheat_kwh_m2": float(m1_gz15["e6_b_no_reheat_kwh_m2"]),
-        "viol_b": 0.0,
-        "atl_pct": 100.0,
+        "viol_b": float(gz_rh15_orig_cand["viol_b"]),
+        "atl_pct": float(gz_rh15_orig_cand["atl_pct"]),
+        "lm_b": float(gz_rh15_orig_cand["lm_b"]),
+        "mould_b": float(gz_rh15_orig_cand["mould_b"]),
+        "max_sr_b": float(gz_rh15_orig_cand["max_sr_b"]),
     }
-    gz_rh15_win = select_best_static_baseline(gz_rh15_all_c, prefer_candidate_id="s41_panel_painting_m3")
+    gz_rh15_win = select_best_static_baseline(
+        gz_rh15_all_c, prefer_candidate_id="s41_panel_painting_m3", eui_key="eui_b_kwh_m2"
+    )
+    gz_rh15_win_nr = select_best_static_baseline(
+        gz_rh15_all_c, prefer_candidate_id="s41_panel_painting_m3", eui_key="eui_b_no_reheat_kwh_m2"
+    )
     s43_gz_panel_rh15_audit = {
         "group_key": gz_mod_rh15_key,
         "purpose": "Matched RH>=15% static baseline audit for S4.3 guangzhou/modern/panel_painting (whose dynamic controllers have no 30% RH floor)",
         "rh_floor_percent": 15.0,
         "orig_baseline": gz_rh15_orig_b,
         "new_baseline": gz_rh15_win,
+        "new_baseline_no_reheat": gz_rh15_win_nr,
+        "retired_f4_b_selected_vs_old_pct": round(
+            _pct_saving(float(m1_gz15["e6_b_kwh_m2"]), float(m1_gz15["e4_b_selected"]["eui_b_kwh_m2"])), 4
+        ),
         "improved_reheat_kwh_m2": round(gz_rh15_orig_b["eui_b_kwh_m2"] - gz_rh15_win["eui_b_kwh_m2"], 4),
+        "improved_no_reheat_kwh_m2": round(
+            gz_rh15_orig_b["eui_b_no_reheat_kwh_m2"] - gz_rh15_win_nr["eui_b_no_reheat_kwh_m2"], 4
+        ),
         "candidates": gz_rh15_all_c,
     }
 
@@ -2046,7 +2180,10 @@ def main() -> None:
         gkey = f"{clim}__modern__{prof}__tmyx"
         all_c = list(tmyx_step2_map[gkey]) + list(cache["supp_searches"][gkey].values())
         orig_b, f4_info = _get_orig_and_f4(clim, "modern", prof, "tmyx")
-        win = select_best_static_baseline(all_c, prefer_candidate_id=orig_b["source_id"])
+        win = select_best_static_baseline(all_c, prefer_candidate_id=orig_b["source_id"], eui_key="eui_b_kwh_m2")
+        win_nr = select_best_static_baseline(
+            all_c, prefer_candidate_id=orig_b["source_id"], eui_key="eui_b_no_reheat_kwh_m2"
+        )
         f4_rec = recompute_group_f4_metrics(
             e6_old_rh=orig_b["eui_b_kwh_m2"],
             e6_old_nr=orig_b["eui_b_no_reheat_kwh_m2"],
@@ -2066,6 +2203,7 @@ def main() -> None:
             "rh_floor_percent": required_rh_floor_percent(clim, "modern", prof),
             "orig_baseline": orig_b,
             "new_baseline": win,
+            "new_baseline_no_reheat": win_nr,
             "improved_reheat_kwh_m2": round(orig_b["eui_b_kwh_m2"] - win["eui_b_kwh_m2"], 4),
             "improved_reheat_pct": round(_pct_saving(orig_b["eui_b_kwh_m2"], win["eui_b_kwh_m2"]), 4),
             "changed_id": bool(win["candidate_id"] != orig_b["source_id"]),
@@ -2075,33 +2213,36 @@ def main() -> None:
         }
 
     # ------------------------------------------------------------------
-    # Stage 5: S4.3 Load Flexibility Recomputation on Winning Baselines
-    # (Guangzhou panel_painting uses matched RH>=15% audit winner per PR #32 Item 1)
+    # Stage 5: S4.3 Load Flexibility Recomputation on Lowest No-Reheat Feasible Baselines
+    # (PR #32 Round-2 Item 1: match S4.3's no-reheat convention; keep reheat-optimal as reference)
     # ------------------------------------------------------------------
     s43_jobs = []
     s43_winner_map: dict[str, tuple[dict[str, Any], float]] = {}
+    s43_reheat_ref_map: dict[str, tuple[dict[str, Any], float]] = {}
     for clim, prof in S43_CASES:
         ckey = f"{clim}__{prof}"
         if clim == "guangzhou" and prof == "panel_painting":
-            win, s43_rh_fl = gz_rh15_win, 15.0
+            win_nr, win_rh, s43_rh_fl = gz_rh15_win_nr, gz_rh15_win, 15.0
         else:
-            win = groups_out[f"{clim}__modern__{prof}__orig"]["new_baseline"]
-            s43_rh_fl = 15.0
-        s43_winner_map[ckey] = (win, s43_rh_fl)
-        cache_tag = f"{ckey}__rh{int(s43_rh_fl)}__{win['candidate_id']}__{canonical_band_key(win['derived_band'])}"
-        if cache_tag not in cache["s43_flex_evals"]:
-            s43_jobs.append(
-                {
-                    "key": cache_tag,
-                    "climate": clim,
-                    "profile": prof,
-                    "winner_id": win["candidate_id"],
-                    "epw_path": str(epw_orig[clim]),
-                    "band": win["derived_band"],
-                }
-            )
+            grp = groups_out[f"{clim}__modern__{prof}__orig"]
+            win_nr, win_rh, s43_rh_fl = grp["new_baseline_no_reheat"], grp["new_baseline"], 15.0
+        s43_winner_map[ckey] = (win_nr, s43_rh_fl)
+        s43_reheat_ref_map[ckey] = (win_rh, s43_rh_fl)
+        for cand_w in (win_nr, win_rh):
+            cache_tag = f"{ckey}__rh{int(s43_rh_fl)}__{cand_w['candidate_id']}__{canonical_band_key(cand_w['derived_band'])}"
+            if cache_tag not in cache["s43_flex_evals"] and all(j["key"] != cache_tag for j in s43_jobs):
+                s43_jobs.append(
+                    {
+                        "key": cache_tag,
+                        "climate": clim,
+                        "profile": prof,
+                        "winner_id": cand_w["candidate_id"],
+                        "epw_path": str(epw_orig[clim]),
+                        "band": cand_w["derived_band"],
+                    }
+                )
     if s43_jobs:
-        print(f"[S4.7 Stage 5] Evaluating {len(s43_jobs)} S4.3 winning static baselines...", flush=True)
+        print(f"[S4.7 Stage 5] Evaluating {len(s43_jobs)} S4.3 no-reheat static baselines...", flush=True)
         with ProcessPoolExecutor(max_workers=min(args.workers, len(s43_jobs))) as ex:
             futs = [ex.submit(_worker_eval_s43_flex, j) for j in s43_jobs]
             for fut in as_completed(futs):
@@ -2110,11 +2251,15 @@ def main() -> None:
         _save_cache()
 
     s43_new_evals: dict[str, dict[str, Any]] = {}
+    s43_reheat_ref_evals: dict[str, dict[str, Any]] = {}
     for clim, prof in S43_CASES:
         ckey = f"{clim}__{prof}"
-        win, s43_rh_fl = s43_winner_map[ckey]
-        cache_tag = f"{ckey}__rh{int(s43_rh_fl)}__{win['candidate_id']}__{canonical_band_key(win['derived_band'])}"
-        s43_new_evals[ckey] = cache["s43_flex_evals"][cache_tag]
+        win_nr, s43_rh_fl = s43_winner_map[ckey]
+        win_rh, _ = s43_reheat_ref_map[ckey]
+        tag_nr = f"{ckey}__rh{int(s43_rh_fl)}__{win_nr['candidate_id']}__{canonical_band_key(win_nr['derived_band'])}"
+        tag_rh = f"{ckey}__rh{int(s43_rh_fl)}__{win_rh['candidate_id']}__{canonical_band_key(win_rh['derived_band'])}"
+        s43_new_evals[ckey] = cache["s43_flex_evals"][tag_nr]
+        s43_reheat_ref_evals[ckey] = cache["s43_flex_evals"][tag_rh]
 
     # Aggregates
     orig18 = [groups_out[f"{c}__{t}__{p}__orig"] for c in HOT_HUMID_CLIMATES for t in TIERS for p in S47_PROFILES]
@@ -2157,7 +2302,7 @@ def main() -> None:
     }
 
     g2_recomp = _recompute_g2_tables(s45_data, s45_r2_cache, groups_out)
-    s43_recomp = _recompute_s43_tables(s43_data, s43_new_evals)
+    s43_recomp = _recompute_s43_tables(s43_data, s43_new_evals, s43_reheat_ref_evals)
     for ckey in s43_recomp:
         s43_recomp[ckey]["rh_floor_percent"] = float(s43_winner_map[ckey][1])
     migration_4 = build_cross_year_migration_4groups(groups_out)
@@ -2180,6 +2325,7 @@ def main() -> None:
             "viol_tol": LAYER_B_VIOL_TOL,
             "atl_min_pct": 100.0,
             "primary_objective": "min(eui_b_kwh_m2) [reheat-inclusive Layer B EUI]",
+            "no_reheat_objective": "min(eui_b_no_reheat_kwh_m2) [no-reheat Layer B EUI, used for S4.3 and G2 no-reheat reference]",
             "guangzhou_modern_panel_rh_floor_percent": GZ_PANEL_RH_FLOOR_PCT,
             "other_cases_rh_floor_percent": F6_OUTER_RH_MIN_PERCENT,
         },

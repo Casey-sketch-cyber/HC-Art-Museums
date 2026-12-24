@@ -47,6 +47,28 @@ def test_select_best_static_baseline_excludes_infeasible_and_minimizes_reheat_eu
     assert is_candidate_feasible(cands[3]) is True
 
 
+def test_select_best_static_baseline_reheat_vs_no_reheat_objectives_choose_distinct_winners() -> None:
+    """When reheat-inclusive and no-reheat minima differ, each objective selects its own lowest feasible candidate."""
+    cands = [
+        # Infeasible despite lowest no-reheat EUI -> must be excluded under BOTH objectives
+        _cand("infeasible_lowest", eui_reheat=80.0, eui_no_reheat=78.0, viol_b=0.01, atl_pct=100.0),
+        # Lowest reheat-inclusive EUI (88.86), higher no-reheat EUI (87.72) -> wins reheat-inclusive
+        _cand("s44_panel_painting_ach022", eui_reheat=88.86, eui_no_reheat=87.72, viol_b=0.0, atl_pct=100.0),
+        # Higher reheat-inclusive EUI (96.14), lowest feasible no-reheat EUI (83.56) -> wins no-reheat
+        _cand("s41_mixed_organic_m3", eui_reheat=96.14, eui_no_reheat=83.56, viol_b=0.0, atl_pct=100.0),
+        # Original baseline, strictly worse under both objectives
+        _cand("s41_paper_m3", eui_reheat=92.99, eui_no_reheat=92.93, viol_b=0.0, atl_pct=100.0),
+    ]
+    win_reheat = select_best_static_baseline(cands, eui_key="eui_b_kwh_m2", prefer_candidate_id="s41_paper_m3")
+    win_no_reheat = select_best_static_baseline(
+        cands, eui_key="eui_b_no_reheat_kwh_m2", prefer_candidate_id="s41_paper_m3"
+    )
+    assert win_reheat["candidate_id"] == "s44_panel_painting_ach022"
+    assert win_no_reheat["candidate_id"] == "s41_mixed_organic_m3"
+    with pytest.raises(ValueError, match="Unsupported eui_key"):
+        select_best_static_baseline(cands, eui_key="invalid_metric")
+
+
 def test_select_best_static_baseline_raises_when_no_feasible_candidate() -> None:
     """Selection raises ValueError if every candidate violates either viol_b > 1e-3 or ATL < 100%."""
     cands = [
