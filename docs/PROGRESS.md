@@ -45,7 +45,7 @@ antigravity 按下面的顺序做：
 
 ## 待办
 
-- [ ] **antigravity 的 PR #32（S4.7）第 1 轮被退回**：按 `docs/code_reviews/PR32_S4.7.md` 修改，必须改 5 条，建议改 5 条。
+- [x] **antigravity 的 PR #32（S4.7）第 1 轮被退回**：已按 `docs/code_reviews/PR32_S4.7.md` 全部 5 项必改与 5 项建议完成第 2 轮修订并补算（代码与单测提交 `8ac6bab`）：① 将 `RH_lo >= 30%` 严格收窄至对照控制器亦带该下限的广州现代档板面画（原/新年份），对广州历史档板面画（`158.34 -> 158.13 kWh/m²`，`F4_B_selected` `+8.93% -> +8.81%`）、广州改造档板面画（维持 `99.02 kWh/m²`，`+16.84%`）与 S4.3 广州现代档板面画（`81.63 -> 78.76` 含再热 / `80.28 -> 76.93` 不含再热）统一按 `15%` RH 下限重跑候选评估与补充搜索，原年份共 `8 / 18` 组、新年份 `2 / 4` 组找到更省可行静态基线；② 在 `summary.md` 第 6.1 节补齐全部 4 组亚热带现代档原年份旧/新基线原样迁移到 TMYx 的对照表（旧 `2 / 4` 超限 vs 新 `3 / 4` 超限，并注明 S4.4 `11 / 24` 使用旧 S4.1 包络）；③ 删去 `summary.md`、`DECISIONS.md`、`PROGRESS.md` 与 PR #32 说明中写死或无依据的表述（"严格物理序"、写死的 `8.5–32.8`/`29%–36%` 范围与"保守下界"），改为由 JSON 动态生成诊断范围（`RH_lo` `15%–36%`、直接再热 `3.5–32.8 kWh/m²`、总差值 `5.0–48.6 kWh/m²`、`11/11` 板面画小于纸本、纸本组 S4.1 混合有机物 `6/9` 大于纸本且新加坡 `3/9` 同带相等）并如实写明 F5a 未围绕新基线重训、重训后捕获率未检验；④ 在 `PROGRESS.md` 与 PR #32 说明中如实登记 2026-12-23 误删算力机 `ceramic-al-dev` 容器事故（镜像与项目目录完好，未擅自重建）；⑤ 落实全部 5 项建议（注明广州现代档板面画旧栏使用 30% 下限套、补充不含再热 G2 捕获率 `56.0% -> 47.7%` 低于 50%、对 `s41_wooden_furniture_a` 加 `†` 标注、补 `_worker_eval_unique_band` 注释并消除 `-0.00` 显示）。双环境全量 `pytest` 零失败通过，现重新推送待第 2 轮审查。
 - [ ] **antigravity 的 PR #31（S5.3）第 1 轮被退回**：按 `docs/code_reviews/PR31_S5.3.md` 修改，必须改 23 条，建议改 17 条。第 1 条要先做 S4.7。
 - [ ] **等用户提供或决定（投稿前）**：① 作者姓名、单位、通讯作者、基金和致谢；② 确认利益冲突声明和 AI 使用声明；③ 公开仓库选一个许可证（例如 MIT），现在没有许可证，与数据可得性声明不符。
 - [x] **用户决定（2026-12-19）：选 (b)，补 S4.5c**（见 `docs/TASKS.md`，决定登记在 `docs/DECISIONS.md`）。S4.5c 完成并审查后再开始 S5.3。原问题：**纸本 F6_M3 在原生定风量 DX 系统上 3 / 3 气候不可行**。闭馆时段温度死区 10–18.5 °C，`CoolReheat` 除湿时把房间拉低到 10–12 °C 才再热，夜间 RH 81%–94%，纸本霉变 1.23–3.83（限值 0.10）；IdealLoads 下无违反，正文 B 层结果不受影响。选项：(a) 只写进局限；(b) 补 S4.5c：只对纸本扫闭馆时段加热下限（例如 12 / 14 / 16 °C）一个参数，旧年份上选、新年份 TMYx 上检验，报告能否恢复可行和剩余节能，约半天。审查者推荐 (b)。详见 `docs/code_reviews/PR28_S4.5b.md`。
@@ -71,6 +71,22 @@ antigravity 按下面的顺序做：
 ---
 
 ## 工作记录
+
+### 2026-12-24 · antigravity · `antigravity/S4.7-static-baseline-audit`（完成 PR #32 S4.7 第 2 轮修订：广州板面画 3 处 `RH >= 15%` 补算、4 组跨年迁移表、口径修正与双环境全量回归）
+- **合并与代码修订**（合并 `main` `b7cc610` 于 `21caa5c`，代码与单测修订于 `8ac6bab`）：
+  - **必改 #1（一致的 RH 下限口径）**：`required_rh_floor_percent()` 仅对 `guangzhou/modern/panel_painting`（原年份与 TMYx，对应 S4.5 模块 3b 重训后的 `F4`/`F5a`）施加 `RH_lo >= 30%`；对其余对照组（含 `guangzhou/historic/panel_painting`、`guangzhou/retrofitted/panel_painting` 及新增独立的 S4.3 `guangzhou/modern/panel_painting` `RH >= 15%` 复核 `s43_gz_panel_rh15_audit`）统一采用 `15%` RH 下限重跑候选评估与精细补充搜索：
+    - `guangzhou/historic/panel_painting`（orig）：`158.34 -> 158.13 kWh/m²`（`supp_coord_from_best_m3`，`-0.20 kWh/m²`），`F4_B_selected` `+8.93% -> +8.81%`，`F4_A_replay` `+5.36% -> +5.24%`。
+    - `guangzhou/retrofitted/panel_painting`（orig）：维持 `99.02 kWh/m²`（`s41_panel_painting_m3`，与补充搜索平局保留原 ID），`F4_B_selected` 保持 `+16.84%`，`F4_A_replay` 保持 `+14.27%`。
+    - S4.3 `guangzhou/modern/panel_painting`（`RH >= 15%` 独立复核）：由原 S4.1 `81.63`（不含再热 `80.28`）降至 **`78.76`（不含再热 `76.93 kWh/m²`）**（`supp_global_fine_seeded_m3`，`viol_B = 0.0000`, `ATL = 100%`）；重算后 `F4_cost_gd` / `F5a_cost_gd` 电费降幅 `+30.0% -> +26.4%` / `+22.5% -> +18.4%`，高峰用电降幅 `+47.7% -> +44.3%` / `+35.9% -> +31.8%`。
+    - 总体更新：原年份 **8 / 18** 组、新年份 **2 / 4** 组找到更省可行静态基线；18 组 `F4_B_selected` `>= 5%` 仍为 **15 / 18**（`+2.33%` 至 `+17.75%`，现代档 6 组 `+7.87%` 至 `+17.75%`），`F4_A_replay` `>= 5%` 仍为 **13 / 18**（`-4.41%` 至 `+17.33%`）；G2 现代档 6 例含再热均值为 `59.0% -> 53.6%`（`F4_B_selected` 分母 `56.4% -> 50.6%`），新年份 4 例为 `72.2% -> 68.5%`（`64.2% -> 60.4%`，广州纸本 `48.0%`）。
+  - **必改 #2（补齐 4 组原年份基线迁移至 TMYx 结果）**：`summary.md` 第 6.1 节新增全部 4 组亚热带现代档对照表（JSON 键 `cross_year_migration_4groups`）：旧原年份基线迁移至 TMYx **2 / 4** 组超限（Tampa 板面画 `0.0119`、Tampa 纸本 `0.0115`），S4.7 新原年份基线迁移至 TMYx **3 / 4** 组超限（再增广州板面画 `0.0989`；仅广州纸本 `0.0000` 可行），并注明 S4.4 的 `11 / 24` 使用的是旧 S4.1 包络。
+  - **必改 #3 & #4（消除写死与无依据表述）**：删去 `summary.md`、`DECISIONS.md`、`PROGRESS.md` 及 PR #32 说明中“严格物理序”、写死的 `8.5–32.8`/`29%–36%` 范围以及“保守下界”表述；改由 JSON 动态计算诊断指标（`reheat_and_ordering_diagnostics`：历史/改造档木雕与混合有机物 `RH_lo` `15%–36%`、直接再热 `3.5–32.8 kWh/m²`、含/不含再热总差值 `5.0–48.6 kWh/m²`、原因写为“可能”；`11 / 11` 单元板面画低于纸本，纸本组中 S4.1 混合有机物 `6 / 9` 严格高于纸本、`3 / 9` 新加坡三档同带相等），并如实写明 F5a 围绕旧包络训练且未重训、围绕新基线重训后的捕获率未检验。
+  - **必改 #5（误删容器事故如实登记）**：2026-12-23 在算力机 `172.21.0.20` 清理临时容器时，因误用 `docker ps --filter ancestor=nvcr.io/nvidia/pytorch:25.03-py3` 误删了其他课题处于空闲状态的 `ceramic-al-dev` 容器（`7676f3d64971`）；经只读核查，其镜像 `ceramic-al-runtime:p0-system`（`1b41422b26aa`）与项目目录 `/home/enovo_920/projects/ceramic-al-defect-detection` 均完好，未擅自重建，交由用户决定。本轮修订全程仅使用 `docker exec guangxi`，未执行任何 `docker run` / `docker rm`，且仅清理本任务新建的临时目录。
+  - **建议 #1–#5 全部落实**：① `summary.md` 第 1/2 节明确注明广州现代档板面画旧栏采用 S4.5 模块 3b `RH >= 30%` 套（`81.29` / `+16.36%`），非已退出的 `15%` 套（`81.63` / `+19.54%`）；② 第 1/3 节补充不含再热口径 G2 原年份六例均值 `56.0% -> 47.7%`（低于 50% 门槛，正文不得宣称 G2 在所有口径下稳健通过）；③ 表 2/表 6 对 Tampa 改造档板面画 A 层优胜包络 `s41_wooden_furniture_a` 标 `†` 并加表注；④ `_worker_eval_unique_band` 补充说明注释；⑤ 新增 `fmt_signed_delta()` 消除 `-0.00`（已入单测）。
+- **双环境全量回归测试（代码提交 `8ac6bab`）与算力机清理**：
+  - WSL `.venv`：**`136 passed, 9 skipped in 266.76s`**（0 failed，含 `tests/test_s47_static_baseline_audit.py` 5/5 通过）。
+  - 单核 PyTorch `guangxi` 容器（`OMP_NUM_THREADS=1`，忽略依赖旧版 `gymnasium` 的 `test_mock_baselines.py`）：**`142 passed, 1 skipped in 326.71s`**（0 failed，含 S4.7 5/5 通过）。
+  - 已清理算力机全部临时目录（`/mnt/e/lzt/hc_s47_r2`、`/mnt/e/lzt/guangxi/results/_s47_r2_work`、`/mnt/e/lzt/guangxi/results/_s47_r2_test`），仅保留 `/mnt/e/lzt/s47_cache`。现推送并更新 PR #32 说明待第 2 轮审查。
 
 ### 2026-12-23 · claude · main（审查 PR #32 S4.7，第 1 轮退回）
 - 审查对象 `7acfeac`，审查记录见 `docs/code_reviews/PR32_S4.7.md`。从 JSON 和 S4.5、S4.3 的原始记录独立重算了 22 组的基线与 F4 节能、每个种子的 G2 捕获率和 S4.3 的四组指标，都与报告一致。
