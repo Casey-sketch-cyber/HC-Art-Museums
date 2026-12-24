@@ -7,6 +7,7 @@ import pytest
 from scripts.v2.run_s47_static_baseline_audit import (
     GZ_PANEL_RH_FLOOR_PCT,
     apply_rh_floor_to_band,
+    fmt_signed_delta,
     is_candidate_feasible,
     recompute_group_f4_metrics,
     required_rh_floor_percent,
@@ -77,11 +78,17 @@ def test_select_best_static_baseline_tolerance_boundary_and_deterministic_tiebre
     assert select_best_static_baseline(cheaper, prefer_candidate_id="s41_paper_m3")["candidate_id"] == "supp_coord"
 
 
-def test_apply_rh_floor_to_band_enforces_guangzhou_panel_30pct_without_mutating_input() -> None:
-    """Guangzhou panel_painting requires RH >= 30% in all 4 seasons and keeps rh_hi >= rh_lo."""
-    assert required_rh_floor_percent("guangzhou", "panel_painting") == GZ_PANEL_RH_FLOOR_PCT
-    assert required_rh_floor_percent("guangzhou", "paper") == 15.0
-    assert required_rh_floor_percent("tampa", "panel_painting") == 15.0
+def test_apply_rh_floor_to_band_enforces_guangzhou_modern_panel_30pct_only() -> None:
+    """Only Guangzhou modern panel_painting requires RH >= 30%; historic/retrofitted and other cases use 15%."""
+    assert required_rh_floor_percent("guangzhou", "modern", "panel_painting") == GZ_PANEL_RH_FLOOR_PCT
+    assert required_rh_floor_percent("guangzhou", "historic", "panel_painting") == 15.0
+    assert required_rh_floor_percent("guangzhou", "retrofitted", "panel_painting") == 15.0
+    assert required_rh_floor_percent("guangzhou", "modern", "paper") == 15.0
+    assert required_rh_floor_percent("tampa", "modern", "panel_painting") == 15.0
+    assert fmt_signed_delta(-0.0004) == "0.00"
+    assert fmt_signed_delta(0.0004) == "0.00"
+    assert fmt_signed_delta(-0.35) == "-0.35"
+    assert fmt_signed_delta(0.13) == "+0.13"
 
     raw = {
         "winter_DJF": {"t_lo_c": 10.0, "t_hi_c": 21.0, "rh_lo_percent": 15.0, "rh_hi_percent": 65.0},
