@@ -3810,13 +3810,13 @@
   ],
   "amsterdam": {
    "panel_painting": {
-    "n": 17,
-    "min_pct": 0.0,
+    "n": 19,
+    "min_pct": -3.282456170408564,
     "max_pct": 0.1374509350383958
    },
    "paper": {
-    "n": 6,
-    "min_pct": 0.0,
+    "n": 8,
+    "min_pct": -3.282456170408564,
     "max_pct": 0.12460539004148981
    }
   }
@@ -8425,6 +8425,14 @@
      "selected_eui_kwh_m2": 219.93,
      "min_feasible_eui_kwh_m2": 233.41
     },
+    "foresight": {
+     "eui": 307.01,
+     "mould": 0.4347
+    },
+    "forecast": {
+     "eui": 270.44,
+     "mould": 3.508
+    },
     "saving_17c_pct": {
      "orig": 38.99698989464631,
      "recent": 39.791721592407065
@@ -8518,6 +8526,14 @@
      "selected_eui_kwh_m2": 115.58,
      "min_feasible_eui_kwh_m2": 115.8
     },
+    "foresight": {
+     "eui": 155.86,
+     "mould": 0.0869
+    },
+    "forecast": {
+     "eui": 169.924,
+     "mould": 1.5193
+    },
     "saving_17c_pct": {
      "orig": 54.632713026444655,
      "recent": 53.80348345552582
@@ -8610,6 +8626,14 @@
      "min_feasible_t_floor_c": 14.0,
      "selected_eui_kwh_m2": 118.79,
      "min_feasible_eui_kwh_m2": 119.41
+    },
+    "foresight": {
+     "eui": 154.98,
+     "mould": 0.2724
+    },
+    "forecast": {
+     "eui": 162.17,
+     "mould": 1.4096
     },
     "saving_17c_pct": {
      "orig": 50.35073068893528,

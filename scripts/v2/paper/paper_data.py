@@ -339,7 +339,7 @@ def sensitivity() -> dict[str, Any]:
     def eplus(r: dict[str, Any]) -> dict[str, float]:
         return {"static_eui": r["f6_b"]["eui_b_kwh_m2"], "saving_pct": r["f4_vs_f6_b_pct"]}
 
-    # Amsterdam: only the largest absolute saving over the same tests is reported.
+    # Amsterdam: only the range over the tests repeated there is reported.
     for lv in ("stricter_20pct", "nominal", "looser_20pct"):
         add("damage_limits", lv, "m5", lambda k, lv=lv: eplus(m5[f"{k}__threshold__{lv}"]))
     for lv in ("0.5x", "1.0x_nom", "2.0x"):
@@ -360,7 +360,8 @@ def sensitivity() -> dict[str, Any]:
     for r in rows:
         r["model"] = "fast" if r["test"] in ("moisture_capacity", "moisture_time", "internal_loads") else "eplus"
     ams = {p: [v["f4_vs_f6_b_pct"] if isinstance(v.get("f4_vs_f6_b_pct"), float) else v["f4_vs_f6_a_pct"]
-               for m in (m4, m5, m3["layer_a_sweep"]) for k, v in m.items() if f"__amsterdam__{p}__" in k] for p in PAIR}
+               for m in (m4, m5, m3["layer_a_sweep"]) for k, v in m.items() if f"__amsterdam__{p}__" in k]
+              + [m3["layer_b_zcm_vs_empd"][f"m3b__amsterdam__{p}"][f"f4_vs_f6_{lv}_pct"] for lv in ("zcm", "empd")] for p in PAIR}
     return {"tampa": rows, "amsterdam": {p: {"n": len(x), "min_pct": min(x), "max_pct": max(x)} for p, x in ams.items()}}
 
 
@@ -426,6 +427,10 @@ def constant_airflow() -> dict[str, Any]:
             "recent": {k: {"eui": v["total_eui_kwh_m2"], "mould": v["mould_max_b"], "lm": v["lm_eq_worst"], "viol": v["viol_b"]} for k, v in c["paper_tmyx_eval"][city].items()},
             "selection": c["selection"]["per_climate"][city],
         }
+        q = b["combos"][f"{city}__modern__paper"]["orig"]
+        g4, g5 = q["f4_sweep"]["a1.00"], q["f5a_sweep"]["a1.00"]
+        out["paper"][city]["foresight"] = {"eui": g4["total_eui_kwh_m2"], "mould": g4["mould_max_b"]}
+        out["paper"][city]["forecast"] = {"eui": g5["total_eui_kwh_m2"]["mean"], "mould": g5["mould_max"]}
         out["paper"][city]["saving_17c_pct"] = {
             "orig": pct(fx["orig_F0"]["total_eui_kwh_m2"], w["T17"]["total_eui_kwh_m2"]),
             "recent": pct(fx["tmyx_F0"]["total_eui_kwh_m2"], out["paper"][city]["recent"]["shared_floor"]["eui"]),

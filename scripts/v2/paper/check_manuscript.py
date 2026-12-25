@@ -66,6 +66,15 @@ def plain(t: str, keep_cites: bool = False) -> str:
     return t.strip()
 
 
+def compact(t: str, lang: str) -> str:
+    """Readable text for the comparison with the claims; Chinese text without spaces next to Chinese characters."""
+    t = plain(t)
+    if lang == "zh":
+        t = re.sub(r"Figure (S?\d)", r"图 \1", re.sub(r"Table (S?\d)", r"表 \1", t))
+        t = re.sub(r"\s*([\u3000-\u303f\u4e00-\u9fff\uff00-\uffef])\s*", r"\1", t)
+    return t
+
+
 def sections(t: str) -> list[tuple[str, str]]:
     """[(heading path, latex text)] in document order."""
     out, cur, pos = [], "FRONT", 0
@@ -98,8 +107,9 @@ def numbers(p: str) -> list[str]:
     t = t.replace("--", " ").replace("–", " ").replace("−", "-").replace("$", "")
     t = re.sub(r"(?:Figures?|Tables?|图|表)\s*S?\d+[A-Z]?(?:\s*(?:and|和|、|--|至| )\s*S\d+)*", " ", t)
     t = re.sub(r"SSP\d-\d\.\d|CMIP6|EN \d+|62\.1|Guideline 14|准则 14|A1", " ", t)
-    words = {"one": "", "two": "2", "three": "3", "four": "4", "five": "5", "six": "6", "nine-tenths": "9/10"}
-    del words  # numbers written as words are compared by the claims, not here
+    # The two languages count large numbers in different units.
+    t = re.sub(r"(\d+(?:\.\d+)?) million", lambda m: f"{float(m.group(1)) * 1e6:.0f}", t)
+    t = re.sub(r"(\d+(?:\.\d+)?) ?万", lambda m: f"{float(m.group(1)) * 1e4:.0f}", t)
     return sorted(x.replace(",", "").lstrip("+") for x in NUM.findall(t))
 
 
@@ -143,25 +153,26 @@ def readability(lang_en: str) -> list[str]:
     return [f"{'section':70s} {'words':>5s} {'mean':>6s} {'max':>4s} {'>35w':>5s} {'n/100':>6s}"] + rows
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--langs", nargs="+", default=["en", "zh"])
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
     bad: list[str] = []
     src = {k: v.read_text(encoding="utf-8") for k, v in MAIN.items() if k in a.langs and v.exists()}
     supp = {k: v.read_text(encoding="utf-8") for k, v in SUPP.items() if k in a.langs and v.exists()}
     for k in a.langs:
-        if k not in src:
-            bad.append(f"missing {MAIN[k].name}")
+        for group in (MAIN, SUPP, HIGH):
+            if not group[k].exists():
+                bad.append(f"missing {group[k].name}")
     tables = {k: {p.stem: p.read_text(encoding="utf-8") for p in (PAPER / "tables" / k).glob("*.tex")} for k in a.langs}
 
     # 1. Claims.
     n_ok = 0
     for c in C.CLAIMS:
         for lang in src:
-            txt = plain(src[lang])
-            snip = plain(C.fill(c, lang))
+            txt = compact(src[lang], lang)
+            snip = compact(C.fill(c, lang), lang)
             hit = txt.count(snip)
             want = c.get("count", 1)
             if hit < want:

@@ -223,7 +223,9 @@ def fig3(D: dict, lang: str) -> None:
             a.scatter(100 * s["median"], -j, s=24, color=col, edgecolor="white", linewidth=0.7, zorder=3)
         a.set_xlim(0, 103)
         a.set_ylim(-len(groups) + 0.4, 0.6)
-        a.set_xticks([0, 25, 50, 75, 100])
+        a.set_xticks([0, 50, 100])
+        for tick, side in zip(a.get_xticklabels(), ("left", "center", "right")):  # keeps "100" and the next "0" apart
+            tick.set_ha(side)
         a.xaxis.grid(True)
         a.spines["left"].set_visible(False)
         a.set_yticks([-j for j in range(len(groups))], [t[k] for _, k in groups] if i == 0 else [""] * len(groups))
