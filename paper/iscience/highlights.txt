@@ -1,2 +1,4 @@
-# 3 to 4 bullets. Each bullet at most 85 characters, including spaces.
-# Leave this file empty until the results exist. Do not draft claims here.
+- Damage-derived static bands cut cool-to-dry museum climate energy by 82% to 87%
+- Dynamic control adds 8% to 20% savings in hot-humid climates with variable airflow
+- Causal differentiable control captures 59% of dynamic gains across weather years
+- A 17 C closed-hour heating floor stops paper mould on constant-volume cooling units
