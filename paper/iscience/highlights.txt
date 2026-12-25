@@ -1,2 +1,4 @@
-# 3 to 4 bullets. Each bullet at most 85 characters, including spaces.
-# Leave this file empty until the results exist. Do not draft claims here.
+Air standards let paintings and paper age too fast in hot, humid cities
+Damage-based limits for paintings and paper cut electricity use by 20% to 87%
+Hourly control adds savings only in hot, humid cities with variable airflow
+Limits must be reset as weather changes: 16 of 24 fail by 2050 if left unchanged

@@ -2,7 +2,7 @@
 
 - **核验日期**：2026-11-16
 - **输入旧库**：`paper/references.bib`（共 49 条，归档文件未改动）
-- **输出新库**：`paper/iscience/references.bib`（初始 S0.3 共 75 条：含旧库经核实与修正后的 49 条 + 补入 26 条；S1.1b 新增 `rode2005moisture` 至 76 条；S5.1 核实并增补 15 条至 91 条，表 2 已逐条延续登记）
+- **输出新库**：`paper/iscience/references.bib`（初始 S0.3 共 75 条：含旧库经核实与修正后的 49 条 + 补入 26 条；S1.1b 新增 `rode2005moisture` 至 76 条；S5.1 核实并增补 15 条至 91 条；S5.3 核实并增补 13 条方法、损伤与气候数据文献至 **104 条**，表 2 已逐条延续登记）
 - **核验方式**：
   1. 含 DOI 的期刊/会议论文、专著与学位论文：直接请求 CrossRef REST API（`https://api.crossref.org/works/<DOI>`）、DataCite API（`https://api.datacite.org/dois/<DOI>`）或 `doi.org` Handle API（`https://doi.org/api/handles/<DOI>`），逐字比对全部作者姓名、标题、刊名、卷、期、页码/文章号与正式出版年份。
   2. 无 DOI 的机器学习会议/期刊论文：直接抓取官方出版页（PMLR `proceedings.mlr.press`、JMLR `jmlr.org`、NeurIPS `proceedings.neurips.cc`、arXiv API `export.arxiv.org`）的 `citation_*` 元数据核对。
@@ -125,6 +125,19 @@
 | 89 | `shi2026substrate` | S5.1 系统检索（PR #15 补录）：博物馆展柜木基被动调湿显色基材 | `10.1038/s40494-026-03116-z` | CrossRef API + Nature 出版页与摘要核对 | 2026-11-19 | **新增已核实**（Shi, He, Cui, Zeng, *npj Heritage Science*, 2026-11-14 在线发表，卷期/文章号待定故以 `@misc` 收录） |
 | 90 | `ravajiri2026dpc` | S5.1 跟踪（PR #15 补录）：Drgoňa 等雨流退化端到端混合整数 DPC | `10.1109/TSG.2026.3737375` / `arXiv:2609.12968` | CrossRef API + arXiv API 双方核对 | 2026-11-19 | **新增已核实**（Ravajiri, Drgoňa, Mehrtash, Hobbs, *IEEE Trans. Smart Grid* Early Access, pp. 1–1, 2026）；**PR #15 审查注**：arXiv:2609.12968 审查者已核实存在、题名一致；IEEE TSG DOI `10.1109/TSG.2026.3737375` 与作者名单审查者未能独立核实，已从 bib 删除 DOI，引用前须在 IEEE Xplore 上确认 |
 | 91 | `xu2026e2edpc` | S5.1 系统检索（PR #15 补录）：建筑需求响应概率约束端到端 DPC | `arXiv:2603.22104` | arXiv API 元数据与摘要直接解析 | 2026-11-19 | **新增已核实**（Xu, Zhi, Zhao, Jiang, `arXiv:2603.22104`, 2026 预印本） |
+| 92 | `mecklenburg1998` | S2.3/S5.3 机械应变曲线与屈服边界原文 | Getty Conservation Institute *Painted Wood*, pp. 464–483（无 DOI） | Getty Conservation Institute 出版书目与文献记录核对 | 2026-12-22 | **新增已核实**（Mecklenburg, Tumosa, Erhardt, eds. Dorge & Howlett, GCI, pp. 464–483, 1998） |
+| 93 | `krus2007mould` | S2.3/S5.3 Sedlbauer 霉菌萌发等值线图（Fig. 1, p. 186） | *Museum Microclimates*, pp. 185–189（ISBN `978-87-7602-080-4`） | 丹麦国家博物馆 *Museum Microclimates* 会议集目录核对 | 2026-12-22 | **新增已核实**（Krus, Kilian, Sedlbauer, eds. Padfield & Borchersen, National Museum of Denmark, pp. 185–189, 2007） |
+| 94 | `hukka1999vtt` | S2.3/S5.3 VTT 木材霉菌临界湿度对照公式 | `10.1007/s002260050131` | OpenAlex API 直接解析 | 2026-12-22 | **新增已核实**（Hukka, Viitanen, *Wood Science and Technology* 33(6):475–485, 1999） |
+| 95 | `scott1990bronze` | S2.3/S5.3 青铜病临界湿度综述 | `10.1179/019713690806046064` | OpenAlex API 直接解析 | 2026-12-22 | **新增已核实**（Scott, D. A., *JAIC* 29(2):193–206, 1990） |
+| 96 | `rimmer2013metal` | S2.3/S5.3 考古金属 42% RH 阈值（CCI 引据出处） | English Heritage (2013) 专著（无 DOI） | CCI *Caring for Metal Objects* 与 English Heritage 书目核对 | 2026-12-22 | **新增已核实**（Rimmer, Thickett, Watkinson, Ganiaris, English Heritage, Swindon, 2013） |
+| 97 | `alduchov1996magnus` | S1.1/S4.6/S5.3 Magnus 饱和水汽压公式 | `10.1175/1520-0450(1996)035<0601:IMFAOS>2.0.CO;2` | OpenAlex API 直接解析 | 2026-12-22 | **新增已核实**（Alduchov, Eskridge, *J. Appl. Meteorol.* 35(4):601–609, 1996） |
+| 98 | `ashrae62_1_2022` | S1.2/S5.3 博物馆新风标准 Table 6-1 | ANSI/ASHRAE Standard 62.1-2022（无 DOI） | ASHRAE 标准目录核对（`docs/MODEL.md` 第 4、6 节） | 2026-12-22 | **新增已核实**（ANSI/ASHRAE Standard 62.1-2022；付费标准正文按目录登记） |
+| 99 | `woods2013empd` | S3.5/S4.4/S5.3 EnergyPlus EMPD 湿缓冲模型报告 | `10.2172/1067948` | OpenAlex API 与 NREL/OSTI 记录核对（`NREL/TP-5500-57441`） | 2026-12-22 | **新增已核实**（Woods, Winkler, Christensen, NREL/TP-5500-57441, 2013） |
+| 100 | `belcher2005morphing` | S4.6/S5.3 未来气候 EPW 变形方法（shift-and-stretch） | `10.1191/0143624405bt112oa` | OpenAlex API 直接解析 | 2026-12-22 | **新增已核实**（Belcher, Hacker, Powell, *Build. Serv. Eng. Res. Technol.* 26(1):49–61, 2005） |
+| 101 | `thrasher2022nexgddp` | S4.6/S5.3 NASA NEX-GDDP-CMIP6 降尺度数据论文 | `10.1038/s41597-022-01393-4` | OpenAlex API 直接解析 | 2026-12-22 | **新增已核实**（Thrasher, Wang, Michaelis, Melton, Lee, Nemani, *Scientific Data* 9(1):262, 2022） |
+| 102 | `wbg_cckp_cmip6` | S4.6/S5.3 世界银行 CCKP CMIP6-x0.25 气象变化量数据集 | `10.57966/b54h-7s87` | DataCite API 直接解析 + PR #30 审查者独立核验 S3 ETag 与 NetCDF 原文件 | 2026-12-22 | **新增已核实**（World Bank, CCKP Projected Climate Data CMIP6 0.25-Degree; DataCite 平台年 2011，CMIP6-x0.25 NetCDF 创建于 2023-05，CC0 许可） |
+| 103 | `miller2026oge` | S4.3/S5.3 Open Grid Emissions v0.8.0 2023 逐时碳强度 | `10.5281/zenodo.22052851` | DataCite API 直接解析（补完 PR #25 未逐字核实的 DOI） | 2026-12-22 | **新增已核实**（Miller, Rouille d'Orfeuil, Shi, Zenodo v0.8.0, 2026） |
+| 104 | `schulman2017ppo` | S4.2/S5.3 PPO 策略优化原论文（F5b 对照） | `https://arxiv.org/abs/1707.06347` | arXiv API 直接解析 | 2026-12-22 | **新增已核实**（Schulman, Wolski, Dhariwal, Radford, Klimov, `arXiv:1707.06347`, 2017） |
 
 ---
 
