@@ -3049,22 +3049,40 @@
    "foresight_modern_min_pct": 7.8689,
    "foresight_modern_max_pct": 17.7486,
    "share_orig": {
-    "mean": 53.652293538260295
+    "mean": 53.65229353826029,
+    "ci95_lo": 48.50381277375733,
+    "ci95_hi": 58.800774302763244,
+    "n_cases": 6
    },
    "share_recent": {
-    "mean": 68.52346207002752
+    "mean": 68.52346207002752,
+    "ci95_lo": 57.11767692857541,
+    "ci95_hi": 79.92924721147963,
+    "n_cases": 4
    },
    "share_orig_selected": {
-    "mean": 50.6317685494395
+    "mean": 50.6317685494395,
+    "ci95_lo": 45.72362045672077,
+    "ci95_hi": 55.53991664215823,
+    "n_cases": 6
    },
    "share_recent_selected": {
-    "mean": 60.40812797299519
+    "mean": 60.40812797299519,
+    "ci95_lo": 50.07825930758883,
+    "ci95_hi": 70.73799663840154,
+    "n_cases": 4
    },
    "share_orig_no_reheat": {
-    "mean": 39.643391782132426
+    "mean": 39.64339178213244,
+    "ci95_lo": 33.318565377894565,
+    "ci95_hi": 45.968218186370315,
+    "n_cases": 6
    },
    "share_recent_no_reheat": {
-    "mean": 61.60129348854521
+    "mean": 61.60129348854523,
+    "ci95_lo": 52.450773910467284,
+    "ci95_hi": 70.75181306662319,
+    "n_cases": 4
    },
    "learning_share_orig": -29.35554726681859,
    "recorded": {
@@ -3100,6 +3118,1283 @@
     "orig_6_no_reheat_f5a_vs_f4_a_new_pct": 39.64,
     "xyear_4_no_reheat_f5a_vs_f4_a_old_pct": 68.61,
     "xyear_4_no_reheat_f5a_vs_f4_a_new_pct": 61.6
+   }
+  }
+ },
+ "sculpture_mixed": {
+  "cities": {
+   "singapore": {
+    "wooden_sculpture": {
+     "static_eui": 134.84615962253972,
+     "foresight_eui": 118.60243758654632,
+     "foresight_saving_pct": 12.046113943076092,
+     "foresight_viol": 0.0,
+     "converged": true,
+     "recent": {
+      "viol": 0.0,
+      "comfort_pct": 97.47603833865814,
+      "strain": 0.7375098807925737,
+      "lm": 0.815154580576882
+     }
+    },
+    "mixed_organic": {
+     "static_eui": 138.35883951704906,
+     "foresight_eui": 129.39297739187992,
+     "foresight_saving_pct": 6.480151290994555,
+     "foresight_viol": 0.0,
+     "converged": false
+    }
+   },
+   "guangzhou": {
+    "wooden_sculpture": {
+     "static_eui": 81.47457010920212,
+     "foresight_eui": 75.93585749486124,
+     "foresight_saving_pct": 6.798087558998133,
+     "foresight_viol": 0.0,
+     "converged": false,
+     "recent": {
+      "viol": 0.032961107972986764,
+      "comfort_pct": 89.77635782747603,
+      "strain": 0.8263688863783895,
+      "lm": 0.750390592061335
+     }
+    },
+    "mixed_organic": {
+     "static_eui": 86.35558566807812,
+     "foresight_eui": 80.52268065674932,
+     "foresight_saving_pct": 6.754519659849837,
+     "foresight_viol": 0.0,
+     "converged": true
+    }
+   },
+   "tampa": {
+    "wooden_sculpture": {
+     "static_eui": 88.56980157719694,
+     "foresight_eui": 84.2777246381804,
+     "foresight_saving_pct": 4.845982335497939,
+     "foresight_viol": 0.0,
+     "converged": false,
+     "recent": {
+      "viol": 0.8294600953698189,
+      "comfort_pct": 87.58785942492013,
+      "strain": 1.4635680762958552,
+      "lm": 0.7766604857484067
+     }
+    },
+    "mixed_organic": {
+     "static_eui": 96.1367903951402,
+     "foresight_eui": 80.19013850430152,
+     "foresight_saving_pct": 16.58746024835545,
+     "foresight_viol": 0.0,
+     "converged": false
+    }
+   },
+   "amsterdam": {
+    "wooden_sculpture": {
+     "static_eui": 27.730054592557977,
+     "foresight_eui": 19.04756970686839,
+     "foresight_saving_pct": 31.310738522742533,
+     "foresight_viol": 0.0,
+     "converged": false,
+     "recent": {
+      "viol": 0.34356821764960577,
+      "comfort_pct": 86.50159744408946,
+      "strain": 1.0748545741196847,
+      "lm": 0.9713443095648162
+     }
+    },
+    "mixed_organic": {
+     "static_eui": 27.730054592557977,
+     "foresight_eui": 19.04756970686839,
+     "foresight_saving_pct": 31.310738522742533,
+     "foresight_viol": 0.0,
+     "converged": false
+    }
+   },
+   "chicago": {
+    "wooden_sculpture": {
+     "static_eui": 51.05306814705362,
+     "foresight_eui": 45.746665240905855,
+     "foresight_saving_pct": 10.39389619221937,
+     "foresight_viol": 0.0008546151625034304,
+     "converged": true,
+     "recent": {
+      "viol": 0.05146090173502607,
+      "comfort_pct": 78.44249201277955,
+      "strain": 0.8411687213880209,
+      "lm": 1.0421846446597867
+     }
+    },
+    "mixed_organic": {
+     "static_eui": 51.05306814705362,
+     "foresight_eui": 44.90339280497577,
+     "foresight_saving_pct": 12.045652818287591,
+     "foresight_viol": 0.0,
+     "converged": true
+    }
+   },
+   "golden": {
+    "wooden_sculpture": {
+     "static_eui": 36.439892020142565,
+     "foresight_eui": 30.865739124552928,
+     "foresight_saving_pct": 15.2968425167354,
+     "foresight_viol": 0.0,
+     "converged": false,
+     "recent": {
+      "viol": 0.7520405248123287,
+      "comfort_pct": 73.28274760383387,
+      "strain": 1.401632419849863,
+      "lm": 1.6267587712541833
+     }
+    },
+    "mixed_organic": {
+     "static_eui": 36.439892020142565,
+     "foresight_eui": 32.55844534210736,
+     "foresight_saving_pct": 10.651641546823711,
+     "foresight_viol": 0.0,
+     "converged": true
+    }
+   }
+  },
+  "summary": {
+   "min_pct": 4.845982335497939,
+   "max_pct": 31.310738522742533,
+   "n_strain_over": 5,
+   "n_comfort_missed": 6,
+   "comfort_min_pct": 73.28274760383387,
+   "comfort_max_pct": 97.47603833865814
+  }
+ },
+ "sensitivity": [
+  {
+   "test": "damage_limits",
+   "level": "stricter_20pct",
+   "panel_painting": {
+    "static_eui": 106.29178728795185,
+    "saving_pct": 15.910921290934665
+   },
+   "paper": {
+    "static_eui": 108.5304934773188,
+    "saving_pct": 13.278821905852917
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "damage_limits",
+   "level": "nominal",
+   "panel_painting": {
+    "static_eui": 87.71731479001035,
+    "saving_pct": 20.44601731501709
+   },
+   "paper": {
+    "static_eui": 89.48517103855852,
+    "saving_pct": 14.090972742047692
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "damage_limits",
+   "level": "looser_20pct",
+   "panel_painting": {
+    "static_eui": 66.03684865807551,
+    "saving_pct": 18.846838815426114
+   },
+   "paper": {
+    "static_eui": 74.36095989328516,
+    "saving_pct": 17.329065688980027
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "response_time",
+   "level": "0.5x",
+   "panel_painting": {
+    "static_eui": 87.23011705054678,
+    "saving_pct": 20.306641030924528
+   },
+   "paper": null,
+   "model": "eplus"
+  },
+  {
+   "test": "response_time",
+   "level": "1.0x_nom",
+   "panel_painting": {
+    "static_eui": 87.71731479001035,
+    "saving_pct": 20.44601731501709
+   },
+   "paper": null,
+   "model": "eplus"
+  },
+  {
+   "test": "response_time",
+   "level": "2.0x",
+   "panel_painting": {
+    "static_eui": 86.7860873652124,
+    "saving_pct": 19.60019395395312
+   },
+   "paper": null,
+   "model": "eplus"
+  },
+  {
+   "test": "air_leakage",
+   "level": "ach_0.11",
+   "panel_painting": {
+    "static_eui": 80.46546098431381,
+    "saving_pct": 20.72614999074285
+   },
+   "paper": {
+    "static_eui": 84.37361116225367,
+    "saving_pct": 15.12328932628019
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "air_leakage",
+   "level": "ach_0.22_mod",
+   "panel_painting": {
+    "static_eui": 87.71731479001035,
+    "saving_pct": 20.44601731501709
+   },
+   "paper": {
+    "static_eui": 89.48517103855852,
+    "saving_pct": 14.090972742047692
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "air_leakage",
+   "level": "ach_0.45_ret",
+   "panel_painting": {
+    "static_eui": 98.59608210311147,
+    "saving_pct": 17.88748600947221
+   },
+   "paper": {
+    "static_eui": 100.67030473813759,
+    "saving_pct": 11.922005134003758
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "air_leakage",
+   "level": "ach_1.00_his",
+   "panel_painting": {
+    "static_eui": 120.97556847788628,
+    "saving_pct": 10.93444286557342
+   },
+   "paper": {
+    "static_eui": 124.16068924227017,
+    "saving_pct": 7.736790354018185
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "insulation",
+   "level": "u_modern",
+   "panel_painting": {
+    "static_eui": 87.71731479001038,
+    "saving_pct": 20.677882151301393
+   },
+   "paper": {
+    "static_eui": 89.48517103855852,
+    "saving_pct": 13.941930827201979
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "insulation",
+   "level": "u_retrofitted",
+   "panel_painting": {
+    "static_eui": 91.2826200124812,
+    "saving_pct": 16.922957901788376
+   },
+   "paper": {
+    "static_eui": 94.3214312191947,
+    "saving_pct": 12.328282225536208
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "insulation",
+   "level": "u_historic",
+   "panel_painting": {
+    "static_eui": 105.76124392004928,
+    "saving_pct": 16.48712361109407
+   },
+   "paper": {
+    "static_eui": 108.56411909020856,
+    "saving_pct": 12.867457085023537
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "moisture_capacity",
+   "level": "S1.1_weak",
+   "panel_painting": {
+    "static_eui": 87.44674713551059,
+    "saving_pct": 22.81109049455623
+   },
+   "paper": {
+    "static_eui": 90.35041327671296,
+    "saving_pct": 15.768307412199542
+   },
+   "model": "fast"
+  },
+  {
+   "test": "moisture_capacity",
+   "level": "0.5x",
+   "panel_painting": {
+    "static_eui": 88.04204495526017,
+    "saving_pct": 22.00896883892636
+   },
+   "paper": {
+    "static_eui": 91.034867351075,
+    "saving_pct": 15.748870754989225
+   },
+   "model": "fast"
+  },
+  {
+   "test": "moisture_capacity",
+   "level": "1.0x_nom",
+   "panel_painting": {
+    "static_eui": 88.52225595369474,
+    "saving_pct": 21.7452270326297
+   },
+   "paper": {
+    "static_eui": 91.19140262051125,
+    "saving_pct": 15.405703201584492
+   },
+   "model": "fast"
+  },
+  {
+   "test": "moisture_capacity",
+   "level": "2.0x",
+   "panel_painting": {
+    "static_eui": 89.42647679829872,
+    "saving_pct": 22.240481373692756
+   },
+   "paper": {
+    "static_eui": 92.31453863851445,
+    "saving_pct": 13.930633067251893
+   },
+   "model": "fast"
+  },
+  {
+   "test": "moisture_time",
+   "level": "0.5h",
+   "panel_painting": {
+    "static_eui": 92.20907350896654,
+    "saving_pct": 26.424772338087656
+   },
+   "paper": {
+    "static_eui": 91.7556264814128,
+    "saving_pct": 14.184565643492801
+   },
+   "model": "fast"
+  },
+  {
+   "test": "moisture_time",
+   "level": "2.0h",
+   "panel_painting": {
+    "static_eui": 89.69837978947156,
+    "saving_pct": 23.066029500459194
+   },
+   "paper": {
+    "static_eui": 91.84059500780617,
+    "saving_pct": 14.143008570437683
+   },
+   "model": "fast"
+  },
+  {
+   "test": "moisture_time",
+   "level": "8.0h_nom",
+   "panel_painting": {
+    "static_eui": 88.52225595369474,
+    "saving_pct": 21.7452270326297
+   },
+   "paper": {
+    "static_eui": 91.19140262051125,
+    "saving_pct": 15.243183480560546
+   },
+   "model": "fast"
+  },
+  {
+   "test": "moisture_time",
+   "level": "24.0h",
+   "panel_painting": {
+    "static_eui": 87.94535453585982,
+    "saving_pct": 22.26611760332347
+   },
+   "paper": {
+    "static_eui": 90.91905385921041,
+    "saving_pct": 15.606645637400451
+   },
+   "model": "fast"
+  },
+  {
+   "test": "internal_loads",
+   "level": "0.5x",
+   "panel_painting": {
+    "static_eui": 75.5104429059442,
+    "saving_pct": 25.636834249514546
+   },
+   "paper": {
+    "static_eui": 77.26976611330858,
+    "saving_pct": 17.853624275901183
+   },
+   "model": "fast"
+  },
+  {
+   "test": "internal_loads",
+   "level": "1.0x_nom",
+   "panel_painting": {
+    "static_eui": 88.52225595369474,
+    "saving_pct": 21.7452270326297
+   },
+   "paper": {
+    "static_eui": 91.19140262051125,
+    "saving_pct": 15.405703201584492
+   },
+   "model": "fast"
+  },
+  {
+   "test": "internal_loads",
+   "level": "2.0x",
+   "panel_painting": {
+    "static_eui": 118.88857739752358,
+    "saving_pct": 16.517444408673413
+   },
+   "paper": {
+    "static_eui": 123.11275074939196,
+    "saving_pct": 9.550381196628257
+   },
+   "model": "fast"
+  },
+  {
+   "test": "moisture_model",
+   "level": "zcm",
+   "panel_painting": {
+    "static_eui": 86.02676587855584,
+    "saving_pct": 19.40554038485704
+   },
+   "paper": {
+    "static_eui": 92.92869874710456,
+    "saving_pct": 15.57448309499963
+   },
+   "model": "eplus"
+  },
+  {
+   "test": "moisture_model",
+   "level": "empd",
+   "panel_painting": {
+    "static_eui": 86.20617555217865,
+    "saving_pct": 16.85878893745497
+   },
+   "paper": {
+    "static_eui": 93.00524100824147,
+    "saving_pct": 13.853311427013974
+   },
+   "model": "eplus"
+  }
+ ],
+ "room_conditions": {
+  "singapore|fixed": {
+   "eui": 172.88232016409574,
+   "eui_no_reheat": 130.64944611548387,
+   "reheat_share_pct": 17.543039894871537,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 21.0,
+   "t_mean_closed": 21.0,
+   "t_mean": 21.0,
+   "rh_mean": 49.99986574975238,
+   "rh_p95": 50.00104422291033,
+   "dewpoint_mean": 10.180938264008802,
+   "dewpoint_mean_summer": 10.180934886798319,
+   "atl_pct": 0.0
+  },
+  "singapore|a1": {
+   "eui": 134.98759119130744,
+   "eui_no_reheat": 80.22247674391022,
+   "reheat_share_pct": 29.134995018666668,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 25.579602315285214,
+   "t_mean_closed": 25.234919179473984,
+   "t_mean": 25.333445043865684,
+   "rh_mean": 60.49825120616194,
+   "rh_p95": 65.24438766191305,
+   "dewpoint_mean": 17.081358922858463,
+   "dewpoint_mean_summer": 17.282029393254657,
+   "atl_pct": 100.0
+  },
+  "singapore|bizot": {
+   "eui": 144.1410626434452,
+   "eui_no_reheat": 82.65207512038428,
+   "reheat_share_pct": 30.63475551327273,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 24.999992470467156,
+   "t_mean_closed": 24.59089236734712,
+   "t_mean": 24.707831483581433,
+   "rh_mean": 57.14760894394503,
+   "rh_p95": 60.16891679098012,
+   "dewpoint_mean": 15.635409421882194,
+   "dewpoint_mean_summer": 15.712278298350677,
+   "atl_pct": 100.0
+  },
+  "singapore|kramer": {
+   "eui": 136.8825980037252,
+   "eui_no_reheat": 81.10049581048611,
+   "reheat_share_pct": 29.26519577112916,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 25.579604643800447,
+   "t_mean_closed": 25.33025209872312,
+   "t_mean": 25.401528214347955,
+   "rh_mean": 60.79358583685067,
+   "rh_p95": 65.33983007357637,
+   "dewpoint_mean": 17.222034273976185,
+   "dewpoint_mean_summer": 17.436165512434847,
+   "atl_pct": 100.0
+  },
+  "singapore|static_panel_painting": {
+   "eui": 134.35960390109494,
+   "eui_no_reheat": 131.60101592155826,
+   "reheat_share_pct": 1.4744257967653507,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 23.179661341713455,
+   "t_mean_closed": 19.45024548008777,
+   "t_mean": 20.516279420442874,
+   "rh_mean": 58.279992471809976,
+   "rh_p95": 61.25001424971305,
+   "dewpoint_mean": 12.02135280706529,
+   "dewpoint_mean_summer": 11.974777289724962,
+   "atl_pct": 100.0
+  },
+  "singapore|static_paper": {
+   "eui": 138.35883948687163,
+   "eui_no_reheat": 136.07163221382055,
+   "reheat_share_pct": 1.1871440192036409,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 23.179661341594777,
+   "t_mean_closed": 18.975547079418686,
+   "t_mean": 20.177271064862627,
+   "rh_mean": 58.15192951730532,
+   "rh_p95": 61.000019411899494,
+   "dewpoint_mean": 11.6659718659626,
+   "dewpoint_mean_summer": 11.5743744854376,
+   "atl_pct": 100.0
+  },
+  "singapore|static_bronze": {
+   "eui": 201.13951970578023,
+   "eui_no_reheat": 181.4000875761169,
+   "reheat_share_pct": 7.04761290260671,
+   "bronze_hours_over_42_pct": 0.0,
+   "t_mean_open": 23.1796613407249,
+   "t_mean_closed": 15.895432893573874,
+   "t_mean": 17.977591344677315,
+   "rh_mean": 40.946020149274,
+   "rh_p95": 41.503084914791295,
+   "dewpoint_mean": 4.475387936657999,
+   "dewpoint_mean_summer": 4.812741485221723,
+   "atl_pct": 100.0
+  },
+  "guangzhou|fixed": {
+   "eui": 136.5235422049227,
+   "eui_no_reheat": 100.18212792754154,
+   "reheat_share_pct": 19.11609027492691,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 20.999999998586585,
+   "t_mean_closed": 21.00000000058375,
+   "t_mean": 21.00000000001287,
+   "rh_mean": 49.999978268296346,
+   "rh_p95": 50.000000772391935,
+   "dewpoint_mean": 10.180971950029415,
+   "dewpoint_mean_summer": 10.18097829202049,
+   "atl_pct": 23.003194888178914
+  },
+  "guangzhou|a1": {
+   "eui": 93.93490076114696,
+   "eui_no_reheat": 58.87250671612553,
+   "reheat_share_pct": 26.805220338624068,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 24.583527517061935,
+   "t_mean_closed": 23.355207819650385,
+   "t_mean": 23.70631655507487,
+   "rh_mean": 56.375519205217024,
+   "rh_p95": 65.22082498508401,
+   "dewpoint_mean": 14.429571405626575,
+   "dewpoint_mean_summer": 17.31091830539768,
+   "atl_pct": 100.0
+  },
+  "guangzhou|bizot": {
+   "eui": 90.6152987810476,
+   "eui_no_reheat": 52.88502497550393,
+   "reheat_share_pct": 29.901517289545517,
+   "bronze_hours_over_42_pct": 93.9041095890411,
+   "t_mean_open": 24.313421528992215,
+   "t_mean_closed": 22.830921946367777,
+   "t_mean": 23.25468666724581,
+   "rh_mean": 54.62970734958572,
+   "rh_p95": 60.26680764250623,
+   "dewpoint_mean": 13.522271301496458,
+   "dewpoint_mean_summer": 15.768456997430706,
+   "atl_pct": 100.0
+  },
+  "guangzhou|kramer": {
+   "eui": 95.45818776342873,
+   "eui_no_reheat": 61.847742649511886,
+   "reheat_share_pct": 25.285169830706398,
+   "bronze_hours_over_42_pct": 99.98858447488584,
+   "t_mean_open": 24.618077573475322,
+   "t_mean_closed": 23.52792875004608,
+   "t_mean": 23.839542066697543,
+   "rh_mean": 57.129675891807125,
+   "rh_p95": 65.29044551016993,
+   "dewpoint_mean": 14.757393519626548,
+   "dewpoint_mean_summer": 17.475641442553545,
+   "atl_pct": 100.0
+  },
+  "guangzhou|static_panel_painting": {
+   "eui": 78.94746556073895,
+   "eui_no_reheat": 77.11784546392806,
+   "reheat_share_pct": 1.664284335898503,
+   "bronze_hours_over_42_pct": 91.94063926940639,
+   "t_mean_open": 22.824419646626435,
+   "t_mean_closed": 20.114229006967378,
+   "t_mean": 20.888922769719237,
+   "rh_mean": 57.21250147153806,
+   "rh_p95": 62.75079902792511,
+   "dewpoint_mean": 11.942467806051162,
+   "dewpoint_mean_summer": 13.209244274757204,
+   "atl_pct": 100.0
+  },
+  "guangzhou|static_paper": {
+   "eui": 84.68725284832578,
+   "eui_no_reheat": 82.8118688154692,
+   "reheat_share_pct": 1.5902923328467666,
+   "bronze_hours_over_42_pct": 94.8972602739726,
+   "t_mean_open": 22.29015622825129,
+   "t_mean_closed": 19.57386664008205,
+   "t_mean": 20.350303755239104,
+   "rh_mean": 57.94767893863878,
+   "rh_p95": 65.06362807855162,
+   "dewpoint_mean": 11.669409940007997,
+   "dewpoint_mean_summer": 12.669907872564169,
+   "atl_pct": 100.0
+  },
+  "guangzhou|static_bronze": {
+   "eui": 161.99557892129008,
+   "eui_no_reheat": 121.32113027328849,
+   "reheat_share_pct": 18.031145115492247,
+   "bronze_hours_over_42_pct": 0.684931506849315,
+   "t_mean_open": 22.81204601861144,
+   "t_mean_closed": 16.962966576391334,
+   "t_mean": 18.634895220605852,
+   "rh_mean": 40.38636102248624,
+   "rh_p95": 41.69006506413998,
+   "dewpoint_mean": 4.846265616337863,
+   "dewpoint_mean_summer": 4.832742881846543,
+   "atl_pct": 100.0
+  },
+  "tampa|fixed": {
+   "eui": 143.460985323171,
+   "eui_no_reheat": 103.19906084770213,
+   "reheat_share_pct": 20.154197804541546,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 20.999999988505657,
+   "t_mean_closed": 21.00000004091537,
+   "t_mean": 21.00000002593433,
+   "rh_mean": 49.9997047196042,
+   "rh_p95": 50.00072079155979,
+   "dewpoint_mean": 10.180889846970874,
+   "dewpoint_mean_summer": 10.180950986968961,
+   "atl_pct": 16.93290734824281
+  },
+  "tampa|a1": {
+   "eui": 97.21433121561346,
+   "eui_no_reheat": 65.35847383168874,
+   "reheat_share_pct": 23.532268866214665,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 24.59370634990956,
+   "t_mean_closed": 23.36483775635217,
+   "t_mean": 23.71610339085762,
+   "rh_mean": 56.36304627313944,
+   "rh_p95": 64.58576103398806,
+   "dewpoint_mean": 14.455984839971276,
+   "dewpoint_mean_summer": 16.56309556080398,
+   "atl_pct": 100.0
+  },
+  "tampa|bizot": {
+   "eui": 92.8778262186067,
+   "eui_no_reheat": 56.7158511067115,
+   "reheat_share_pct": 27.960497646837556,
+   "bronze_hours_over_42_pct": 95.78767123287672,
+   "t_mean_open": 24.396243979056287,
+   "t_mean_closed": 22.851914039784862,
+   "t_mean": 23.293352643430485,
+   "rh_mean": 54.64647280368885,
+   "rh_p95": 60.330048777751635,
+   "dewpoint_mean": 13.572779911644512,
+   "dewpoint_mean_summer": 15.359476054952859,
+   "atl_pct": 100.0
+  },
+  "tampa|kramer": {
+   "eui": 97.66896363842226,
+   "eui_no_reheat": 68.4854876358057,
+   "reheat_share_pct": 21.45780209755993,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 24.620996702536598,
+   "t_mean_closed": 23.515097504204,
+   "t_mean": 23.831212982814137,
+   "rh_mean": 57.64047056010597,
+   "rh_p95": 65.33583326114874,
+   "dewpoint_mean": 14.904972795694288,
+   "dewpoint_mean_summer": 16.944902371312804,
+   "atl_pct": 100.0
+  },
+  "tampa|static_panel_painting": {
+   "eui": 86.54697831783358,
+   "eui_no_reheat": 85.09279680032198,
+   "reheat_share_pct": 1.2066227435581534,
+   "bronze_hours_over_42_pct": 95.93607305936072,
+   "t_mean_open": 22.254530989742307,
+   "t_mean_closed": 19.621983465018435,
+   "t_mean": 20.374483351081057,
+   "rh_mean": 59.45508199777148,
+   "rh_p95": 67.95168876852613,
+   "dewpoint_mean": 12.090534601757753,
+   "dewpoint_mean_summer": 13.04011750246549,
+   "atl_pct": 100.0
+  },
+  "tampa|static_paper": {
+   "eui": 88.8561663073964,
+   "eui_no_reheat": 87.71731476255,
+   "reheat_share_pct": 0.9204163816970301,
+   "bronze_hours_over_42_pct": 96.01598173515981,
+   "t_mean_open": 22.254530977286606,
+   "t_mean_closed": 19.31888812413554,
+   "t_mean": 20.158026218232603,
+   "rh_mean": 59.57645314397139,
+   "rh_p95": 67.49892675486619,
+   "dewpoint_mean": 11.9175613493967,
+   "dewpoint_mean_summer": 12.870312933012935,
+   "atl_pct": 100.0
+  },
+  "tampa|static_bronze": {
+   "eui": 166.17101755786362,
+   "eui_no_reheat": 126.76015350333526,
+   "reheat_share_pct": 17.03199313623534,
+   "bronze_hours_over_42_pct": 0.5365296803652968,
+   "t_mean_open": 22.807140474574243,
+   "t_mean_closed": 16.71897231250973,
+   "t_mean": 18.45924321180306,
+   "rh_mean": 40.31371478198932,
+   "rh_p95": 41.71429934428011,
+   "dewpoint_mean": 4.6470543292323825,
+   "dewpoint_mean_summer": 4.458588558550038,
+   "atl_pct": 100.0
+  },
+  "amsterdam|fixed": {
+   "eui": 129.44449414402087,
+   "eui_no_reheat": 115.49906250445451,
+   "reheat_share_pct": 7.736653998201819,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 20.999999392190826,
+   "t_mean_closed": 21.000000011333224,
+   "t_mean": 20.99999983435462,
+   "rh_mean": 49.98488797822294,
+   "rh_p95": 50.000446191035735,
+   "dewpoint_mean": 10.176352376984909,
+   "dewpoint_mean_summer": 10.18097720888165,
+   "atl_pct": 87.53993610223642
+  },
+  "amsterdam|a1": {
+   "eui": 56.03043472122716,
+   "eui_no_reheat": 42.346293523383245,
+   "reheat_share_pct": 17.538738419129928,
+   "bronze_hours_over_42_pct": 84.81735159817352,
+   "t_mean_open": 21.564299276452076,
+   "t_mean_closed": 18.988492125448982,
+   "t_mean": 19.724773073635255,
+   "rh_mean": 48.822616832719504,
+   "rh_p95": 60.29075328804182,
+   "dewpoint_mean": 8.550268928805107,
+   "dewpoint_mean_summer": 12.572782502575558,
+   "atl_pct": 100.0
+  },
+  "amsterdam|bizot": {
+   "eui": 38.415443590175926,
+   "eui_no_reheat": 30.38703500175457,
+   "reheat_share_pct": 15.008193160098651,
+   "bronze_hours_over_42_pct": 84.53196347031964,
+   "t_mean_open": 21.901870171467294,
+   "t_mean_closed": 18.754839211363528,
+   "t_mean": 19.65440148580415,
+   "rh_mean": 49.953267999981406,
+   "rh_p95": 60.295289298419284,
+   "dewpoint_mean": 8.80413372435607,
+   "dewpoint_mean_summer": 12.13812304028217,
+   "atl_pct": 100.0
+  },
+  "amsterdam|kramer": {
+   "eui": 64.34666503303438,
+   "eui_no_reheat": 51.293109049202094,
+   "reheat_share_pct": 14.568256826133789,
+   "bronze_hours_over_42_pct": 71.06164383561644,
+   "t_mean_open": 21.925194436099098,
+   "t_mean_closed": 19.62513190527983,
+   "t_mean": 20.282592701760592,
+   "rh_mean": 47.03224621204048,
+   "rh_p95": 60.65338318519611,
+   "dewpoint_mean": 8.453620285578644,
+   "dewpoint_mean_summer": 12.621049117255374,
+   "atl_pct": 100.0
+  },
+  "amsterdam|static_panel_painting": {
+   "eui": 16.645241451708827,
+   "eui_no_reheat": 16.581871574517884,
+   "reheat_share_pct": 0.2733994032674242,
+   "bronze_hours_over_42_pct": 77.68264840182648,
+   "t_mean_open": 21.881189934357987,
+   "t_mean_closed": 18.405799822577904,
+   "t_mean": 19.399221836264815,
+   "rh_mean": 49.924965282303226,
+   "rh_p95": 68.19999900816448,
+   "dewpoint_mean": 8.371731508611303,
+   "dewpoint_mean_summer": 12.877086374566847,
+   "atl_pct": 100.0
+  },
+  "amsterdam|static_paper": {
+   "eui": 16.645241451708827,
+   "eui_no_reheat": 16.581871574517884,
+   "reheat_share_pct": 0.2733994032674242,
+   "bronze_hours_over_42_pct": 77.68264840182648,
+   "t_mean_open": 21.881189934357987,
+   "t_mean_closed": 18.405799822577904,
+   "t_mean": 19.399221836264815,
+   "rh_mean": 49.924965282303226,
+   "rh_p95": 68.19999900816448,
+   "dewpoint_mean": 8.371731508611303,
+   "dewpoint_mean_summer": 12.877086374566847,
+   "atl_pct": 100.0
+  },
+  "amsterdam|static_bronze": {
+   "eui": 98.86834122807944,
+   "eui_no_reheat": 23.842957369040686,
+   "reheat_share_pct": 54.49488927119484,
+   "bronze_hours_over_42_pct": 2.4315068493150687,
+   "t_mean_open": 21.881823193549472,
+   "t_mean_closed": 18.410687900949053,
+   "t_mean": 19.402893696916113,
+   "rh_mean": 39.39181239783182,
+   "rh_p95": 41.877808575354955,
+   "dewpoint_mean": 5.153811339147954,
+   "dewpoint_mean_summer": 7.987653030299934,
+   "atl_pct": 100.0
+  },
+  "chicago|fixed": {
+   "eui": 169.58783244657963,
+   "eui_no_reheat": 155.0636131679796,
+   "reheat_share_pct": 6.150393516200419,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 20.999998975930346,
+   "t_mean_closed": 20.99999998134488,
+   "t_mean": 20.99999969395241,
+   "rh_mean": 49.92910154832011,
+   "rh_p95": 50.00044799975335,
+   "dewpoint_mean": 10.159219276187832,
+   "dewpoint_mean_summer": 10.180946709433668,
+   "atl_pct": 42.49201277955272
+  },
+  "chicago|a1": {
+   "eui": 79.3126665702099,
+   "eui_no_reheat": 66.1962106504618,
+   "reheat_share_pct": 11.876234073227382,
+   "bronze_hours_over_42_pct": 58.13926940639269,
+   "t_mean_open": 21.5693847799098,
+   "t_mean_closed": 19.39104086467769,
+   "t_mean": 20.01370903405454,
+   "rh_mean": 44.93983137536112,
+   "rh_p95": 60.02740755821191,
+   "dewpoint_mean": 7.525517096595398,
+   "dewpoint_mean_summer": 13.982411284633288,
+   "atl_pct": 98.21086261980831
+  },
+  "chicago|bizot": {
+   "eui": 73.62557632406191,
+   "eui_no_reheat": 64.91673405076175,
+   "reheat_share_pct": 8.494474439518244,
+   "bronze_hours_over_42_pct": 61.87214611872146,
+   "t_mean_open": 21.95402208530178,
+   "t_mean_closed": 19.479756253609523,
+   "t_mean": 20.187012148878633,
+   "rh_mean": 47.240751100169355,
+   "rh_p95": 60.23835753332107,
+   "dewpoint_mean": 8.45695050196549,
+   "dewpoint_mean_summer": 13.616322093019726,
+   "atl_pct": 100.0
+  },
+  "chicago|kramer": {
+   "eui": 89.09531665107046,
+   "eui_no_reheat": 77.02741132143247,
+   "reheat_share_pct": 9.727064933268895,
+   "bronze_hours_over_42_pct": 51.210045662100455,
+   "t_mean_open": 21.92159938498033,
+   "t_mean_closed": 20.057345617000262,
+   "t_mean": 20.590232767116934,
+   "rh_mean": 44.316717397378504,
+   "rh_p95": 61.88042384057113,
+   "dewpoint_mean": 7.794481878414743,
+   "dewpoint_mean_summer": 14.314549120343493,
+   "atl_pct": 100.0
+  },
+  "chicago|static_panel_painting": {
+   "eui": 29.76367787631963,
+   "eui_no_reheat": 28.768537129598222,
+   "reheat_share_pct": 2.401058323906261,
+   "bronze_hours_over_42_pct": 51.301369863013704,
+   "t_mean_open": 21.925069380690616,
+   "t_mean_closed": 18.7100050392447,
+   "t_mean": 19.62901429848906,
+   "rh_mean": 42.86923113756827,
+   "rh_p95": 69.71988572803305,
+   "dewpoint_mean": 5.8936990465217605,
+   "dewpoint_mean_summer": 14.66494138835961,
+   "atl_pct": 100.0
+  },
+  "chicago|static_paper": {
+   "eui": 29.28468407133207,
+   "eui_no_reheat": 28.510546622327375,
+   "reheat_share_pct": 1.8983764166121582,
+   "bronze_hours_over_42_pct": 51.289954337899545,
+   "t_mean_open": 21.925105747947487,
+   "t_mean_closed": 18.710019976517735,
+   "t_mean": 19.62903536141044,
+   "rh_mean": 42.793440046714224,
+   "rh_p95": 69.87984975652215,
+   "dewpoint_mean": 5.825250784633413,
+   "dewpoint_mean_summer": 14.704810210913216,
+   "atl_pct": 100.0
+  },
+  "chicago|static_bronze": {
+   "eui": 82.8137124436922,
+   "eui_no_reheat": 54.13668532912248,
+   "reheat_share_pct": 24.867760102654405,
+   "bronze_hours_over_42_pct": 2.5228310502283104,
+   "t_mean_open": 21.3196753553191,
+   "t_mean_closed": 16.67636428747881,
+   "t_mean": 18.003630373537266,
+   "rh_mean": 35.33248624173112,
+   "rh_p95": 41.810991948553294,
+   "dewpoint_mean": 2.0833694149290607,
+   "dewpoint_mean_summer": 4.209849480465091,
+   "atl_pct": 100.0
+  },
+  "golden|fixed": {
+   "eui": 155.25549203212626,
+   "eui_no_reheat": 153.28699598601628,
+   "reheat_share_pct": 0.9105260408605408,
+   "bronze_hours_over_42_pct": 100.0,
+   "t_mean_open": 20.999998795128217,
+   "t_mean_closed": 20.999999927831155,
+   "t_mean": 20.99999960405397,
+   "rh_mean": 49.96798109247885,
+   "rh_p95": 50.0017054931716,
+   "dewpoint_mean": 10.171211466317098,
+   "dewpoint_mean_summer": 10.180910786670594,
+   "atl_pct": 56.86900958466453
+  },
+  "golden|a1": {
+   "eui": 72.75045730754118,
+   "eui_no_reheat": 67.88020145753998,
+   "reheat_share_pct": 4.807517183434267,
+   "bronze_hours_over_42_pct": 21.015981735159816,
+   "t_mean_open": 21.69042147380263,
+   "t_mean_closed": 19.425401086315784,
+   "t_mean": 20.072845270136224,
+   "rh_mean": 38.17415095896174,
+   "rh_p95": 47.2407215155717,
+   "dewpoint_mean": 5.320049514177478,
+   "dewpoint_mean_summer": 9.820847563663905,
+   "atl_pct": 99.32907348242811
+  },
+  "golden|bizot": {
+   "eui": 68.727828184783,
+   "eui_no_reheat": 68.2353524992422,
+   "reheat_share_pct": 0.5145848184186138,
+   "bronze_hours_over_42_pct": 39.69178082191781,
+   "t_mean_open": 22.146642161553647,
+   "t_mean_closed": 19.39253797223257,
+   "t_mean": 20.17978419255905,
+   "rh_mean": 42.86128640939635,
+   "rh_p95": 53.46176764166678,
+   "dewpoint_mean": 7.084150749122676,
+   "dewpoint_mean_summer": 10.684103271177099,
+   "atl_pct": 100.0
+  },
+  "golden|kramer": {
+   "eui": 83.54120742742316,
+   "eui_no_reheat": 78.54921785324008,
+   "reheat_share_pct": 4.291189741358009,
+   "bronze_hours_over_42_pct": 17.95662100456621,
+   "t_mean_open": 22.12848085391086,
+   "t_mean_closed": 20.10248794922781,
+   "t_mean": 20.681607382255933,
+   "rh_mean": 37.5779151687199,
+   "rh_p95": 45.48461548841831,
+   "dewpoint_mean": 5.640615823355768,
+   "dewpoint_mean_summer": 9.457975480091854,
+   "atl_pct": 100.0
+  },
+  "golden|static_panel_painting": {
+   "eui": 26.23852537980006,
+   "eui_no_reheat": 26.23852537980006,
+   "reheat_share_pct": 0.0,
+   "bronze_hours_over_42_pct": 20.684931506849317,
+   "t_mean_open": 22.118883790185556,
+   "t_mean_closed": 18.935976833569597,
+   "t_mean": 19.84579407322329,
+   "rh_mean": 32.023033817334095,
+   "rh_p95": 52.739001501849735,
+   "dewpoint_mean": 1.9677754405979613,
+   "dewpoint_mean_summer": 9.555370485107511,
+   "atl_pct": 100.0
+  },
+  "golden|static_paper": {
+   "eui": 25.678591656766518,
+   "eui_no_reheat": 25.678591656766518,
+   "reheat_share_pct": 0.0,
+   "bronze_hours_over_42_pct": 20.639269406392692,
+   "t_mean_open": 22.118917736301572,
+   "t_mean_closed": 18.93654362811048,
+   "t_mean": 19.846208555839993,
+   "rh_mean": 31.769544869208236,
+   "rh_p95": 52.73900147064054,
+   "dewpoint_mean": 1.7991461199993162,
+   "dewpoint_mean_summer": 9.555370432818318,
+   "atl_pct": 100.0
+  },
+  "golden|static_bronze": {
+   "eui": 37.8350696024078,
+   "eui_no_reheat": 26.985447114917857,
+   "reheat_share_pct": 20.593249728130587,
+   "bronze_hours_over_42_pct": 4.10958904109589,
+   "t_mean_open": 22.11892896367913,
+   "t_mean_closed": 18.93718822183357,
+   "t_mean": 19.846672105119104,
+   "rh_mean": 30.005426111756154,
+   "rh_p95": 41.84958307680318,
+   "dewpoint_mean": 1.2146372630862838,
+   "dewpoint_mean_summer": 7.746919212493523,
+   "atl_pct": 100.0
+  }
+ },
+ "bronze": {
+  "singapore": {
+   "eui": 201.13951970578023,
+   "reheat_share_pct": 7.04761290260671,
+   "hours_over_42_pct": 0.0,
+   "saving_vs_fixed_pct": -16.34475955370302,
+   "saving_vs_a1_pct": -49.00593301255431,
+   "fixed_hours_over_42_pct": 100.0,
+   "a1_hours_over_42_pct": 100.0,
+   "limits": {
+    "winter_DJF": [
+     10.0,
+     15.0,
+     15.0,
+     41.5
+    ],
+    "spring_MAM": [
+     10.0,
+     15.5,
+     15.0,
+     41.5
+    ],
+    "summer_JJA": [
+     10.0,
+     16.0,
+     15.0,
+     41.5
+    ],
+    "autumn_SON": [
+     10.0,
+     15.5,
+     15.0,
+     41.5
+    ]
+   }
+  },
+  "guangzhou": {
+   "eui": 161.99557892129008,
+   "reheat_share_pct": 18.031145115492247,
+   "hours_over_42_pct": 0.684931506849315,
+   "saving_vs_fixed_pct": -18.65761487358252,
+   "saving_vs_a1_pct": -72.45515522841127,
+   "fixed_hours_over_42_pct": 100.0,
+   "a1_hours_over_42_pct": 100.0,
+   "limits": {
+    "winter_DJF": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ],
+    "spring_MAM": [
+     10.0,
+     14.5,
+     15.0,
+     41.5
+    ],
+    "summer_JJA": [
+     10.0,
+     16.0,
+     15.0,
+     41.5
+    ],
+    "autumn_SON": [
+     10.0,
+     16.0,
+     15.0,
+     41.5
+    ]
+   }
+  },
+  "tampa": {
+   "eui": 166.17101755786362,
+   "reheat_share_pct": 17.03199313623534,
+   "hours_over_42_pct": 0.5365296803652968,
+   "saving_vs_fixed_pct": -15.830110314336885,
+   "saving_vs_a1_pct": -70.93263460230968,
+   "fixed_hours_over_42_pct": 100.0,
+   "a1_hours_over_42_pct": 100.0,
+   "limits": {
+    "winter_DJF": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ],
+    "spring_MAM": [
+     10.0,
+     14.5,
+     15.0,
+     41.5
+    ],
+    "summer_JJA": [
+     10.0,
+     15.5,
+     15.0,
+     41.5
+    ],
+    "autumn_SON": [
+     10.0,
+     15.0,
+     15.0,
+     41.5
+    ]
+   }
+  },
+  "amsterdam": {
+   "eui": 98.86834122807944,
+   "reheat_share_pct": 54.49488927119484,
+   "hours_over_42_pct": 2.4315068493150687,
+   "saving_vs_fixed_pct": 23.62105326930489,
+   "saving_vs_a1_pct": -76.4547102302298,
+   "fixed_hours_over_42_pct": 100.0,
+   "a1_hours_over_42_pct": 84.81735159817352,
+   "limits": {
+    "winter_DJF": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ],
+    "spring_MAM": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ],
+    "summer_JJA": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ],
+    "autumn_SON": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ]
+   }
+  },
+  "chicago": {
+   "eui": 82.8137124436922,
+   "reheat_share_pct": 24.867760102654405,
+   "hours_over_42_pct": 2.5228310502283104,
+   "saving_vs_fixed_pct": 51.167656754043,
+   "saving_vs_a1_pct": -4.414232965402908,
+   "fixed_hours_over_42_pct": 100.0,
+   "a1_hours_over_42_pct": 58.13926940639269,
+   "limits": {
+    "winter_DJF": [
+     10.0,
+     30.0,
+     15.0,
+     75.0
+    ],
+    "spring_MAM": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ],
+    "summer_JJA": [
+     10.0,
+     15.5,
+     15.0,
+     41.5
+    ],
+    "autumn_SON": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ]
+   }
+  },
+  "golden": {
+   "eui": 37.8350696024078,
+   "reheat_share_pct": 20.593249728130587,
+   "hours_over_42_pct": 4.10958904109589,
+   "saving_vs_fixed_pct": 75.63044688005061,
+   "saving_vs_a1_pct": 47.99335838884702,
+   "fixed_hours_over_42_pct": 100.0,
+   "a1_hours_over_42_pct": 21.015981735159816,
+   "limits": {
+    "winter_DJF": [
+     10.0,
+     30.0,
+     15.0,
+     75.0
+    ],
+    "spring_MAM": [
+     10.0,
+     30.0,
+     15.0,
+     75.0
+    ],
+    "summer_JJA": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ],
+    "autumn_SON": [
+     10.0,
+     30.0,
+     15.0,
+     41.5
+    ]
    }
   }
  },

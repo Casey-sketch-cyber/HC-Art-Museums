@@ -28,6 +28,7 @@ FOUR = ("panel_painting", "wooden_sculpture", "paper", "mixed_organic")
 SEASONS = ("winter_DJF", "spring_MAM", "summer_JJA", "autumn_SON")
 AIR = {"fixed": "F0", "a1": "F2_A1_ATL", "bizot": "F2_Bizot_2023_ATL", "kramer": "F3_A1"}
 VIOL_TOL = 1.0e-3
+SEEDS = (1001, 1002, 1003, 1004, 1005)
 # Two-sided 95% t quantile for five seeds.
 T975_DF4 = 2.7764451051977987
 
@@ -44,6 +45,14 @@ def pct(ref: float, val: float) -> float:
 
 def mean(xs: list[float]) -> float:
     return sum(xs) / len(xs)
+
+
+def seed_interval(xs: list[float]) -> dict[str, float]:
+    """Mean of five seeds with the two-sided 95% t interval."""
+    assert len(xs) == len(SEEDS)
+    m = mean(xs)
+    half = T975_DF4 * (sum((x - m) ** 2 for x in xs) / (len(xs) - 1) / len(xs)) ** 0.5
+    return {"mean": m, "ci95_lo": m - half, "ci95_hi": m + half}
 
 
 def _limits(band: dict[str, dict[str, float]]) -> dict[str, list[float]]:
@@ -171,6 +180,17 @@ def field_traces() -> dict[str, Any]:
     return out
 
 
+def _forecast_seed_eui(city: str, profile: str, tag: str, field: str = "eui_b_kwh_m2") -> list[float]:
+    """Electricity of the five forecast-based controllers of one case (EnergyPlus)."""
+    g3 = load("S4.5/g3_results.json")
+    part = "test_orig" if tag == "orig" else "test_cross_year"
+    if (city, profile) == ("guangzhou", "panel_painting"):  # retrained with the 30% humidity floor
+        recs = [g3["module3b_gz_panel_rh30_retrain"]["seeds"][f"s{s}"] for s in SEEDS]
+    else:
+        recs = [g3["module3_f5a_final"][f"{city}__{profile}__s{s}"] for s in SEEDS]
+    return [r[part]["layer_b"][field] for r in recs]
+
+
 def dynamic_control() -> dict[str, Any]:
     """Savings of foresight, forecast-based and learning control against the audited static limits."""
     a = load("S4.7/s47_static_baseline_audit.json")
@@ -204,10 +224,29 @@ def dynamic_control() -> dict[str, Any]:
                 row["learning_share_pct"] = r["f5b"]["capture_vs_f4_a_new_pct"]["mean"]
             rows[f"{r['climate']}__{r['profile']}__{tag}"] = row
     s = a["g2_recomputed"]["summary"]
+    no_reheat = {f"{r['climate']}__{r['profile']}__{tag}": r for tag, src in (("orig", "orig_year_rows"), ("recent", "cross_year_rows"))
+                 for r in a["g2_recomputed"][src]}
 
-    def pooled(tag: str, field: str, city: str | None = None) -> dict[str, float]:
-        """Mean of the per-case means, with the interval over the five seeds of the case average."""
-        return {"mean": mean([v[field]["mean"] for k, v in rows.items() if k.endswith(tag) and (city is None or k.startswith(city))])}
+    def pooled(tag: str, kind: str = "replay") -> dict[str, float]:
+        """Average share over the cases of one weather set: mean over cases for each seed, then the interval over seeds."""
+        per_seed = [0.0] * len(SEEDS)
+        cases = [k for k in rows if k.endswith(tag)]
+        for k in cases:
+            c, p, _ = k.split("__")
+            v = rows[k]
+            if kind == "no_reheat":
+                r = no_reheat[k]
+                e6, eui = r["e6_new_no_reheat_kwh_m2"], _forecast_seed_eui(c, p, tag, "eui_b_no_reheat_kwh_m2")
+                # The no-reheat foresight value is implied by the recorded seed mean and share.
+                m, sh = mean(eui), v["forecast_share_no_reheat_pct"]["mean"]
+                e4 = e6 - 100.0 * (e6 - m) / sh
+            else:
+                e6, eui = v["static_eui"], _forecast_seed_eui(c, p, tag)
+                e4 = v["foresight_eui"] if kind == "replay" else v["foresight_selected_eui"]
+                assert abs(mean(eui) - v["forecast_eui"]["mean"]) < 1e-6, (k, mean(eui), v["forecast_eui"]["mean"])
+            for i, e in enumerate(eui):
+                per_seed[i] += 100.0 * (e6 - e) / (e6 - e4) / len(cases)
+        return {**seed_interval(per_seed), "n_cases": len(cases)}
 
     ag = a["aggregate_18_orig"]
     n5 = [v["saving_selected_pct"] for k, v in f4.items() if k.endswith("__orig")]
@@ -219,15 +258,94 @@ def dynamic_control() -> dict[str, Any]:
             "n_groups": ag["n_groups"], "n_static_improved": ag["n_improved_reheat"],
             "foresight_min_pct": min(n5), "foresight_max_pct": max(n5), "foresight_ge5": sum(x >= 5 for x in n5),
             "foresight_modern_min_pct": min(modern), "foresight_modern_max_pct": max(modern),
-            "share_orig": pooled("orig", "forecast_share_pct"), "share_recent": pooled("recent", "forecast_share_pct"),
-            "share_orig_selected": pooled("orig", "forecast_share_selected_pct"),
-            "share_recent_selected": pooled("recent", "forecast_share_selected_pct"),
-            "share_orig_no_reheat": pooled("orig", "forecast_share_no_reheat_pct"),
-            "share_recent_no_reheat": pooled("recent", "forecast_share_no_reheat_pct"),
+            "share_orig": pooled("orig"), "share_recent": pooled("recent"),
+            "share_orig_selected": pooled("orig", "selected"), "share_recent_selected": pooled("recent", "selected"),
+            "share_orig_no_reheat": pooled("orig", "no_reheat"), "share_recent_no_reheat": pooled("recent", "no_reheat"),
             "learning_share_orig": mean([v["learning_share_pct"] for k, v in rows.items() if k.endswith("orig")]),
             "recorded": s,
         },
     }
+
+
+def sculpture_mixed() -> dict[str, Any]:
+    """Foresight control for sculpture and mixed galleries (modern building), and sculpture plans on recent weather."""
+    g3 = load("S4.5/g3_results.json")
+    m = g3["module2_f4_m3_refinement"]
+    out: dict[str, Any] = {c: {} for c in CITIES}
+    for c in CITIES:
+        for p in ("wooden_sculpture", "mixed_organic"):
+            r = m[f"{c}__modern__{p}"]
+            out[c][p] = {"static_eui": r["e6_b_kwh_m2"], "foresight_eui": r["final_b"]["eui_b_kwh_m2"],
+                         "foresight_saving_pct": r["final_vs_f6_b_pct"], "foresight_viol": r["final_b"]["viol_b"], "converged": r["sym_a_converged"]}
+    for r in g3["module2_meta"]["wood_cross_year_tmyx_audit"]:
+        b = r["tmyx_b"]
+        out[r["climate"]]["wooden_sculpture"]["recent"] = {"viol": b["viol_b"], "comfort_pct": b["atl_pct"], "strain": b["max_sr_b"], "lm": b["lm_b"]}
+    sav = [out[c][p]["foresight_saving_pct"] for c in CITIES for p in out[c]]
+    rec = [out[c]["wooden_sculpture"]["recent"] for c in CITIES]
+    return {"cities": out, "summary": {
+        "min_pct": min(sav), "max_pct": max(sav), "n_strain_over": sum(x["strain"] > 0.80 for x in rec),
+        "n_comfort_missed": sum(x["comfort_pct"] < 99.95 for x in rec), "comfort_min_pct": min(x["comfort_pct"] for x in rec),
+        "comfort_max_pct": max(x["comfort_pct"] for x in rec)}}
+
+
+def sensitivity() -> list[dict[str, Any]]:
+    """Foresight saving against static limits when one assumption changes (Tampa, modern building, no reheat)."""
+    s = load("S4.4/sensitivity_results.json")
+    m3, m4, m5 = s["module3_moisture_buffer"], s["module4_infiltration_vs_uvalue"], s["module5_sec57_oat"]
+    rows: list[dict[str, Any]] = []
+
+    def add(test: str, level: str, prefix: str, rec_of: Any) -> None:
+        row: dict[str, Any] = {"test": test, "level": level}
+        for p in PAIR:
+            r = rec_of(f"{prefix}__tampa__{p}")
+            row[p] = r
+        rows.append(row)
+
+    def fast(r: dict[str, Any]) -> dict[str, float]:
+        return {"static_eui": r["f6_eui_a"], "saving_pct": r["f4_vs_f6_a_pct"]}
+
+    def eplus(r: dict[str, Any]) -> dict[str, float]:
+        return {"static_eui": r["f6_b"]["eui_b_kwh_m2"], "saving_pct": r["f4_vs_f6_b_pct"]}
+
+    for lv in ("stricter_20pct", "nominal", "looser_20pct"):
+        add("damage_limits", lv, "m5", lambda k, lv=lv: eplus(m5[f"{k}__threshold__{lv}"]))
+    for lv in ("0.5x", "1.0x_nom", "2.0x"):
+        add("response_time", lv, "m5", lambda k, lv=lv: eplus(m5[f"{k}__tau__{lv}"]) if f"{k}__tau__{lv}" in m5 else None)
+    for lv in ("ach_0.11", "ach_0.22_mod", "ach_0.45_ret", "ach_1.00_his"):
+        add("air_leakage", lv, "m4", lambda k, lv=lv: eplus(m4[f"{k}__infiltration__{lv}"]))
+    for lv in ("u_modern", "u_retrofitted", "u_historic"):
+        add("insulation", lv, "m4", lambda k, lv=lv: eplus(m4[f"{k}__u_value__{lv}"]))
+    for lv in ("S1.1_weak", "0.5x", "1.0x_nom", "2.0x"):
+        add("moisture_capacity", lv, "m3a", lambda k, lv=lv: fast(m3["layer_a_sweep"][f"{k}__cap__{lv}"]))
+    for lv in ("0.5h", "2.0h", "8.0h_nom", "24.0h"):
+        add("moisture_time", lv, "m3a", lambda k, lv=lv: fast(m3["layer_a_sweep"][f"{k}__tau_b__{lv}"]))
+    for lv in ("0.5x", "1.0x_nom", "2.0x"):
+        add("internal_loads", lv, "m5", lambda k, lv=lv: fast(m5[f"{k}__internal_loads__{lv}"]))
+    for lv in ("zcm", "empd"):
+        add("moisture_model", lv, "m3b", lambda k, lv=lv: {
+            "static_eui": m3["layer_b_zcm_vs_empd"][k][lv]["F6_M3"]["eui_b_kwh_m2"], "saving_pct": m3["layer_b_zcm_vs_empd"][k][f"f4_vs_f6_{lv}_pct"]})
+    for r in rows:
+        r["model"] = "fast" if r["test"] in ("moisture_capacity", "moisture_time", "internal_loads") else "eplus"
+    return rows
+
+
+def room_conditions() -> dict[str, Any]:
+    """What the rooms were like (replays of make_room_conditions.py, without the hourly week)."""
+    return {k: {q: v for q, v in r.items() if q != "week"} for k, r in load("S5.3/room_conditions.json")["runs"].items()}
+
+
+def bronze() -> dict[str, Any]:
+    """Static limits for bronze (air below 42% RH), replayed with reheat."""
+    r = load("S5.3/room_conditions.json")["runs"]
+    band = load("S4.1/matrix_results.json")["f6_matrix"]
+    out = {}
+    for c in CITIES:
+        b, fx, a1 = r[f"{c}|static_bronze"], r[f"{c}|fixed"], r[f"{c}|a1"]
+        out[c] = {"eui": b["eui"], "reheat_share_pct": b["reheat_share_pct"], "hours_over_42_pct": b["bronze_hours_over_42_pct"],
+                  "saving_vs_fixed_pct": pct(fx["eui"], b["eui"]), "saving_vs_a1_pct": pct(a1["eui"], b["eui"]),
+                  "fixed_hours_over_42_pct": fx["bronze_hours_over_42_pct"], "a1_hours_over_42_pct": a1["bronze_hours_over_42_pct"],
+                  "limits": _limits(band[f"{c}__modern__bronze"]["derived_band_m3"])}
+    return out
 
 
 def flexibility() -> dict[str, Any]:
@@ -307,7 +425,8 @@ def surrogate_validation() -> dict[str, Any]:
 def build() -> dict[str, Any]:
     return {
         "six_cities": six_cities(), "constant_set_points": constant_set_points(), "kramer_vs_floating": kramer_vs_floating(),
-        "field_traces": field_traces(), "dynamic_control": dynamic_control(), "flexibility": flexibility(),
+        "field_traces": field_traces(), "dynamic_control": dynamic_control(), "sculpture_mixed": sculpture_mixed(),
+        "sensitivity": sensitivity(), "room_conditions": room_conditions(), "bronze": bronze(), "flexibility": flexibility(),
         "constant_airflow": constant_airflow(), "transfer": transfer(), "surrogate_validation": surrogate_validation(),
     }
 
