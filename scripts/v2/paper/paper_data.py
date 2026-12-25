@@ -133,6 +133,8 @@ def constant_set_points() -> dict[str, Any]:
             "a1_best_constant": e["F1_seasonal_A1_ATL"], "a1_floating": e["F2_A1_ATL"],
             "bizot_best_constant": e["F1_seasonal_Bizot_2023_ATL"], "bizot_floating": e["F2_Bizot_2023_ATL"],
             "kramer_a1": e["F3_A1"], "fixed": e["F0"],
+            "lm": {n: {p: r[k]["layer_a"]["damage"][p]["lm_eq_worst"] for p in PAIR}
+                   for n, k in (("a1", "F1_seasonal_A1_ATL"), ("bizot", "F1_seasonal_Bizot_2023_ATL"))},
         }
     return out
 
@@ -140,17 +142,26 @@ def constant_set_points() -> dict[str, Any]:
 def kramer_vs_floating() -> dict[str, Any]:
     """Kramer's algorithm against floating inside the same class (surrogate, 48 cases)."""
     d = load("S3.1/baseline_results.json")
-    diffs, hist = [], []
+    diffs: list[float] = []
+    cases: dict[str, dict[str, float]] = {}
+    ours: dict[str, dict[str, float]] = {}
     for c in d["cells"]:
         r = {x["name"]: x["energy"]["total_elec_kwh"] for x in c["results"]}
-        for cl in ("AA", "A1", "A2", "B"):
-            diffs.append(100.0 * (r[f"F3_Kramer2017_ASHRAE_{cl}"] / r[f"F2_ASHRAE_{cl}_ATL"] - 1.0))
-        hist.append({"climate": c["climate"], "tier": c["tier"]})
+        row = {cl: 100.0 * (r[f"F3_Kramer2017_ASHRAE_{cl}"] / r[f"F2_ASHRAE_{cl}_ATL"] - 1.0) for cl in ("AA", "A1", "A2", "B")}
+        cases[f"{c['climate']}__{c['tier']}"] = row
+        diffs += row.values()
+        if c["climate"] == "amsterdam":
+            fixed = next(v for k, v in r.items() if k.startswith("F0"))
+            ours[c["tier"]] = {cl: pct(fixed, r[f"F3_Kramer2017_ASHRAE_{cl}"]) for cl in ("AA", "A1", "A2", "B")}
+    pub = d["kramer_2017_amsterdam_table4"]
+    published = {"historic": pub["QoE1_historic"], "retrofitted": pub["QoE3_retrofitted"], "modern": pub["QoE4_modern"]}
+    amsterdam = {b: {cl: {"ours": ours[b][cl], "published": published[b][f"ASHRAE_{cl}"]} for cl in ours[b]} for b in ours}
     more = [x for x in diffs if x > 0]
     less = [x for x in diffs if x <= 0]
     return {
         "n": len(diffs), "n_more": len(more), "more_min_pct": min(more), "more_max_pct": max(more),
-        "less_min_pct": min(less), "less_max_pct": max(less), "replication": d["kramer_2017_amsterdam_table4"],
+        "less_min_pct": min(less), "less_max_pct": max(less), "cases": cases, "amsterdam_saving_pct": amsterdam,
+        "amsterdam_max_difference_pp": max(abs(x["ours"] - x["published"]) for b in amsterdam.values() for x in b.values()),
     }
 
 
@@ -168,10 +179,31 @@ def field_traces() -> dict[str, Any]:
         "D1 Vienna NHM (All 197 loggers)": "vienna_all",
         "D4 Medellin All 12 Storage Sensors": "medellin_all",
     }
+    zones = {
+        "vienna_basement": ("D1", ("floor_K",)), "denmark_basic": ("D2", ("basic_storage",)), "denmark_dry": ("D2", ("dry_storage",)),
+        "salta_rooms": ("D3", ("winter_room", "summer_room")), "salta_cases": ("D3", ("winter_vitrine",)),
+        "medellin_storage": ("D4", ("continuous_storage_sensor",)),
+    }
+
+    def days(k: str) -> dict[str, float]:
+        if k in zones:
+            ds, zs = zones[k]
+            xs = [t["duration_days"] for t in d["traces"] if t["dataset_id"] == ds and t["zone_group"] in zs]
+        elif k == "vienna_galleries":
+            xs = [t["duration_days"] for t in d["traces"] if t["dataset_id"] == "D1" and t["zone_group"] != "floor_K"]
+        elif k == "salta_exterior":
+            xs = [t["duration_days"] for t in d["traces"] if t["dataset_id"] == "D3" and ("exterior" in t["zone_group"] or "gallery" in t["zone_group"])]
+        else:
+            return {}
+        xs = sorted(xs)
+        m = len(xs) // 2
+        return {"n": len(xs), "median": xs[m] if len(xs) % 2 else 0.5 * (xs[m - 1] + xs[m]), "min": xs[0], "max": xs[-1]}
+
     out: dict[str, Any] = {}
     for g in d["group_summaries"]:
         k = names[g["group"]]
-        row: dict[str, Any] = {"n": g["n_traces"], "air_swing_24h_p95": g["air_rh"]["swing_24h_p95"]}
+        row: dict[str, Any] = {"n": g["n_traces"], "air_swing_24h_p95": g["air_rh"]["swing_24h_p95"], "days": days(k)}
+        assert not row["days"] or row["days"]["n"] == g["n_traces"], (k, row["days"], g["n_traces"])
         for o in ("wooden_sculpture", "panel_painting", "wooden_furniture"):
             row[o] = {m: g[o][f"{m}_swing_24h_p95_ratio"] for m in ("surf", "bulk")}
             row[o]["bulk_std"] = g[o]["bulk_std_ratio"]
@@ -288,7 +320,7 @@ def sculpture_mixed() -> dict[str, Any]:
         "comfort_max_pct": max(x["comfort_pct"] for x in rec)}}
 
 
-def sensitivity() -> list[dict[str, Any]]:
+def sensitivity() -> dict[str, Any]:
     """Foresight saving against static limits when one assumption changes (Tampa, modern building, no reheat)."""
     s = load("S4.4/sensitivity_results.json")
     m3, m4, m5 = s["module3_moisture_buffer"], s["module4_infiltration_vs_uvalue"], s["module5_sec57_oat"]
@@ -307,6 +339,7 @@ def sensitivity() -> list[dict[str, Any]]:
     def eplus(r: dict[str, Any]) -> dict[str, float]:
         return {"static_eui": r["f6_b"]["eui_b_kwh_m2"], "saving_pct": r["f4_vs_f6_b_pct"]}
 
+    # Amsterdam: only the largest absolute saving over the same tests is reported.
     for lv in ("stricter_20pct", "nominal", "looser_20pct"):
         add("damage_limits", lv, "m5", lambda k, lv=lv: eplus(m5[f"{k}__threshold__{lv}"]))
     for lv in ("0.5x", "1.0x_nom", "2.0x"):
@@ -326,7 +359,18 @@ def sensitivity() -> list[dict[str, Any]]:
             "static_eui": m3["layer_b_zcm_vs_empd"][k][lv]["F6_M3"]["eui_b_kwh_m2"], "saving_pct": m3["layer_b_zcm_vs_empd"][k][f"f4_vs_f6_{lv}_pct"]})
     for r in rows:
         r["model"] = "fast" if r["test"] in ("moisture_capacity", "moisture_time", "internal_loads") else "eplus"
-    return rows
+    ams = {p: [v["f4_vs_f6_b_pct"] if isinstance(v.get("f4_vs_f6_b_pct"), float) else v["f4_vs_f6_a_pct"]
+               for m in (m4, m5, m3["layer_a_sweep"]) for k, v in m.items() if f"__amsterdam__{p}__" in k] for p in PAIR}
+    return {"tampa": rows, "amsterdam": {p: {"n": len(x), "min_pct": min(x), "max_pct": max(x)} for p, x in ams.items()}}
+
+
+def weather() -> dict[str, Any]:
+    """Design and recent weather files with their mean outdoor conditions."""
+    reg = load("S4.1/epw_registry.json")
+    rec = load("S4.4/sensitivity_results.json")["tmyx_registry"]
+    return {c: {"koppen": reg[c]["koppen"], "design_file": reg[c]["filename"], "design_set": rec[c]["old_dataset"],
+                "design_t": reg[c]["t_out_mean_c"], "design_rh": reg[c]["rh_out_mean_pct"], "recent_file": rec[c]["filename"],
+                "recent_period": rec[c]["period"], "recent_t": rec[c]["mean_t_out_c"], "recent_rh": rec[c]["mean_rh_out_pct"]} for c in CITIES}
 
 
 def room_conditions() -> dict[str, Any]:
@@ -363,8 +407,11 @@ def constant_airflow() -> dict[str, Any]:
         o = b["combos"][f"{city}__modern__panel_painting"]["orig"]
         f0, f6 = o["F0"], o["F6_M3"]
         sweep = {a: v["total_eui_kwh_m2"] for a, v in o["f4_sweep"].items()}
+        f4, f5 = o["f4_sweep"]["a1.00"], o["f5a_sweep"]["a1.00"]
         out["panel_painting"][city] = {
             "fixed": {k: f0.get(k) for k in keep}, "static": {k: f6.get(k) for k in keep},
+            "foresight": {k: f4.get(k) for k in keep},
+            "forecast": {k: (f5[k]["mean"] if isinstance(f5.get(k), dict) else f5.get(k)) for k in keep if k.endswith("kwh_m2")},
             "static_vs_fixed_pct": o["f6_vs_f0_saving_pct"],
             "foresight_replay_vs_static_pct": o["f4_a_replay_vs_f6_pct"],
             "forecast_vs_static_pct": o["f5a_verbatim_vs_f6_pct"],
@@ -426,7 +473,7 @@ def build() -> dict[str, Any]:
     return {
         "six_cities": six_cities(), "constant_set_points": constant_set_points(), "kramer_vs_floating": kramer_vs_floating(),
         "field_traces": field_traces(), "dynamic_control": dynamic_control(), "sculpture_mixed": sculpture_mixed(),
-        "sensitivity": sensitivity(), "room_conditions": room_conditions(), "bronze": bronze(), "flexibility": flexibility(),
+        "sensitivity": sensitivity(), "weather": weather(), "room_conditions": room_conditions(), "bronze": bronze(), "flexibility": flexibility(),
         "constant_airflow": constant_airflow(), "transfer": transfer(), "surrogate_validation": surrogate_validation(),
     }
 

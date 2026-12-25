@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Data figures (Figures 2-8 and S1-S4) of the iScience manuscript, in English and Chinese.
+"""Data figures (Figures 2-8 and S1-S3) of the iScience manuscript, in English and Chinese.
 
-All values come from ``paper_data.build()`` and ``results_summary/S5.3/fig3_example_trace.json``.
+All values come from ``paper_data.build()``, ``results_summary/S5.3/fig3_example_trace.json`` and, for
+Figure S1, ``results_summary/S5.3/room_conditions.json``.
 Figure 1 and the graphical abstract are drawn by hand as SVG (``paper/iscience/figures/src``).
 
     python scripts/v2/paper/make_figures.py [--lang en zh] [--only 2 5 S1]
@@ -61,13 +62,19 @@ EN = dict(
     reduction="Reduction relative to the static limits (%)",
     t_energy="Trained for electricity", t_price="Trained for time-of-use price", t_demand="Trained for demand tariff",
     vav="Variable-airflow system", cav="Constant-airflow unit", change="Electricity saved relative to the static limits (%)",
-    floor="Closed-hour heating floor (°C)", mould="Mould progress (1 = germination)", mould_lim="Limit 0.10",
+    floor="Heating limit after closing (°C)", mould="Mould progress (1 = germination)", mould_lim="Limit 0.10",
     recent="Recent weather", y45="2050, SSP2-4.5", y85="2050, SSP5-8.5", ok="within limits", ageing="ageing", strain="strain",
     cell_ok="Within all limits", cell_age="Ageing limit missed (lifetime multiplier below 0.75)", cell_str="Strain limit missed (above 0.80 of yield)",
     filled="Filled: within all limits", open="Open: mould limit missed",
     T5a="Foresight control in three buildings", T5b="Three controllers in the modern building",
     T6a="Tampa, panel paintings", T6b="Tampa, demand tariff", T6c="Control trained for the time-of-use price",
     T7a="Panel paintings", T7b="Paper: mould", T7c="Paper: electricity",
+    t_room="Room temperature (°C)", outdoor="Outdoor air", open_h="Opening hours", days=("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"),
+    st_panel="Static limits, panel paintings", save_f4="Foresight saving (%)", ref_case="Reference (EnergyPlus)", in_ep="EnergyPlus", in_fast="Fast model",
+    tests=("Damage limits ±20%", "Object response time ×0.5–2", "Air leakage 0.11–1.00 per hour", "Insulation, modern to historic", "Moisture storage ×0.1–2",
+           "Moisture time constant 0.5–24 h", "Internal heat ×0.5–2", "Moisture model"),
+    ep_eui="EnergyPlus (kWh/m²)", fast_eui="Fast model (kWh/m²)", cv="Hourly error of the load (%)", rh_err="Hourly error of RH (points)", nyc="New York",
+    seen="Fitted (New York)", unseen="Not seen before", TS3a="Annual electricity", TS3b="Load", TS3c="Humidity",
 )
 ZH = dict(
     singapore="新加坡", guangzhou="广州", tampa="坦帕", amsterdam="阿姆斯特丹", chicago="芝加哥", golden="戈尔登",
@@ -80,8 +87,8 @@ ZH = dict(
     pp_s="板面画表层（计算）", pp_b="板面画内部（计算）",
     share="占室内空气湿度日波动的比例（%）",
     l1="木雕，表层", l2="板面画，表层", l3="板面画，内部", l4="家具，内部",
-    vg="维也纳，展厅（175）", vb="维也纳，地下层（22）", d1="丹麦，普通库房（8）", d2="丹麦，干燥库房（3）",
-    s1="萨尔塔，房间（20）", s2="萨尔塔，展柜（5）", s3="萨尔塔，室外与廊道（4）", m1="麦德林，库房（9）",
+    vg="维也纳，展厅（175）", vb="维也纳，地下室（22）", d1="丹麦，普通库房（8）", d2="丹麦，干燥库房（3）",
+    s1="萨尔塔，房间（20）", s2="萨尔塔，展柜（5）", s3="萨尔塔，室外和回廊（4）", m1="麦德林，库房（9）",
     eui="年用电（kWh/m²）", base="深色：不计过冷和再热", extra="浅色：过冷和再热增加的部分",
     fails="板面画和纸本都达不到老化限值",
     saving="相对静态范围节省的用电（%）", hist="历史建筑", retro="改造建筑", mod="现代建筑",
@@ -92,13 +99,18 @@ ZH = dict(
     reduction="相对静态范围的降幅（%）",
     t_energy="按用电训练", t_price="按分时电价训练", t_demand="按需量电价训练",
     vav="变风量系统", cav="定风量机组", change="相对静态范围节省的用电（%）",
-    floor="闭馆时段供暖下限（°C）", mould="霉变进度（1 = 萌发）", mould_lim="限值 0.10",
-    recent="近年天气", y45="2050 年，SSP2-4.5", y85="2050 年，SSP5-8.5", ok="达标", ageing="老化", strain="应变",
+    floor="闭馆后的供暖下限（°C）", mould="霉变进度（1 = 萌发）", mould_lim="限值 0.10",
+    recent="近年气象", y45="2050 年，SSP2-4.5", y85="2050 年，SSP5-8.5", ok="达标", ageing="老化", strain="应变",
     cell_ok="所有限值都达标", cell_age="老化超限（寿命倍数低于 0.75）", cell_str="应变超限（高于屈服应变的 0.80）",
     filled="实心：全部达标", open="空心：霉变超限",
     T5a="三种建筑中的全年预见控制", T5b="现代建筑中的三种控制器",
     T6a="坦帕，板面画", T6b="坦帕，需量电价", T6c="按分时电价训练的控制",
     T7a="板面画", T7b="纸本：霉变", T7c="纸本：用电",
+    t_room="室温（°C）", outdoor="室外空气", open_h="开馆时段", days=("周一", "周二", "周三", "周四", "周五", "周六", "周日"),
+    st_panel="静态范围，板面画", save_f4="预见控制的降幅（%）", ref_case="基准（EnergyPlus）", in_ep="EnergyPlus", in_fast="快速模型",
+    tests=("损伤限值 ±20%", "文物响应时间 0.5–2 倍", "空气渗透 0.11–1.00 次/h", "保温，现代到历史", "湿缓冲容量 0.1–2 倍", "湿缓冲时间常数 0.5–24 h", "室内发热 0.5–2 倍", "湿模型"),
+    ep_eui="EnergyPlus（kWh/m²）", fast_eui="快速模型（kWh/m²）", cv="负荷的逐时误差（%）", rh_err="RH 的逐时误差（百分点）", nyc="纽约",
+    seen="拟合用（纽约）", unseen="未参与拟合", TS3a="年用电", TS3b="负荷", TS3c="湿度",
 )
 TXT = {"en": EN, "zh": ZH}
 
@@ -490,7 +502,113 @@ def fig8(D: dict, lang: str) -> None:
     save(fig, "Figure8", lang)
 
 
-FIGS = {"2": fig2, "3": fig3, "4": fig4, "5": fig5, "6": fig6, "7": fig7, "8": fig8}
+def fig_s1(D: dict, lang: str) -> None:
+    """A July week in Tampa: room temperature and RH under class A1 and under static limits."""
+    t = TXT[lang]
+    runs = json.loads((ROOT / "results_summary/S5.3/room_conditions.json").read_text(encoding="utf-8"))["runs"]
+    a1, st = runs["tampa|a1"]["week"], runs["tampa|static_panel_painting"]["week"]
+    h = np.arange(168)
+    op = np.asarray(a1["open"], bool)
+    fig, axs = plt.subplots(2, 1, figsize=(W, 96 * MM), sharex=True)
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.885, bottom=0.075, hspace=0.24)
+    for ax, k, lab, s in ((axs[0], "t", t["t_room"], "A"), (axs[1], "rh", t["air_rh"], "B")):
+        for i in np.flatnonzero(op):
+            ax.axvspan(i, i + 1, color="#f1f1f1", lw=0, zorder=0)
+        if k == "t":
+            ax.plot(h, a1["t_out"], color=GRAY, lw=0.8, ls=(0, (2, 1.5)), zorder=2)
+        ax.plot(h, a1[k], color=ORANGE, lw=1.4, zorder=3)
+        ax.plot(h, st[k], color=BLUE, lw=1.4, zorder=4)
+        ax.set_ylabel(lab)
+        ax.grid(axis="y")
+        ax.set_xlim(0, 168)
+        letter(ax, s, dx=-26, dy=5)
+    axs[1].set_ylim(40, 75)
+    # The files start on a Tuesday-like calendar; Monday is the closed day.
+    closed = [d for d in range(7) if not op[24 * d : 24 * d + 24].any()]
+    first = (0 - closed[0]) % 7 if closed else 0
+    axs[1].set_xticks([24 * d + 12 for d in range(7)], [t["days"][(d + first) % 7] for d in range(7)])
+    axs[1].tick_params(axis="x", length=0)
+    hs = [Line2D([], [], color=ORANGE, lw=1.4, label=t["a1"]), Line2D([], [], color=BLUE, lw=1.4, label=t["st_panel"]),
+          Line2D([], [], color=GRAY, lw=0.8, ls=(0, (2, 1.5)), label=t["outdoor"]), Patch(color="#e9e9e9", label=t["open_h"])]
+    fig.legend(handles=hs, loc="upper center", ncol=4, bbox_to_anchor=(0.53, 1.0))
+    save(fig, "FigureS1", lang)
+
+
+def fig_s2(D: dict, lang: str) -> None:
+    """Foresight saving in Tampa when one assumption changes."""
+    t = TXT[lang]
+    keys = ("damage_limits", "response_time", "air_leakage", "insulation", "moisture_capacity", "moisture_time", "internal_loads", "moisture_model")
+    rows = D["sensitivity"]["tampa"]
+    fig, axs = plt.subplots(1, 2, figsize=(W, 74 * MM), sharey=True)
+    fig.subplots_adjust(left=0.235, right=0.985, top=0.83, bottom=0.125, wspace=0.08)
+    for ax, p, s in zip(axs, P.PAIR, "AB"):
+        ref = next(r[p]["saving_pct"] for r in rows if r["test"] == "damage_limits" and r["level"] == "nominal")
+        ax.axvline(ref, color=INK2, lw=0.7, ls=(0, (4, 2)), zorder=1)
+        for i, k in enumerate(keys):
+            xs = [(r[p]["saving_pct"], r["model"]) for r in rows if r["test"] == k and r[p]]
+            if not xs:
+                ax.text(ref + 0.8, -i, "–", ha="left", va="center", color=INK2)
+                continue
+            v = [x for x, _ in xs]
+            ax.plot([min(v), max(v)], [-i, -i], color=AQUA_L, lw=2.2, zorder=2, solid_capstyle="round")
+            for x, m in xs:
+                ax.scatter(x, -i, s=22, facecolor=AQUA if m == "eplus" else "white", edgecolor=AQUA, linewidth=1.0, zorder=3)
+        ax.set_xlim(0, 30)
+        ax.set_ylim(-len(keys) + 0.4, 0.6)
+        ax.set_yticks([-i for i in range(len(keys))], t["tests"])
+        ax.set_xlabel(t["save_f4"])
+        ax.grid(axis="x")
+        letter(ax, s, dx=0, dy=6, title=t[p])
+    hs = [Line2D([], [], ls="", marker="o", markerfacecolor=AQUA, markeredgecolor=AQUA, markersize=4.6, label=t["in_ep"]),
+          Line2D([], [], ls="", marker="o", markerfacecolor="white", markeredgecolor=AQUA, markersize=4.6, label=t["in_fast"]),
+          Line2D([], [], color=INK2, lw=0.7, ls=(0, (4, 2)), label=t["ref_case"])]
+    fig.legend(handles=hs, loc="upper center", ncol=3, bbox_to_anchor=(0.6, 1.0))
+    save(fig, "FigureS2", lang)
+
+
+def fig_s3(D: dict, lang: str) -> None:
+    """Fast model against EnergyPlus: annual electricity, hourly load error and hourly RH error."""
+    t = TXT[lang]
+    runs = D["surrogate_validation"]["runs"]
+    area = 463.59
+    fig, axs = plt.subplots(1, 3, figsize=(W, 66 * MM), gridspec_kw={"width_ratios": [1.15, 1, 1]})
+    fig.subplots_adjust(left=0.075, right=0.985, top=0.80, bottom=0.155, wspace=0.36)
+    face = lambda r: "white" if r["climate"] == "nyc" else INK2  # noqa: E731
+    a = axs[0]
+    top = 100 * np.ceil(max(max(r["annual_a_kwh"], r["annual_b_kwh"]) for r in runs) / area / 100)
+    x = np.array([0, top])
+    a.plot(x, x, color=AXIS, lw=0.8, zorder=1)
+    for q in (0.9, 1.1):
+        a.plot(x, q * x, color=INK2, lw=0.7, ls=(0, (4, 2)), zorder=1)
+    for r in runs:
+        a.scatter(r["annual_b_kwh"] / area, r["annual_a_kwh"] / area, s=15, facecolor=face(r), edgecolor=INK2, linewidth=0.8, zorder=3)
+    a.set_xlim(0, top)
+    a.set_ylim(0, top)
+    a.set_xlabel(t["ep_eui"])
+    a.set_ylabel(t["fast_eui"])
+    a.grid()
+    letter(a, "A", dx=-14, dy=6, title=t["TS3a"])
+    names = ("nyc", "tampa", "chicago", "golden")
+    for ax, k, lim, lab, s, ttl in ((axs[1], "cv_rmse_percent", 30, t["cv"], "B", t["TS3b"]), (axs[2], "rh_rmse_percent", 5, t["rh_err"], "C", t["TS3c"])):
+        for i, c in enumerate(names):
+            rs = [r for r in runs if r["climate"] == c]
+            for j, r in enumerate(sorted(rs, key=lambda z: z[k])):
+                ax.scatter(i + 0.055 * (j - (len(rs) - 1) / 2), r[k], s=15, facecolor=face(r), edgecolor=INK2, linewidth=0.8, zorder=3)
+        ax.axhline(lim, color=INK2, lw=0.7, ls=(0, (4, 2)), zorder=1)
+        ax.set_xticks(range(4), [t[c] for c in names])
+        ax.tick_params(axis="x", length=0)
+        ax.set_xlim(-0.6, 3.6)
+        ax.set_ylim(0, lim * 1.12)
+        ax.set_ylabel(lab)
+        ax.grid(axis="y")
+        letter(ax, s, dx=-14, dy=6, title=ttl)
+    hs = [Line2D([], [], ls="", marker="o", markerfacecolor="white", markeredgecolor=INK2, markersize=4.2, label=t["seen"]),
+          Line2D([], [], ls="", marker="o", markerfacecolor=INK2, markeredgecolor=INK2, markersize=4.2, label=t["unseen"])]
+    fig.legend(handles=hs, loc="upper center", ncol=2, bbox_to_anchor=(0.53, 1.0))
+    save(fig, "FigureS3", lang)
+
+
+FIGS = {"2": fig2, "3": fig3, "4": fig4, "5": fig5, "6": fig6, "7": fig7, "8": fig8, "S1": fig_s1, "S2": fig_s2, "S3": fig_s3}
 
 
 def main() -> None:

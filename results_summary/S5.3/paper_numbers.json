@@ -1460,7 +1460,17 @@
    "bizot_best_constant": 137.81686262735707,
    "bizot_floating": 161.18581234522085,
    "kramer_a1": 159.8865658787003,
-   "fixed": 181.30173887869157
+   "fixed": 181.30173887869157,
+   "lm": {
+    "a1": {
+     "panel_painting": 0.6527453824932199,
+     "paper": 0.6004248625757651
+    },
+    "bizot": {
+     "panel_painting": 0.6703774796998762,
+     "paper": 0.6229254228803053
+    }
+   }
   },
   "guangzhou": {
    "a1_best_constant": 110.76086986241893,
@@ -1468,7 +1478,17 @@
    "bizot_best_constant": 106.96581358770682,
    "bizot_floating": 97.10049326523324,
    "kramer_a1": 103.61628979448867,
-   "fixed": 144.09008496731735
+   "fixed": 144.09008496731735,
+   "lm": {
+    "a1": {
+     "panel_painting": 0.6910817349458879,
+     "paper": 0.6504955021247146
+    },
+    "bizot": {
+     "panel_painting": 0.7319295702077464,
+     "paper": 0.7037758091324325
+    }
+   }
   },
   "tampa": {
    "a1_best_constant": 115.96684791663701,
@@ -1476,7 +1496,17 @@
    "bizot_best_constant": 111.4502432483129,
    "bizot_floating": 97.19971486204558,
    "kramer_a1": 107.9538991232187,
-   "fixed": 151.9775189006514
+   "fixed": 151.9775189006514,
+   "lm": {
+    "a1": {
+     "panel_painting": 0.6935048828677175,
+     "paper": 0.6543007599065084
+    },
+    "bizot": {
+     "panel_painting": 0.7330555824374064,
+     "paper": 0.7055482603917267
+    }
+   }
   },
   "amsterdam": {
    "a1_best_constant": 85.26417147688915,
@@ -1484,7 +1514,17 @@
    "bizot_best_constant": 71.84482912120374,
    "bizot_floating": 32.83529846812093,
    "kramer_a1": 56.45941902682868,
-   "fixed": 132.5226312459154
+   "fixed": 132.5226312459154,
+   "lm": {
+    "a1": {
+     "panel_painting": 0.9516009873264294,
+     "paper": 0.9797589598692086
+    },
+    "bizot": {
+     "panel_painting": 1.0439845264714886,
+     "paper": 1.1064951599593271
+    }
+   }
   },
   "chicago": {
    "a1_best_constant": 119.20376179009668,
@@ -1492,7 +1532,17 @@
    "bizot_best_constant": 103.30496850901994,
    "bizot_floating": 69.83739148586491,
    "kramer_a1": 86.39240664663257,
-   "fixed": 174.078938822263
+   "fixed": 174.078938822263,
+   "lm": {
+    "a1": {
+     "panel_painting": 0.99729596515599,
+     "paper": 0.997710818430118
+    },
+    "bizot": {
+     "panel_painting": 1.082315276485454,
+     "paper": 1.1206858385892762
+    }
+   }
   },
   "golden": {
    "a1_best_constant": 109.50492860907943,
@@ -1500,7 +1550,17 @@
    "bizot_best_constant": 94.50647606217728,
    "bizot_floating": 63.696911125757644,
    "kramer_a1": 80.26852235449721,
-   "fixed": 161.13831784197987
+   "fixed": 161.13831784197987,
+   "lm": {
+    "a1": {
+     "panel_painting": 1.295394860138383,
+     "paper": 1.3154562053645937
+    },
+    "bizot": {
+     "panel_painting": 1.3790523118056506,
+     "paper": 1.4408840086528028
+    }
+   }
   }
  },
  "kramer_vs_floating": {
@@ -1510,36 +1570,137 @@
   "more_max_pct": 21.70990131952333,
   "less_min_pct": -2.5668164995706455,
   "less_max_pct": -0.5398146935828296,
-  "replication": {
-   "QoE1_historic": {
-    "REF_kwh_m2": 2910.0,
-    "ASHRAE_AA": 42.0,
-    "ASHRAE_A1": 47.0,
-    "ASHRAE_A2": 55.0,
-    "ASHRAE_B": 75.0
+  "cases": {
+   "amsterdam__historic": {
+    "AA": 9.061969595225072,
+    "A1": 12.504368120498022,
+    "A2": 12.07883265362073,
+    "B": 14.128231729065611
    },
-   "QoE2_double": {
-    "REF_kwh_m2": 1810.0,
-    "ASHRAE_AA": 55.0,
-    "ASHRAE_A1": 60.0,
-    "ASHRAE_A2": 68.0,
-    "ASHRAE_B": 82.0
+   "amsterdam__retrofitted": {
+    "AA": 14.429915433943696,
+    "A1": 18.492478594218518,
+    "A2": 18.981491302665,
+    "B": 5.183399167490266
    },
-   "QoE3_retrofitted": {
-    "REF_kwh_m2": 1090.0,
-    "ASHRAE_AA": 55.0,
-    "ASHRAE_A1": 63.0,
-    "ASHRAE_A2": 67.0,
-    "ASHRAE_B": 76.0
+   "amsterdam__modern": {
+    "AA": 17.378378940515727,
+    "A1": 19.004808793343585,
+    "A2": 21.70990131952333,
+    "B": 9.47477753477095
    },
-   "QoE4_modern": {
-    "REF_kwh_m2": 1030.0,
-    "ASHRAE_AA": 53.0,
-    "ASHRAE_A1": 61.0,
-    "ASHRAE_A2": 64.0,
-    "ASHRAE_B": 74.0
+   "tampa__historic": {
+    "AA": 1.8243642285760586,
+    "A1": 1.5304049969282918,
+    "A2": 2.3761414572716744,
+    "B": -0.9294176189483361
+   },
+   "tampa__retrofitted": {
+    "AA": 0.4694956118894478,
+    "A1": -0.5398146935828296,
+    "A2": 0.5274524291995819,
+    "B": -1.7843225140635077
+   },
+   "tampa__modern": {
+    "AA": 0.7532211720310933,
+    "A1": 3.371874232047589,
+    "A2": 0.8529408020230722,
+    "B": -2.5668164995706455
+   },
+   "chicago__historic": {
+    "AA": 8.604360857841865,
+    "A1": 9.282930358813758,
+    "A2": 9.780815081638462,
+    "B": 18.28691064271817
+   },
+   "chicago__retrofitted": {
+    "AA": 10.497801205267375,
+    "A1": 11.24565917476328,
+    "A2": 11.983195717009787,
+    "B": 10.570127603136491
+   },
+   "chicago__modern": {
+    "AA": 13.396507849761608,
+    "A1": 14.59738766222356,
+    "A2": 15.34464306424519,
+    "B": 13.959944236439759
+   },
+   "golden__historic": {
+    "AA": 12.702046019258017,
+    "A1": 13.090471580018392,
+    "A2": 13.633857526094783,
+    "B": 21.326690405928982
+   },
+   "golden__retrofitted": {
+    "AA": 13.436366241132912,
+    "A1": 16.31661127975712,
+    "A2": 15.102882379783612,
+    "B": 10.055210875691522
+   },
+   "golden__modern": {
+    "AA": 14.700373930605037,
+    "A1": 16.826692813380582,
+    "A2": 16.292763846500314,
+    "B": 9.109128364184539
    }
-  }
+  },
+  "amsterdam_saving_pct": {
+   "historic": {
+    "AA": {
+     "ours": 44.59440971447493,
+     "published": 42.0
+    },
+    "A1": {
+     "ours": 49.845824255414065,
+     "published": 47.0
+    },
+    "A2": {
+     "ours": 53.263725723763265,
+     "published": 55.0
+    },
+    "B": {
+     "ours": 69.86268010513763,
+     "published": 75.0
+    }
+   },
+   "retrofitted": {
+    "AA": {
+     "ours": 59.00065642780139,
+     "published": 55.0
+    },
+    "A1": {
+     "ours": 62.28014449268707,
+     "published": 63.0
+    },
+    "A2": {
+     "ours": 68.43255557780422,
+     "published": 67.0
+    },
+    "B": {
+     "ours": 81.06942124366164,
+     "published": 76.0
+    }
+   },
+   "modern": {
+    "AA": {
+     "ours": 53.09908090872624,
+     "published": 53.0
+    },
+    "A1": {
+     "ours": 57.39639449049283,
+     "published": 61.0
+    },
+    "A2": {
+     "ours": 61.63967093871035,
+     "published": 64.0
+    },
+    "B": {
+     "ours": 81.80727956360651,
+     "published": 74.0
+    }
+   }
+  },
+  "amsterdam_max_difference_pp": 7.807279563606514
  },
  "field_traces": {
   "vienna_all": {
@@ -1549,6 +1710,7 @@
     "min": 1.2,
     "max": 44.3
    },
+   "days": {},
    "wooden_sculpture": {
     "surf": {
      "median": 0.7573,
@@ -1622,6 +1784,12 @@
     "median": 4.0,
     "min": 2.0,
     "max": 6.5
+   },
+   "days": {
+    "n": 8,
+    "median": 1364.52,
+    "min": 679.65,
+    "max": 2310.44
    },
    "wooden_sculpture": {
     "surf": {
@@ -1697,6 +1865,12 @@
     "min": 3.0,
     "max": 8.5
    },
+   "days": {
+    "n": 3,
+    "median": 1364.52,
+    "min": 777.92,
+    "max": 1461.0
+   },
    "wooden_sculpture": {
     "surf": {
      "median": 0.5079,
@@ -1770,6 +1944,12 @@
     "median": 13.3873,
     "min": 3.754,
     "max": 32.542
+   },
+   "days": {
+    "n": 20,
+    "median": 19.869999999999997,
+    "min": 14.82,
+    "max": 19.88
    },
    "wooden_sculpture": {
     "surf": {
@@ -1845,6 +2025,12 @@
     "min": 2.838,
     "max": 9.6842
    },
+   "days": {
+    "n": 5,
+    "median": 14.82,
+    "min": 14.82,
+    "max": 14.82
+   },
    "wooden_sculpture": {
     "surf": {
      "median": 0.7547,
@@ -1918,6 +2104,12 @@
     "median": 17.8209,
     "min": 10.7404,
     "max": 21.6895
+   },
+   "days": {
+    "n": 9,
+    "median": 31.01,
+    "min": 31.01,
+    "max": 31.01
    },
    "wooden_sculpture": {
     "surf": {
@@ -1993,6 +2185,12 @@
     "min": 1.2,
     "max": 44.3
    },
+   "days": {
+    "n": 175,
+    "median": 229.09,
+    "min": 6.08,
+    "max": 902.12
+   },
    "wooden_sculpture": {
     "surf": {
      "median": 0.7516,
@@ -2066,6 +2264,12 @@
     "median": 10.6267,
     "min": 4.3,
     "max": 17.9
+   },
+   "days": {
+    "n": 22,
+    "median": 221.675,
+    "min": 68.06,
+    "max": 486.66
    },
    "wooden_sculpture": {
     "surf": {
@@ -2141,6 +2345,12 @@
     "min": 24.265,
     "max": 59.0
    },
+   "days": {
+    "n": 4,
+    "median": 17.35,
+    "min": 14.82,
+    "max": 19.88
+   },
    "wooden_sculpture": {
     "surf": {
      "median": 0.7274,
@@ -2215,6 +2425,7 @@
     "min": 10.7404,
     "max": 29.2
    },
+   "days": {},
    "wooden_sculpture": {
     "surf": {
      "median": 0.6819,
@@ -3265,337 +3476,419 @@
    "comfort_max_pct": 97.47603833865814
   }
  },
- "sensitivity": [
-  {
-   "test": "damage_limits",
-   "level": "stricter_20pct",
+ "sensitivity": {
+  "tampa": [
+   {
+    "test": "damage_limits",
+    "level": "stricter_20pct",
+    "panel_painting": {
+     "static_eui": 106.29178728795185,
+     "saving_pct": 15.910921290934665
+    },
+    "paper": {
+     "static_eui": 108.5304934773188,
+     "saving_pct": 13.278821905852917
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "damage_limits",
+    "level": "nominal",
+    "panel_painting": {
+     "static_eui": 87.71731479001035,
+     "saving_pct": 20.44601731501709
+    },
+    "paper": {
+     "static_eui": 89.48517103855852,
+     "saving_pct": 14.090972742047692
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "damage_limits",
+    "level": "looser_20pct",
+    "panel_painting": {
+     "static_eui": 66.03684865807551,
+     "saving_pct": 18.846838815426114
+    },
+    "paper": {
+     "static_eui": 74.36095989328516,
+     "saving_pct": 17.329065688980027
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "response_time",
+    "level": "0.5x",
+    "panel_painting": {
+     "static_eui": 87.23011705054678,
+     "saving_pct": 20.306641030924528
+    },
+    "paper": null,
+    "model": "eplus"
+   },
+   {
+    "test": "response_time",
+    "level": "1.0x_nom",
+    "panel_painting": {
+     "static_eui": 87.71731479001035,
+     "saving_pct": 20.44601731501709
+    },
+    "paper": null,
+    "model": "eplus"
+   },
+   {
+    "test": "response_time",
+    "level": "2.0x",
+    "panel_painting": {
+     "static_eui": 86.7860873652124,
+     "saving_pct": 19.60019395395312
+    },
+    "paper": null,
+    "model": "eplus"
+   },
+   {
+    "test": "air_leakage",
+    "level": "ach_0.11",
+    "panel_painting": {
+     "static_eui": 80.46546098431381,
+     "saving_pct": 20.72614999074285
+    },
+    "paper": {
+     "static_eui": 84.37361116225367,
+     "saving_pct": 15.12328932628019
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "air_leakage",
+    "level": "ach_0.22_mod",
+    "panel_painting": {
+     "static_eui": 87.71731479001035,
+     "saving_pct": 20.44601731501709
+    },
+    "paper": {
+     "static_eui": 89.48517103855852,
+     "saving_pct": 14.090972742047692
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "air_leakage",
+    "level": "ach_0.45_ret",
+    "panel_painting": {
+     "static_eui": 98.59608210311147,
+     "saving_pct": 17.88748600947221
+    },
+    "paper": {
+     "static_eui": 100.67030473813759,
+     "saving_pct": 11.922005134003758
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "air_leakage",
+    "level": "ach_1.00_his",
+    "panel_painting": {
+     "static_eui": 120.97556847788628,
+     "saving_pct": 10.93444286557342
+    },
+    "paper": {
+     "static_eui": 124.16068924227017,
+     "saving_pct": 7.736790354018185
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "insulation",
+    "level": "u_modern",
+    "panel_painting": {
+     "static_eui": 87.71731479001038,
+     "saving_pct": 20.677882151301393
+    },
+    "paper": {
+     "static_eui": 89.48517103855852,
+     "saving_pct": 13.941930827201979
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "insulation",
+    "level": "u_retrofitted",
+    "panel_painting": {
+     "static_eui": 91.2826200124812,
+     "saving_pct": 16.922957901788376
+    },
+    "paper": {
+     "static_eui": 94.3214312191947,
+     "saving_pct": 12.328282225536208
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "insulation",
+    "level": "u_historic",
+    "panel_painting": {
+     "static_eui": 105.76124392004928,
+     "saving_pct": 16.48712361109407
+    },
+    "paper": {
+     "static_eui": 108.56411909020856,
+     "saving_pct": 12.867457085023537
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "moisture_capacity",
+    "level": "S1.1_weak",
+    "panel_painting": {
+     "static_eui": 87.44674713551059,
+     "saving_pct": 22.81109049455623
+    },
+    "paper": {
+     "static_eui": 90.35041327671296,
+     "saving_pct": 15.768307412199542
+    },
+    "model": "fast"
+   },
+   {
+    "test": "moisture_capacity",
+    "level": "0.5x",
+    "panel_painting": {
+     "static_eui": 88.04204495526017,
+     "saving_pct": 22.00896883892636
+    },
+    "paper": {
+     "static_eui": 91.034867351075,
+     "saving_pct": 15.748870754989225
+    },
+    "model": "fast"
+   },
+   {
+    "test": "moisture_capacity",
+    "level": "1.0x_nom",
+    "panel_painting": {
+     "static_eui": 88.52225595369474,
+     "saving_pct": 21.7452270326297
+    },
+    "paper": {
+     "static_eui": 91.19140262051125,
+     "saving_pct": 15.405703201584492
+    },
+    "model": "fast"
+   },
+   {
+    "test": "moisture_capacity",
+    "level": "2.0x",
+    "panel_painting": {
+     "static_eui": 89.42647679829872,
+     "saving_pct": 22.240481373692756
+    },
+    "paper": {
+     "static_eui": 92.31453863851445,
+     "saving_pct": 13.930633067251893
+    },
+    "model": "fast"
+   },
+   {
+    "test": "moisture_time",
+    "level": "0.5h",
+    "panel_painting": {
+     "static_eui": 92.20907350896654,
+     "saving_pct": 26.424772338087656
+    },
+    "paper": {
+     "static_eui": 91.7556264814128,
+     "saving_pct": 14.184565643492801
+    },
+    "model": "fast"
+   },
+   {
+    "test": "moisture_time",
+    "level": "2.0h",
+    "panel_painting": {
+     "static_eui": 89.69837978947156,
+     "saving_pct": 23.066029500459194
+    },
+    "paper": {
+     "static_eui": 91.84059500780617,
+     "saving_pct": 14.143008570437683
+    },
+    "model": "fast"
+   },
+   {
+    "test": "moisture_time",
+    "level": "8.0h_nom",
+    "panel_painting": {
+     "static_eui": 88.52225595369474,
+     "saving_pct": 21.7452270326297
+    },
+    "paper": {
+     "static_eui": 91.19140262051125,
+     "saving_pct": 15.243183480560546
+    },
+    "model": "fast"
+   },
+   {
+    "test": "moisture_time",
+    "level": "24.0h",
+    "panel_painting": {
+     "static_eui": 87.94535453585982,
+     "saving_pct": 22.26611760332347
+    },
+    "paper": {
+     "static_eui": 90.91905385921041,
+     "saving_pct": 15.606645637400451
+    },
+    "model": "fast"
+   },
+   {
+    "test": "internal_loads",
+    "level": "0.5x",
+    "panel_painting": {
+     "static_eui": 75.5104429059442,
+     "saving_pct": 25.636834249514546
+    },
+    "paper": {
+     "static_eui": 77.26976611330858,
+     "saving_pct": 17.853624275901183
+    },
+    "model": "fast"
+   },
+   {
+    "test": "internal_loads",
+    "level": "1.0x_nom",
+    "panel_painting": {
+     "static_eui": 88.52225595369474,
+     "saving_pct": 21.7452270326297
+    },
+    "paper": {
+     "static_eui": 91.19140262051125,
+     "saving_pct": 15.405703201584492
+    },
+    "model": "fast"
+   },
+   {
+    "test": "internal_loads",
+    "level": "2.0x",
+    "panel_painting": {
+     "static_eui": 118.88857739752358,
+     "saving_pct": 16.517444408673413
+    },
+    "paper": {
+     "static_eui": 123.11275074939196,
+     "saving_pct": 9.550381196628257
+    },
+    "model": "fast"
+   },
+   {
+    "test": "moisture_model",
+    "level": "zcm",
+    "panel_painting": {
+     "static_eui": 86.02676587855584,
+     "saving_pct": 19.40554038485704
+    },
+    "paper": {
+     "static_eui": 92.92869874710456,
+     "saving_pct": 15.57448309499963
+    },
+    "model": "eplus"
+   },
+   {
+    "test": "moisture_model",
+    "level": "empd",
+    "panel_painting": {
+     "static_eui": 86.20617555217865,
+     "saving_pct": 16.85878893745497
+    },
+    "paper": {
+     "static_eui": 93.00524100824147,
+     "saving_pct": 13.853311427013974
+    },
+    "model": "eplus"
+   }
+  ],
+  "amsterdam": {
    "panel_painting": {
-    "static_eui": 106.29178728795185,
-    "saving_pct": 15.910921290934665
+    "n": 17,
+    "min_pct": 0.0,
+    "max_pct": 0.1374509350383958
    },
    "paper": {
-    "static_eui": 108.5304934773188,
-    "saving_pct": 13.278821905852917
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "damage_limits",
-   "level": "nominal",
-   "panel_painting": {
-    "static_eui": 87.71731479001035,
-    "saving_pct": 20.44601731501709
-   },
-   "paper": {
-    "static_eui": 89.48517103855852,
-    "saving_pct": 14.090972742047692
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "damage_limits",
-   "level": "looser_20pct",
-   "panel_painting": {
-    "static_eui": 66.03684865807551,
-    "saving_pct": 18.846838815426114
-   },
-   "paper": {
-    "static_eui": 74.36095989328516,
-    "saving_pct": 17.329065688980027
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "response_time",
-   "level": "0.5x",
-   "panel_painting": {
-    "static_eui": 87.23011705054678,
-    "saving_pct": 20.306641030924528
-   },
-   "paper": null,
-   "model": "eplus"
-  },
-  {
-   "test": "response_time",
-   "level": "1.0x_nom",
-   "panel_painting": {
-    "static_eui": 87.71731479001035,
-    "saving_pct": 20.44601731501709
-   },
-   "paper": null,
-   "model": "eplus"
-  },
-  {
-   "test": "response_time",
-   "level": "2.0x",
-   "panel_painting": {
-    "static_eui": 86.7860873652124,
-    "saving_pct": 19.60019395395312
-   },
-   "paper": null,
-   "model": "eplus"
-  },
-  {
-   "test": "air_leakage",
-   "level": "ach_0.11",
-   "panel_painting": {
-    "static_eui": 80.46546098431381,
-    "saving_pct": 20.72614999074285
-   },
-   "paper": {
-    "static_eui": 84.37361116225367,
-    "saving_pct": 15.12328932628019
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "air_leakage",
-   "level": "ach_0.22_mod",
-   "panel_painting": {
-    "static_eui": 87.71731479001035,
-    "saving_pct": 20.44601731501709
-   },
-   "paper": {
-    "static_eui": 89.48517103855852,
-    "saving_pct": 14.090972742047692
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "air_leakage",
-   "level": "ach_0.45_ret",
-   "panel_painting": {
-    "static_eui": 98.59608210311147,
-    "saving_pct": 17.88748600947221
-   },
-   "paper": {
-    "static_eui": 100.67030473813759,
-    "saving_pct": 11.922005134003758
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "air_leakage",
-   "level": "ach_1.00_his",
-   "panel_painting": {
-    "static_eui": 120.97556847788628,
-    "saving_pct": 10.93444286557342
-   },
-   "paper": {
-    "static_eui": 124.16068924227017,
-    "saving_pct": 7.736790354018185
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "insulation",
-   "level": "u_modern",
-   "panel_painting": {
-    "static_eui": 87.71731479001038,
-    "saving_pct": 20.677882151301393
-   },
-   "paper": {
-    "static_eui": 89.48517103855852,
-    "saving_pct": 13.941930827201979
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "insulation",
-   "level": "u_retrofitted",
-   "panel_painting": {
-    "static_eui": 91.2826200124812,
-    "saving_pct": 16.922957901788376
-   },
-   "paper": {
-    "static_eui": 94.3214312191947,
-    "saving_pct": 12.328282225536208
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "insulation",
-   "level": "u_historic",
-   "panel_painting": {
-    "static_eui": 105.76124392004928,
-    "saving_pct": 16.48712361109407
-   },
-   "paper": {
-    "static_eui": 108.56411909020856,
-    "saving_pct": 12.867457085023537
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "moisture_capacity",
-   "level": "S1.1_weak",
-   "panel_painting": {
-    "static_eui": 87.44674713551059,
-    "saving_pct": 22.81109049455623
-   },
-   "paper": {
-    "static_eui": 90.35041327671296,
-    "saving_pct": 15.768307412199542
-   },
-   "model": "fast"
-  },
-  {
-   "test": "moisture_capacity",
-   "level": "0.5x",
-   "panel_painting": {
-    "static_eui": 88.04204495526017,
-    "saving_pct": 22.00896883892636
-   },
-   "paper": {
-    "static_eui": 91.034867351075,
-    "saving_pct": 15.748870754989225
-   },
-   "model": "fast"
-  },
-  {
-   "test": "moisture_capacity",
-   "level": "1.0x_nom",
-   "panel_painting": {
-    "static_eui": 88.52225595369474,
-    "saving_pct": 21.7452270326297
-   },
-   "paper": {
-    "static_eui": 91.19140262051125,
-    "saving_pct": 15.405703201584492
-   },
-   "model": "fast"
-  },
-  {
-   "test": "moisture_capacity",
-   "level": "2.0x",
-   "panel_painting": {
-    "static_eui": 89.42647679829872,
-    "saving_pct": 22.240481373692756
-   },
-   "paper": {
-    "static_eui": 92.31453863851445,
-    "saving_pct": 13.930633067251893
-   },
-   "model": "fast"
-  },
-  {
-   "test": "moisture_time",
-   "level": "0.5h",
-   "panel_painting": {
-    "static_eui": 92.20907350896654,
-    "saving_pct": 26.424772338087656
-   },
-   "paper": {
-    "static_eui": 91.7556264814128,
-    "saving_pct": 14.184565643492801
-   },
-   "model": "fast"
-  },
-  {
-   "test": "moisture_time",
-   "level": "2.0h",
-   "panel_painting": {
-    "static_eui": 89.69837978947156,
-    "saving_pct": 23.066029500459194
-   },
-   "paper": {
-    "static_eui": 91.84059500780617,
-    "saving_pct": 14.143008570437683
-   },
-   "model": "fast"
-  },
-  {
-   "test": "moisture_time",
-   "level": "8.0h_nom",
-   "panel_painting": {
-    "static_eui": 88.52225595369474,
-    "saving_pct": 21.7452270326297
-   },
-   "paper": {
-    "static_eui": 91.19140262051125,
-    "saving_pct": 15.243183480560546
-   },
-   "model": "fast"
-  },
-  {
-   "test": "moisture_time",
-   "level": "24.0h",
-   "panel_painting": {
-    "static_eui": 87.94535453585982,
-    "saving_pct": 22.26611760332347
-   },
-   "paper": {
-    "static_eui": 90.91905385921041,
-    "saving_pct": 15.606645637400451
-   },
-   "model": "fast"
-  },
-  {
-   "test": "internal_loads",
-   "level": "0.5x",
-   "panel_painting": {
-    "static_eui": 75.5104429059442,
-    "saving_pct": 25.636834249514546
-   },
-   "paper": {
-    "static_eui": 77.26976611330858,
-    "saving_pct": 17.853624275901183
-   },
-   "model": "fast"
-  },
-  {
-   "test": "internal_loads",
-   "level": "1.0x_nom",
-   "panel_painting": {
-    "static_eui": 88.52225595369474,
-    "saving_pct": 21.7452270326297
-   },
-   "paper": {
-    "static_eui": 91.19140262051125,
-    "saving_pct": 15.405703201584492
-   },
-   "model": "fast"
-  },
-  {
-   "test": "internal_loads",
-   "level": "2.0x",
-   "panel_painting": {
-    "static_eui": 118.88857739752358,
-    "saving_pct": 16.517444408673413
-   },
-   "paper": {
-    "static_eui": 123.11275074939196,
-    "saving_pct": 9.550381196628257
-   },
-   "model": "fast"
-  },
-  {
-   "test": "moisture_model",
-   "level": "zcm",
-   "panel_painting": {
-    "static_eui": 86.02676587855584,
-    "saving_pct": 19.40554038485704
-   },
-   "paper": {
-    "static_eui": 92.92869874710456,
-    "saving_pct": 15.57448309499963
-   },
-   "model": "eplus"
-  },
-  {
-   "test": "moisture_model",
-   "level": "empd",
-   "panel_painting": {
-    "static_eui": 86.20617555217865,
-    "saving_pct": 16.85878893745497
-   },
-   "paper": {
-    "static_eui": 93.00524100824147,
-    "saving_pct": 13.853311427013974
-   },
-   "model": "eplus"
+    "n": 6,
+    "min_pct": 0.0,
+    "max_pct": 0.12460539004148981
+   }
   }
- ],
+ },
+ "weather": {
+  "singapore": {
+   "koppen": "Af",
+   "design_file": "SGP_Singapore.486980_IWEC.epw",
+   "design_set": "IWEC (1982-1999)",
+   "design_t": 27.46,
+   "design_rh": 83.57,
+   "recent_file": "SGP_SG_Singapore-Changi.Intl.AP.486980_TMYx.2009-2023.epw",
+   "recent_period": "2009-2023",
+   "recent_t": 27.95,
+   "recent_rh": 81.5
+  },
+  "guangzhou": {
+   "koppen": "Cwa",
+   "design_file": "CHN_Guangdong.Guangzhou.592870_CSWD.epw",
+   "design_set": "CSWD (1971-2003)",
+   "design_t": 22.23,
+   "design_rh": 76.89,
+   "recent_file": "CHN_GD_Guangzhou.592870_TMYx.2007-2021.epw",
+   "recent_period": "2007-2021",
+   "recent_t": 23.11,
+   "recent_rh": 73.1
+  },
+  "tampa": {
+   "koppen": "Cfa",
+   "design_file": "USA_FL_Tampa.Intl.AP.722110_TMY3.epw",
+   "design_set": "TMY3 (1973-2005)",
+   "design_t": 22.29,
+   "design_rh": 75.27,
+   "recent_file": "USA_FL_Tampa.Intl.AP.722110_TMYx.2009-2023.epw",
+   "recent_period": "2009-2023",
+   "recent_t": 23.62,
+   "recent_rh": 70.8
+  },
+  "amsterdam": {
+   "koppen": "Cfb",
+   "design_file": "NLD_Amsterdam.062400_IWEC.epw",
+   "design_set": "IWEC (1982-1999)",
+   "design_t": 10.03,
+   "design_rh": 83.52,
+   "recent_file": "NLD_NH_Amsterdam-Schipol.AP.062400_TMYx.2009-2023.epw",
+   "recent_period": "2009-2023",
+   "recent_t": 11.26,
+   "recent_rh": 79.3
+  },
+  "chicago": {
+   "koppen": "Dfa",
+   "design_file": "USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
+   "design_set": "TMY3 (1973-2005)",
+   "design_t": 9.99,
+   "design_rh": 70.34,
+   "recent_file": "USA_IL_Chicago.OHare.Intl.AP.725300_TMYx.2009-2023.epw",
+   "recent_period": "2009-2023",
+   "recent_t": 10.89,
+   "recent_rh": 66.9
+  },
+  "golden": {
+   "koppen": "BSk",
+   "design_file": "USA_CO_Golden-NREL.724666_TMY3.epw",
+   "design_set": "TMY3 (1973-2005)",
+   "design_t": 9.76,
+   "design_rh": 53.75,
+   "recent_file": "USA_CO_Denver-Centennial.AP.724666_TMYx.2009-2023.epw",
+   "recent_period": "2009-2023",
+   "recent_t": 9.99,
+   "recent_rh": 50.1
+  }
+ },
  "room_conditions": {
   "singapore|fixed": {
    "eui": 172.88232016409574,
@@ -7865,6 +8158,27 @@
      "max_sr_b": 0.1902,
      "atl_pct": 100.0
     },
+    "foresight": {
+     "total_eui_kwh_m2": 285.69,
+     "dx_cool_elec_kwh_m2": 161.68,
+     "reheat_elec_kwh_m2": 98.07,
+     "prim_heat_elec_kwh_m2": 2.74,
+     "hum_elec_kwh_m2": 0.0,
+     "fan_elec_kwh_m2": 23.21,
+     "viol_b": 0.0,
+     "mould_max_b": 0.0,
+     "lm_eq_worst": 0.8964,
+     "max_sr_b": 0.16,
+     "atl_pct": 100.0
+    },
+    "forecast": {
+     "total_eui_kwh_m2": 325.90999999999997,
+     "dx_cool_elec_kwh_m2": 177.304,
+     "reheat_elec_kwh_m2": 120.48600000000002,
+     "prim_heat_elec_kwh_m2": 4.909999999999999,
+     "hum_elec_kwh_m2": 0.0,
+     "fan_elec_kwh_m2": 23.21
+    },
     "static_vs_fixed_pct": 42.3,
     "foresight_replay_vs_static_pct": -33.08,
     "forecast_vs_static_pct": -51.81,
@@ -7912,6 +8226,27 @@
      "max_sr_b": 0.5446,
      "atl_pct": 100.0
     },
+    "foresight": {
+     "total_eui_kwh_m2": 178.63,
+     "dx_cool_elec_kwh_m2": 94.72,
+     "reheat_elec_kwh_m2": 57.6,
+     "prim_heat_elec_kwh_m2": 2.4,
+     "hum_elec_kwh_m2": 0.71,
+     "fan_elec_kwh_m2": 23.21,
+     "viol_b": 0.0,
+     "mould_max_b": 0.0,
+     "lm_eq_worst": 0.9,
+     "max_sr_b": 0.4338,
+     "atl_pct": 100.0
+    },
+    "forecast": {
+     "total_eui_kwh_m2": 189.926,
+     "dx_cool_elec_kwh_m2": 101.516,
+     "reheat_elec_kwh_m2": 60.544,
+     "prim_heat_elec_kwh_m2": 3.556,
+     "hum_elec_kwh_m2": 1.1019999999999999,
+     "fan_elec_kwh_m2": 23.21
+    },
     "static_vs_fixed_pct": 48.68,
     "foresight_replay_vs_static_pct": -36.37,
     "forecast_vs_static_pct": -44.99,
@@ -7958,6 +8293,27 @@
      "lm_eq_worst": 0.926,
      "max_sr_b": 0.4875,
      "atl_pct": 100.0
+    },
+    "foresight": {
+     "total_eui_kwh_m2": 152.98,
+     "dx_cool_elec_kwh_m2": 91.74,
+     "reheat_elec_kwh_m2": 35.72,
+     "prim_heat_elec_kwh_m2": 2.32,
+     "hum_elec_kwh_m2": 0.0,
+     "fan_elec_kwh_m2": 23.21,
+     "viol_b": 0.0,
+     "mould_max_b": 0.0,
+     "lm_eq_worst": 0.8947,
+     "max_sr_b": 0.5065,
+     "atl_pct": 100.0
+    },
+    "forecast": {
+     "total_eui_kwh_m2": 169.872,
+     "dx_cool_elec_kwh_m2": 97.51199999999999,
+     "reheat_elec_kwh_m2": 45.910000000000004,
+     "prim_heat_elec_kwh_m2": 3.242,
+     "hum_elec_kwh_m2": 0.002,
+     "fan_elec_kwh_m2": 23.21
     },
     "static_vs_fixed_pct": 45.82,
     "foresight_replay_vs_static_pct": -17.89,
