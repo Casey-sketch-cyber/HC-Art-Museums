@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 288 288" width="288pt" height="288pt" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#191919">
+  <!-- Hand-drawn graphical abstract, 4 x 4 in (1200 x 1200 px at 300 dpi). Text labels come from labels.json. -->
+  <defs>
+    <marker id="ar" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0.5 0.8L7 4L0.5 7.2Z" fill="#666666"/></marker>
+    <marker id="ab" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="4.6" markerHeight="4.6" orient="auto"><path d="M0.5 0.8L7 4L0.5 7.2Z" fill="#257de0"/></marker>
+  </defs>
+  <rect width="288" height="288" fill="#ffffff"/>
+  <text x="144" y="20" text-anchor="middle" font-size="15" font-weight="700">Limit the damage to objects,</text>
+  <text x="144" y="37.500" text-anchor="middle" font-size="15" font-weight="700">not just the room air</text>
+
+  <g id="gallery" transform="translate(0 -7)">
+    <rect x="10" y="54" width="108" height="84" fill="#f3f3f3"/>
+    <rect x="10" y="138" width="108" height="8" fill="#d9d9d9"/>
+    <rect x="19" y="66" width="44" height="36" fill="#ffffff" stroke="#6d55d8" stroke-width="2.200"/>
+    <rect x="23" y="70" width="36" height="28" fill="#e9e5fc"/>
+    <path d="M23 98V88L33 79L42 89L48 84L59 93V98Z" fill="#a99bf0"/>
+    <circle cx="51" cy="76" r="3" fill="#a99bf0"/>
+    <rect x="80" y="112" width="26" height="26" fill="#c9c9c9"/>
+    <path d="M78 112C78 100 84 97 89.500 96.500V91H96.500V96.500C102 97 108 100 108 112Z" fill="#6d55d8"/>
+    <ellipse cx="93" cy="83" rx="7" ry="9" fill="#6d55d8"/>
+    <path d="M27 121H57V137H27Z" fill="#ffffff" stroke="#33208a" stroke-width="1.400"/>
+    <path d="M32 126H52M32 131H47" stroke="#33208a" stroke-width="1.300" fill="none"/>
+  </g>
+  <path d="M123 93H141" stroke="#257de0" stroke-width="2" fill="none" marker-end="url(#ab)"/>
+
+  <g id="damage-gauges" transform="translate(0 -7)">
+    <rect x="148" y="54" width="130" height="92" rx="5" fill="#eef5fd" stroke="#257de0" stroke-width="1.300"/>
+    <text x="158" y="77">Ageing</text>
+    <rect x="204" y="69" width="64" height="7" rx="3.500" fill="#ffffff"/><rect x="204" y="69" width="43" height="7" rx="3.500" fill="#257de0"/><path d="M255 65V80" stroke="#191919" stroke-width="2"/>
+    <text x="158" y="104">Mould</text>
+    <rect x="204" y="96" width="64" height="7" rx="3.500" fill="#ffffff"/><rect x="204" y="96" width="16" height="7" rx="3.500" fill="#257de0"/><path d="M255 92V107" stroke="#191919" stroke-width="2"/>
+    <text x="158" y="131">Strain</text>
+    <rect x="204" y="123" width="64" height="7" rx="3.500" fill="#ffffff"/><rect x="204" y="123" width="34" height="7" rx="3.500" fill="#257de0"/><path d="M255 119V134" stroke="#191919" stroke-width="2"/>
+  </g>
+
+  <path d="M144 143V151" stroke="#666666" stroke-width="1.600" fill="none" marker-end="url(#ar)"/>
+  <text x="144" y="166.500" text-anchor="middle" fill="#4d4d4d">For panel paintings and paper</text>
+
+  <g id="cool-dry" transform="translate(0 -11)">
+    <rect x="10" y="184" width="130" height="108" rx="5" fill="#ffffff" stroke="#257de0" stroke-width="1.600"/>
+    <g stroke="#191919" stroke-width="1.300" fill="none" stroke-linecap="round">
+      <path d="M24 191V205M17.900 194.500L30.100 201.500M30.100 194.500L17.900 201.500"/>
+    </g>
+    <text x="37" y="202.500">Cool or dry</text>
+    <path d="M20 215H42V221H64V215H86V221H108V215H130V240H108V234H86V240H64V234H42V240H20Z" fill="#cfe3fb" stroke="#257de0" stroke-width="1.500" stroke-linejoin="round"/>
+    <text x="75" y="262" text-anchor="middle" font-weight="700">Static limits</text>
+    <text x="75" y="278" text-anchor="middle" font-weight="700">are enough</text>
+  </g>
+  <g id="hot-humid" transform="translate(0 -11)">
+    <rect x="148" y="184" width="130" height="108" rx="5" fill="#ffffff" stroke="#00b894" stroke-width="1.600"/>
+    <g stroke="#191919" stroke-width="1.300" fill="none" stroke-linecap="round">
+      <circle cx="161" cy="196" r="3.600"/>
+      <path d="M161 189.800V188.500M161 202.200V203.500M154.800 196H153.500M156.600 191.600L155.700 190.700M165.400 191.600L166.300 190.700M156.600 200.400L155.700 201.300"/>
+      <path d="M168.500 197.500C170.300 200.100 171.400 201.600 171.400 203.100A2.900 2.900 0 0 1 165.600 203.100C165.600 201.600 166.700 200.100 168.500 197.500Z" fill="#ffffff"/>
+    </g>
+    <text x="176" y="202.500">Hot and humid</text>
+    <path d="M158 215H180V221H202V215H224V221H246V215H268V240H246V234H224V240H202V234H180V240H158Z" fill="#eeeeee"/>
+    <path d="M158 231C160 229 163 222 165.500 221.500S170 224 172.500 227.500S178 234.500 180.500 234S186 226 188.500 223.500S194 218.500 196.500 218.500S202 225 204.500 229S210 235.500 212.500 235S218 226 220.500 223.500S226 219.500 228.500 219.500S234 226 236.500 229.500S242 234 244.500 233.500S250 224 252.500 221.500S258 220.500 260.500 224S266 231 268 230" fill="none" stroke="#00b894" stroke-width="2.200"/>
+    <text x="213" y="256" text-anchor="middle" font-weight="700">Dynamic control</text>
+    <text x="213" y="270" text-anchor="middle" font-weight="700">adds savings</text>
+    <text x="213" y="284.500" text-anchor="middle">if airflow can vary</text>
+  </g>
+</svg>
