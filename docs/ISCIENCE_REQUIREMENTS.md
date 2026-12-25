@@ -52,7 +52,15 @@
 15. 补充视频、数据和 Excel 表的标题与图注。
 16. References
 
-LaTeX 可以投稿，但接收后要转换成期刊排版流程。终稿清单要求同时交主 PDF、`.tex` 以及 `.bbl`、`.bib`、`.sty`、`.bst` 等附属文件，并在校样里核对公式。官方 Word 和 LaTeX 模板在 <https://www.cell.com/information-for-authors/article-templates>。本仓库的骨架只按上述顺序留出章节，没有放入出版社的模板文件。
+LaTeX 可以投稿，但接收后要转换成期刊排版流程。终稿清单要求同时交主 PDF、`.tex` 以及 `.bbl`、`.bib`、`.sty`、`.bst` 等附属文件，并在校样里核对公式。官方 Word 和 LaTeX 模板在 <https://www.cell.com/information-for-authors/article-templates>。稿件用的是其中的 LaTeX 模板 v1.10，见下一节。
+
+## 官方 LaTeX 模板（2026-12-24 补充）
+
+- 下载地址：<https://www.cell.com/pb-assets/journals/platform/authour-resources/cell-press-latex-template-1747231785383.zip>，版本 1.10，压缩包里的文件日期是 2025-05-13。
+- 模板说明要求：LaTeX 文件尽量简单，少用自定义宏；`.sty` 和 `.bst` 与主文件放在同一目录；各期刊可以有额外要求，以终稿清单为准。用 LaTeX 交终稿时，排版会先转成 Word，大约多 3 个工作日。
+- 模板的章节顺序与上面的终稿清单有一处不同："Limitations of the study" 是 Discussion 里的小节，不在 Resource Availability 之后。稿件按模板。
+- 模板的 AI 声明标题是 "DECLARATION OF GENERATIVE AI AND AI-ASSISTED TECHNOLOGIES"。稿件按模板。
+- 关键词最多 10 个。主表在终稿阶段最好另交 Word 表格；关键资源表要用官网网页表单或 Word 模板另交一份。
 
 ## STAR Methods 和 Key Resources Table
 
