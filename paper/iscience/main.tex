@@ -1,476 +1,418 @@
-\documentclass[11pt]{article}
-
-\usepackage[margin=1in]{geometry}
-\usepackage{amsmath,amssymb}
+% Manuscript for iScience, based on the official Cell Press LaTeX template (v1.10).
+% The Chinese version (main_zh.tex) follows this file paragraph by paragraph.
+% Numbers are checked against results_summary/S5.3/paper_numbers.json by
+% scripts/v2/paper/check_manuscript.py.
+\documentclass[12pt,letterpaper]{article}
+\usepackage[a4paper, total={7in, 10in}]{geometry}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{helvet}
+\usepackage{authblk}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{orcidlink}
+\usepackage[super,comma,sort&compress]{natbib}
+\bibliographystyle{numbered}
+\usepackage[right]{lineno}
+\linenumbers
+% Packages added to the template: tables and line breaks in web addresses.
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage{array}
 \usepackage{booktabs}
 \usepackage{longtable}
-\usepackage{array}
-\usepackage[hidelinks]{hyperref}
 
-% Section order follows the iScience final-file checklist (ISCIFFC.pdf,
-% verified 2026-11-12; see docs/ISCIENCE_REQUIREMENTS.md) and the Cell Press
-% STAR Methods guide (Key Resources Table positioned first in STAR Methods).
-% After acceptance, LaTeX is converted by the journal production workflow.
+\makeatletter
+\renewcommand{\maketitle}{\bgroup\setlength{\parindent}{0pt}
+\begin{flushleft}
+  \textbf{\@title}
 
-\title{Controlling for the object, not the air: damage-aware climate control and the museum conservation--energy frontier}
+  \@author
+\end{flushleft}\egroup}
+\makeatother
 
-\author{
-  Author List$^{1,\ast}$\\[4pt]
-  \small $^{1}$Institutional Affiliation (to be completed prior to submission)\\
-  \small $^{\ast}$Lead contact and corresponding author: \texttt{corresponding.author@institution.edu}
-}
+\setlength{\emergencystretch}{2em}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\degC}{\,$^\circ$C}
+\newcommand{\kwh}{kWh/m$^2$}
+\newcommand{\fig}[2][]{\hyperlink{fig#2}{Figure~#2#1}}
+\newcommand{\tab}[1]{\hyperlink{tab#1}{Table~#1}}
+\newcommand{\todo}[1]{[\textit{#1}]}
 
-\date{}
+\title{Museum climate limits based on object damage save energy, and climate and cooling equipment decide when dynamic control helps}
+
+\author[1,2,*]{\todo{Author names to be added}}
+\affil[1]{\todo{Affiliation 1}}
+\affil[2]{\todo{Lead contact}}
+\affil[*]{Correspondence: \todo{e-mail address}}
 
 \begin{document}
+
 \maketitle
 
-\begin{abstract}
-Museums spend substantial electricity holding gallery air near 21~$^\circ$C and 50\% relative humidity, yet air-based guidelines ignore artifact degradation physics. Relaxed air standards underuse hygroscopic buffering in cool-to-dry climates while allowing excessive chemical aging in hot-humid zones, and dynamic shaping within air bands adds little over deadband floating. Here we couple a differentiable five-zone building model and EnergyPlus verification with four continuous damage models across six climates, three envelopes, real tariffs, two cooling architectures, and 2050 warming. Damage-derived static envelopes cut modern electricity by 82\%--87\% in temperate, cold, and semi-arid climates. Where chemical aging binds in hot-humid zones, dynamic control adds 8\%--20\% savings on variable-airflow systems; causal differentiable control captures 59\% across weather years while safe reinforcement learning adds none. On constant-volume cooling units, dynamic gains reverse and unbuffered paper needs a 17~$^\circ$C night heating floor.
-\end{abstract}
+\section*{SUMMARY}
 
-\section{Introduction}
+Museums use much energy to keep room air near fixed conditions, although damage arises in the objects. We asked how much energy they could save by limiting calculated damage instead. We simulated a museum in six cities, estimated ageing, mould and wood strain in its objects, and checked each control plan with a standard building energy model. In hot, humid cities, relaxed air standards let panel paintings and paper age too fast. Seasonal limits derived from damage avoided this and used 20\%--42\% less electricity than fixed conditions. In cool or dry cities they used 82\%--87\% less. Hour-by-hour control added savings for these collections only in hot, humid cities, and none with constant-airflow cooling units. Limits set for one weather record often had to be reset for recent or warmer weather. Museums should therefore choose control by climate, collection and cooling equipment, and review the limits regularly.
 
-Art museums and archives face an enduring conflict between collection longevity and building decarbonization. For decades, institutions held gallery air near 21~$^\circ$C and 50\% relative humidity (RH) to limit cracking, mould growth, chemical aging, and metal corrosion. Maintaining narrow air tolerances drives intense cooling, heating, humidification, and dehumidification reheat loads, particularly in leaky historic shells and humid regions \cite{kramer2015setpoint,kramer2016hermitage}. Decarbonization mandates and climate warming now compel museums to ask how far indoor climates can relax without harming collections \cite{coelho2020museum,frasca2024microclimate}.
+\section*{KEYWORDS}
 
-Current practice relies on relaxed air-state standards, including ASHRAE Chapter~24 climate classes \cite{ashrae_handbook_ch24,michalski2025cci}, the European standard EN~15757 \cite{en15757,camuffo2022en15757}, and the 2023 Bizot Green Protocol \cite{bizot2023green}. Dynamic setpoint algorithms built on those air classes, notably Kramer's seven-step method \cite{kramer2017dynamic} and its Hermitage Amsterdam deployment \cite{kramer2022clima,kramer2025dynamic}, achieved 43\%--63\% measured energy savings in temperate Europe. Constraining room air instead of the artifact, however, creates two opposite errors. Hygroscopic materials such as oil-varnished panel paintings and lacquered furniture filter rapid humidity swings with time constants of tens to hundreds of hours \cite{martens2012thesis,knight2007response,bratasz2013paintedwood}. In cool, temperate, and dry climates, fixed air bands ignore this buffering and leave large safe savings untapped. In hot-humid climates, letting gallery air float to 25~$^\circ$C and 60\%--65\%~RH pushes chemical aging into the high-risk regime \cite{martens2012thesis,michalski2002double}. Moreover, once constraints are framed as static air boxes, floating passively inside the deadband already approaches the energy minimum.
+museum climate, preventive conservation, energy saving, relative humidity, object damage, dynamic control, dehumidification, constant-airflow units, climate change
 
-Existing research has moved closer to object-aware preservation, yet key gaps remain. Quantitative damage functions---Michalski's lifetime multiplier \cite{michalski1993rh,michalski2002double,michalski2007ideal}, Martens' risk framework \cite{martens2012thesis}, Sedlbauer's mould isopleths \cite{sedlbauer2001thesis,sedlbauer2002mould,krus2007mould}, Mecklenburg's wood-strain limits \cite{mecklenburg1998}, and the HERIe platform \cite{kupczak2018herie,jakiela2008modelling,jakiela2008acoustic}---remain primarily offline diagnostic tools \cite{pretzel2023toolbox,carotenuto2024specola,califano2024fatigue}. Multi-objective optimization studies have linked preservation indices to air-handling schedules, but focused on single Italian buildings or short windows without closed-loop causal policies \cite{schito2018museum,schito2020museum,schito2025church}. Recent data-driven studies explore digital-twin architectures \cite{green_smart_museums_2025}, deep reinforcement learning for distributed humidifiers \cite{guo2023drl}, indoor forecasting \cite{boesgaard2022heritage,tringa2026forecast}, and passive display-case buffering \cite{kazambayev2026archival,shi2026substrate}. Meanwhile, climate-change heritage assessments still rely mostly on outdoor indices or fixed air thresholds without active building control \cite{coelho2020museum,frasca2024microclimate,graubove2025global,tringa2025heritage,hayles2023adaptation,verticchio2024bem}. Outside heritage, differentiable predictive control \cite{drgona2021physics,drgona2022dpc,drgona2024constrained_dpc,xu2026e2edpc} and safe reinforcement learning \cite{altman1999constrained,stooke2020responsive,ding2025safembrl,ji2024omnisafe} are well established, yet have not been benchmarked jointly on coupled museum hygrothermal physics with explicit dehumidification reheat.
+\section*{INTRODUCTION}
 
-Here we move the control boundary from room air to the artifact and map the museum conservation--energy frontier across climates, building shells, materials, utility signals, and air-handling hardware. Our framework couples a differentiable five-zone building surrogate to four continuous damage operators---chemical aging, mould germination, hygroscopic wood strain, and bronze chloride exposure. Every main energy and preservation outcome is verified closed-loop in EnergyPlus~23.2 with explicit cooling-coil reheat \cite{energyplus,rode2005moisture}. We treat differentiable predictive control and Lagrangian proximal policy optimization as established control tools rather than algorithmic inventions. Under identical visitor comfort limits \cite{kramer2017dynamic}, we benchmark seven controller families (coded F0--F6 in tables and STAR Methods). These span a fixed 21~$^\circ$C/50\%~RH reference, optimized static setpoints, air-envelope deadband floating, Kramer dynamic air setpoints, damage-derived static envelopes, foresight dynamic control, and practical causal controllers. We further test our object models on 249 real microclimate traces \cite{brimblecombe2025vienna,ryhlsvendsen2012storage,geasalim2024cabildo,boterovalencia2022dataset}, evaluate real tariffs and hourly grid carbon \cite{miller2026oge}, simulate a native constant-volume cooling unit in EnergyPlus, and project mid-century warming \cite{belcher2005morphing,thrasher2022nexgddp,wbg_cckp_cmip6}.
+Museums condition their rooms to protect their collections, and many keep the air close to 21\degC{} and 50\% relative humidity (RH) all year. Holding such narrow conditions takes much energy.\cite{kramer2015setpoint,kramer2016hermitage} Museums are now under pressure to use less, and an international protocol on loans already accepts wider ranges.\cite{bizot2023green} The practical question is how far a museum can relax its climate before the collection suffers.
 
-Our results establish four practical conclusions for museum climate control:
+Current guidance answers by limiting the room air. ASHRAE defines classes of climate control,\cite{ashrae_handbook_ch24,michalski2025cci} the European standard EN 15757 starts from the climate that objects have already experienced,\cite{en15757,camuffo2022en15757} and the Bizot Green Protocol sets one wide range.\cite{bizot2023green} Such rules have worked well in temperate Europe. In one Amsterdam museum, adaptive set points cut measured energy use by 43\%--63\%.\cite{kramer2016hermitage,kramer2025dynamic}
+
+However, limits for the air cannot tell how an object responds. The inside of a varnished panel painting takes weeks to follow a change in humidity, whereas a sheet of paper follows almost at once.\cite{martens2012thesis,bratasz2013paintedwood} Chemical ageing, in turn, depends on how warm and humid the air is, not only on how much it fluctuates.\cite{michalski2002double} A warm, steady room can therefore meet a standard and still age objects quickly. The same limits may be too strict in one climate and too loose in another.
+
+Models that translate room climate into damage have existed for years. They estimate chemical ageing, mould growth and strain in wood.\cite{michalski2002double,sedlbauer2001thesis,krus2007mould,mecklenburg1998,martens2012thesis} They mostly serve to judge a climate afterwards.\cite{kramer2015setpoint,kupczak2018herie,pretzel2023toolbox,carotenuto2024specola} Studies that used them to optimise control covered single museums in Italy.\cite{schito2018museum,schito2020museum} Studies that compared climates relied on outdoor data or on fixed limits for the air.\cite{frasca2024microclimate,coelho2020museum,graubove2025global} Reinforcement learning has been used to keep humidity even, not to limit damage.\cite{guo2023drl} Three questions therefore remain open. How much energy can limits based on damage save in different climates? Does control that reacts every hour add to these savings? Do the answers hold for other cooling equipment and in a warmer climate?
+
+We addressed these questions with one simulated museum placed in six cities (\fig{1}). Singapore, Guangzhou and Tampa are hot and humid; Amsterdam, Chicago and Golden are cool or dry. The rooms held panel paintings, paper, wooden sculpture or a mixed collection. For each case we searched for the seasonal ranges of temperature and RH that kept calculated ageing, mould and wood strain within limits at the lowest electricity use. A fast building model made this search possible, and EnergyPlus,\cite{energyplus} a widely used building energy program, checked the result. We then asked whether perfect foresight of the weather, control based on forecasts\cite{drgona2022dpc,drgona2024constrained_dpc} or safe reinforcement learning\cite{stooke2020responsive,ding2025safembrl} could save more.
+
+Limits on the air failed in both directions: they let objects age too fast in hot, humid cities and demanded more conditioning than necessary elsewhere. Limits on damage corrected this and used less electricity than fixed conditions in all six cities. For panel paintings and paper, hour-by-hour control paid off only in the hot, humid cities, and only when the cooling system could vary its airflow. The limits themselves had to be reset when the weather changed. Together, these results help a museum decide how much control it needs.
+
+\section*{RESULTS}
+
+\subsection*{Air standards let objects age too fast in hot, humid cities}
+
+We first asked whether current standards protect the objects they were written for. We simulated a well-insulated modern museum under four rules. The first holds a fixed set point of 21\degC{} and 50\% RH. The other three use the freedom that current standards give. The air drifts within ASHRAE class A1, drifts within the Bizot range, or follows Kramer's algorithm, which recalculates class A1 set points every hour.\cite{kramer2017dynamic} We call these three the relaxed standards. From the simulated rooms we calculated chemical ageing, mould growth and wood strain in the objects (Table S1). Electricity is the annual use for heating, cooling, drying, humidifying and fans per square metre of floor.
+
+The relaxed standards saved energy but did not protect every collection (\fig{2} and \tab{1}). They used 17\%--70\% less electricity than the fixed set point. In all three hot, humid cities, however, panel paintings and paper aged too fast under each of them. Their expected chemical lifetime fell to 0.45--0.62 times the reference for panel paintings and to 0.36--0.53 times for paper (Table S2). The reference is a room at 20\degC{} and 50\% RH. Our limit is 0.75, below which the risk has been rated as high.\cite{martens2012thesis}
+
+The rooms met the standards, but they stayed warm. Under class A1 they averaged 24--25\degC{} in these cities (Table S3), and ageing speeds up with temperature and humidity.\cite{michalski2002double} Mould and wood strain stayed within their limits, so a check of these two risks alone would have missed the problem. In the cool and dry cities the same standards met every damage limit. The fixed set point met the damage limits everywhere but used the most electricity.
+
+Controlling the air more closely did not solve the problem. Using the fast model, we compared drifting with two tighter strategies inside the same standards. The best constant set points used 13\%--15\% less electricity than drifting in Singapore but 8\%--119\% more elsewhere, and in the hot, humid cities they still let objects age too fast (Table S4). Kramer's algorithm used more electricity than drifting in 44 of 48 combinations of city, building and class (Table S5). We therefore turned first to what is limited, the air or the damage, and only then to how often set points should change.
+
+\subsection*{Objects filter fast humidity swings but follow slow ones}
+
+Limits on damage are useful only if objects respond differently from the air, so we tested this with humidity records from real rooms. We used 246 records from museums and stores in Austria, Denmark, Argentina and Colombia.\cite{brimblecombe2025vienna,ryhlsvendsen2012storage,geasalim2024cabildo,boterovalencia2022dataset} For each record we calculated the humidity in three types of wooden object (\fig{3} and Table S6). The air was measured; the object responses are calculations.
+
+Objects took up only part of the daily swing in the air. The median share was 13\%--37\% at the surface of a panel painting and 4\%--11\% in its interior. A wooden sculpture exchanges moisture faster, and its surface took up 51\%--81\%. Slow changes passed through almost fully. In the long records from Austria and Denmark, the interior of a panel painting still showed about nine-tenths of the variation in the air.
+
+One range for all objects is therefore too strict for some and too loose for others. A limit on daily swings protects a sculpture but adds little for a panel painting, whereas a slow seasonal drift reaches both. The calculated strain is itself uncertain. In a basement in Vienna it exceeded the yield point for sculpture, although the authors of the records reported little apparent damage.\cite{brimblecombe2025vienna} Our strain limit may therefore be cautious.
+
+\subsection*{Damage-based static limits cut electricity in all six cities}
+
+We next searched for the widest air conditions that still protect the objects. For each city, season and collection, the search looked for the range of temperature and RH that kept calculated damage within limits at the lowest electricity use. We call the results static limits, because they change only with the season. In Tampa, for example, rooms with panel paintings had to stay below about 20\degC{} after closing and, depending on the season, below 62\%--69\% RH. The humidity limits apply at all hours. During opening hours, the temperature also had to stay comfortable for visitors.
+
+In the cool and dry cities, static limits for panel paintings and paper used 82\%--87\% less electricity than the fixed set point (\fig{4} and \tab{1}). They used 57\%--74\% less than the relaxed air standards. Most of these limits lay at the edge of the range we searched, 10--30\degC{} and 15\%--75\% RH (Table S7). After closing, the rooms could therefore drift almost freely, and little conditioning was needed beyond visitor comfort.
+
+In the hot, humid cities, static limits met the ageing limit that every relaxed standard failed. They used 20\%--42\% less electricity than the fixed set point. Against the relaxed standards the result was mixed, from 17\% less in Guangzhou to 2.5\% more in Singapore. Protection thus cost little or no extra energy, but only because of how the rooms were dried.
+
+Drying warm air takes two steps. The air is first cooled far below room temperature to condense its moisture and is then heated again. This reheat took 21\%--31\% of the electricity under the relaxed standards. Static limits kept the rooms about 3--5\degC{} cooler than class A1 at a similar RH (Figure S1 and Table S3). Normal cooling then removed most of the moisture, and reheat fell to 1\%--2\%. Without over-cooling and reheat, static limits would use 24\%--70\% more electricity than the relaxed standards (Table S8).
+
+The savings also depended on the collection (Table S9). Static limits for wooden sculpture and mixed collections used 70\%--79\% less electricity than the fixed set point in the cool and dry cities and 20\%--40\% less in the hot, humid ones. Bronze reversed the result. Keeping the air below 42\% RH for bronze used 16\%--19\% more electricity than the fixed set point in the hot, humid cities, and the fixed set point itself would not protect bronze. Damage-based limits therefore save energy only where the collection tolerates a drift.
+
+\subsection*{Dynamic control adds savings only in hot, humid cities}
+
+Static limits change only with the season, so we asked whether adjusting set points every hour could save more. We first planned each hour with the whole year's weather known in advance. Such foresight control cannot be used in practice, but it shows how much there is to gain.
+
+For panel paintings and paper, foresight saved a further 2\%--18\% in the hot, humid cities (\fig[A]{5} and Table S10). The saving was at least 5\% in 15 of 18 combinations of city, building and collection. In the modern building in Amsterdam, Chicago and Golden it was zero. The static limits there already let the rooms drift almost freely, so little was left to save.
+
+A usable controller knows only a forecast. Forecast-based control used 2\%--11\% less electricity than static limits (\fig[B]{5} and \tab{2}). All 30 trained controllers kept damage and comfort within limits. On average they achieved 54\% of the foresight saving (95\% confidence interval [CI] 49\%--59\%), but only 19\% and 30\% in Singapore. The average is 51\% if the best available foresight plan is the benchmark, and 40\% if reheat is ignored (Table S11). On recent weather in Guangzhou and Tampa, the same controllers achieved 69\% (95\% CI 57\%--80\%) without retraining. Safe reinforcement learning, which learns by trial and error, used 1\%--5\% more electricity than static limits.
+
+The gain did not hinge on one assumption (Figure S2 and Table S12). In Tampa we changed damage limits, object response times, air leakage, insulation, moisture storage and internal heat one at a time. Foresight still saved 11\%--26\% for panel paintings and 8\%--18\% for paper, compared before reheat. In Amsterdam it stayed near zero.
+
+Wooden sculpture and mixed collections behaved differently. Foresight plans saved 5\%--31\% for them in all six cities under the design weather (Table S9). When we replayed the sculpture plans on recent weather, however, each one broke a damage or comfort limit. We therefore do not count these savings as usable, and our conclusion on dynamic control is limited to panel paintings and paper.
+
+\subsection*{Price-aware control moves electricity out of expensive hours}
+
+Electricity prices and grid emissions change during the day, so hourly control may have value beyond saving energy. We trained forecast-based controllers for real tariffs in Tampa and Guangzhou (\fig{6} and Table S13).
+
+A time-of-use tariff shifted the load. In Tampa, the controllers used 42\% less on-peak electricity than static limits for panel paintings and 29\% less for paper, and the bills fell by 14\% and 6\%. In Guangzhou the bills fell by 17\% and 18\%, although total electricity rose by 4\%--5\%. The Guangzhou result for panel paintings varied widely between training runs (95\% CI 2\%--32\%). The controllers used more electricity at night and in the morning, less in the on-peak hours, and rebounded when these ended (\fig[A]{6}).
+
+The training objective had to match the tariff. When the tariff also charged for the monthly peak load, only controllers trained on that tariff lowered the bill for both collections, by 8\% and 6\%. Training on hourly grid emissions cut them by 13\% for panel paintings, compared with 12\% after training on electricity alone. Most of the carbon benefit thus came from using less electricity, not from shifting it.
+
+\subsection*{Cooling equipment decides whether dynamic control pays}
+
+The results so far assume a system that varies its airflow and dries only as much air as needed. Packaged units with a constant fan speed cannot do this. We therefore replayed the same plans on such constant-airflow units in the hot, humid cities (\fig{7}).
+
+Dynamic control lost its advantage. For panel paintings, the foresight plans used 18\%--36\% more electricity than static limits, and forecast-based control used 31\%--52\% more (\fig[A]{7} and Table S14). Blending the foresight plan with static limits recovered at most 0.2\%. A likely reason is that a constant airflow forces the unit to over-cool and reheat a large air stream whenever the humidity target drops. We did not optimise plans for this equipment, so a better plan may exist.
+
+Static limits still worked, with one change for paper. For panel paintings they used 42\%--49\% less electricity than the fixed set point on the same units. For paper, rooms that were allowed to cool to 10\degC{} after closing became humid enough for mould in all three cities (\fig[B]{7}). Raising this heating limit to 17\degC{} kept mould within its limit and changed electricity by $-2$\% to $+3$\% (\fig[C]{7} and Table S15). The saving over the fixed set point was 39\%--55\%, on both design and recent weather.
+
+\subsection*{Static limits need resetting as the weather changes}
+
+Limits derived from one weather record may fail in another. We therefore applied the static limits unchanged to recent weather and to projections for 2050 under a moderate and a high emission pathway (\fig{8}).
+
+Many limits did not transfer. On recent weather, 11 of 24 combinations of city and collection exceeded a damage limit, and in 2050 16 of 24 did so under both pathways (Table S16). By 2050, objects aged too fast in Guangzhou and Tampa, whereas wood strain was too high in the cool and dry cities. All limits set for Singapore held.
+
+Resetting the limits solved this at little cost. After a new search with the 2050 weather, all 24 combinations met their limits again. For panel paintings and paper, resetting changed electricity use by about 3\% at most. The warmer climate itself mattered more: with reset limits, electricity use rose by 7\%--18\% in the hot, humid cities and by 2\%--8\% elsewhere (Table S17).
+
+Forecast-based control was less sensitive to the change in weather. Without retraining, 58 of 60 controllers stayed within limits in 2050, whereas the unchanged static limits failed in 8 of the same 12 cases. Static limits are therefore settings to be reviewed, not constants.
+
+\section*{DISCUSSION}
+
+Museums usually ask how tightly they must control the air. Our results suggest asking first how much damage each collection can tolerate and then which air conditions stay below that level. Limits on the air alone made two opposite errors. In hot, humid cities they accepted warm rooms in which panel paintings and paper aged too fast. In cool or dry cities they demanded conditioning that these objects did not need. Limits on damage corrected both errors. How much control is worthwhile then depends on climate, collection and cooling equipment.
+
+These findings extend earlier work in temperate Europe. There, adaptive set points cut measured energy use by 43\%--63\%,\cite{kramer2016hermitage,kramer2025dynamic} and our simulated savings for Amsterdam agree with published simulations to within about 8 percentage points (Table S18).\cite{kramer2017dynamic} The same rules did not carry over to hot, humid climates. Damage models have mostly served to judge a climate afterwards; here they set the limits in advance. The control methods we used are established.\cite{drgona2022dpc,drgona2024constrained_dpc,stooke2020responsive} What we add is a test of when they are worth using. Standards could give limits on damage next to limits on air, so that museums in hot, humid regions need not rely on rules calibrated elsewhere.
+
+For a museum, the results suggest an order of decisions (\tab{3}). The first is what the cooling equipment can do, because constant-airflow units removed the benefit of the dynamic plans we tested. The second is what the collection tolerates; in a mixed room, the most sensitive object sets the limits. In cool or dry climates, static limits are then enough for panel paintings and paper. In hot, humid climates with variable airflow, forecast-based control can add 6\%--11\% in Guangzhou and Tampa but only about 2\% in Singapore. It is worth more where on-peak electricity is expensive. In every climate, limits should be checked against the weather of recent years. Loans may still require a narrower range, and such rooms need limits of their own.
+
+Different equipment could change one of these conclusions. In the hot, humid cities, static limits rivalled the relaxed standards only because they avoided reheat. Systems that dry air without over-cooling it, or that recover the heat, would shrink this advantage or reverse it. The relaxed standards would still let objects age faster than our limit allows. Slower ageing would then have a price in energy, and museums would have to decide whether to pay it.
+
+\subsection*{Limitations of the study}
+
+Our conclusions rest on simulation and have the following bounds.
+
 \begin{itemize}
-  \item Under fixed air envelopes, passive deadband floating already captures nearly all available savings. Relaxed air standards still fail chemical preservation in hot-humid cities.
-  \item Replacing air bands with object-damage constraints cuts modern-building electricity by 82\%--87\% in temperate, cold, and semi-arid climates via static seasonal envelopes alone.
-  \item Where chemical aging binds in hot-humid climates, dynamic control adds 8\%--20\% savings on variable-airflow systems. Causal differentiable control captures 59\% across weather years and cuts peak load by up to 48\%, whereas model-free safe reinforcement learning captures none.
-  \item On constant-volume cooling units, dynamic gains reverse. Static envelopes still save 42\%--49\% on buffered paintings, and a single 17~$^\circ$C night heating floor restores safe 39\%--55\% savings for unbuffered paper.
+\setlength{\itemsep}{2pt}
+\item \textbf{Damage was calculated, not measured.} The damage models were calibrated mainly on European and North American materials and need testing in the tropics.\cite{graubove2025global} We chose the limits for mould and strain ourselves. A stricter ageing limit of 0.90 would raise the electricity use of static limits in Tampa by 21\%.
+\item \textbf{One small building stood for all museums.} Large halls, very leaky buildings and display cases may behave differently.
+\item \textbf{Equipment was simplified.} We calculated reheat from the EnergyPlus loads and did not optimise plans for constant-airflow units.
+\item \textbf{Some limits lie at the edge of the search.} In the cool and dry cities, even wider ranges might be acceptable to the damage models. The very dry air that they already allow should be tested on real objects before use.
+\item \textbf{One humidity limit was adjusted after a failure.} We raised the lower limit for panel paintings in Guangzhou from 15\% to 30\% RH after the first version failed on recent weather. That case is therefore not an independent test.
+\item \textbf{Weather and forecasts were idealised.} The 2050 files shift monthly means but not the sequence of humid or hot spells, and forecast errors were synthetic.
 \end{itemize}
 
-\section{Results}
+A trial in a real museum, with sensors in or near the objects, is the next step.
 
-\subsection{Deadband floating captures air-envelope savings while relaxed air standards fail chemical preservation in hot-humid climates}
+\section*{RESOURCE AVAILABILITY}
 
-We first tested whether dynamic setpoint shaping saves energy inside existing air-based standards. Every air-based controller enforced identical opening-hour visitor comfort limits (Kramer 90\% acceptable temperature limits with 1~h preconditioning) \cite{kramer2017dynamic}, while no-comfort runs served as supplementary references. Replicating Kramer's seven-step algorithm in Amsterdam saved 44.6\%--69.9\% in historic shells, 59.0\%--81.1\% in retrofitted shells, and 53.1\%--81.8\% in modern shells across ASHRAE classes~AA through~B. These reductions closely match Table~4 of Kramer et al.~\cite{kramer2017dynamic} within expected differences in geometry and fan modeling (Table~S4).
+\subsection*{Lead contact}
 
-Across 48 climate, envelope, and ASHRAE-class cases in our surrogate model, passive deadband floating consistently matched or beat rate-limited dynamic air setpoints. Specifically, Kramer's dynamic algorithm used 0.5\%--21.7\% more electricity than floating deadbands in 44 of 48 cases, saving at most 0.5\%--2.6\% in four Tampa cases. Closed-loop EnergyPlus verification with cooling-coil reheat confirmed this ranking across all six modern climates (Table~\ref{tab:six_climate_stack}). Dynamic air control consumed 0.5\%--14.8\% more electricity than ASHRAE~A1 deadband floating in every city, because hourly rate limits delay tracking when loads reverse abruptly. Audited own-class ASHRAE compliance for these air baselines ranged from 78\% to 99\%, reflecting slight drift between realized indoor seasonal means and setpoint centers.
+Requests for further information and resources should be directed to and will be fulfilled by the lead contact, \todo{name and e-mail address}.
 
-Relaxing air guidelines cut annual electricity sharply relative to the fixed reference on modern shells (Table~\ref{tab:six_climate_stack}). Savings reached 21.9\%--56.7\% under ASHRAE~A1 floating and 16.6\%--70.3\% under Bizot~2023 floating. Yet every relaxed air guideline failed preservation in hot-humid regions. In Singapore, Guangzhou, and Tampa, all nine relaxed air cases drove the annual equivalent chemical lifetime multiplier well below Martens' moderate-risk boundary of 0.75 \cite{martens2012thesis}. Panel-painting lifetime fell to 0.45--0.62 and paper lifetime fell to 0.36--0.53. In contrast, Amsterdam, Chicago, and Golden satisfied every preservation metric with wide unused safety margins (panel lifetime 0.96--1.32, peak wood strain ratio 0.16--0.68). Fixed air bands thus over-condition cool-to-dry galleries while under-protecting hot-humid collections, motivating a shift to object-level constraints.
+\subsection*{Materials availability}
 
-\subsection{Artifact moisture inertia filters diurnal fluctuations across real museums but transmits seasonal drift}
+This study did not generate new unique reagents.
 
-Before optimizing control, we checked how our object-response and damage models behave on authentic museum microclimates. We evaluated 249 cleaned traces totaling 1.79~million trace-hours across four open-licensed museum datasets. These comprise Vienna's Natural History Museum (197 loggers) \cite{brimblecombe2025vienna}, four Danish low-energy stores (11 zones) \cite{ryhlsvendsen2012storage}, and Salta's historic Cabildo museum (29 channels) \cite{geasalim2024cabildo}. They also include Medellin's De La Salle storage room (9 continuous sensors from the November~2019 controlled subset, excluding the uncontrolled robotics laboratory) \cite{boterovalencia2022dataset}. These records test artifact response physics under real indoor variability rather than calibrating our building model.
+\subsection*{Data and code availability}
 
-Field measurements confirmed strong low-pass filtering of daily humidity swings alongside nearly full transmission of seasonal drift (Figure~1). Diurnal 95th-percentile room humidity swings spanned 4.0\%~RH in Danish stores, 17.8\%~RH in Medellin storage, and 42.4\%~RH in Salta outdoor corridors. Fast-responding wooden sculpture surfaces (3.33~h time constant) transmitted 50.8\%--81.4\% of those daily swings. By contrast, varnished panel-painting surfaces (34.4~h) damped daily swings to 13.3\%--36.5\% of room air, while panel bulk (208~h) and coated furniture (320~h) cut them to 3.7\%--10.7\% and 2.9\%--7.9\%. Over multi-year records in Vienna and Denmark, however, seasonal moisture migration still penetrated into the panel interior. Bulk-to-air standard-deviation ratios remained 0.90--0.96 (and 5th--95th percentile ratios 0.85--0.87; an apparent 1.03 percentile ratio in narrow-band Danish dry stores reflected 1\%~RH integer quantization).
-
-Damage screening with dual initializations (comparing first-sample against segment-mean equilibrium to isolate startup transients) aligned with published observations. In Vienna, upper exhibition halls had warm rooms and dry winters (median mean 38.3\%~RH). They showed safe median panel strain (0.42) and zero mould alongside depressed paper lifetime (median 0.79), matching published reports of little physical damage despite dry winters \cite{brimblecombe2025vienna}. Damp Vienna basement zones (22 loggers), however, exceeded mechanical yield under both initializations (median furniture strain 1.03--1.07, sculpture 1.05--1.14, peaks above 2.0). In Denmark, passive stores preserved high paper lifetime (1.42--3.45) with zero mould and low wood strain, reproducing published store rankings \cite{ryhlsvendsen2012storage}. Dry stores also cut bronze exposure above 42\%~RH from over 90\% down to 0.4\%--21.7\%. Dual initialization removed two short-record panel-painting artifacts (Salta summer corridor dropping from 1.07 to 0.84; one Medellin sensor from 1.17 to 0.87). Even after screening, daily swings in Medellin pushed fast wooden sculpture median strain to 1.14 under both initializations (logged with calibrated consumer sensors at $\pm$3\%~RH). These field checks confirm why museum control must separate fast-responding from buffered materials.
-
-\subsection{Damage-derived static envelopes cut cool-to-dry museum energy by 82\%--87\% and expose preservation costs in hot-humid zones}
-
-Having verified material buffering on real traces, we next inverted all four damage models into the widest safe static seasonal deadbands, refined directly in EnergyPlus to ensure strict closed-loop compliance and 100\% opening-hour visitor comfort. Two threshold conventions apply throughout. Following Martens \cite{martens2012thesis}, a lifetime multiplier of 0.75 marks the boundary between high and moderate chemical risk rather than zero aging risk (tested under $\pm$20\% sensitivity up to 0.90). Meanwhile, our mould germination cap (progress $\le 0.10$) and bronze allowance ($\le$5\% of annual hours above 42\%~RH) are study-defined operational tolerances rather than statutory standards.
-
-In temperate, cold, and semi-arid climates, damage-derived static envelopes achieved large energy cuts beyond air-based guidelines (Figure~2; Table~\ref{tab:six_climate_stack}). On modern shells, static envelopes for panel paintings and paper cut EnergyPlus reheat-inclusive electricity by 87.1\% in Amsterdam, 82.4\%--82.7\% in Chicago, and 83.1\%--83.5\% in Golden relative to the fixed reference. Compared with ASHRAE~A1 floating, these static bands saved another 57\%--71\% while holding every organic metric inside limits (panel lifetime 0.97--1.52, peak strain 0.60--0.80, zero mould). Buffering speed dictated safe envelope width. Slow panel paintings and coated furniture tolerated up to 15\%--75\%~RH in Amsterdam, whereas fast wooden sculptures narrowed the band to roughly 28\%--62\%~RH and governed mixed organic galleries (Table~S6).
-
-In hot-humid climates, object-level inversion quantified the true energy cost of chemical preservation. Because relaxed air guidelines violate chemical lifetime there, static object envelopes cap closed-hour temperatures near 18.5--20.5~$^\circ$C and upper humidity to keep lifetime at 0.75--0.77. With cooling-coil reheat included, static envelopes still cut modern panel-painting electricity by 22.0\% in Singapore, 40.5\% in Guangzhou (under a 30\%~RH floor), and 39.0\% in Tampa relative to the fixed reference (Table~\ref{tab:six_climate_stack}). Omitting coil reheat previously obscured Singapore's gain because the fixed reference carried 30.3~kWh/m$^2$ of coil reheat versus 1.7~kWh/m$^2$ for the static band. Because the fixed reference achieved only 0\% opening-hour comfort in Singapore and 18\%--23\% in Tampa and Guangzhou, it serves strictly as an energy benchmark rather than an equal-comfort baseline. For chloride-contaminated bronze requiring air below 42\%~RH, whole-room static dehumidification raised IdealLoads electricity by 21\%--39\% above the fixed reference in hot-humid cities (Table~S6). In dry Golden, eliminating winter humidification instead cut energy by 82.4\% (78.1\% with reheat). Humid-climate museums should therefore isolate sensitive archaeological bronze inside passive silica-gel display cases rather than dehumidifying entire galleries \cite{rimmer2013metal,scott1990bronze}.
-
-Replaying historical static envelopes (calibrated on 1971--2005 station weather) verbatim onto recent-decade weather files (2007--2023) revealed a practical vulnerability (Figure~5B). Eleven of 24 climate--collection pairs exceeded nominal EnergyPlus limits on newer weather (normalized violations 0.012--0.220), driven by warming in Tampa and sharper winter drying swings in Chicago, Golden, and Guangzhou. In Guangzhou, a January~9 dry cold front (outdoor 7.0~$^\circ$C, 15.4\%~RH) absent from the historical record pushed panel-painting strain to 0.976. Tightening upper calibration margins alone failed because the lower humidity bound stayed at 15\%~RH. Enforcing a simple 30\%~RH lower floor during old-year calibration eliminated the cross-year violation completely (peak strain 0.784, zero violation) at negligible old-year energy cost. Across the other ten recoverable cases, post-hoc minimum-cost calibration margins added path-dependent upper-bound penalties from roughly 1\% (Tampa paper and sculpture) to 15\%--17\% (Chicago fast wood; Table~S5).
-
-\subsection{Dynamic control adds 8\%--20\% savings in hot-humid climates when chemical aging binds, and causal differentiable control captures 59\% across years}
-
-Since static object envelopes already hit comfort and outer-box limits in cool-to-dry climates, we next tested where hourly dynamic control adds genuine savings. Every foresight dynamic solution represents a local optimum initialized from the best static envelope rather than a proven global optimum, enforcing a 13.5~$^\circ$C minimum cooling setpoint and 100\% opening-hour comfort. Following our closed-loop selection protocol, we report unified EnergyPlus-selected dynamic control as achievable performance. This protocol chooses the lowest-energy feasible candidate across direct replay and convex blends toward the static band, while reserving direct surrogate replay for consistency auditing.
-
-Dynamic gains split sharply by climate and material regime (Table~\ref{tab:dynamic_hot_humid}; Figure~3). In Amsterdam, Chicago, and Golden, slow-buffering panel paintings and paper gained exactly 0.00\% over static envelopes in all six cases because damage constraints were non-binding. In contrast, EnergyPlus-selected foresight control achieved zero violation, 100\% comfort, and positive savings across all 18 hot-humid combinations (Singapore, Guangzhou, and Tampa across three shells for panel paintings and paper). Savings exceeded our 5\% practical gate in 15 of 18 cases, spanning +2.3\% to +19.5\%. On modern shells, dynamic control added 12.2\%--19.5\% savings on panel paintings (16.4\% in Guangzhou under the 30\%~RH floor) and 7.9\%--15.6\% on paper (Table~\ref{tab:dynamic_hot_humid}). Savings followed a consistent envelope ranking---modern exceeding retrofitted exceeding historic---in every hot-humid city, shrinking to 2.3\%--4.0\% in leaky historic Singapore shells. Physically, dynamic control exploits Arrhenius temporal allocation. It cools galleries harder during cooler nights and mild seasons when heat rejection is cheaper, banking chemical lifetime credit so rooms can run warmer during summer peaks while holding annual lifetime at or above 0.75.
-
-For fast-responding wooden sculptures, symmetric EnergyPlus refinement yielded +4.9\% to +31.3\% original-year gains across the six modern climates (Table~S3), overturning earlier negative surrogate-only results. Two diagnostics, however, show those fast-wood gains are fragile. In Amsterdam (+31.3\%) and Chicago (+10.4\%), part of the drop stemmed from asymmetric selection because static refinement tightened violations without re-minimizing coil reheat. More critically, replaying boundary-tuned fast-wood trajectories verbatim onto recent-decade weather files violated mechanical strain limits in five of six climates (peak strain 0.83--1.46, passing only in low-swing Singapore). We therefore do not claim robust dynamic savings for fast-responding unbuffered wood.
-
-Because foresight optimization relies on future weather, we benchmarked two practical causal controllers driven strictly by past measurements and noisy 24~h forecasts across five random seeds per case (Table~\ref{tab:dynamic_hot_humid}; Figure~3B). Final differentiable predictive policies omitted calendar day-of-year inputs and adopted the cross-year-safe 30\%~RH floor stack for Guangzhou panel paintings (chosen strictly to stop winter dry-front cracking). In EnergyPlus with coil reheat, causal differentiable control achieved 30 of 30 zero-violation original-year runs and captured a six-case mean of 59.0\% of foresight savings. Pre-specified strict early stopping gave nearly identical capture at 58.9\%, and benchmarking against the unified EnergyPlus-selected denominator gave 56.4\% (legacy 15\%~RH stack averaged 55.2\%, or 53.1\% strict; Table~S1). Capture was highest in seasonal subtropical climates, averaging 73.2\% in Tampa and 78.1\% in Guangzhou. Equatorial Singapore fell below our 50\% gate at 25.6\% mean capture because flat year-round weather leaves little forecast-driven arbitrage. By contrast, model-free safe reinforcement learning (trained for 200 simulated building-years per seed with Lagrangian policy optimization) stayed 30 of 30 compliant yet averaged $-5.2\%$ capture. High 8,760~h credit-assignment variance pushed the model-free policy back toward the static envelope.
-
-Zero-retrain deployment of trained differentiable policies onto disjoint recent-decade weather files confirmed genuine physical generalization rather than calendar memorization (Table~\ref{tab:dynamic_hot_humid}). Dropping calendar day-of-year features raised Tampa paper capture on both original weather (63.5\% to 68.2\%) and recent weather (48.3\% to 52.7\%). With the Guangzhou 30\%~RH floor stack, all 20 of 20 zero-retrain cross-year runs achieved zero violation, 100\% comfort, and 61.6\%--80.6\% capture of new-year foresight savings across Tampa and Guangzhou. Conversely, the legacy 15\%~RH Guangzhou stack failed all five cross-year seeds (violations up to 0.290), confirming that causal residual controllers inherit the dry-front safety bounds of their base static envelope.
-
-\subsection{Object-constrained dynamic control shifts up to 48\% of on-peak load while exposing tariff-versus-carbon misalignment}
-
-Next, we asked whether artifact hygrothermal inertia can shift museum electricity away from utility peak periods and carbon-intensive grid hours. We trained foresight and five-seed causal differentiable controllers (without day-of-year features) on modern Tampa and Guangzhou galleries under three real commercial tariffs and one measured hourly grid carbon profile (Figure~4; Table~\ref{tab:flexibility}). These load-flexibility runs used EnergyPlus IdealLoads electricity without reheat post-processing. On modern Tampa and Guangzhou shells, omitted coil reheat equals only 1.2\%--2.1\% (1.0--1.6~kWh/m$^2$) for object-constrained controllers, whereas air baselines omit 21--29~kWh/m$^2$ of reheat under the reheat-inclusive boundary. All 48 newly trained flexibility runs achieved zero violation, 100\% comfort, and cooling setpoints at or above 13.5~$^\circ$C. Whereas air baselines violated panel-painting chemical lifetime (0.55--0.62), every object-constrained controller stayed safe (lifetime 0.76--0.85, strain ratio 0.45--0.58).
-
-Under Tampa Electric's non-demand time-of-use rate (1.59$\times$ peak-to-off-peak ratio), causal tariff-aware control cut on-peak electricity by 42.2\% on panel paintings and 32.2\% on paper relative to static envelopes (Table~\ref{tab:flexibility}). Annual bills dropped by 16.2\% and 10.5\%. Under Tampa Electric's commercial demand-charge tariff (\$23.75/kW-month combined on-peak demand rate), however, energy-only foresight control raised monthly on-peak demand by 16.0\%--16.9\% through pre-cooling rebounds, increasing bills by 6.5\%--7.7\%. Adding demand charges directly to the training objective reversed that penalty. Demand-aware foresight cut monthly on-peak demand by 23.0\%--24.4\% and total bills by 13.8\%--15.0\%. Causal differentiable control cut demand bills by 9.4\%--10.3\%, outperforming even chemically non-compliant air baselines on cost. Under Guangdong's steeper time-of-use tariff (4.47$\times$ peak and 5.59$\times$ critical-peak ratios), foresight control slashed on-peak load by 47.7\%--48.0\% and total bills by 24.8\%--30.0\%, while causal control cut bills by 22.5\%--23.0\%.
-
-Pairing measured 2023 Tampa Electric hourly consumed carbon intensity (Open Grid Emissions v0.8.0 \cite{miller2026oge}, mean 404.1~kg~CO$_2$e/MWh) with Tampa weather uncovered a direct tariff-versus-carbon trade-off (Figure~4A). Daytime solar generation creates a midday carbon trough near 352~kg/MWh (09:00--15:00), whereas overnight baseload reaches 431--444~kg/MWh (00:00--05:00). Shifting cooling overnight to chase cheaper time-of-use prices therefore raised load-weighted carbon intensity from 386.3--388.1 up to 388.7--392.0~kg/MWh. Optimizing explicitly against noisy day-ahead carbon forecasts reversed this drift: carbon-aware causal control lowered load-weighted intensity to 382.1~kg/MWh (panel) and 385.6~kg/MWh (paper), cutting annual emissions by 14.5\% and 11.2\% relative to static envelopes. Because historical Tampa weather and 2023 grid emissions come from different years, these emission figures represent a first-order methodological coupling.
-
-\subsection{Conclusions persist across parameter uncertainty and 2050 warming, while airtightness drives envelope amplification and reheat divergence mandates EnergyPlus authority}
-
-To test how far these conclusions generalize, we ran one-at-a-time parameter sweeps, a strict surrogate-versus-EnergyPlus consistency audit, and mid-century 2050 climate projections across all six cities. Parameter sweeps used a fast two-start foresight solver on IdealLoads electricity with repeat-run noise near 0.5 percentage points, so we interpret only shifts well above that floor.
-
-Our core findings persisted across every physical parameter perturbation (Figure~5C; Table~S5). Scaling artifact moisture time constants from 0.5$\times$ to 2.0$\times$ held Tampa panel-painting dynamic savings within 19.6\%--20.4\% and Amsterdam near 0.1\%. Varying all damage thresholds by $\pm$20\%---including a stricter chemical bound of 0.90---kept Tampa dynamic gains above 13\% across panel paintings and paper, while raising static energy by 21\%--24\% at the 0.90 bound. Sweeping building moisture buffer capacity and kinetics preserved dynamic gains across every test. Switching EnergyPlus from lumped capacitance multipliers to the Effective Moisture Penetration Depth model \cite{woods2013empd} likewise retained Tampa savings (+16.9\% panel, +13.9\% paper). Doubling visitor and lighting loads narrowed relative Tampa dynamic gains without altering rankings, and near-hard surrogate smoothing matched ultra-hard settings within 0.12\% bias.
-
-Single-factor EnergyPlus ablations isolated why tighter modern shells amplify dynamic savings (Figure~5A). Raising infiltration alone from modern (0.22 air changes per hour) to historic (1.00) shrank EnergyPlus dynamic savings by 6.3--9.5 percentage points across Tampa and Guangzhou. In contrast, degrading wall, roof, and window U-values plus solar heat gain alone (holding modern thermal mass and moisture buffer fixed) shifted EnergyPlus gains by $-4.2$ to $+0.5$ percentage points. Notably, the surrogate predicted opposite positive shifts (+7.2 to +9.3 percentage points) under U-value degradation, underscoring the need for EnergyPlus checks. Relative to full modern-to-historic shifts ($-3.4$ to $-11.4$ percentage points), airtightness was the largest single negative driver, roughly two to six times larger than U-value plus solar gain in three of four cases. Unseparated historic thermal mass, moisture buffer, interzone mixing, and chiller efficiency left a positive offsetting residual (+4.0 to +8.6 percentage points in Tampa).
-
-Our strict surrogate-consistency audit demonstrated why EnergyPlus must serve as the authoritative benchmark (Figure~6A; Table~S4). Across all 18 hot-humid direct-replay pairs under reheat-inclusive electricity, only 4 of 18 stayed within $\pm$5 percentage points (all 18 stayed within 2.9 percentage points without reheat). The largest gap reached 22.1 percentage points in historic Singapore, where direct replay turned negative ($-3.1\%$ to $-4.4\%$) despite surrogate predictions of +14.9\% to +19.0\%. Applying our reheat post-processor directly to surrogate hourly outputs matched internal surrogate reheat within 0.28~kWh/m$^2$ (total electricity within 0.33\%) across all six checked cases, ruling out coding errors. Hourly decomposition on historic Singapore panel paintings revealed surrogate kink exploitation instead. Gradient optimization parked the trajectory right on the surrogate's zero-reheat corner (4,300 reheat-active zone-hours, 1.44~kWh/m$^2$). EnergyPlus's instantaneous moisture capacitance and multilayer wall inertia pushed the exact same schedule across that corner (20,834 active zone-hours, 30.93~kWh/m$^2$). Because the consistency gate failed strictly, the differentiable surrogate serves strictly for optimization while all reported results rest on EnergyPlus.
-
-Mid-century 2050 climate projections (2040--2059 vs 1995--2014 under CMIP6 SSP2-4.5 and SSP5-8.5 multi-model medians \cite{thrasher2022nexgddp,wbg_cckp_cmip6}, morphed via Belcher et al.~\cite{belcher2005morphing}; Table~S2) revealed divergent regional frontier shifts (Figure~6B). Warming of 1.1--1.9~$^\circ$C at near-constant relative humidity lifted outdoor specific humidity by 6.7\%--11.1\% in hot-humid cities. Under SSP5-8.5, hot-humid fixed-reference loads rose by 6.0--9.4~kWh/m$^2$ and 2050-adapted static panel envelopes rose by 12.1--14.6~kWh/m$^2$, while Singapore air-baseline paper lifetime sank to 0.34--0.42. In Amsterdam, Chicago, and Golden, milder winters cut fixed-reference electricity by 4.0--10.3~kWh/m$^2$ while adapted static envelopes rose only 0.6--2.0~kWh/m$^2$, retaining 80\%--86\% savings. Leaving present-day static envelopes frozen broke compliance in 16 of 24 city--collection pairs under both warming pathways, whereas recalibrating static envelopes restored 24 of 24 compliance. Adapted 2050 foresight control (evaluated without the present-day candidate) retained 5.3\%--17.2\% gains across all 12 hot-humid cases. Frozen present-day causal policies remained feasible on 29 of 30 seeds under both pathways, saving 2.4\%--13.0\% against 2050-recalibrated static bands without retraining. Only Guangzhou panel seed~1004 drifted slightly below the chemical bound (lifetime 0.738/0.734; five-seed mean 0.754--0.759).
-
-\subsection{Dynamic gains reverse on constant-volume DX units, where a 17~$^\circ$C closed-hour heating floor restores safe static savings for paper}
-
-Our primary reheat post-processor models a variable-airflow or dedicated-dehumidification coil that modulates flow to the minimum moisture-removal stream. Many existing museums, however, operate packaged constant-volume cooling units. To test hardware transferability, we replaced IdealLoads with five native EnergyPlus constant-volume single-speed direct-expansion (DX) cooling-with-reheat units. Each unit used a 0.66 sensible heat ratio, 3.2 coefficient of performance, constant fan, and electric reheat triggered only at the heating setpoint. We also included a downstream steam humidifier to maintain 50\%~RH and Guangzhou's 30\%~RH floor.
-
-Cooling hardware reversed the dynamic control conclusion completely (Figure~7A; Table~\ref{tab:native_dx}). On buffered panel paintings, static object envelopes still cut native electricity by 42.3\%--48.7\% across Singapore, Guangzhou (30\%~RH floor), and Tampa relative to the native fixed reference. Native reheat dropped by 81\%--89\% with zero violation on both historical and recent weather years. (Without the downstream humidifier, Singapore static savings stayed 41.5\% because zero-deadband fixed control triggered brief humidification pulses.) Replaying dynamic trajectories verbatim onto constant-volume DX, however, backfired. Electricity rose by 17.9\%--36.4\% for foresight and 30.9\%--51.8\% for causal policies above static envelopes. Partitioning all 43,800 annual zone-hours proved why (Table~S7). Extra reheat accounted for 77.3\%--116.6\% of total extra electricity, and hours where dynamic control lowered the dehumidification setpoint below the static band (51.5\%--82.4\% of zone-hours) explained 100.2\%--116.8\% of all extra reheat. Even after dense convex blending toward the static envelope without DX-specific re-optimization, foresight picked the static envelope in Singapore and Guangzhou and gained just 0.18\% (0.24~kWh/m$^2$) in Tampa. Causal control selected zero blend across all three cities. Dynamic trajectories optimized on variable-flow physics therefore add no benefit on constant-volume DX hardware.
-
-Native DX testing also uncovered a severe overnight safety failure on unbuffered paper. Because static object envelopes allow closed-hour temperatures down to 10~$^\circ$C and constant-volume cooling engages reheat only at the heating setpoint, full-stream dehumidification overcooled galleries to 10.0--12.2~$^\circ$C overnight. At 10~$^\circ$C, saturation vapor pressure is roughly 0.6$\times$ that at 18~$^\circ$C (1.23 vs 2.06~kPa), pushing overnight room air to 81\%--94\%~RH across 168--1,399 zone-hours, every one inside the deadband with cooling running. Buffered panel paintings (34.4~h surface lag) damped those brief nocturnal spikes to zero mould. Unbuffered paper, however, accumulated mould progress of 1.23--3.83 against the 0.10 limit, making the unadjusted static band infeasible across all three hot-humid cities despite zero violation under IdealLoads.
-
-To find a simple single-parameter remedy without altering coil, fan, or humidity settings, we swept the closed-hour heating floor from 10 to 18~$^\circ$C strictly on historical weather (Figure~7B; Table~\ref{tab:native_dx}; Table~S7). Raising the night floor monotonically eliminated mould while keeping chemical lifetime safely above 0.80. The pre-specified shared rule---the lowest floor feasible across all three cities on historical weather---was 17~$^\circ$C. Per-climate minimum-energy floors were 18~$^\circ$C in Singapore and Guangzhou and 16~$^\circ$C in Tampa. We retain 17~$^\circ$C as the shared rule because Tampa's 18~$^\circ$C setting was not evaluated on recent weather (Guangzhou's 17~$^\circ$C mould index of 0.054 sits closer to 0.10 than 18~$^\circ$C's 0.010). Enforcing 17~$^\circ$C restored strict zero-violation feasibility across all three historical years and all three unseen recent weather years, saving 39.0\%--54.6\% (original) and 39.8\%--53.8\% (recent) relative to the native fixed reference.
-
-Preventing nocturnal overcooling proved energy-neutral or slightly energy-saving relative to the infeasible 10~$^\circ$C floor. Guangzhou and Tampa electricity dropped by 0.9--2.1~kWh/m$^2$ at 17~$^\circ$C, and Guangzhou's static 17~$^\circ$C band beat the sole feasible dynamic paper candidate by 23.9\% (Table~\ref{tab:native_dx}). In Singapore, electricity rose from 220.9 (10~$^\circ$C) to 235.9 (13~$^\circ$C) before falling to 219.9~kWh/m$^2$ (18~$^\circ$C; Table~S7). Offsetting cooling, heating, and reheat shifts caused this non-monotonic curve, with reduced structural subcooling offering a plausible hypothesis pending hourly duty-cycle logs. Applying the same 17~$^\circ$C floor to buffered panel paintings stayed six-of-six zero-violation across historical and recent years, still saving 40.9\%--48.6\% versus the fixed reference. Under 2050 warming, combining the 17~$^\circ$C floor with 2050-recalibrated static bands kept all 12 paper and panel cases feasible (saving 32.4\%--45.8\% vs 2050 fixed reference). Keeping frozen present-day bands instead failed Guangzhou paper mould (0.127--0.170; Table~S2).
-
-\section{Discussion}
-
-Shifting museum climate control from room-air guidelines to artifact degradation physics resolves an apparent debate in preventive conservation. European field studies showed that relaxed air classes already cut museum energy roughly in half \cite{kramer2016hermitage,kramer2022clima,kramer2025dynamic}, raising doubt over whether predictive or learning-based control adds value. Our closed-loop EnergyPlus results show that both views hold in distinct physical regimes. The museum conservation--energy frontier divides cleanly along three axes: climate, material buffering, and cooling hardware.
-
-For curators and building engineers, this split translates into a concrete operational map rather than a single universal controller. In temperate, cold, and semi-arid climates, damage-derived static seasonal deadbands already unlock 82\%--87\% electricity savings on modern shells for buffered organic collections, leaving negligible return on complex dynamic commissioning. Even for fast-responding wooden sculptures, boundary-tuned dynamic schedules proved fragile across weather years (failing five of six cities on recent weather), reinforcing conservative static bands with explicit cross-year safety margins. In humid climates containing chloride-contaminated bronze, whole-room dehumidification below 42\%~RH imposes steep energy penalties; placing sensitive metals in sealed passive silica-gel cases \cite{rimmer2013metal,shi2026substrate} decouples gallery conditioning from dry-metal demands.
-
-In hot-humid climates, our findings reveal two critical gaps in current air-based standards \cite{ashrae_handbook_ch24,bizot2023green,michalski2025cci}. First, applying Bizot~2023 or ASHRAE~A1 envelopes unchanged in warm humid cities drops chemical lifetime to 0.36--0.62, accelerating paper hydrolysis and varnish aging into Martens' high-risk zone \cite{martens2012thesis}. Standards bodies adapting guidelines for tropical and subtropical museums should therefore pair temperature and humidity caps with explicit chemical lifetime benchmarks. Second, predictive object-aware control delivers genuine gains when chemical aging binds on variable-airflow or dedicated-dehumidification systems. Foresight control cuts energy another 8\%--20\%, causal differentiable control captures 59\% across unseen weather years (73\%--78\% in seasonal subtropical cities) without calendar memorization, and tariff- or carbon-aware training unlocks major peak shaving and emissions cuts. Causal differentiable control outperformed model-free safe reinforcement learning by over 60 percentage points in capture because differentiating through building physics resolves 8,760~h annual integral constraints that stall policy-gradient methods. In equatorial Singapore, where low seasonal contrast capped causal capture at 25.6\%, receding-horizon optimization remains a stronger alternative.
-
-Equally decisive is the cooling hardware boundary exposed in EnergyPlus. Many working museums rely on constant-volume direct-expansion reheat units rather than decoupled dedicated-dehumidification systems. Deploying variable-flow dynamic policies directly onto constant-volume cooling units backfires because lower dehumidification setpoints trigger massive full-stream overcooling reheat. On constant-volume hardware, operators should deploy static damage-derived envelopes, capturing 42\%--49\% safe savings on buffered paintings. They should pair these envelopes with two simple safeguards: a 30\%~RH lower floor in subtropical monsoon cities to block winter dry-cold-front cracking, and a 17~$^\circ$C closed-hour heating floor whenever unbuffered paper is present to stop overnight mould. Looking toward the 2050s, frozen historical envelopes broke compliance in two-thirds of tested cases under CMIP6 warming. Museums must therefore recalibrate static envelopes periodically, and constant-volume facilities must recalibrate on hardware-matched cooling models because IdealLoads-calibrated 2050 bands added 2.5--33.5~kWh/m$^2$ of unnecessary reheat.
-
-Compared with prior literature, this study connects three previously isolated lines of work. Relative to Kramer's air-based dynamic algorithms \cite{kramer2015setpoint,kramer2017dynamic,kramer2022clima}, we embed material inertia and four continuous damage models directly inside the control feasible set rather than auditing risk afterward. Relative to single-museum open-loop studies \cite{schito2018museum,schito2020museum}, distributed humidifier reinforcement learning \cite{guo2023drl}, and smart-museum architectures \cite{green_smart_museums_2025}, we quantify closed-loop causal policies across six climates, three building shells, explicit coil reheat, and two physical cooling topologies. Relative to outdoor climate-change heritage risk maps \cite{coelho2020museum,frasca2024microclimate,graubove2025global}, we couple hygrothermal building inertia, visitor comfort, and active air handling to track how the feasible conservation--energy frontier shifts under mid-century warming.
-
-\section{Resource Availability}
-
-\subsection{Lead Contact}
-Further information and requests for resources should be directed to and will be fulfilled by the Lead Contact, [Lead Contact Name] (\texttt{corresponding.author@institution.edu}).
-
-\subsection{Materials Availability}
-This computational study did not generate new physical reagents or biological materials.
-
-\subsection{Data and Code Availability}
 \begin{itemize}
-  \item All processed simulation summaries, parameter configurations, weather registries with SHA-256 checksums, CMIP6 anomaly tables, and figure source data are archived in the project repository (\url{https://github.com/Casey-sketch-cyber/HC-Art-Museums}) under \texttt{results\_summary/} and \texttt{configs/}, and will receive an archival DOI upon acceptance. Public validation traces \cite{brimblecombe2025vienna,ryhlsvendsen2012storage,geasalim2024cabildo,boterovalencia2022dataset}, hourly grid carbon data \cite{miller2026oge}, and CMIP6 anomalies \cite{wbg_cckp_cmip6} are openly available under cited DOIs.
-  \item All original source code for the differentiable reduced-order model, EnergyPlus model builder, reheat post-processor, damage operators, controllers, weather morphing, and test suite is publicly available under \texttt{src/museum\_v2/}, \texttt{scripts/v2/}, and \texttt{tests/}, and will receive a versioned archival DOI upon publication.
-  \item Any additional information required to reanalyze the data reported in this paper is available from the lead contact upon request.
+\item The result files behind all figures and tables are available at \url{https://github.com/Casey-sketch-cyber/HC-Art-Museums} and will be deposited at \todo{repository and DOI} by the date of publication. Accession numbers of the public data sets are listed in the key resources table.
+\item All original code is available at the same address and will be deposited at \todo{repository and DOI} by the date of publication.
+\item Any additional information required to reanalyze the data reported in this paper is available from the lead contact upon request.
 \end{itemize}
 
-\section{Limitations of the Study}
+\section*{ACKNOWLEDGMENTS}
 
-Six methodological limitations bound these findings. First, simulations use an archetypal five-zone 463.6~m$^2$ museum plan across three envelope prototypes rather than a single instrumented museum; real field traces verified our object-response and damage models, not our building model. In addition, the historic moisture buffer used uncoated spruce (1.16~g/(m$^2\cdot$\%RH)) as a strong-buffer proxy because lime plaster was absent from the NORDTEST table \cite{rode2005moisture}, and identified surrogate parameters are effective lumped fits.
+\todo{Funding sources and acknowledgments to be added by the authors.}
 
-Second, our damage models make tractable physical simplifications. Moisture buffering uses first-order exponential lags converted via $t_{95} = 3\tau$ \cite{martens2012thesis}; canvas paintings were excluded because verifiable primary surface and bulk constants were unavailable. Wood strain omits multi-month stress relaxation, sorption hysteresis, and cyclic paint fatigue \cite{martens2012thesis,califano2024fatigue}, while mould accumulation omits spore drying-out decay and is therefore conservative. Chemical limits use Martens' 0.75 moderate-risk boundary, whereas the 0.10 mould cap and 5\% bronze exposure allowance are study-defined operational tolerances. Short field records in Salta (15--20~days) and Medellin (31~days, consumer Xiaomi sensors at $\pm$3\%~RH) cannot establish long-term acclimatized furniture baselines.
+\section*{AUTHOR CONTRIBUTIONS}
 
-Third, energy savings depend strongly on air-handling hardware. Our primary metric applies variable-airflow coil-reheat post-processing to IdealLoads outputs, yielding lower reheat than constant-volume DX units without heat recovery but potentially exceeding condenser heat-recovery or desiccant systems. Dynamic savings over static bands do not transfer to constant-volume single-speed DX units without hardware-specific re-optimization. Load-flexibility and parameter-sensitivity runs also used IdealLoads electricity without reheat post-processing (a 1\%--2\% difference for hot-humid object controllers, but 21--29~kWh/m$^2$ omitted on air baselines). On constant-volume DX, 17~$^\circ$C remains our shared paper rule because Tampa's 18~$^\circ$C tier was not tested on recent weather, and IdealLoads-calibrated 2050 bands added 2.5--33.5~kWh/m$^2$ of reheat on DX units.
+\todo{To be added by the authors.}
 
-Fourth, surrogate-to-EnergyPlus differences prevented strict consistency passage. Finite 8~h surrogate buffering versus instantaneous EnergyPlus capacitance let gradient optimization exploit the surrogate zero-reheat corner on leaky historic shells, forcing EnergyPlus candidate selection and conservative fast-wood margins. All foresight trajectories are local optima initialized from static baselines rather than proven global optima. Both the two-tier causal early-stopping selector (+0.1 percentage point over strict stopping on the final stack) and the cross-year static margin tiers were evaluated post hoc.
+\section*{DECLARATION OF INTERESTS}
 
-Fifth, weather, carbon, and 2050 inputs contain temporal approximations. Carbon simulations paired historical Tampa TMY3 weather with measured 2023 grid emissions. Mid-century 2050 files applied monthly Belcher morphing \cite{belcher2005morphing} from 2040--2059 anomalies defined against 1995--2014 onto older baseline EPWs (mostly 1971--2005), slightly understating total warming while keeping synoptic variability and deep ground temperatures fixed. Discrete search noise caused non-monotonic SSP2-4.5 versus SSP5-8.5 shifts on fast-responding wood.
+\todo{To be confirmed by the authors, for example: The authors declare no competing interests.}
 
-Sixth, no strategy has yet been commissioned in an operating gallery. Field deployment requires room-level sensor verification, exterior wall cold-bridge audits, display-case isolation for chloride-contaminated metals, and curatorial sign-off on chemical-risk targets.
+\section*{DECLARATION OF GENERATIVE AI AND AI-ASSISTED TECHNOLOGIES}
 
-\section{Acknowledgments}
-Funding sources, institutional computing support, and personal acknowledgments will be inserted prior to journal submission.
+\todo{Draft, to be confirmed by the authors.} During the preparation of this work, the authors used Claude (Anthropic) and Gemini (Google) to write and review code, to draft and edit the text, and to translate it. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
 
-\section{Author Contributions}
-CRediT author contribution statements will be finalized with full author names prior to submission.
+\section*{SUPPLEMENTAL INFORMATION INDEX}
 
-\section*{Declaration of Interests}
-The authors declare no competing interests.
+\begin{description}
+\item Document S1. Figures S1--S3 and Tables S1--S20. PDF.
+\end{description}
 
-\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
-During the preparation of this work and associated research software, the authors used AI coding and writing assistants (Claude by Anthropic, Gemini/Antigravity by Google DeepMind, and Codex/Cursor) to assist with simulation scripting, automated testing, code review, literature verification checks, and English prose drafting and editing. No generative image tools were used to create or alter any research data figure or graphical abstract. After using these tools, the authors reviewed, verified against primary data and EnergyPlus outputs, and edited the content as needed and take full responsibility for the content of the published article.
+\clearpage
 
-\section*{Main Figure Titles and Legends}
+\section*{MAIN FIGURE TITLES AND LEGENDS}
 
-\noindent\textbf{Graphical Abstract (specification for final submission).} A 1200 $\times$ 1200~px, 300-dpi square vector schematic (produced without general generative-image tools) summarizing the shift from room-air control to artifact-damage control and the three-way climate--material--HVAC map: temperate/cold/dry static envelopes (82\%--87\% savings), hot-humid variable-airflow predictive control (+8\%--20\% dynamic savings, 59\% causal capture), and hot-humid constant-volume DX static envelopes with a 17~$^\circ$C night heating floor (39\%--55\% safe savings).
+\hypertarget{fig1}{}
+\noindent\includegraphics[width=\linewidth]{figures/en/Figure1.pdf}
 
-\medskip
-\noindent\textbf{Figure 1. Artifact hygroscopic inertia filters diurnal humidity swings while transmitting seasonal drift across four real museums.}
-(A) Diurnal 95th-percentile RH penetration ratios and multi-year dispersion across 249 cleaned traces from Vienna NHM (D1, $n = 197$), Danish low-energy stores (D2, $n = 11$), Salta Cabildo (D3, $n = 29$), and Medellin De La Salle storage (D4, $n = 9$ continuous sensors), comparing wooden sculpture surface ($\tau_{\text{surf}} = 3.33$~h), panel-painting surface (34.4~h) and bulk (208~h), and coated wooden furniture (320~h).
-(B) Median and extreme damage indicators across all four mechanisms (paper lifetime multiplier, mould germination progress, wood strain ratio normalized to $\varepsilon_y = 0.004$, and bronze hours above 42\%~RH), highlighting findings robust to dual initialization. Source data: \texttt{results\_summary/S2.4/real\_traces\_summary.json}.
+\subsection*{Figure 1. Limiting damage to objects instead of room air}
 
-\medskip
-\noindent\textbf{Figure 2. Cross-climate conservation--energy frontier across six climates on modern museum envelopes.}
-Authoritative EnergyPlus~23.2 annual site electricity with cooling-coil dehumidification reheat (kWh/m$^2$/yr) across three hot-humid climates (Singapore, Guangzhou, Tampa) and three contrasting climates (Amsterdam, Chicago, Golden) comparing fixed reference (F0), air-envelope floating (F2\_A1, F2\_Bizot), Kramer dynamic air setpoints (F3\_A1), static object envelopes (F6\_M3), foresight dynamic control (F4\_B\_selected), and causal DPC (F5a, five-seed mean $\pm$ 95\% $t$-CI). Hatched bars in hot-humid cities indicate chemical lifetime violation ($\mathrm{LM} < 0.75$). Source data: \texttt{results\_summary/S4.5/g3\_results.json}.
+(A) Current standards limit the room air and do not calculate what happens in the objects.
+(B) In this study, room temperature and RH pass through a model of each object. Limits on calculated ageing, mould and wood strain then define the range allowed for the air. The range is narrower in opening hours, when visitors need comfort.
+(C) Climate, collection and cooling equipment decide between static limits and dynamic control. Curves are schematic.
 
-\medskip
-\noindent\textbf{Figure 3. Hot-humid dynamic savings across building envelopes and practical causal controller comparison.}
-(A) Authoritative EnergyPlus reheat-inclusive dynamic electricity savings of unified EnergyPlus-selected foresight control (F4\_B\_selected) relative to static F6\_M3 across 18 hot-humid combinations (three cities $\times$ three building tiers $\times$ panel painting and paper) against the 5\% practical gate.
-(B) Capture ratio (controller savings over F6\_M3 divided by foresight savings) for final no-day-of-year causal DPC (F5a, adopting the cross-year-safe 30\%~RH floor stack for Guangzhou panel paintings) versus model-free Lagrangian PPO (F5b) on original and zero-retrain recent-decade TMYx years (five seeds, mean $\pm$ 95\% $t$-CI, $df = 4$; dashed line at 50\% gate). Source data: \texttt{results\_summary/S4.5/g3\_results.json} and \texttt{results\_summary/S4.2/f5\_results.json}.
+\clearpage
 
-\medskip
-\noindent\textbf{Figure 4. Grid load flexibility and tariff-versus-carbon misalignment under real utility signals.}
-(A) Diurnal summer cooling-load profiles (W/m$^2$) in modern Tampa panel-painting galleries comparing static F6\_M3, energy-only control, TOU-aware control (TECO~GST), demand-charge-aware control (TECO~GSDT), and hourly carbon-aware control (OGE~2023~TEC) against peak tariff windows and hourly grid CO$_2$e intensity.
-(B) Relative changes (\%) in annual utility bill, on-peak load, monthly on-peak demand, and consumed CO$_2$e across Tampa and Guangzhou (Guangdong DRC [2021] No.~331 steep TOU; five-seed means $\pm$ 95\% $t$-CIs on IdealLoads electricity). Source data: \texttt{results\_summary/S4.3/flexibility\_results.json}.
+\hypertarget{fig2}{}
+\noindent\includegraphics[width=\linewidth]{figures/en/Figure2.pdf}
 
-\medskip
-\noindent\textbf{Figure 5. Envelope amplification mechanism, cross-year static-envelope robustness, and parameter sensitivity.}
-(A) Single-factor EnergyPlus decomposition of modern-to-historic dynamic-saving shifts into infiltration (0.22 to 1.00~ACH), wall/roof/window U-value plus SHGC degradation, and unseparated historic-shell residual across Tampa and Guangzhou.
-(B) Verbatim EnergyPlus transfer of historical F6\_M3 envelopes onto disjoint recent-decade TMYx files across six stations (24 pairs; 11 exceedances) and Guangzhou dry-cold-front remediation via a 30\%~RH floor.
-(C) One-at-a-time sensitivity tornado across object time constants ($\tau \times 0.5$--2.0), damage thresholds ($\pm$20\%), moisture buffer capacity and kinetics (including ZCM vs EMPD), and internal loads ($\times 0.5$--2.0). Source data: \texttt{results\_summary/S4.4/sensitivity\_results.json} and \texttt{results\_summary/S4.5/g3\_results.json}.
+\subsection*{Figure 2. Air standards let objects age too fast in hot, humid cities}
 
-\medskip
-\noindent\textbf{Figure 6. Surrogate-to-EnergyPlus consistency audit and mid-century 2050 climate frontier shift.}
-(A) Surrogate versus EnergyPlus (both reheat-inclusive) dynamic savings comparison (direct replay F4\_A\_replay and causal F5a vs F6\_M3) showing the $\pm$5~pp gate and surrogate reheat-kink divergence on leaky historic envelopes.
-(B) Regional frontier shift by 2040--2059 under CMIP6 SSP2-4.5 and SSP5-8.5 multi-model medians across six modern-tier climates (EnergyPlus with reheat), contrasting hot-humid load growth against cool-climate winter heating relief. Source data: \texttt{results\_summary/S4.5/g3\_results.json} and \texttt{results\_summary/S4.6/s46\_future\_climate\_results.json}.
+(A) Panel paintings.
+(B) Paper.
+Each marker is the lifetime multiplier of one annual simulation of the modern building. It compares expected chemical lifetime with that in a room at 20\degC{} and 50\% RH, so a higher value means slower ageing. The dashed line is the limit used in this study (0.75); markers to its left age too fast. Values are for the room that ages fastest. See also Tables S1--S5.
 
-\medskip
-\noindent\textbf{Figure 7. Constant-volume DX hardware reversal and 17~$^\circ$C closed-hour heating floor remediation.}
-(A) Native EnergyPlus constant-volume single-speed DX (\texttt{CoolReheat}) total electricity across convex blends ($\alpha \in [0, 1]$) between static F6\_M3 and dynamic F4/F5a for buffered panel paintings and unbuffered paper across Singapore, Guangzhou, and Tampa.
-(B) Single-parameter closed-hour heating floor sweep ($T_{\text{floor}} = 10$--18~$^\circ$C) on unbuffered paper showing mould elimination (limit~0.10), preserved chemical lifetime ($\mathrm{LM} \ge 0.75$), and energy-neutral or net-saving total electricity, highlighting the pre-specified 17~$^\circ$C shared rule verified on original and TMYx weather years. Source data: \texttt{results\_summary/S4.5b/s45b\_coolreheat\_results.json} and \texttt{results\_summary/S4.5c/s45c\_heating\_floor\_results.json}.
+\clearpage
 
-\section*{Main Tables}
+\hypertarget{fig3}{}
+\noindent\includegraphics[width=\linewidth]{figures/en/Figure3.pdf}
 
-\begin{table}[htbp]
-\centering
-\caption{\textbf{Six-climate modern-tier control stack on authoritative EnergyPlus Layer~B electricity with coil dehumidification reheat.} Annual site electricity (EUI, kWh/m$^2$/yr), coil-reheat share (\% of EUI), savings versus fixed reference F0 (\%), ideal no-reheat EUI, and Layer~B preservation metrics ($\mathrm{LM} \ge 0.75$, $\mathrm{SR} \le 0.80$, $\mathrm{Mould} \le 0.10$) are shown for panel paintings (Guangzhou object rows use the cross-year-safe 30\%~RH floor stack; F5a is the five-seed mean $\pm$ 95\% $t$-CI). Bold marks the lowest preservation-feasible EUI per climate. Source: \texttt{results\_summary/S4.5/g3\_results.json} (result commit \texttt{d5b9bfa}, code \texttt{390590a}).}
-\label{tab:six_climate_stack}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llrrrrrl}
-\toprule
-Climate & Strategy & B\_rh EUI & Reheat & Sav vs F0 & B\_no\_rh EUI & Panel LM / SR & Feasible? \\
- &  & (kWh/m$^2$) & (\%) & (\%) & (kWh/m$^2$) & (EnergyPlus) & (Panel) \\
-\midrule
-Singapore (Af) & F0 (21~$^\circ$C/50\%) & 172.9 & 17.5 & 0.0 & 130.6 & 0.907 / 0.000 & Yes (ATL 0\%) \\
- & F2\_A1\_ATL & 135.0 & 29.1 & +21.9 & 80.2 & 0.456 / 0.147 & No (LM $<$ 0.75) \\
- & F2\_Bizot\_ATL & 144.1 & 30.6 & +16.6 & 82.7 & 0.520 / 0.077 & No (LM $<$ 0.75) \\
- & F3\_A1 (Kramer) & 136.9 & 29.3 & +20.8 & 81.1 & 0.452 / 0.158 & No (LM $<$ 0.75) \\
- & F6\_M3 (static obj.) & 134.8 & 1.3 & +22.0 & 132.5 & 0.760 / 0.154 & Yes \\
- & F4\_B\_selected & \textbf{118.4} & 3.4 & \textbf{+31.5} & 112.7 & 0.799 / 0.167 & Yes \\
- & F5a (causal DPC) & 131.3 $\pm$ 2.2 & 3.5 & +24.1 & 124.9 & 0.784 / 0.126 & Yes (5/5) \\
-\midrule
-Guangzhou (Cwa) & F0 (21~$^\circ$C/50\%) & 136.5 & 19.1 & 0.0 & 100.2 & 0.907 / 0.000 & Yes (ATL 23\%) \\
- & F2\_A1\_ATL & 93.9 & 26.8 & +31.2 & 58.9 & 0.567 / 0.224 & No (LM $<$ 0.75) \\
- & F2\_Bizot\_ATL & 90.6 & 29.9 & +33.6 & 52.9 & 0.621 / 0.353 & No (LM $<$ 0.75) \\
- & F3\_A1 (Kramer) & 95.5 & 25.3 & +30.1 & 61.8 & 0.554 / 0.274 & No (LM $<$ 0.75) \\
- & F6\_M3 (RH $\ge$ 30\%) & 81.3 & 1.6 & +40.5 & 79.5 & 0.755 / 0.692 & Yes \\
- & F4\_B\_selected (RH $\ge$ 30\%) & \textbf{68.0} & 1.1 & \textbf{+50.2} & 66.9 & 0.806 / 0.509 & Yes \\
- & F5a (RH $\ge$ 30\%, DPC) & 71.3 $\pm$ 1.3 & 1.5 & +47.8 & 69.7 & 0.773 / 0.580 & Yes (5/5) \\
-\midrule
-Tampa (Cfa) & F0 (21~$^\circ$C/50\%) & 143.5 & 20.2 & 0.0 & 103.2 & 0.907 / 0.002 & Yes (ATL 18\%) \\
- & F2\_A1\_ATL & 97.2 & 23.5 & +32.2 & 65.4 & 0.565 / 0.188 & No (LM $<$ 0.75) \\
- & F2\_Bizot\_ATL & 92.9 & 28.0 & +35.3 & 56.7 & 0.619 / 0.252 & No (LM $<$ 0.75) \\
- & F3\_A1 (Kramer) & 97.7 & 21.5 & +31.9 & 68.5 & 0.551 / 0.244 & No (LM $<$ 0.75) \\
- & F6\_M3 (static obj.) & 87.5 & 1.2 & +39.0 & 86.0 & 0.755 / 0.558 & Yes \\
- & F4\_B\_selected & \textbf{71.2} & 1.9 & \textbf{+50.4} & 69.3 & 0.795 / 0.485 & Yes \\
- & F5a (causal DPC) & 77.3 $\pm$ 1.5 & 2.1 & +46.1 & 75.0 & 0.780 / 0.483 & Yes (5/5) \\
-\midrule
-Amsterdam (Cfb) & F0 / F2\_A1 / Bizot / F3\_A1 & 129.4 / 56.0 / 38.4 / 64.3 & 7.7--17.5 & 0 / +56.7 / +70.3 / +50.3 & 115.5 / 42.3 / 30.4 / 51.3 & LM $\ge$ 0.98, SR $\le$ 0.32 & Yes \\
- & F6\_M3 = F4 (anchor) & \textbf{16.6} & 0.3 & \textbf{+87.1} & 16.6 & 0.969 / 0.601 & Yes \\
-\midrule
-Chicago (Dfa) & F0 / F2\_A1 / Bizot / F3\_A1 & 169.6 / 79.3 / 73.6 / 89.1 & 6.2--11.9 & 0 / +53.2 / +56.6 / +47.5 & 155.1 / 66.2 / 64.9 / 77.0 & LM $\ge$ 0.96, SR $\le$ 0.32 & Yes \\
- & F6\_M3 = F4 (anchor) & \textbf{29.8} & 2.4 & \textbf{+82.4} & 28.8 & 1.014 / 0.796 & Yes \\
-\midrule
-Golden (BSk) & F0 / F2\_A1 / Bizot / F3\_A1 & 155.3 / 72.8 / 68.7 / 83.5 & 0.5--4.8 & 0 / +53.1 / +55.7 / +46.2 & 153.3 / 67.9 / 68.2 / 78.5 & LM $\ge$ 1.12, SR $\le$ 0.29 & Yes \\
- & F6\_M3 = F4 (anchor) & \textbf{26.2} & 0.0 & \textbf{+83.1} & 26.2 & 1.521 / 0.767 & Yes \\
-\bottomrule
-\end{tabular}
-\end{table}
+\subsection*{Figure 3. Objects filter fast humidity swings but follow slow ones}
 
-\begin{table}[htbp]
-\centering
-\caption{\textbf{Hot-humid dynamic savings across 18 climate--envelope--collection combinations and Gate~G2 causal controller capture (EnergyPlus with reheat).} Part~A compares direct surrogate replay (F4\_A\_replay, used for Gate~G3) and unified EnergyPlus-selected F4\_B\_selected against static F6\_M3 (all 18/18 F4\_B\_selected runs achieve $\mathrm{viol}_B \le 10^{-3}$ and ATL~100\%; bold marks $\ge 5\%$ savings). Part~B reports five-seed mean $\pm$ 95\% $t$-CI capture of foresight savings for final no-DOY causal DPC (F5a, original and zero-retrain TMYx years, adopting the 30\%~RH floor stack for Guangzhou panel paintings) and model-free Lagrangian PPO (F5b). Source: \texttt{results\_summary/S4.5/g3\_results.json} (result commit \texttt{d5b9bfa}, code \texttt{390590a}).}
-\label{tab:dynamic_hot_humid}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lllrrrrr}
-\toprule
-\multicolumn{8}{l}{\textit{Part A. Foresight dynamic control across 18 hot-humid combinations (original EPWs, Layer~B with reheat)}} \\
-Climate & Tier & Profile & F6\_M3 & F4\_A\_replay & Sav (replay) & F4\_B\_selected & Sav (selected) \\
- &  &  & (kWh/m$^2$) & (kWh/m$^2$) & (\%) & (kWh/m$^2$) & (\%) \\
-\midrule
-Singapore & Modern & Panel / Paper & 134.85 / 138.36 & 118.36 / 128.33 & +12.23 / +7.25 & 118.36 / 127.47 & \textbf{+12.23} / \textbf{+7.87} \\
- & Retrofitted & Panel / Paper & 170.58 / 176.57 & 170.28 / 178.38 & +0.18 / $-$1.03 & 161.64 / 169.90 & \textbf{+5.24} / +3.77 \\
- & Historic & Panel / Paper & 286.33 / 295.40 & 295.07 / 308.41 & $-$3.05 / $-$4.41 & 279.65 / 283.54 & +2.33 / +4.01 \\
-Guangzhou & Modern & Panel (15\%) / Paper & 81.63 / 89.25 & 65.68 / 75.69 & +19.54 / +15.19 & 65.68 / 75.32 & \textbf{+19.54} / \textbf{+15.61} \\
- & Retrofitted & Panel / Paper & 99.02 / 105.17 & 84.89 / 96.28 & +14.27 / +8.45 & 82.35 / 92.15 & \textbf{+16.84} / \textbf{+12.38} \\
- & Historic & Panel / Paper & 158.34 / 168.24 & 149.85 / 163.76 & +5.36 / +2.66 & 144.20 / 155.43 & \textbf{+8.93} / \textbf{+7.61} \\
-Tampa & Modern & Panel / Paper & 87.45 / 92.99 & 71.54 / 81.11 & +18.19 / +12.78 & 71.19 / 80.90 & \textbf{+18.60} / \textbf{+13.01} \\
- & Retrofitted & Panel / Paper & 102.54 / 107.36 & 88.54 / 96.43 & +13.65 / +10.18 & 85.63 / 94.04 & \textbf{+16.49} / \textbf{+12.41} \\
- & Historic & Panel / Paper & 164.19 / 174.35 & 148.79 / 162.88 & +9.38 / +6.58 & 144.81 / 156.18 & \textbf{+11.80} / \textbf{+10.42} \\
-\midrule
-\multicolumn{8}{l}{\textit{Part B. Gate~G2 practical causal controllers on modern shells (5 seeds, mean $\pm$ 95\% $t$-CI, Layer~B with reheat)}} \\
-Climate & Profile & F5a Orig EUI & F5a Orig Cap & F5a 0-Viol & F5a TMYx Cap & TMYx 0-Viol & F5b Orig Cap \\
- &  & (kWh/m$^2$) & (\%) & (orig) & (0-retrain, \%) & (TMYx) & (PPO-Lag, \%) \\
-\midrule
-Tampa & Panel painting & 77.26 $\pm$ 1.52 & 64.1 $\pm$ 9.5 & 5/5 & 70.1 $\pm$ 6.6 & 5/5 & $-$1.1 $\pm$ 1.2 \\
-Tampa & Paper & 83.20 $\pm$ 2.06 & 82.4 $\pm$ 17.4 & 5/5 & 80.6 $\pm$ 27.1 & 5/5 & $-$0.6 $\pm$ 1.6 \\
-Guangzhou & Panel (RH $\ge$ 30\%)$^a$ & 71.25 $\pm$ 1.33 & 84.2 $\pm$ 11.1 & 5/5 & 76.5 $\pm$ 12.1 & 5/5 & --- \\
-Guangzhou & Paper & 79.49 $\pm$ 1.90 & 72.0 $\pm$ 14.0 & 5/5 & 61.6 $\pm$ 20.8 & 5/5 & +0.2 $\pm$ 1.8 \\
-Singapore & Panel painting & 131.28 $\pm$ 2.15 & 21.6 $\pm$ 13.0 & 5/5 & --- & --- & $-$15.3 $\pm$ 4.3 \\
-Singapore & Paper & 135.38 $\pm$ 2.55 & 29.7 $\pm$ 25.4 & 5/5 & --- & --- & $-$10.5 $\pm$ 8.4 \\
-\midrule
-\multicolumn{2}{l}{\textbf{6-case grand mean (final stack)}$^b$} & --- & \textbf{59.0} (strict 58.9) & \textbf{30/30} & \textbf{72.2} (4 subtrop.) & \textbf{20/20} & \textbf{$-$5.2}$^c$ \\
-\bottomrule
-\multicolumn{8}{l}{\scriptsize $^a$Guangzhou panel legacy RH $\ge$ 15\% stack: F5a orig capture 61.7\% $\pm$ 5.6\% (5/5), TMYx 0/5 infeasible ($\mathrm{viol}_B \le 0.290$); F5b $-$4.2\% $\pm$ 4.9\%.}\\
-\multicolumn{8}{l}{\scriptsize $^b$Using F4\_B\_selected denominator gives 56.4\% grand mean (Guangzhou 72.8\%); legacy RH $\ge$ 15\% stack grand mean is 55.2\% (strict 53.1\%). $^c$F5b mean over legacy stack.}
-\end{tabular}
-\end{table}
+(A) Six weeks of measured RH in a gallery in Vienna and the RH calculated for a wooden sculpture and a panel painting in that room.
+(B) Share of the daily RH swing in the air that reaches each object. The daily swing is the 95th percentile of the range within 24 h. Dots are medians over the records in a group and lines span the 5th to 95th percentile; the number of records is given in brackets. The air was measured, whereas all object responses are calculated. See also Table S6.
 
-\begin{table}[htbp]
-\centering
-\caption{\textbf{Load flexibility under real time-of-use tariffs, commercial demand charges, and measured hourly grid carbon intensity.} Evaluated on EnergyPlus~23.2 IdealLoads electricity (modern tier, without reheat post-processing; coil reheat on F6/F4/F5a is 1.2\%--2.1\%). Causal F5a values are five-seed means $\pm$ 95\% $t$-CI; all 48 flexibility runs achieve zero violation and ATL~100\%. Air baseline F2\_A1\_ATL violates chemical lifetime ($\mathrm{LM} = 0.48$--0.57) and is shown for cost reference only. Bold marks best objective-matched feasible reductions. Source: \texttt{results\_summary/S4.3/flexibility\_results.json} (result commit \texttt{8790434}, code \texttt{a1cb232}).}
-\label{tab:flexibility}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llrrrrrr}
-\toprule
-City / Profile & Controller & EUI\_B & Bill$^a$ & On-Peak Load & Monthly On-Peak & OGE CO$_2$e & LW CI \\
- &  & (kWh/m$^2$) & (vs F6) & (kWh/m$^2$, vs F6) & (W/m$^2$, vs F6) & (kg/m$^2$, vs F6) & (kg/MWh) \\
-\midrule
-Tampa / Panel & F2\_A1\_ATL (infeas. LM) & 65.36 & \$9.13 / \$10.49 & 19.45 (+26.7\%) & 25.08 (+11.0\%) & 25.23 (+24.1\%) & 386.0 \\
- & F6\_M3 (static obj.) & 86.03 & \$12.09 / \$12.22 & 26.53 (0.0\%) & 28.18 (0.0\%) & 33.24 (0.0\%) & 386.3 \\
- & F4\_energy & 69.33 & +19.5\% / $-$6.5\% & 21.21 (+20.0\%) & 32.95 ($-$16.9\%) & 26.86 (+19.2\%) & 387.4 \\
- & F5a\_cost\_gst (TOU) & 76.15 $\pm$ 1.49 & \textbf{+16.2\%} / +1.6\% & \textbf{15.33} (+42.2\%) & 25.08 (+11.0\%) & 29.60 (+10.9\%) & 388.7 \\
- & F4\_cost\_gsdt (Dem.) & 74.45 & +16.2\% / \textbf{+13.8\%} & 18.20 (+31.4\%) & \textbf{21.70} (+23.0\%) & 29.13 (+12.4\%) & 391.2 \\
- & F5a\_cost\_gsdt (Dem.) & 78.32 $\pm$ 1.72 & +12.5\% / \textbf{+9.4\%} & 18.16 (+31.5\%) & 25.16 (+10.7\%) & 30.66 (+7.7\%) & 391.5 \\
- & F5a\_carbon\_oge & 74.35 $\pm$ 0.87 & +14.2\% / +0.3\% & 21.77 (+17.9\%) & 29.18 ($-$3.5\%) & \textbf{28.41} (+14.5\%) & \textbf{382.1} \\
-\midrule
-Tampa / Paper & F6\_M3 (static obj.) & 92.93 & \$13.03 / \$12.82 & 28.27 (0.0\%) & 29.15 (0.0\%) & 36.06 (0.0\%) & 388.1 \\
- & F4\_energy & 78.46 & +15.2\% / $-$7.7\% & 24.62 (+12.9\%) & 33.82 ($-$16.0\%) & 30.53 (+15.4\%) & 389.1 \\
- & F5a\_cost\_gst (TOU) & 86.80 $\pm$ 1.58 & \textbf{+10.5\%} / +2.0\% & \textbf{19.17} (+32.2\%) & 25.97 (+10.9\%) & 33.89 (+6.0\%) & 390.5 \\
- & F4\_cost\_gsdt (Dem.) & 83.05 & +12.5\% / \textbf{+15.0\%} & 21.81 (+22.8\%) & \textbf{22.03} (+24.4\%) & 32.63 (+9.5\%) & 392.9 \\
- & F5a\_cost\_gsdt (Dem.) & 87.94 $\pm$ 1.13 & +7.3\% / \textbf{+10.3\%} & 23.11 (+18.3\%) & 25.33 (+13.1\%) & 34.48 (+4.4\%) & 392.0 \\
- & F5a\_carbon\_oge & 83.03 $\pm$ 2.25 & +10.7\% / $-$3.8\% & 25.14 (+11.1\%) & 32.12 ($-$10.2\%) & \textbf{32.02} (+11.2\%) & \textbf{385.6} \\
-\midrule
-Guangzhou / Panel & F6\_M3 / F4\_cost\_gd & 80.28 / 72.83 & 100.38 / \textbf{+30.0\%} & 36.49 / \textbf{19.10} (+47.7\%) & 24.15 / 19.95 (+17.4\%) & --- & --- \\
- & F5a\_cost\_gd (TOU)$^b$ & 77.12 $\pm$ 2.32 & \textbf{+22.5\%} & 23.38 (+35.9\%) & 21.23 (+12.1\%) & --- & --- \\
-Guangzhou / Paper & F6\_M3 / F4\_cost\_gd & 89.23 / 85.61 & 108.94 / \textbf{+24.8\%} & 38.61 / \textbf{20.08} (+48.0\%) & 26.02 / 20.68 (+20.5\%) & --- & --- \\
- & F5a\_cost\_gd (TOU) & 86.91 $\pm$ 2.79 & \textbf{+23.0\%} & 20.78 (+46.2\%) & 20.10 (+22.7\%) & --- & --- \\
-\bottomrule
-\multicolumn{8}{l}{\scriptsize $^a$Tampa bills show TECO~GST / TECO~GSDT (\$/m$^2$ on baseline rows; \% savings vs F6\_M3 on dynamic rows). Guangzhou bills are Guangdong DRC~331 equivalent kWh/m$^2$.}\\
-\multicolumn{8}{l}{\scriptsize $^b$Includes four active seeds (71.2--73.0~kWh$_{\text{eq}}$/m$^2$) plus seed~1005 fallback under pre-S4.5 strict $10^{-6}$ validation tolerance.}
-\end{tabular}
-\end{table}
+\clearpage
 
-\begin{table}[htbp]
-\centering
-\caption{\textbf{Native EnergyPlus constant-volume single-speed DX (\texttt{CoolReheat}) evaluation and 17~$^\circ$C closed-hour heating floor rule.} Modern tier with identical five-zone DX parameters ($\mathrm{SHR} = 0.66$, $\mathrm{COP} = 3.2$, constant-volume fan, downstream electric steam humidifier). Part~A summarizes panel-painting homotopy selection (S4.5b; result commit \texttt{ec71f29}, code \texttt{a3f5d99}); Part~B summarizes the single-parameter paper closed-hour heating floor sweep and zero-tuning TMYx verification (S4.5c; result commit \texttt{937abb0}, code \texttt{4fb4e4f}). All feasible rows achieve zero violation and ATL~100\%. Bold highlights safe shared-rule savings vs F0.}
-\label{tab:native_dx}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{llrrrrrl}
-\toprule
-\multicolumn{8}{l}{\textit{Part A. Buffered panel paintings ($\tau_{\text{surf}} = 34.4$~h): dynamic homotopy selection on native constant-volume DX}} \\
-Climate & Native F0 & F6\_M3 & F6 vs F0 & F4 Verbatim & F4 Selected & F5a Verbatim & F5a Selected ($\alpha^*$) \\
- & (kWh/m$^2$) & (kWh/m$^2$) & (\%) & (vs F6) & (vs F6) & (vs F6) & (Orig / TMYx 0-Viol) \\
-\midrule
-Singapore & 372.08 & 214.68 & +42.3 & $-$33.1\% & F6\_M3 (+0.00\%) & $-$51.8\% & $\alpha^* = 0.00$ (5/5, 5/5) \\
-Guangzhou (RH $\ge$ 30\%) & 255.25 & 130.99 & +48.7 & $-$36.4\% & F6\_M3 (+0.00\%) & $-$45.0\% & $\alpha^* = 0.00$ (5/5, 5/5) \\
-Tampa & 239.50 & 129.76 & +45.8 & $-$17.9\% & $\alpha = 0.10$ (+0.18\%) & $-$30.9\% & $\alpha^* = 0.00$ (5/5, 5/5) \\
-\midrule
-\multicolumn{8}{l}{\textit{Part B. Unbuffered paper ($\tau = 0$): 17~$^\circ$C shared closed-hour heating floor on F6\_M3 (selected strictly on orig EPWs)}} \\
-Climate & Orig 10~$^\circ$C F6 & Per-Clim Opt & Shared 17~$^\circ$C & 17~$^\circ$C vs F0 & 17~$^\circ$C Mould / LM & TMYx 17~$^\circ$C & Panel 17~$^\circ$C Check \\
- & (EUI / Mould) & ($T_{\text{floor}}^*$, EUI) & (Orig EUI) & (Orig / TMYx) & (Orig) & (EUI / Mould) & ($\Delta$EUI Orig / 0-Viol) \\
-\midrule
-Singapore & 220.92 / 1.376 (fail) & 18~$^\circ$C, 219.93 & 226.98 & \textbf{+39.0\% / +39.8\%} & 0.000 / 0.835 & 228.37 / 0.000 & +5.09 (Orig \& TMYx pass) \\
-Guangzhou & 117.90 / 3.828 (fail) & 18~$^\circ$C, 115.58 & 115.80$^a$ & \textbf{+54.6\% / +53.8\%} & 0.054 / 0.871 & 119.09 / 0.022 & +0.47 (Orig \& TMYx pass) \\
-Tampa & 119.83 / 1.232 (fail) & 16~$^\circ$C, 118.79 & 118.91 & \textbf{+50.4\% / +49.8\%} & 0.000 / 0.893 & 120.20 / 0.002 & $-$4.17 (Orig \& TMYx pass) \\
-\bottomrule
-\multicolumn{8}{l}{\scriptsize $^a$Beats S4.5b's sole feasible Guangzhou paper dynamic candidate (F4\_s41\_baseline, 152.13~kWh/m$^2$) by +23.9\%.}
-\end{tabular}
-\end{table}
+\hypertarget{fig4}{}
+\noindent\includegraphics[width=\linewidth]{figures/en/Figure4.pdf}
 
-\section{STAR Methods}
+\subsection*{Figure 4. Damage-based static limits cut electricity in all six cities}
 
-\subsection*{Key Resources Table}
+Annual electricity use of the modern building under four air-based rules and under static limits for two collections. Light segments show the electricity added by over-cooling the air and heating it again. Crosses mark rules under which panel paintings and paper age faster than the limit allows. Numbers give the total for static limits. Each bar is one annual EnergyPlus simulation. See also Figure S1 and Tables S3 and S7--S9.
 
-\begin{longtable}{>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{5.2cm}}
-\toprule
-\textbf{REAGENT or RESOURCE} & \textbf{SOURCE} & \textbf{IDENTIFIER} \\
-\midrule
-\endfirsthead
-\toprule
-\textbf{REAGENT or RESOURCE} & \textbf{SOURCE} & \textbf{IDENTIFIER} \\
-\midrule
-\endhead
-\midrule
-\multicolumn{3}{r}{\textit{Continued on next page}} \\
-\bottomrule
-\endfoot
-\bottomrule
-\endlastfoot
-\multicolumn{3}{l}{\textbf{Deposited data}} \\
-\midrule
-Natural History Museum Vienna microclimate (D1) & Brimblecombe et al.~\cite{brimblecombe2025vienna} & Zenodo: \texttt{10.5281/zenodo.14233429}, \texttt{14233508}, \texttt{14233546}, \texttt{14503914} \\
-Danish low-energy museum stores (D2) & Ryhl-Svendsen et al.~\cite{ryhlsvendsen2012storage} & Zenodo: \texttt{10.5281/zenodo.8403982} \\
-Cabildo museum Salta microclimate (D3) & Gea Salim~\cite{geasalim2024cabildo} & Zenodo: \texttt{10.5281/zenodo.13685667} \\
-De La Salle museum storage (D4, Nov 2019) & Botero-Valencia et al.~\cite{boterovalencia2022dataset} & Mendeley Data: \texttt{10.17632/dxyvxk6h96.2} \\
-Official station EPW weather files (IWEC, CSWD, TMY3, TMYx) & EnergyPlus WeatherData / \texttt{climate.onebuilding.org} & WMO 486980, 592870, 722110, 062400, 725300, 724666 (SHA-256 in \texttt{results\_summary/}) \\
-CMIP6 0.25$^\circ$ monthly anomalies (2040--2059) & World Bank CCKP / NASA NEX-GDDP-CMIP6 \cite{thrasher2022nexgddp,wbg_cckp_cmip6} & DOI: \texttt{10.57966/b54h-7s87} (\texttt{configs/cmip6\_2050\_anomalies.json}) \\
-Open Grid Emissions v0.8.0 (2023 TEC CO$_2$e) & Miller et al.~\cite{miller2026oge} & Zenodo: \texttt{10.5281/zenodo.22052851} \\
-Retail utility tariffs (TECO GST/GSDT; Guangdong DRC 331) & Tampa Electric FPSC Tariff Sec.~6 (2026); Guangdong DRC [2021] No.~331 & Registered in \texttt{results\_summary/S4.3/tariff\_carbon\_registry.json} \\
-Simulation summaries and claim registry & This paper & GitHub: \texttt{Casey-sketch-cyber/HC-Art-Museums} \\
-\midrule
-\multicolumn{3}{l}{\textbf{Software and algorithms}} \\
-\midrule
-EnergyPlus v23.2.0 & U.S. Department of Energy \cite{energyplus} & Build \texttt{7636e6b3e9}; \url{https://energyplus.net} \\
-PyTorch (differentiable ROM, F4, F5a) & PyTorch Foundation & Python~3.12 runtime (\texttt{src/museum\_v2/}) \\
-NumPy / PyYAML / pytest & Open-source scientific Python stack & Dependencies in \texttt{requirements.txt} \\
-Museum v2 modeling, damage, control, and morphing codebase & This paper & \texttt{src/museum\_v2/}, \texttt{scripts/v2/}, \texttt{tests/} \\
-\midrule
-\multicolumn{3}{l}{\textbf{Other}} \\
-\midrule
-ASHRAE Chapter~24 parameters (secondary source) & Michalski / CCI \cite{michalski2025cci,ashrae_handbook_ch24} & CCI Pub. No. \texttt{CH57-4/83-2025E-PDF} (\texttt{configs/envelopes.yaml}) \\
-Bizot Green Protocol (Sept 2023 Refresh) & Bizot Group \cite{bizot2023green} & CIMAM hosted PDF (\texttt{configs/envelopes.yaml}) \\
-NORDTEST moisture buffer values (MBV) & Rode et al.~\cite{rode2005moisture} & Report \texttt{BYG-DTU R-126}, ISBN 87-7877-195-1 \\
-\end{longtable}
+\clearpage
 
-\subsection*{Method Details}
+\hypertarget{fig5}{}
+\noindent\includegraphics[width=\linewidth]{figures/en/Figure5.pdf}
 
-\subsubsection*{Two-layer building and HVAC model}
+\subsection*{Figure 5. Dynamic control adds savings only in hot, humid cities}
 
-We built a matched two-layer five-zone museum model (463.59~m$^2$ floor area, 2.4384~m ceiling height, four perimeter galleries and one core lobby, adapted from Sinergym's five-zone geometry \cite{campoy2025sinergym}). Three envelope tiers span historic uninsulated masonry ($U = 1.80/1.35/5.20$~W/(m$^2\cdot$K) for wall/roof/window, 1.00~ACH infiltration, 3.0$\times$ thermal mass), retrofitted masonry ($0.85/0.55/2.10$, 0.45~ACH, 1.8$\times$ mass), and modern construction ($0.382/0.269/2.72$, 0.22~ACH, 1.0$\times$ mass). Galleries open Tuesday--Sunday (09:00--17:00), demand-controlled ventilation follows ASHRAE Standard~62.1-2022 Table~6-1 (3.8~L/(s$\cdot$person) plus 0.3~L/(s$\cdot$m$^2$)) \cite{ashrae62_1_2022}, and occupant loads match across layers at 75~W sensible and 45.4~W latent per person.
+(A) Electricity saved by foresight control in the historic, retrofitted and modern building. In the cool and dry cities, results are for the modern building.
+(B) Savings of three controllers in the modern building. Foresight control is a benchmark that knows the whole year's weather. Dots and lines for forecast-based control show the mean and 95\% CI over n = 5 training runs; diamonds show the mean of 5 training runs of safe reinforcement learning. In (B), the foresight plan was replayed without further selection.
+Savings are relative to the cheapest static limits that met all damage and comfort limits. Negative values mean higher electricity use. See also Figure S2 and Tables S10--S12.
 
-Layer~A (\texttt{src/museum\_v2/rom.py}) is a differentiable PyTorch reduced-order model with 20 continuous states across five zones: air temperature $T_{a,i}$, mass temperature $T_{m,i}$, humidity ratio $W_{a,i}$, and a non-equilibrium buffer node $W_{b,i}$ ($\tau_b = 8.0$~h). Buffer masses $M_{b,i}$ follow NORDTEST practical moisture buffer values \cite{rode2005moisture}: 0.50 (modern), 0.76 (retrofitted), and 1.16~g/(m$^2\cdot$\%RH) (historic, uncoated spruce proxy). Adjacent zones couple symmetrically via partition conduction and doorway air exchange (0.35--0.60~ACH), using the Alduchov--Eskridge Magnus equation \cite{alduchov1996magnus}. Implicit backward Euler integration with Schur elimination and a custom adjoint achieves 3.5~s annual runs and finite-difference gradient agreement within $10^{-3}$. Nine thermal parameters per tier were identified on New York weather with $M_{b,i}$ and $\tau_b$ locked, passing all 27 unseen validation cases across Tampa, Chicago, and Golden (hourly load CV-RMSE 9.4\%--29.9\%, $|\mathrm{NMBE}| \le 9.1\%$, RH RMSE $\le 3.95\%$~RH; Table~S4).
+\clearpage
 
-Layer~B (\texttt{src/museum\_v2/eplus/build\_model.py}) builds an EnergyPlus~23.2.0 epJSON model with five \texttt{ZoneHVAC:IdealLoadsAirSystem} units, split humidistats, \texttt{ZoneMixing} interzone airflow, and \texttt{ZoneCapacitanceMultiplier:ResearchSpecial} humidity multipliers ($1 + M_{b,i}/M_{a,i}$). Custom hourly setpoint schedules enter via \texttt{Schedule:File}. Authoritative Layer~B electricity (\texttt{src/museum\_v2/eplus/reheat.py}) applies the exact Layer~A dewpoint coil-reheat equations ($T_{\text{coil}} = T_{\text{dp}}(W_{\text{dehum,sp}}) - 2$~$^\circ$C, $\dot{Q}_{\text{reheat}} = \max(\dot{Q}_{\text{dehum,sens}} - \dot{Q}_{\text{sens,cool}}, 0)$) with tier-matched efficiencies ($\mathrm{COP}_{\text{cool}} = 2.6/2.9/3.2$, $\eta_{\text{heat}} = 0.85/0.90/0.95$, $\eta_{\text{reheat}} = 0.95/0.98/1.00$, $\eta_{\text{hum}} = 0.90/0.92/0.95$, fan factor 0.04) to EnergyPlus hourly loads without modifying indoor states.
+\hypertarget{fig6}{}
+\noindent\includegraphics[width=\linewidth]{figures/en/Figure6.pdf}
 
-\subsubsection*{Object response and damage models}
+\subsection*{Figure 6. Price-aware control moves electricity out of expensive hours}
 
-Artifact RH follows an exact zero-order-hold first-order filter, $\mathrm{RH}_{\text{obj}}[k] = e^{-\Delta t/\tau}\mathrm{RH}_{\text{obj}}[k-1] + (1 - e^{-\Delta t/\tau})\mathrm{RH}_{\text{air}}[k]$, using 63.2\% time constants $\tau = t_{95}/3$ converted from Martens Table~5.1 \cite{martens2012thesis} (\texttt{configs/objects.yaml}): varnished 10~mm panel paintings ($\tau_{\text{surf}} = 34.4$~h, $\tau_{\text{bulk}} = 208.0$~h), 40~mm wooden sculptures ($\tau_{\text{surf}} = 3.33$~h, $\tau_{\text{bulk}} = 120.0$~h), and coated wooden furniture ($\tau = 320.0$~h). Single-sheet paper and bronze track room air directly; artifact temperature tracks air instantaneously on hourly steps.
+(A) Mean hourly load from April to October in Tampa for panel paintings. The shaded hours are on-peak on weekdays.
+(B) Reduction of the bill under a tariff that also charges for the monthly peak load, for controllers trained on three different objectives.
+(C) Changes in annual electricity, the time-of-use bill and on-peak electricity for controllers trained on the time-of-use tariff.
+Reductions are relative to static limits; negative values are increases. Dots and lines show the mean and 95\% CI over n = 5 training runs. Hollow circles show foresight control. See also Table S13.
 
-Four continuous, differentiable damage operators (\texttt{src/museum\_v2/damage.py}, \texttt{docs/DAMAGE\_MODELS.md}) enforce preservation limits:
-\begin{enumerate}
-  \item \textit{Chemical aging:} Michalski--Martens lifetime multiplier $\mathrm{LM}(T_C, \mathrm{RH}) = (50/\mathrm{RH})^{1.3}\exp[(E_a/R)((T_C + 273.15)^{-1} - 293.15^{-1})]$ with $E_a = 100$~kJ/mol for paper and 70~kJ/mol for wood \cite{michalski2002double,martens2012thesis}; annual harmonic mean $\mathrm{LM}_{\text{eq}} \ge 0.75$.
-  \item \textit{Mould:} Exponential fit (RMSE~0.14\%~RH) to Sedlbauer Substrate~I germination isopleths \cite{sedlbauer2001thesis,krus2007mould}, enforcing cumulative progress $G \le 0.10$ (VTT critical RH \cite{hukka1999vtt} retained as diagnostic).
-  \item \textit{Mechanical wood strain:} Monotone cubic fit to Mecklenburg's 18 tangential wood points \cite{mecklenburg1998,martens2012thesis}, enforcing $\max_t |\varepsilon_t|/\varepsilon_y \le 0.80$ ($\varepsilon_y = 0.004$) via surface-minus-bulk strain (panel/sculpture) or bulk-minus-mean strain (furniture), smoothed during optimization via LogSumExp ($\gamma = 1000$).
-  \item \textit{Bronze corrosion:} Cumulative annual hours above 42\%~RH \cite{rimmer2013metal,scott1990bronze} constrained to $\le 5\%$ (438~h; study-defined tolerance).
-\end{enumerate}
+\clearpage
 
-\subsubsection*{Control strategies and training setup}
+\hypertarget{fig7}{}
+\noindent\includegraphics[width=\linewidth]{figures/en/Figure7.pdf}
 
-Seven controller families were tested across six official station weather files (Singapore IWEC, Guangzhou CSWD, Tampa TMY3, Amsterdam IWEC, Chicago TMY3, Golden TMY3) and seven collection profiles. All controllers except fixed reference F0 (21~$^\circ$C/50\%~RH) enforced identical opening-hour Kramer 90\% acceptable temperature limits with 1~h preconditioning \cite{kramer2017dynamic}:
-\begin{itemize}
-  \item \textbf{F1 (optimal static setpoints):} Coarse-to-fine grid search ($\le 0.5$~$^\circ$C, $\le 2.5\%$~RH) with 3-day linear seasonal ramps.
-  \item \textbf{F2 (air-envelope floating):} Per-zone deadbands spanning ASHRAE AA, A1, A2, B (CCI secondary transcription of ASHRAE~2023 \cite{michalski2025cci}; Class~B floor anchored at 10~$^\circ$C) and Bizot~2023 (16--25~$^\circ$C, 40\%--60\%~RH) \cite{bizot2023green}.
-  \item \textbf{F3 (Kramer dynamic air setpoints):} Seven-step hourly algorithm per Kramer et al.~\cite{kramer2017dynamic} Eqs.~(4)--(7).
-  \item \textbf{F6 / F6\_M3 (damage-derived static envelopes):} Coordinate search on Layer~A inside $[10, 30]$~$^\circ$C and $[15, 75]\%$~RH (30\%~RH floor for final Guangzhou panel paintings), followed by EnergyPlus tail tightening whenever $\mathrm{viol}_B > 10^{-3}$.
-  \item \textbf{F4 (foresight dynamic benchmark):} Multi-start Rockafellar--Wets augmented Lagrangian optimization via Layer~A adjoint ($T_{\text{cool,sp}} \ge 13.5$~$^\circ$C; surrogate margins $\mathrm{MaxSR}_A \le 0.75, \mathrm{LM}_A \ge 0.76$ for slow wood/paper and $\le 0.45, \ge 0.78$ for fast wood; Stage-2 stopping at $<0.1\%$ relative improvement over three outer steps). Unified F4\_B\_selected picks the lowest-EUI EnergyPlus-feasible candidate across direct replay, S4.1 baseline, homotopy blends $\alpha \in \{0.25, 0.50, 0.75\}$, and F6\_M3.
-  \item \textbf{F5a (causal DPC):} Residual neural policy around F6\_M3 receiving only past states and noisy 24~h forecasts ($\sigma_T = 0.35 + 0.08h$~$^\circ$C, $\sigma_{\text{RH}} = 1.5 + 0.25h$\%~RH; day-of-year inputs ablated), trained via Layer~A backpropagation on four perturbed years plus one validation year across five seeds (1001--1005) and tested zero-retrain on untouched EPWs and disjoint TMYx years.
-  \item \textbf{F5b (Lagrangian PPO):} Model-free PPO \cite{schulman2017ppo,raffin2021sb3} with generalized advantage estimation \cite{schulman2015gae}, independent cost critic, and PID multiplier updates \cite{stooke2020responsive} trained for 1.75~million steps (200 building-years) per seed across five seeds.
-\end{itemize}
+\subsection*{Figure 7. Cooling equipment decides whether dynamic control pays}
 
-\subsubsection*{Grid, sensitivity, DX, and 2050 protocols}
+(A) Electricity saved relative to static limits for panel paintings, with a variable-airflow system and with constant-airflow units. Bars for forecast-based control are means of n = 5 training runs. Plans were not optimised again for constant-airflow units.
+(B) Calculated mould progress on paper with constant-airflow units, for different heating limits after closing. A value of 1 means germination; the dashed line is the limit of 0.10.
+(C) Annual electricity use in the same runs.
+Filled markers in (B) and (C) meet all damage limits. See also Tables S14 and S15.
 
-Grid-flexibility runs (S4.3) optimized F4 and five-seed F5a on modern Tampa and Guangzhou shells under 2026 Tampa Electric GST and GSDT tariffs (approximating 30~min demand intervals by hourly kW), measured 2023 TEC hourly consumed CO$_2$e \cite{miller2026oge} with noisy day-ahead carbon forecasts, and Guangdong DRC [2021] No.~331 TOU rates. Sensitivity sweeps (S4.4) varied $\tau$, damage thresholds ($\pm$20\%), buffer mass and $\tau_b$, EnergyPlus ZCM vs EMPD \cite{woods2013empd}, infiltration (0.11--1.00~ACH), actual EnergyPlus wall/roof/window U-values and SHGC, internal loads (0.5$\times$--2.0$\times$), and smoothing $\beta$, plus six-climate TMYx transfers.
+\clearpage
 
-Native constant-volume DX tests (S4.5b--S4.5c) replaced IdealLoads with five zone-level \texttt{AirLoopHVAC:UnitarySystem} units (\texttt{CoolReheat}, single-speed DX 140~W/m$^2$, $\mathrm{SHR} = 0.66$, $\mathrm{COP} = 3.2$, airflow $4.1 \times 10^{-5}$~m$^3$/(s$\cdot$W), \texttt{Fan:ConstantVolume} 300~Pa, electric reheat, downstream electric steam humidifier $\eta = 1.0$). Homotopy blends $\alpha^*$ and closed-hour heating floors $T_{\text{floor}} \in \{10, \dots, 18\}$~$^\circ$C (via \texttt{min(max(t\_heat\_sp, T\_floor), t\_cool\_sp)} on closed hours only) were selected strictly on historical EPWs and tested zero-tuning on TMYx years.
+\hypertarget{fig8}{}
+\noindent\includegraphics[width=\linewidth]{figures/en/Figure8.pdf}
 
-Future 2050 files (S4.6) extracted 2040--2059 minus 1995--2014 monthly multi-model medians (\texttt{tas}, \texttt{tasmax}, \texttt{tasmin}, \texttt{hurs}, \texttt{rsds}, \texttt{rlds}) for SSP2-4.5 and SSP5-8.5 from World Bank CCKP \texttt{CMIP6-x0.25} NetCDF grids \cite{thrasher2022nexgddp,wbg_cckp_cmip6} and applied Belcher morphing \cite{belcher2005morphing} with Magnus dewpoint inversion and fixed deep ground temperatures.
+\subsection*{Figure 8. Static limits need resetting as the weather changes}
 
-\subsection*{Quantification and Statistical Analysis}
+Static limits derived from the design weather were applied unchanged to recent weather and to two projections for 2050. Each cell is one annual EnergyPlus simulation. Orange cells miss the ageing limit and show the lifetime multiplier (limit 0.75). Violet cells miss the strain limit and show the share of the yield strain (limit 0.80). Check marks show cases within all limits. SSP2-4.5 and SSP5-8.5 are a moderate and a high emission pathway. See also Tables S16 and S17.
 
-Deterministic controllers yield single exact annual trajectories. Stochastic causal controllers (F5a, F5b) were trained across $n = 5$ seeds (1001--1005) and evaluated on Layer~A across $n = 10$ forecast noise realizations (9001--9010) and on EnergyPlus for every seed; summary intervals report means $\pm$ two-sided 95\% Student-$t$ confidence intervals ($df = 4$, $\mathrm{ddof} = 1$). EnergyPlus compliance requires aggregate damage violation $\mathrm{viol}_B \le 10^{-3}$ across all five zones (after two-year warm-up on native DX) and 100\% opening-hour visitor comfort. Surrogate validation used ASHRAE Guideline~14 metrics \cite{ashrae_guideline14}. Three pre-specified gates governed study flow: Gate~G1 ($\ge 5\%$ EnergyPlus dynamic gain over F6), Gate~G2 (50\% capture of foresight savings), and Gate~G3 (ranking invariance and $\le 5$~pp surrogate-to-EnergyPlus gap, whose failure mandated EnergyPlus authority). Field traces (D1--D4) underwent uniform resampling, linear interpolation only for gaps $\le 6$~h, single-step spike removal (8 points across 249 traces), and dual-initialization screening. Every reported number is traced to source JSON files and Git commits in \texttt{docs/CLAIMS.md}.
+\clearpage
 
-\section*{Supplemental Information Titles and Legends}
+\section*{MAIN TABLES, INCLUDING TITLES AND LEGENDS}
 
-Supplemental Tables~S1--S7 and Figures~S1--S6 are provided in \texttt{paper/iscience/supplement.tex}:
-\begin{itemize}
-  \item \textbf{Table S1.} Full Gate~G2 comparison of causal DPC (strict vs two-tier selectors; legacy 15\%~RH vs final 30\%~RH Guangzhou stacks) and Lagrangian PPO across six hot-humid modern cases.
-  \item \textbf{Table S2.} Full six-city 2050 CMIP6 (SSP2-4.5 and SSP5-8.5) weather shifts, air-baseline aging, frozen vs adapted F6\_M3, adapted F4\_2050, frozen F5a, and native DX 17~$^\circ$C checks (S4.6).
-  \item \textbf{Table S3.} Symmetric EnergyPlus refinement of fast-responding wooden sculpture trajectories across six climates and out-of-sample TMYx strain audit (1/6 pass; S4.5).
-  \item \textbf{Table S4.} Layer~A vs Layer~B 27-case unseen validation (S1.3), Amsterdam Kramer~2017 replication (S3.1), and reheat self-consistency and Singapore historic kink diagnostics (S4.5).
-  \item \textbf{Table S5.} Complete one-at-a-time sensitivity sweeps, ZCM vs EMPD comparison, and six-climate cross-year F6\_M3 minimum-cost safety margins (S4.4).
-  \item \textbf{Table S6.} Full six-climate $\times$ three-tier $\times$ seven-profile static envelope overview including whole-room bronze and no-comfort references (S3.1, S3.2, S4.1).
-  \item \textbf{Table S7.} Full native constant-volume DX component breakdowns, hourly reheat-regime partitions, IdealLoads fidelity checks, and 10--18~$^\circ$C paper heating-floor sweeps (S4.5b, S4.5c).
-  \item \textbf{Figures S1--S6.} Supplementary diagnostic figures from \texttt{results\_summary/} covering Layer~A/B validation (S1.3), fast-wood kinetics (S3.5), F4 convergence (S3.3, S4.1), F5a/F5b training curves (S4.2), cross-year capture (S4.2b), and 2050 dynamic shifts (S4.6).
-\end{itemize}
+\hypertarget{tab1}{}
+\input{tables/en/Table1.tex}
 
-\bibliographystyle{plain}
+\hypertarget{tab2}{}
+\input{tables/en/Table2.tex}
+
+\clearpage
+
+\hypertarget{tab3}{}
+\input{tables/en/Table3.tex}
+
+\clearpage
+
+\section*{STAR METHODS}
+
+\subsection*{Key resources table}
+
+\input{tables/en/KRT.tex}
+
+\subsection*{Method details}
+
+\subsubsection*{Building and climate control model}
+
+We modelled a museum of 464 m$^2$ with four perimeter galleries around a core lobby. Each room is a thermal zone, and the layout was adapted from a five-zone building in Sinergym.\cite{campoy2025sinergym} Three envelopes represent a historic, a retrofitted and a modern building (Table S19). The museum opens from 09:00 to 17:00, Tuesday to Sunday. Outdoor air follows ASHRAE Standard 62.1,\cite{ashrae62_1_2022} and each visitor adds 75 W of sensible and 45 W of latent heat.
+
+Two models share these inputs. The fast model searches for limits and trains controllers. It solves hourly balances of heat and moisture in every room, including the heat stored in the building fabric and the moisture stored in its surfaces, and it provides exact gradients. Moisture storage follows published moisture buffer values,\cite{rode2005moisture} and humidity conversions use an improved Magnus equation.\cite{alduchov1996magnus} We fitted nine thermal parameters per building to EnergyPlus runs with New York weather. The model then passed 27 of 27 tests with other cities and set points (Figure S3).
+
+EnergyPlus 23.2\cite{energyplus} produced all reported results unless stated otherwise. It used ideal air systems with separate limits for heating, cooling, humidifying and drying. A multiplier on the moisture capacity of the room air represents storage in surfaces.
+
+\subsubsection*{Energy with over-cooling and reheat}
+
+Ideal air systems remove moisture without showing the energy needed to over-cool the air and heat it again. We calculated this energy from the hourly EnergyPlus loads. To reach a humidity limit, the coil must cool the air to 2\degC{} below the dew point at that limit. Any cooling beyond the need of the room is returned as electric reheat:
+\begin{equation*}
+Q_\mathrm{reheat} = \max\left(Q_\mathrm{dry} - Q_\mathrm{cool},\, 0\right),
+\end{equation*}
+where $Q_\mathrm{dry}$ is the sensible cooling that accompanies drying and $Q_\mathrm{cool}$ is the sensible cooling that the room needs. Room temperature and RH are unchanged by this step. Loads were converted to electricity with the efficiencies in Table S19, and fans were set to 4\% of the loads. The fast model contains the same equations.
+
+\subsubsection*{Weather data}
+
+Limits were derived and controllers were tested on standard design weather files. Recent weather comes from typical years built from 2009--2023 records, or 2007--2021 in Guangzhou (Table S20). Recent weather was used only for testing, except for the lower humidity limit for panel paintings in Guangzhou described below.
+
+\subsubsection*{Object response and damage limits}
+
+The RH of an object follows the RH of the room through a first-order filter with hourly steps $k$:
+\begin{equation*}
+\mathrm{RH}_\mathrm{obj}[k] = a\,\mathrm{RH}_\mathrm{obj}[k-1] + (1-a)\,\mathrm{RH}_\mathrm{air}[k], \qquad a = \exp(-\Delta t/\tau).
+\end{equation*}
+The time constant $\tau$ is one third of the published time to reach 95\% of a step change\cite{martens2012thesis} (Table S1). Paper and bronze follow the room directly, and object temperature equals room temperature.
+
+Ageing is expressed by the lifetime multiplier,\cite{michalski2002double,martens2012thesis}
+\begin{equation*}
+\mathrm{LM} = \left(\frac{50}{\mathrm{RH}}\right)^{1.3} \exp\left[\frac{E_a}{R}\left(\frac{1}{T} - \frac{1}{293.15}\right)\right],
+\end{equation*}
+with an activation energy $E_a$ of 100 kJ/mol for paper and 70 kJ/mol for varnished wood, and $T$ in kelvin. We used the annual harmonic mean, because it is the damage rate that adds up over time. The limit is 0.75.
+
+Mould progress adds up, hour by hour, the fraction of the time that spores need to germinate on a susceptible surface.\cite{sedlbauer2001thesis,krus2007mould} A value of 1 means germination, and we allowed 0.10. Wood strain follows from the difference between surface and interior RH and a curve fitted to measured moisture expansion.\cite{mecklenburg1998,martens2012thesis} We allowed 0.80 of the yield strain of 0.004. A mixed collection had to meet the limits of panel paintings, sculpture, furniture and paper together. For bronze, the air could exceed 42\% RH for at most 5\% of the year.\cite{rimmer2013metal,scott1990bronze} The limits for mould, strain and bronze were chosen for this study.
+
+\subsubsection*{Existing standards}
+
+Under class A1, the seasonal temperature may move from 21\degC{} by $-10$ to $+5$\degC{} and the seasonal RH from 50\% by 10 percentage points. Short-term changes are limited to $\pm2$\degC{} and $\pm5$\% RH.\cite{ashrae_handbook_ch24,michalski2025cci} We let the seasonal value follow the three-month mean of the freely drifting room. The Bizot protocol allows 16--25\degC{} and 40\%--60\% RH.\cite{bizot2023green} We rebuilt Kramer's algorithm from its published steps.\cite{kramer2017dynamic}
+
+All rules except the fixed set point also kept opening hours within the temperature range acceptable to 90\% of visitors, which follows the running mean outdoor temperature,\cite{kramer2017dynamic} with one hour of preparation before opening.
+
+\subsubsection*{Damage-based static limits}
+
+Static limits are four seasonal ranges of temperature and RH joined by three-day ramps. The fast model searched between 10 and 30\degC{} and between 15\% and 75\% RH, first on a coarse grid and then in steps of at most 0.5\degC{} and 1\% RH. Among ranges that met the damage limits, it chose the one with the lowest electricity use. EnergyPlus then checked each result, and the range was tightened if a limit was exceeded.
+
+For the comparison with dynamic control we made the static limits as strong a competitor as we could. For panel paintings and paper in the hot, humid cities, we widened the set of candidates, included reheat, and kept the cheapest range that passed in EnergyPlus. This audit lowered the electricity use of static limits in 8 of 18 cases. The limits for sculpture, mixed collections and bronze were not audited in this way.
+
+For panel paintings in Guangzhou, RH was kept above 30\%. Limits with the general lower bound of 15\% exceeded the strain limit on recent weather.
+
+\subsubsection*{Foresight control}
+
+Foresight control sets every hour of the year at once, knowing that year's weather. It minimises annual electricity within the damage and comfort limits, using an augmented Lagrangian method, several starting points and gradients from the fast model. Cooling set points stayed at or above 13.5\degC{}. The search stopped when the objective improved by less than 0.1\% over three outer steps. Many runs reached the step limit first, so the savings are values we could achieve rather than proven maxima. We replayed each plan in EnergyPlus. For the results over 18 cases we kept the cheapest feasible option among the plan, its blends with static limits and the static limits themselves.
+
+\subsubsection*{Forecast-based control}
+
+A neural network with two hidden layers of 96 units adjusts the static limits every hour within fixed bounds.\cite{drgona2021physics,drgona2022dpc,drgona2024constrained_dpc} It sees the current room and outdoor conditions, the calculated state of the objects, the ageing accumulated so far, the opening hours and a 24-h weather forecast. Forecast errors grow with the lead time of $h$ hours, with standard deviations of $0.35 + 0.08h$\degC{} and $1.5 + 0.25h$\% RH. The network was trained by differentiating through the fast model over four perturbed weather years and selected on a fifth. It was then tested in EnergyPlus on the design weather and on recent weather without retraining.
+
+\subsubsection*{Safe reinforcement learning}
+
+As an alternative that needs no gradients from the building model, we trained proximal policy optimization\cite{schulman2017ppo,schulman2015gae} with a separate cost estimate and a controlled penalty for limit violations.\cite{stooke2020responsive} It had the same inputs, bounds and weather years as forecast-based control and 1.75 million training steps per run.
+
+\subsubsection*{Tariffs and grid carbon}
+
+We used the 2026 time-of-use and demand tariffs of Tampa Electric and the time-of-use rates set for Guangdong (Table S13). Grid emissions are hourly values for the Tampa Electric area in 2023.\cite{miller2026oge} The monthly peak is the highest hourly mean load, whereas the tariff uses 30 min. Every plan was replayed in EnergyPlus with reheat included.
+
+\subsubsection*{Constant-airflow units}
+
+In EnergyPlus we replaced the ideal systems by five single-speed direct-expansion units with a constant fan, electric reheat and a steam humidifier (Table S19). We replayed the fixed set point, the static limits and the dynamic plans without optimising them again. For paper we tested heating limits after closing from 10 to 18\degC{}, chose one value on the design weather and checked it on recent weather. These runs used the static limits from before the audit.
+
+\subsubsection*{Future weather}
+
+Weather for 2050 combines the design files with monthly changes from 1995--2014 to 2040--2059.\cite{belcher2005morphing} The changes are medians over CMIP6 climate models for SSP2-4.5 and SSP5-8.5.\cite{thrasher2022nexgddp,wbg_cckp_cmip6} We first applied the static limits unchanged and then repeated the search with the 2050 weather. These runs used the static limits from before the audit.
+
+\subsubsection*{Field records}
+
+We used RH records from the Natural History Museum Vienna, museum stores in Denmark, the Cabildo museum in Salta and a museum store in Medell\'in.\cite{brimblecombe2025vienna,ryhlsvendsen2012storage,geasalim2024cabildo,boterovalencia2022dataset} We filled gaps of up to 6 h by linear interpolation and removed isolated spikes. Three intermittent records from Medell\'in were left out, which gives 246 of 249 records.
+
+\subsubsection*{Sensitivity analyses}
+
+In Tampa and Amsterdam we changed one assumption at a time, then derived new static limits and new foresight plans. We changed damage limits by $\pm$20\%, object response times and internal heat by factors of 0.5 to 2, air leakage from 0.11 to 1.00 air changes per hour, insulation from modern to historic values, and the amount and speed of moisture storage. We also replaced the moisture multiplier in EnergyPlus by an effective-penetration-depth model.\cite{woods2013empd} These runs exclude reheat.
+
+\subsection*{Quantification and statistical analysis}
+
+The fixed set point, the air standards, static limits and foresight control are deterministic, so each case gives one annual result. Forecast-based control and safe reinforcement learning were trained with n = 5 random seeds per case. Their results are means, and intervals are two-sided 95\% CIs from Student's t distribution with 4 degrees of freedom. For averages over cities and collections, we averaged the cases within each seed and then calculated the interval over seeds. These intervals describe differences between training runs, not uncertainty in the weather, the building or the damage models.
+
+A case met its limits when the summed relative exceedance of the damage limits was at most 0.001 in every room and all opening hours were within the comfort range. The fast model was compared with EnergyPlus with the measures of ASHRAE Guideline 14.\cite{ashrae_guideline14} Savings are percentages of the electricity use of the named comparator. No hypothesis tests were used.
+
+\clearpage
+
 \bibliography{references}
 
 \end{document}
