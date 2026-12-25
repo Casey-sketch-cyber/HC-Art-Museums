@@ -17,6 +17,8 @@ import subprocess
 import tempfile
 from pathlib import Path
 
+from PIL import Image
+
 ROOT = Path(__file__).resolve().parents[3]
 SRC = ROOT / "paper/iscience/figures/src"
 OUT = ROOT / "paper/iscience/figures"
@@ -63,7 +65,8 @@ def export(browser: str, svg: str, stem: Path, png_px: int | None = None) -> Non
             html.write_text(f"<!doctype html><meta charset='utf-8'><style>html,body{{margin:0;padding:0;background:#fff}}</style>{body2}", encoding="utf-8")
             png = Path(tmp) / "page.png"
             run(browser, [f"--window-size={px},{px}", "--force-device-scale-factor=1", f"--screenshot={png}", html.as_uri()])
-            shutil.copyfile(png, stem.with_suffix(".png"))
+            with Image.open(png) as im:  # the journal asks for 1200 x 1200 pixels at 300 dpi
+                im.convert("RGB").save(stem.with_suffix(".png"), dpi=(300, 300))
 
 
 def main() -> None:
