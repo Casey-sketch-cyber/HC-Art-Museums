@@ -1,4 +1,4 @@
-- Damage-derived static bands cut cool-to-dry museum climate energy by 82% to 87%
-- Dynamic control adds 8% to 20% savings in hot-humid climates with variable airflow
-- Causal differentiable control captures 59% of dynamic gains across weather years
-- A 17 C closed-hour heating floor stops paper mould on constant-volume cooling units
+Air standards let paintings and paper age too fast in hot, humid cities
+Damage-based limits for paintings and paper cut electricity use by 20% to 87%
+Hourly control adds savings only in hot, humid cities with variable airflow
+Limits must be reset as weather changes: 16 of 24 fail by 2050 if left unchanged

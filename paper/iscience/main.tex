@@ -71,9 +71,9 @@ However, limits for the air cannot tell how an object responds. The inside of a 
 
 Models that translate room climate into damage have existed for years. They estimate chemical ageing, mould growth and strain in wood.\cite{michalski2002double,sedlbauer2001thesis,krus2007mould,mecklenburg1998,martens2012thesis} They mostly serve to judge a climate afterwards.\cite{kramer2015setpoint,kupczak2018herie,pretzel2023toolbox,carotenuto2024specola} Studies that used them to optimise control covered single museums in Italy.\cite{schito2018museum,schito2020museum} Studies that compared climates relied on outdoor data or on fixed limits for the air.\cite{frasca2024microclimate,coelho2020museum,graubove2025global} Reinforcement learning has been used to keep humidity even, not to limit damage.\cite{guo2023drl} Three questions therefore remain open. How much energy can limits based on damage save in different climates? Does control that reacts every hour add to these savings? Do the answers hold for other cooling equipment and in a warmer climate?
 
-We addressed these questions with one simulated museum placed in six cities (\fig{1}). Singapore, Guangzhou and Tampa are hot and humid; Amsterdam, Chicago and Golden are cool or dry. The rooms held panel paintings, paper, wooden sculpture or a mixed collection. For each case we searched for the seasonal ranges of temperature and RH that kept calculated ageing, mould and wood strain within limits at the lowest electricity use. A fast building model made this search possible, and EnergyPlus,\cite{energyplus} a widely used building energy program, checked the result. We then asked whether perfect foresight of the weather, control based on forecasts\cite{drgona2022dpc,drgona2024constrained_dpc} or safe reinforcement learning\cite{stooke2020responsive,ding2025safembrl} could save more.
+We addressed these questions with one simulated museum placed in six cities (\fig{1}). Singapore, Guangzhou and Tampa are hot and humid; Amsterdam, Chicago and Golden are cool or dry. The rooms held panel paintings, paper, wooden sculpture or a mixed collection, and we also tested bronze, which needs dry air. For each case we searched for the seasonal ranges of temperature and RH that kept calculated ageing, mould and wood strain within limits at the lowest electricity use. A fast building model made this search possible, and EnergyPlus,\cite{energyplus} a widely used building energy program, checked the result. We then asked whether perfect foresight of the weather, control based on forecasts\cite{drgona2022dpc,drgona2024constrained_dpc} or safe reinforcement learning\cite{stooke2020responsive,ding2025safembrl} could save more.
 
-Limits on the air failed in both directions: they let objects age too fast in hot, humid cities and demanded more conditioning than necessary elsewhere. Limits on damage corrected this and used less electricity than fixed conditions in all six cities. For panel paintings and paper, hour-by-hour control paid off only in the hot, humid cities, and only when the cooling system could vary its airflow. The limits themselves had to be reset when the weather changed. Together, these results help a museum decide how much control it needs.
+Limits on the air failed in both directions: they let objects age too fast in hot, humid cities and demanded more conditioning than necessary elsewhere. Limits on damage corrected this. For every collection except bronze, they also used less electricity than fixed conditions in all six cities. For panel paintings and paper, hour-by-hour control paid off only in the hot, humid cities, and only when the cooling system could vary its airflow. The limits themselves had to be reset when the weather changed. Together, these results help a museum decide how much control it needs.
 
 \section*{RESULTS}
 
@@ -85,19 +85,19 @@ The relaxed standards saved energy but did not protect every collection (\fig{2}
 
 The rooms met the standards, but they stayed warm. Under class A1 they averaged 24--25\degC{} in these cities (Table S3), and ageing speeds up with temperature and humidity.\cite{michalski2002double} Mould and wood strain stayed within their limits, so a check of these two risks alone would have missed the problem. In the cool and dry cities the same standards met every damage limit. The fixed set point met the damage limits everywhere but used the most electricity.
 
-Controlling the air more closely did not solve the problem. Using the fast model, we compared drifting with two tighter strategies inside the same standards. The best constant set points used 13\%--15\% less electricity than drifting in Singapore but 8\%--119\% more elsewhere, and in the hot, humid cities they still let objects age too fast (Table S4). Kramer's algorithm used more electricity than drifting in 44 of 48 combinations of city, building and class (Table S5). We therefore turned first to what is limited, the air or the damage, and only then to how often set points should change.
+Controlling the air more closely did not solve the problem. Using the fast model, we compared drifting with two tighter strategies inside the same standards. The best constant set points used 13\%--14\% less electricity than drifting in Singapore but 8\%--119\% more elsewhere, and in the hot, humid cities they still let objects age too fast (Table S4). Kramer's algorithm used more electricity than drifting in 44 of 48 combinations of city, building and class (Table S5). We therefore turned first to what is limited, the air or the damage, and only then to how often set points should change.
 
 \subsection*{Objects filter fast humidity swings but follow slow ones}
 
 Limits on damage are useful only if objects respond differently from the air, so we tested this with humidity records from real rooms. We used 246 records from museums and stores in Austria, Denmark, Argentina and Colombia.\cite{brimblecombe2025vienna,ryhlsvendsen2012storage,geasalim2024cabildo,boterovalencia2022dataset} For each record we calculated the humidity in three types of wooden object (\fig{3} and Table S6). The air was measured; the object responses are calculations.
 
-Objects took up only part of the daily swing in the air. The median share was 13\%--37\% at the surface of a panel painting and 4\%--11\% in its interior. A wooden sculpture exchanges moisture faster, and its surface took up 51\%--81\%. Slow changes passed through almost fully. In the long records from Austria and Denmark, the interior of a panel painting still showed about nine-tenths of the variation in the air.
+Objects took up only part of the daily swing in the air. The median share was 13\%--36\% at the surface of a panel painting and 4\%--11\% in its interior. A wooden sculpture exchanges moisture faster, and its surface took up 51\%--81\%. Slow changes passed through almost fully. In the long records from Austria and Denmark, the interior of a panel painting still showed about nine-tenths of the variation in the air.
 
 One range for all objects is therefore too strict for some and too loose for others. A limit on daily swings protects a sculpture but adds little for a panel painting, whereas a slow seasonal drift reaches both. The calculated strain is itself uncertain. In a basement in Vienna it exceeded the yield point for sculpture, although the authors of the records reported little apparent damage.\cite{brimblecombe2025vienna} Our strain limit may therefore be cautious.
 
 \subsection*{Damage-based static limits cut electricity in all six cities}
 
-We next searched for the widest air conditions that still protect the objects. For each city, season and collection, the search looked for the range of temperature and RH that kept calculated damage within limits at the lowest electricity use. We call the results static limits, because they change only with the season. In Tampa, for example, rooms with panel paintings had to stay below about 20\degC{} after closing and, depending on the season, below 62\%--69\% RH. The humidity limits apply at all hours. During opening hours, the temperature also had to stay comfortable for visitors.
+We next searched for the widest air conditions that still protect the objects. For each city, season and collection, the search looked for the range of temperature and RH that kept calculated damage within limits at the lowest electricity use. We call the results static limits, because they change only with the season. In Tampa, for example, rooms with panel paintings had to stay below about 20\degC{} after closing and, depending on the season, below about 63\%--69\% RH. The humidity limits apply at all hours. During opening hours, the temperature also had to stay comfortable for visitors.
 
 In the cool and dry cities, static limits for panel paintings and paper used 82\%--87\% less electricity than the fixed set point (\fig{4} and \tab{1}). They used 57\%--74\% less than the relaxed air standards. Most of these limits lay at the edge of the range we searched, 10--30\degC{} and 15\%--75\% RH (Table S7). After closing, the rooms could therefore drift almost freely, and little conditioning was needed beyond visitor comfort.
 
@@ -115,9 +115,9 @@ For panel paintings and paper, foresight saved a further 2\%--18\% in the hot, h
 
 A usable controller knows only a forecast. Forecast-based control used 2\%--11\% less electricity than static limits (\fig[B]{5} and \tab{2}). All 30 trained controllers kept damage and comfort within limits. On average they achieved 54\% of the foresight saving (95\% confidence interval [CI] 49\%--59\%), but only 19\% and 30\% in Singapore. The average is 51\% if the best available foresight plan is the benchmark, and 40\% if reheat is ignored (Table S11). On recent weather in Guangzhou and Tampa, the same controllers achieved 69\% (95\% CI 57\%--80\%) without retraining. Safe reinforcement learning, which learns by trial and error, used 1\%--5\% more electricity than static limits.
 
-The gain did not hinge on one assumption (Figure S2 and Table S12). In Tampa we changed damage limits, object response times, air leakage, insulation, moisture storage and internal heat one at a time. Foresight still saved 11\%--26\% for panel paintings and 8\%--18\% for paper, compared before reheat. In Amsterdam it stayed near zero.
+The gain did not hinge on one assumption (Figure S2 and Table S12). In Tampa we changed damage limits, object response times, air leakage, insulation, moisture storage and internal heat one at a time. Foresight still saved 11\%--26\% for panel paintings and 8\%--18\% for paper, compared before reheat. In the tests repeated in Amsterdam, it never exceeded 0.2\%.
 
-Wooden sculpture and mixed collections behaved differently. Foresight plans saved 5\%--31\% for them in all six cities under the design weather (Table S9). When we replayed the sculpture plans on recent weather, however, each one broke a damage or comfort limit. We therefore do not count these savings as usable, and our conclusion on dynamic control is limited to panel paintings and paper.
+Wooden sculpture and mixed collections behaved differently. Foresight plans saved 5\%--31\% for them in all six cities under the design weather (Table S9). Such plans fit one known year, however, and each sculpture plan broke a damage or comfort limit when we replayed it on recent weather. We did not train forecast-based controllers for these collections, so we cannot say how much of the saving is usable. Our conclusion on dynamic control is therefore limited to panel paintings and paper.
 
 \subsection*{Price-aware control moves electricity out of expensive hours}
 
@@ -131,9 +131,9 @@ The training objective had to match the tariff. When the tariff also charged for
 
 The results so far assume a system that varies its airflow and dries only as much air as needed. Packaged units with a constant fan speed cannot do this. We therefore replayed the same plans on such constant-airflow units in the hot, humid cities (\fig{7}).
 
-Dynamic control lost its advantage. For panel paintings, the foresight plans used 18\%--36\% more electricity than static limits, and forecast-based control used 31\%--52\% more (\fig[A]{7} and Table S14). Blending the foresight plan with static limits recovered at most 0.2\%. A likely reason is that a constant airflow forces the unit to over-cool and reheat a large air stream whenever the humidity target drops. We did not optimise plans for this equipment, so a better plan may exist.
+Dynamic control lost its advantage. For panel paintings, the foresight plans used 18\%--36\% more electricity than static limits, and forecast-based control used 31\%--52\% more (\fig[A]{7} and Table S14). Blending the foresight plan with static limits recovered at most 0.2\%. The dynamic plans for paper also used more electricity than static limits (Table S15). A likely reason is that a constant airflow forces the unit to over-cool and reheat a large air stream whenever the humidity target drops. We did not optimise plans for this equipment, so a better plan may exist.
 
-Static limits still worked, with one change for paper. For panel paintings they used 42\%--49\% less electricity than the fixed set point on the same units. For paper, rooms that were allowed to cool to 10\degC{} after closing became humid enough for mould in all three cities (\fig[B]{7}). Raising this heating limit to 17\degC{} kept mould within its limit and changed electricity by $-2$\% to $+3$\% (\fig[C]{7} and Table S15). The saving over the fixed set point was 39\%--55\%, on both design and recent weather.
+Static limits still worked, with one change for paper. For panel paintings they used 42\%--49\% less electricity than the fixed set point on the same units. For paper, rooms that were allowed to cool to 10\degC{} after closing became humid enough for mould in all three cities (\fig[B]{7}). Raising this heating limit to 17\degC{} kept mould within its limit and changed electricity by $-$2\% to $+$3\% (\fig[C]{7} and Table S15). The saving over the fixed set point was 39\%--55\%, on both design and recent weather.
 
 \subsection*{Static limits need resetting as the weather changes}
 
@@ -141,7 +141,7 @@ Limits derived from one weather record may fail in another. We therefore applied
 
 Many limits did not transfer. On recent weather, 11 of 24 combinations of city and collection exceeded a damage limit, and in 2050 16 of 24 did so under both pathways (Table S16). By 2050, objects aged too fast in Guangzhou and Tampa, whereas wood strain was too high in the cool and dry cities. All limits set for Singapore held.
 
-Resetting the limits solved this at little cost. After a new search with the 2050 weather, all 24 combinations met their limits again. For panel paintings and paper, resetting changed electricity use by about 3\% at most. The warmer climate itself mattered more: with reset limits, electricity use rose by 7\%--18\% in the hot, humid cities and by 2\%--8\% elsewhere (Table S17).
+Resetting the limits solved this at little cost. After a new search with the 2050 weather, all 24 combinations met their limits again. For panel paintings and paper, resetting changed electricity use by about 3\% at most. The warmer climate itself mattered more: with reset limits, electricity use for these two collections rose by 7\%--18\% in the hot, humid cities and by 2\%--8\% elsewhere (Table S17).
 
 Forecast-based control was less sensitive to the change in weather. Without retraining, 58 of 60 controllers stayed within limits in 2050, whereas the unchanged static limits failed in 8 of the same 12 cases. Static limits are therefore settings to be reviewed, not constants.
 
@@ -161,9 +161,9 @@ Our conclusions rest on simulation and have the following bounds.
 
 \begin{itemize}
 \setlength{\itemsep}{2pt}
-\item \textbf{Damage was calculated, not measured.} The damage models were calibrated mainly on European and North American materials and need testing in the tropics.\cite{graubove2025global} We chose the limits for mould and strain ourselves. A stricter ageing limit of 0.90 would raise the electricity use of static limits in Tampa by 21\%.
+\item \textbf{Damage was calculated, not measured.} The damage models were calibrated mainly on European and North American materials and need testing in the tropics.\cite{graubove2025global} We chose the limits for mould and strain ourselves. Limits made 20\% stricter, for example 0.90 for ageing, would raise the electricity use of static limits in Tampa by 21\%.
 \item \textbf{One small building stood for all museums.} Large halls, very leaky buildings and display cases may behave differently.
-\item \textbf{Equipment was simplified.} We calculated reheat from the EnergyPlus loads and did not optimise plans for constant-airflow units.
+\item \textbf{Equipment was simplified.} All heating was electric, so other heat sources would change the savings, most of all in the cool cities. We calculated reheat from the EnergyPlus loads and did not optimise plans for constant-airflow units.
 \item \textbf{Some limits lie at the edge of the search.} In the cool and dry cities, even wider ranges might be acceptable to the damage models. The very dry air that they already allow should be tested on real objects before use.
 \item \textbf{One humidity limit was adjusted after a failure.} We raised the lower limit for panel paintings in Guangzhou from 15\% to 30\% RH after the first version failed on recent weather. That case is therefore not an independent test.
 \item \textbf{Weather and forecasts were idealised.} The 2050 files shift monthly means but not the sequence of humid or hot spells, and forecast errors were synthetic.
@@ -201,7 +201,7 @@ This study did not generate new unique reagents.
 
 \todo{To be confirmed by the authors, for example: The authors declare no competing interests.}
 
-\section*{DECLARATION OF GENERATIVE AI AND AI-ASSISTED TECHNOLOGIES}
+\section*{\raggedright DECLARATION OF GENERATIVE AI AND AI-ASSISTED \mbox{TECHNOLOGIES}}
 
 \todo{Draft, to be confirmed by the authors.} During the preparation of this work, the authors used Claude (Anthropic) and Gemini (Google) to write and review code, to draft and edit the text, and to translate it. After using these tools, the authors reviewed and edited the content as needed and take full responsibility for the content of the publication.
 
@@ -337,11 +337,11 @@ Ideal air systems remove moisture without showing the energy needed to over-cool
 \begin{equation*}
 Q_\mathrm{reheat} = \max\left(Q_\mathrm{dry} - Q_\mathrm{cool},\, 0\right),
 \end{equation*}
-where $Q_\mathrm{dry}$ is the sensible cooling that accompanies drying and $Q_\mathrm{cool}$ is the sensible cooling that the room needs. Room temperature and RH are unchanged by this step. Loads were converted to electricity with the efficiencies in Table S19, and fans were set to 4\% of the loads. The fast model contains the same equations.
+where $Q_\mathrm{dry}$ is the sensible cooling that accompanies drying and $Q_\mathrm{cool}$ is the sensible cooling that the room needs. Room temperature and RH are unchanged by this step. Loads, including heating, were converted to electricity with the efficiencies in Table S19, and fans were set to 4\% of the loads. The fast model contains the same equations.
 
 \subsubsection*{Weather data}
 
-Limits were derived and controllers were tested on standard design weather files. Recent weather comes from typical years built from 2009--2023 records, or 2007--2021 in Guangzhou (Table S20). Recent weather was used only for testing, except for the lower humidity limit for panel paintings in Guangzhou described below.
+Limits were derived and controllers were tested on standard design weather files. Recent weather comes from typical years built from 2009--2023 records, or 2007--2021 in Guangzhou (Table S20). Recent weather was used for testing. It had two further uses, described below: choosing the static limits that dynamic control had to beat on that weather, and setting the lower humidity limit for panel paintings in Guangzhou.
 
 \subsubsection*{Object response and damage limits}
 
@@ -361,7 +361,7 @@ Mould progress adds up, hour by hour, the fraction of the time that spores need 
 
 \subsubsection*{Existing standards}
 
-Under class A1, the seasonal temperature may move from 21\degC{} by $-10$ to $+5$\degC{} and the seasonal RH from 50\% by 10 percentage points. Short-term changes are limited to $\pm2$\degC{} and $\pm5$\% RH.\cite{ashrae_handbook_ch24,michalski2025cci} We let the seasonal value follow the three-month mean of the freely drifting room. The Bizot protocol allows 16--25\degC{} and 40\%--60\% RH.\cite{bizot2023green} We rebuilt Kramer's algorithm from its published steps.\cite{kramer2017dynamic}
+Under class A1, the seasonal temperature may move from 21\degC{} by $-$10 to $+$5\degC{} and the seasonal RH from 50\% by 10 percentage points. Short-term changes are limited to $\pm$2\degC{} and $\pm$5\% RH.\cite{ashrae_handbook_ch24,michalski2025cci} We let the seasonal value follow the three-month mean of the freely drifting room. The Bizot protocol allows 16--25\degC{} and 40\%--60\% RH.\cite{bizot2023green} We rebuilt Kramer's algorithm from its published steps.\cite{kramer2017dynamic}
 
 All rules except the fixed set point also kept opening hours within the temperature range acceptable to 90\% of visitors, which follows the running mean outdoor temperature,\cite{kramer2017dynamic} with one hour of preparation before opening.
 
@@ -369,17 +369,17 @@ All rules except the fixed set point also kept opening hours within the temperat
 
 Static limits are four seasonal ranges of temperature and RH joined by three-day ramps. The fast model searched between 10 and 30\degC{} and between 15\% and 75\% RH, first on a coarse grid and then in steps of at most 0.5\degC{} and 1\% RH. Among ranges that met the damage limits, it chose the one with the lowest electricity use. EnergyPlus then checked each result, and the range was tightened if a limit was exceeded.
 
-For the comparison with dynamic control we made the static limits as strong a competitor as we could. For panel paintings and paper in the hot, humid cities, we widened the set of candidates, included reheat, and kept the cheapest range that passed in EnergyPlus. This audit lowered the electricity use of static limits in 8 of 18 cases. The limits for sculpture, mixed collections and bronze were not audited in this way.
+For the comparison with dynamic control we made the static limits as strong a competitor as we could. For panel paintings and paper in the hot, humid cities, we widened the set of candidates, included reheat, and kept the cheapest range that passed in EnergyPlus. This audit lowered the electricity use of static limits in 8 of 18 cases. For tests on recent weather, the comparator was the cheapest range that passed on that weather. The limits for sculpture, mixed collections and bronze were not audited in this way.
 
 For panel paintings in Guangzhou, RH was kept above 30\%. Limits with the general lower bound of 15\% exceeded the strain limit on recent weather.
 
 \subsubsection*{Foresight control}
 
-Foresight control sets every hour of the year at once, knowing that year's weather. It minimises annual electricity within the damage and comfort limits, using an augmented Lagrangian method, several starting points and gradients from the fast model. Cooling set points stayed at or above 13.5\degC{}. The search stopped when the objective improved by less than 0.1\% over three outer steps. Many runs reached the step limit first, so the savings are values we could achieve rather than proven maxima. We replayed each plan in EnergyPlus. For the results over 18 cases we kept the cheapest feasible option among the plan, its blends with static limits and the static limits themselves.
+Foresight control sets every hour of the year at once, knowing that year's weather. It minimises annual electricity within the damage and comfort limits, using an augmented Lagrangian method, several starting points and gradients from the fast model. Cooling set points stayed at or above 13.5\degC{}. The search stopped when the objective improved by less than 0.1\% over three outer steps, or by less than 0.2\% over two in the tariff and sensitivity runs. Many runs reached the step limit first, so the savings are values we could achieve rather than proven maxima. We replayed each plan in EnergyPlus. For the results over 18 cases we kept the cheapest feasible option among the plan, its blends with static limits and the static limits themselves.
 
 \subsubsection*{Forecast-based control}
 
-A neural network with two hidden layers of 96 units adjusts the static limits every hour within fixed bounds.\cite{drgona2021physics,drgona2022dpc,drgona2024constrained_dpc} It sees the current room and outdoor conditions, the calculated state of the objects, the ageing accumulated so far, the opening hours and a 24-h weather forecast. Forecast errors grow with the lead time of $h$ hours, with standard deviations of $0.35 + 0.08h$\degC{} and $1.5 + 0.25h$\% RH. The network was trained by differentiating through the fast model over four perturbed weather years and selected on a fifth. It was then tested in EnergyPlus on the design weather and on recent weather without retraining.
+A neural network with two hidden layers of 96 units adjusts the static limits every hour within fixed bounds.\cite{drgona2021physics,drgona2022dpc,drgona2024constrained_dpc} It sees the current room and outdoor conditions, the calculated state of the objects, the ageing accumulated so far, the opening hours and a 24-h weather forecast. Forecast errors grow with the lead time of $h$ hours, with standard deviations of 0.35~$+$~0.08$h$\degC{} and 1.5~$+$~0.25$h$\% RH. The network was trained by differentiating through the fast model over four perturbed weather years and selected on a fifth. It was then tested in EnergyPlus on the design weather and on recent weather without retraining.
 
 \subsubsection*{Safe reinforcement learning}
 
@@ -403,7 +403,7 @@ We used RH records from the Natural History Museum Vienna, museum stores in Denm
 
 \subsubsection*{Sensitivity analyses}
 
-In Tampa and Amsterdam we changed one assumption at a time, then derived new static limits and new foresight plans. We changed damage limits by $\pm$20\%, object response times and internal heat by factors of 0.5 to 2, air leakage from 0.11 to 1.00 air changes per hour, insulation from modern to historic values, and the amount and speed of moisture storage. We also replaced the moisture multiplier in EnergyPlus by an effective-penetration-depth model.\cite{woods2013empd} These runs exclude reheat.
+In Tampa and Amsterdam we changed one assumption at a time, then derived new static limits and new foresight plans. We changed damage limits by $\pm$20\% and object response times and internal heat by factors of 0.5 to 2. Air leakage ranged from 0.11 to 1.00 air changes per hour and insulation from modern to historic values, and we varied the amount and speed of moisture storage. We also replaced the moisture multiplier in EnergyPlus by an effective-penetration-depth model.\cite{woods2013empd} These runs exclude reheat.
 
 \subsection*{Quantification and statistical analysis}
 

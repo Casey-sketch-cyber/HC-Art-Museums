@@ -1,0 +1,91 @@
+% iScience 稿件文件 S1 的中文版，与 supplement.tex 对应。表格由 scripts/v2/paper/make_tables.py 生成。
+\documentclass[11pt]{article}
+\usepackage[a4paper, total={7in, 10in}]{geometry}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{helvet}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xeCJK}
+\setCJKmainfont[BoldFont={Microsoft YaHei Bold},ItalicFont={KaiTi}]{Microsoft YaHei}
+\setCJKsansfont[BoldFont={Microsoft YaHei Bold},ItalicFont={KaiTi}]{Microsoft YaHei}
+\setCJKmonofont{Microsoft YaHei}
+\setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\newcommand{\degC}{\,$^\circ$C}
+\newcommand{\kwh}{kWh/m$^2$}
+\setlength{\emergencystretch}{2em}
+\setlength{\parindent}{0pt}
+\linespread{1.15}
+\pagestyle{empty}
+
+\begin{document}
+
+\noindent\includegraphics[width=\linewidth]{figures/zh/FigureS1.pdf}
+
+\subsection*{图 S1. 坦帕夏季一周在 A1 级和静态范围下的室内状况，对应图 4}
+
+现代建筑在 7 月 15 日到 21 日的室温（A）和 RH（B），为五个房间的平均。静态范围是为板面画设定的。阴影为开馆时段。闭馆后，静态范围让房间降温，而 A1 级让房间一直偏暖。两者的 RH 相近，所以较凉的房间含水汽更少。设计气象，EnergyPlus。
+
+\clearpage
+
+\noindent\includegraphics[width=\linewidth]{figures/zh/FigureS2.pdf}
+
+\subsection*{图 S2. 假设改变时坦帕的预见控制节能，对应图 5}
+
+每个标记是改变一个假设后，预见控制相对静态范围节省的用电。每个标记都重新推导了静态范围和方案。用电不含再热。实心标记由 EnergyPlus 计算，空心标记由快速模型计算。竖线是 EnergyPlus 中的基准情况。数值见表 S12。
+
+\clearpage
+
+\noindent\includegraphics[width=\linewidth]{figures/zh/FigureS3.pdf}
+
+\subsection*{图 S3. 快速模型与 EnergyPlus 的比较，对应 STAR 方法}
+
+（A）36 次运行的年用电：三种建筑、四个城市和三组设定值。空心标记是采用纽约气象的九次运行，参数就是用它们拟合的。实心标记是模型没有见过的 27 次运行。虚线表示相差 10\%。
+（B）负荷的逐时误差，以均方根误差的变异系数表示。虚线是 30\% 的验收限值。
+（C）RH 的逐时误差，以百分点计的均方根误差表示。虚线是 5 个百分点的验收限值。
+
+\clearpage
+
+\input{tables/zh/TableS1.tex}
+\input{tables/zh/TableS2.tex}
+\clearpage
+\input{tables/zh/TableS3.tex}
+\clearpage
+\input{tables/zh/TableS4.tex}
+\input{tables/zh/TableS5.tex}
+\clearpage
+\input{tables/zh/TableS6.tex}
+\clearpage
+\input{tables/zh/TableS7.tex}
+\clearpage
+\input{tables/zh/TableS8.tex}
+\clearpage
+\input{tables/zh/TableS9.tex}
+\clearpage
+\input{tables/zh/TableS10.tex}
+\clearpage
+\input{tables/zh/TableS11.tex}
+\clearpage
+\input{tables/zh/TableS12.tex}
+\clearpage
+\input{tables/zh/TableS13.tex}
+\clearpage
+\input{tables/zh/TableS14.tex}
+\input{tables/zh/TableS15.tex}
+\clearpage
+\input{tables/zh/TableS16.tex}
+\clearpage
+\input{tables/zh/TableS17.tex}
+\clearpage
+\input{tables/zh/TableS18.tex}
+\input{tables/zh/TableS19.tex}
+\clearpage
+\input{tables/zh/TableS20.tex}
+
+\end{document}
